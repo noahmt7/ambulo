@@ -1,0 +1,25 @@
+@startuml
+
+rectangle SYSTEM_NAME {
+    (Login) -- (Signup): <<extends>>
+    (Login) -- (Edit Profile): <<extends>>
+    (Signup)
+    (Search by Track) -- (See trail details): <<extends>>
+    (Search by Track) -- (Like other reviews): <<extends>>
+    (Search by Sightings)
+    (Post track reviews)
+    (Like other reviews)
+    (Equip Badges)
+    (Edit Profile) -- (Equip Badges): <<extends>>
+    (See trail details)
+    (Change application language)
+}
+
+:User: -- (Post track reviews)
+:User: -- (Login)
+:Weather API: -- (See trail details)
+:Translate API: -- (Change application language)
+:DataBase: -- (Search by Track)
+:DataBase: -- (Search by Sightings)
+
+@enduml
