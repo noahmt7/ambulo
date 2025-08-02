@@ -1,25 +1,31 @@
 @startuml
 
-rectangle SYSTEM_NAME {
-    (Login) -- (Signup): <<extends>>
-    (Login) -- (Edit Profile): <<extends>>
-    (Signup)
-    (Search by Track) -- (See trail details): <<extends>>
-    (Search by Track) -- (Like other reviews): <<extends>>
-    (Search by Sightings)
-    (Post track reviews)
-    (Like other reviews)
-    (Equip Badges)
-    (Edit Profile) -- (Equip Badges): <<extends>>
+left to right direction
+
+rectangle Ambulō {
+    (Signup) ..> (Upload Photo): <<extends>>
+    (Find Tracks) ..> (See trail details): <<extends>>
+    (Post track reviews) ..> (Tag Sightings): <<extends>>
+    (Post track reviews) ..> (Upload Photo): <<extends>>
+    (Login)
+    (Interact with other reviews)
     (See trail details)
-    (Change application language)
+    (Upload Photo)
+    (Signup)
+    (Tag Sightings)
+    (Equip badges)
+    (Find Tracks)
 }
 
-:User: -- (Post track reviews)
+
 :User: -- (Login)
-:Weather API: -- (See trail details)
-:Translate API: -- (Change application language)
-:DataBase: -- (Search by Track)
-:DataBase: -- (Search by Sightings)
+:User: -- (Interact with other reviews)
+:User: -- (Find Tracks)
+:User: -- (Signup)
+:User: -- (Post track reviews)
+:User: -- (Equip badges)
+:GBIF API: -- (Tag Sightings)
+
+
 
 @enduml
