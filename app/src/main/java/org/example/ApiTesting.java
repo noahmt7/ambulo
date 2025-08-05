@@ -5,14 +5,14 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.scanner;
+import java.util.Scanner;
 
 /**
  * The following class was written by ChatGPT on 4/8/25. I (Archie) have made a geniuine effort to understand every line
  * of code here.
  **/
-public class ApiExample {
-    public static void main(String[] args) {
+public class ApiTesting {
+    public static void apiCall() {
         // 1. Create an HTTP client
         HttpClient client = HttpClient.newHttpClient();
         Scanner scanner = new Scanner(System.in);
@@ -33,7 +33,7 @@ public class ApiExample {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
             // 4. Print response status and body
-            System.out.println("Status code: " + response.statusCode());
+            System.out.println("\nStatus code: " + response.statusCode());
             System.out.println("Response body: " + response.body());
 
         } catch (IOException | InterruptedException e) {

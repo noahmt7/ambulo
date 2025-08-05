@@ -41,3 +41,8 @@ tasks.named('test') {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
 }
+
+// This allows me to run ./gradlew run and still enter in data through the stdin
+run {
+    standardInput = System.in
+}
