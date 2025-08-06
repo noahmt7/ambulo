@@ -1,7 +1,9 @@
 # Intellij
 .idea/
 *.iml
+.idea/seng202-25-team4.iml
 *.iws
+.idea/modules.xml
 
 # Mac
 .DS_Store
