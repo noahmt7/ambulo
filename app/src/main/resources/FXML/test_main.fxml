@@ -6,16 +6,17 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <HBox prefHeight="57.0" prefWidth="600.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 0.5;">
+      <HBox prefHeight="104.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 0.5;">
          <children>
-            <HBox prefHeight="57.0" prefWidth="156.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+            <HBox prefHeight="103.0" prefWidth="389.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="48.0" prefWidth="169.0" style="-fx-background-color: #D3D3D3;" text="         Home">
+                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="102.0" prefWidth="342.0" style="-fx-background-color: #D3D3D3;" text="         Home">
                      <graphic>
-                        <ImageView fitHeight="25.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../Images/icons8-home-50.png" />
                            </image>
@@ -24,14 +25,17 @@
                      <padding>
                         <Insets top="10.0" />
                      </padding>
+                     <font>
+                        <Font size="24.0" />
+                     </font>
                   </Button>
                </children>
             </HBox>
-            <HBox prefHeight="57.0" prefWidth="164.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+            <HBox alignment="CENTER" prefHeight="103.0" prefWidth="388.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="48.0" prefWidth="169.0" style="-fx-background-color: #D3D3D3;" text="     View Tracks">
+                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="75.0" prefWidth="377.0" style="-fx-background-color: #D3D3D3;" text="     View Tracks">
                      <graphic>
-                        <ImageView fitHeight="31.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../Images/icons8-mountain-50.png" />
                            </image>
@@ -40,13 +44,16 @@
                      <padding>
                         <Insets top="10.0" />
                      </padding>
+                     <font>
+                        <Font size="24.0" />
+                     </font>
                   </Button>
                </children>
             </HBox>
-            <HBox prefHeight="55.0" prefWidth="113.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" />
-            <HBox prefHeight="55.0" prefWidth="166.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+            <HBox prefHeight="103.0" prefWidth="751.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" />
+            <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="103.0" prefWidth="389.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="166.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
+                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="48.0" prefWidth="225.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
                      <graphic>
                         <ImageView fitHeight="33.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -57,6 +64,9 @@
                      <padding>
                         <Insets top="10.0" />
                      </padding>
+                     <font>
+                        <Font size="24.0" />
+                     </font>
                   </Button>
                </children>
             </HBox>
