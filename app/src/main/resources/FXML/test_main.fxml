@@ -53,9 +53,9 @@
             <HBox prefHeight="103.0" prefWidth="751.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" />
             <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="103.0" prefWidth="389.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="48.0" prefWidth="225.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
+                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="82.0" prefWidth="335.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
                      <graphic>
-                        <ImageView fitHeight="33.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../Images/icons8-user-50.png" />
                            </image>
