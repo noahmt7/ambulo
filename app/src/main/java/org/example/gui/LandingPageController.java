@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import org.example.SystemManager;
 
 import java.util.HashMap;
 
@@ -21,16 +22,11 @@ public class LandingPageController extends ScreenControl {
 
     @Override
     public String getFxml() {
-        return "/fxml/landingpage.fxml";
+        return "/FXML/landingpage.fxml";
     }
 
     @Override
     public void init(Stage stage) {
-        System.out.println("Launching landing page!");
-    }
-
-    @FXML
-    public void initialize() {
         System.out.println("Initializing LandingPageController");
         hboxIndex.put(0, hboxReview1);
         hboxIndex.put(1, hboxReview2);
@@ -42,6 +38,9 @@ public class LandingPageController extends ScreenControl {
 
         btnPrevReview.setOnAction((e) -> prevReview());
         btnNextReview.setOnAction((e) -> nextReview());
+
+        btnViewTracks.setOnAction((e) -> onViewTracksClick());
+        btnSignupLogin.setOnAction((e) -> onSignupLoginClick());
     }
 
     @FXML
@@ -56,5 +55,15 @@ public class LandingPageController extends ScreenControl {
         hboxIndex.get(currentIndex).setVisible(false);
         currentIndex = (currentIndex + 1) % 5;
         hboxIndex.get(currentIndex).setVisible(true);
+    }
+
+    @FXML
+    public void onViewTracksClick() {
+        SystemManager.getNavigator().launchAllTracksPage();
+    }
+
+    @FXML
+    public void onSignupLoginClick() {
+        SystemManager.getNavigator().launchSignupLoginPage();
     }
 }

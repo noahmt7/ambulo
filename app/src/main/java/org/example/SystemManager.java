@@ -11,4 +11,12 @@ public class SystemManager {
         managerInstance = this;
         navigator.launchLandingPage();
     }
+
+    public static SystemManager getInstance() {
+        return managerInstance;
+    }
+
+    public static ScreenNavigator getNavigator() {
+        return navigator;
+    }
 }

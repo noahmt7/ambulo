@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
    <children>
       <BorderPane prefHeight="107.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3;">
          <left>
@@ -64,7 +64,7 @@
          <right>
             <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="82.0" prefWidth="297.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" BorderPane.alignment="CENTER">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="347.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In" fx:id="btnSignUpLogin">
+                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="347.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In" fx:id="btnSignupLogin">
                      <graphic>
                         <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>
