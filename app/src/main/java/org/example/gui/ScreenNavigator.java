@@ -7,8 +7,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-import static java.awt.SystemColor.control;
-
 public class ScreenNavigator {
     private static Stage currentStage;
 
