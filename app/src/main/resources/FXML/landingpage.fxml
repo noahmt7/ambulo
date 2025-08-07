@@ -9,52 +9,64 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <HBox prefHeight="57.0" prefWidth="600.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 0.5;">
-         <children>
-            <HBox prefHeight="57.0" prefWidth="156.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+      <BorderPane prefHeight="107.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3;">
+         <left>
+            <HBox prefHeight="82.0" prefWidth="459.0" BorderPane.alignment="CENTER">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="48.0" prefWidth="169.0" style="-fx-background-color: #D3D3D3;" text="         Home">
-                     <graphic>
-                        <ImageView fitHeight="25.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../Images/icons8-home-50.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                     <padding>
-                        <Insets top="10.0" />
-                     </padding>
-                  </Button>
+                  <HBox prefHeight="82.0" prefWidth="208.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+                     <children>
+                        <Button alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="251.0" style="-fx-background-color: #D3D3D3;" text="         Home">
+                           <graphic>
+                              <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../Images/icons8-home-50.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                           <padding>
+                              <Insets top="10.0" />
+                           </padding>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="82.0" prefWidth="250.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+                     <children>
+                        <Button alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="288.0" style="-fx-background-color: #D3D3D3;" text="     View Tracks">
+                           <graphic>
+                              <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../Images/icons8-mountain-50.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <padding>
+                              <Insets top="10.0" />
+                           </padding>
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Button>
+                     </children>
+                  </HBox>
                </children>
             </HBox>
-            <HBox prefHeight="57.0" prefWidth="164.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+         </left>
+         <right>
+            <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="82.0" prefWidth="297.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" BorderPane.alignment="CENTER">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="48.0" prefWidth="169.0" style="-fx-background-color: #D3D3D3;" text="     View Tracks">
+                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="347.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
                      <graphic>
-                        <ImageView fitHeight="31.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../Images/icons8-mountain-50.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                     <padding>
-                        <Insets top="10.0" />
-                     </padding>
-                  </Button>
-               </children>
-            </HBox>
-            <HBox prefHeight="55.0" prefWidth="113.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" />
-            <HBox prefHeight="55.0" prefWidth="166.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
-               <children>
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="166.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
-                     <graphic>
-                        <ImageView fitHeight="33.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../Images/icons8-user-50.png" />
                            </image>
@@ -63,44 +75,61 @@
                      <padding>
                         <Insets top="10.0" />
                      </padding>
+                     <font>
+                        <Font size="24.0" />
+                     </font>
                   </Button>
                </children>
             </HBox>
-         </children>
-      </HBox>
-      <ScrollPane hbarPolicy="NEVER" prefHeight="345.0" prefWidth="600.0" vbarPolicy="ALWAYS">
+         </right>
+      </BorderPane>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="1171.0" prefWidth="1920.0" vbarPolicy="ALWAYS" vvalue="1.0">
          <content>
-            <VBox prefHeight="721.0" prefWidth="584.0">
+            <VBox prefHeight="2048.0" prefWidth="1905.0">
                <children>
-                  <VBox prefHeight="180.0" prefWidth="584.0">
+                  <VBox prefHeight="512.0" prefWidth="1905.0">
                      <children>
-                        <Label alignment="CENTER" prefHeight="183.0" prefWidth="584.0" style="-fx-border-color: black;" text="Ambulō">
+                        <Label alignment="CENTER" prefHeight="523.0" prefWidth="1901.0" style="-fx-border-color: black;" text="Ambulō">
                            <font>
-                              <Font size="40.0" />
+                              <Font size="96.0" />
                            </font>
                         </Label>
                      </children>
                   </VBox>
-                  <VBox prefHeight="180.0" prefWidth="584.0" style="-fx-border-color: black;">
+                  <VBox prefHeight="512.0" prefWidth="1905.0" style="-fx-border-color: black;">
                      <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
+                        <HBox prefHeight="492.0" prefWidth="1903.0">
                            <children>
-                              <ImageView fitHeight="181.0" fitWidth="181.0" pickOnBounds="true">
+                              <ImageView fitHeight="512.0" fitWidth="511.0" pickOnBounds="true">
                                  <image>
                                     <Image url="@../Images/Routeburntest.jpg" />
                                  </image>
                               </ImageView>
-                              <Label alignment="CENTER" prefHeight="181.0" prefWidth="402.0" text="Ambulo is your one-stop site for all trail information in NZ!&#10;" />
+                              <Label alignment="CENTER" prefHeight="497.0" prefWidth="1414.0" text="Ambulo is your one-stop site for all trail information in NZ!&#10;" wrapText="true">
+                                 <font>
+                                    <Font size="41.0" />
+                                 </font>
+                                 <padding>
+                                    <Insets left="10.0" right="10.0" />
+                                 </padding>
+                              </Label>
                            </children>
                         </HBox>
                      </children>
                   </VBox>
-                  <VBox prefHeight="181.0" prefWidth="584.0" style="-fx-border-color: black;">
+                  <VBox prefHeight="512.0" prefWidth="1900.0" style="-fx-border-color: black;">
                      <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
+                        <HBox prefHeight="512.0" prefWidth="1898.0">
                            <children>
-                              <Label alignment="CENTER" prefHeight="185.0" prefWidth="412.0" text="This if your featured image of the week! Courtesy of @Noah Mellish-Temple it is a picture of the Routeburn trail in Queestown" wrapText="true" />
-                              <ImageView fitHeight="181.0" fitWidth="182.0" pickOnBounds="true">
+                              <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="This if your featured image of the week! Courtesy of @Noah Mellish-Temple it is a picture of the Routeburn trail in Queestown" wrapText="true">
+                                 <font>
+                                    <Font size="25.0" />
+                                 </font>
+                                 <padding>
+                                    <Insets left="10.0" right="10.0" />
+                                 </padding>
+                              </Label>
+                              <ImageView fitHeight="512.0" fitWidth="512.0" pickOnBounds="true">
                                  <image>
                                     <Image url="@../Images/Routeburntest.jpg" />
                                  </image>
@@ -109,15 +138,19 @@
                         </HBox>
                      </children>
                   </VBox>
-                  <VBox prefHeight="180.0" prefWidth="584.0">
+                  <VBox nodeOrientation="LEFT_TO_RIGHT" prefHeight="512.0" prefWidth="1695.0">
                      <children>
-                        <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE">
+                        <TabPane prefHeight="512.0" prefWidth="1905.0" tabClosingPolicy="UNAVAILABLE" tabMinHeight="60.0" tabMinWidth="120.0">
                           <tabs>
-                            <Tab text="Safety">
+                            <Tab closable="false" text="Safety">
                               <content>
-                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="443.0" prefWidth="329.0">
                                        <children>
-                                          <Label text="For your own safety please prepare well before any hike. Take plenty of food, water and clothes. Prepare for&#10;the worst by taking emergency first aid kits, PLBs and always, always inform loved ones of your plans before&#10;leaving" />
+                                          <Label alignment="CENTER" prefHeight="442.0" prefWidth="1905.0" text="For your own safety please prepare well before any hike. Take plenty of food, water and clothes. Prepare for the worst by taking emergency first aid kits, &#10;PLBs and always, always inform loved ones of your plans before leaving" wrapText="true">
+                                             <font>
+                                                <Font size="28.0" />
+                                             </font>
+                                          </Label>
                                        </children>
                                     </AnchorPane>
                               </content>
@@ -126,7 +159,11 @@
                               <content>
                                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                                        <children>
-                                          <Label text="Ambulo is brought to you by a group of second year Software Engineering students at UC.&#10;Please contact us at nme51@uclive.ac.nz if you have any questions!&#10;" />
+                                          <Label alignment="CENTER" prefHeight="447.0" prefWidth="1906.0" text="Ambulo is brought to you by a group of second year Software Engineering students at UC.&#10;Please contact us at nme51@uclive.ac.nz if you have any questions!&#10;" wrapText="true">
+                                             <font>
+                                                <Font size="28.0" />
+                                             </font>
+                                          </Label>
                                        </children>
                                     </AnchorPane>
                               </content>
@@ -135,7 +172,11 @@
                                 <content>
                                   <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                                        <children>
-                                          <Label text="This is not personalised advice. The following list contains gear most people will need:&#10;&#9;- Food, Water &amp; Clothes (Walking &amp; Hut Clothes)&#10;&#9;- Toiletetries, Lights &amp; Cooking Utensils&#10;&#9;- Games &amp; Your best attitude!" />
+                                          <Label alignment="CENTER" prefHeight="209.0" prefWidth="1908.0" text="This is not personalised advice. The following list contains gear most people will need:&#10;&#9;- Food, Water &amp; Clothes (Walking &amp; Hut Clothes)&#10;&#9;- Toiletetries, Lights &amp; Cooking Utensils&#10;&#9;- Games &amp; Your best attitude!" wrapText="true">
+                                             <font>
+                                                <Font size="28.0" />
+                                             </font>
+                                          </Label>
                                        </children>
                                     </AnchorPane>
                                 </content>
