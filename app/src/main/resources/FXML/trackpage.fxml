@@ -83,37 +83,49 @@
                <children>
                   <Label text="[TRACK NAME]">
                      <font>
-                        <Font size="36.0" />
+                        <Font name="System Bold" size="64.0" />
                      </font>
                   </Label>
                   <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: black;">
                      <children>
-                        <ImageView fitHeight="600.0" fitWidth="800.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitWidth="1400.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../Images/track_testimgage.jpg" />
+                              <Image url="@../Images/world_map.png" />
                            </image>
                         </ImageView>
                         <VBox prefHeight="600.0" prefWidth="640.0">
                            <children>
                               <Label text="Native Wildlife">
                                  <font>
-                                    <Font size="24.0" />
+                                    <Font size="48.0" />
                                  </font>
+                                 <VBox.margin>
+                                    <Insets left="10.0" />
+                                 </VBox.margin>
                               </Label>
                               <Label text="• Animal 1 (no. sightings)">
                                  <font>
-                                    <Font size="24.0" />
+                                    <Font size="40.0" />
                                  </font>
+                                 <VBox.margin>
+                                    <Insets left="10.0" />
+                                 </VBox.margin>
                               </Label>
                               <Label text="• Animal 2 (no. sightings)">
                                  <font>
-                                    <Font size="24.0" />
+                                    <Font size="40.0" />
                                  </font>
+                                 <VBox.margin>
+                                    <Insets left="10.0" />
+                                 </VBox.margin>
                               </Label>
                               <Label text="• Animal 3 (no. sightings)">
                                  <font>
-                                    <Font size="24.0" />
+                                    <Font size="40.0" />
                                  </font>
+                                 <VBox.margin>
+                                    <Insets left="10.0" />
+                                 </VBox.margin>
                               </Label>
                            </children>
                         </VBox>
@@ -123,22 +135,22 @@
                      <children>
                         <Label text="Description: ">
                            <font>
-                              <Font size="24.0" />
+                              <Font size="40.0" />
                            </font>
                         </Label>
                         <Label text="Difficulty:">
                            <font>
-                              <Font size="24.0" />
+                              <Font size="40.0" />
                            </font>
                         </Label>
                         <Label text="Length:">
                            <font>
-                              <Font size="24.0" />
+                              <Font size="40.0" />
                            </font>
                         </Label>
                         <Label text="Rating:">
                            <font>
-                              <Font size="24.0" />
+                              <Font size="40.0" />
                            </font>
                         </Label>
                      </children>
@@ -147,7 +159,7 @@
                      <children>
                         <Button mnemonicParsing="false" text="Generate a Gear List">
                            <font>
-                              <Font size="18.0" />
+                              <Font size="40.0" />
                            </font>
                            <padding>
                               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
@@ -156,10 +168,14 @@
                   </VBox>
                   <VBox prefHeight="435.0" prefWidth="1900.0">
                      <children>
-                        <Label text="Recent Track Posts" />
+                        <Label text="Recent Track Posts">
+                           <font>
+                              <Font size="56.0" />
+                           </font>
+                        </Label>
                         <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: black;">
                            <children>
-                              <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="300.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../Images/track_testimgage.jpg" />
                                  </image>
@@ -168,28 +184,43 @@
                                  <children>
                                     <Label text="\@Username">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Date:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Rating:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Advice:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Wildlife Seen:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                  </children>
                               </VBox>
@@ -197,7 +228,7 @@
                         </HBox>
                         <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: black;">
                            <children>
-                              <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="300.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../Images/track_testimgage.jpg" />
                                  </image>
@@ -206,28 +237,43 @@
                                  <children>
                                     <Label text="\@Username">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Date:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Rating:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Advice:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Wildlife Seen:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                  </children>
                               </VBox>
@@ -235,7 +281,7 @@
                         </HBox>
                         <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: black;">
                            <children>
-                              <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="300.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../Images/track_testimgage.jpg" />
                                  </image>
@@ -244,28 +290,43 @@
                                  <children>
                                     <Label text="\@Username">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Date:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Rating:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Advice:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                     <Label text="Wildlife Seen:">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="36.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                  </children>
                               </VBox>
