@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1351.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1351.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
    <children>
       <HBox fillHeight="false" prefHeight="104.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3; -fx-border-width: 0.5;">
          <children>
@@ -22,7 +22,7 @@
                      <graphic>
                         <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../Desktop/School/SENG201/seng202-25-team4/app/src/main/resources/Images/icons8-home-50.png" />
+                              <Image url="@../Images/icons8-home-50.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -41,7 +41,7 @@
                      <graphic>
                         <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../Desktop/School/SENG201/seng202-25-team4/app/src/main/resources/Images/icons8-mountain-50.png" />
+                              <Image url="@../Images/icons8-mountain-50.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -61,7 +61,7 @@
                      <graphic>
                         <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../Desktop/School/SENG201/seng202-25-team4/app/src/main/resources/Images/icons8-user-50.png" />
+                              <Image url="@../Images/icons8-user-50.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -128,11 +128,11 @@
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;">
                                  <children>
-                                    <VBox alignment="TOP_CENTER" prefHeight="204.0" prefWidth="196.0" style="-fx-background-color: #DAEEC9; -fx-border-color: #000000; -fx-border-width: 2;">
+                                    <VBox alignment="TOP_CENTER" prefHeight="204.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
                                        <children>
                                           <ImageView fitHeight="179.0" fitWidth="181.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
-                                                <Image url="@../Desktop/School/SENG201/seng202-25-team4/app/src/main/resources/Images/badge_example.png" />
+                                                <Image url="@../Images/badge_example.png" />
                                              </image>
                                           </ImageView>
                                           <Label text="Bird Badge">
@@ -145,12 +145,12 @@
                                           <Insets right="50.0" />
                                        </HBox.margin>
                                     </VBox>
-                                    <VBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="196.0" style="-fx-background-color: #DAEEC9; -fx-border-color: #000000; -fx-border-width: 2;">
+                                    <VBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
                                        <HBox.margin>
                                           <Insets left="50.0" right="50.0" />
                                        </HBox.margin>
                                     </VBox>
-                                    <VBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="196.0" style="-fx-background-color: #DAEEC9; -fx-border-color: #000000; -fx-border-width: 2;">
+                                    <VBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
                                        <HBox.margin>
                                           <Insets left="50.0" />
                                        </HBox.margin>
@@ -169,7 +169,7 @@
                                              <children>
                                                 <VBox alignment="TOP_CENTER" prefHeight="304.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
                                                    <children>
-                                                      <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="350.0" style="-fx-background-image: url('file:/Users/stellahenry/Desktop/School/SENG201/seng202-25-team4/app/src/main/resources/Images/kokako_image.jpg'); -fx-background-size: 500;" />
+                                                      <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="350.0" style="-fx-background-image: url('Images/kokako_image.jpg'); -fx-background-size: 500;" />
                                                       <Label alignment="TOP_CENTER" text="Track Name">
                                                          <font>
                                                             <Font size="18.0" />
@@ -183,7 +183,7 @@
                                                 </VBox>
                                                 <VBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
                                                    <children>
-                                                      <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('file:/Users/stellahenry/Desktop/School/SENG201/seng202-25-team4/app/src/main/resources/Images/fantail_image.jpg'); -fx-background-size: 500;" />
+                                                      <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('Images/fantail_image.jpg'); -fx-background-size: 500;" />
                                                       <Label alignment="TOP_CENTER" text="Track Name">
                                                          <font>
                                                             <Font size="18.0" />
@@ -197,7 +197,7 @@
                                                 </VBox>
                                                 <VBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
                                                    <children>
-                                                      <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('file:/Users/stellahenry/Desktop/School/SENG201/seng202-25-team4/app/src/main/resources/Images/example1.jpg'); -fx-background-size: 500;" />
+                                                      <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('Images/example1.jpg'); -fx-background-size: 500;" />
                                                       <Label alignment="TOP_CENTER" text="Track Name">
                                                          <font>
                                                             <Font size="18.0" />
@@ -218,7 +218,7 @@
                                              <children>
                                                 <VBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
                                                    <children>
-                                                      <HBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-background-image: url('file:/Users/stellahenry/Desktop/School/SENG201/seng202-25-team4/app/src/main/resources/Images/example3.jpg'); -fx-background-size: 300;" />
+                                                      <HBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-background-image: url('Images/example3.jpg'); -fx-background-size: 300;" />
                                                       <Label alignment="TOP_CENTER" text="Track Name">
                                                          <font>
                                                             <Font size="18.0" />
@@ -232,7 +232,7 @@
                                                 </VBox>
                                                 <VBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
                                                    <children>
-                                                      <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('file:/Users/stellahenry/Desktop/School/SENG201/seng202-25-team4/app/src/main/resources/Images/example4.jpg'); -fx-background-size: 350;" />
+                                                      <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('Images/example4.jpg'); -fx-background-size: 350;" />
                                                       <Label alignment="TOP_CENTER" text="Track Name">
                                                          <font>
                                                             <Font size="18.0" />
@@ -246,7 +246,7 @@
                                                 </VBox>
                                                 <VBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
                                                    <children>
-                                                      <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('file:/Users/stellahenry/Desktop/School/SENG201/seng202-25-team4/app/src/main/resources/Images/example_bird_image.jpg'); -fx-background-size: 500;" />
+                                                      <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('Images/example_bird_image.jpg'); -fx-background-size: 500;" />
                                                       <Label alignment="TOP_CENTER" text="Track Name">
                                                          <font>
                                                             <Font size="18.0" />
