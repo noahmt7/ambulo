@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1351.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1351.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
    <children>
       <HBox fillHeight="false" prefHeight="104.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3; -fx-border-width: 0.5;">
          <children>
@@ -273,7 +273,10 @@
                                     </VBox>
                                  </content>
                               </Tab>
-                              <Tab text="Saved Tracks" />
+                              <Tab text="Saved Tracks">
+                                 <content>
+                                    <VBox prefHeight="200.0" prefWidth="100.0" />
+                                 </content></Tab>
                            </tabs>
                         </TabPane>
                      </children>
