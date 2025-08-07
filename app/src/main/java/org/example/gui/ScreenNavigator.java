@@ -4,7 +4,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 
 public class ScreenNavigator {
@@ -30,7 +29,7 @@ public class ScreenNavigator {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(controller.getFxml()));
             loader.setControllerFactory(param -> controller);
             Parent root = loader.load();
-            controller.init(currentStage); // This just prints out "Hello World", testing purposes only!
+            controller.init(currentStage); // Testing purposes only!
             currentStage.setScene(new Scene(root));
             currentStage.show();
         } catch (IOException e) {

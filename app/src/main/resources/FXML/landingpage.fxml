@@ -123,7 +123,7 @@
                            <center>
                               <StackPane prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                                  <children>
-                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false">
+                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview1">
                                        <children>
                                           <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="This if your featured image of the week! Courtesy of @Noah Mellish-Temple it is a picture of the Routeburn trail in Queestown" wrapText="true">
                                              <font>
@@ -140,7 +140,7 @@
                                           </ImageView>
                                        </children>
                                     </HBox>
-                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false">
+                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview2">
                                        <children>
                                           <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="Carousel example 2" wrapText="true">
                                              <font>
@@ -157,7 +157,7 @@
                                           </ImageView>
                                        </children>
                                     </HBox>
-                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false">
+                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview3">
                                        <children>
                                           <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="Carousel example 3" wrapText="true">
                                              <font>
@@ -174,7 +174,7 @@
                                           </ImageView>
                                        </children>
                                     </HBox>
-                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false">
+                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview4">
                                        <children>
                                           <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="Coursel example 4" wrapText="true">
                                              <font>
@@ -191,7 +191,7 @@
                                           </ImageView>
                                        </children>
                                     </HBox>
-                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false">
+                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview5">
                                        <children>
                                           <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="Carousel example 5" wrapText="true">
                                              <font>
@@ -214,7 +214,7 @@
                            <left>
                               <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
                                  <children>
-                                    <Button alignment="CENTER" mnemonicParsing="false" prefHeight="512.0" prefWidth="124.0" text="Prev">
+                                    <Button alignment="CENTER" mnemonicParsing="false" prefHeight="512.0" prefWidth="124.0" text="Prev" fx:id="btnPrevReview">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
@@ -225,7 +225,7 @@
                            <right>
                               <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
                                  <children>
-                                    <Button mnemonicParsing="false" prefHeight="527.0" prefWidth="112.0" text="Next">
+                                    <Button mnemonicParsing="false" prefHeight="527.0" prefWidth="112.0" text="Next" fx:id="btnNextReview">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
