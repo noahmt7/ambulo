@@ -6,7 +6,7 @@ public class LandingPageController extends ScreenControl {
 
     @Override
     public String getFxml() {
-        return "/fxml/profile_page.fxml";
+        return "/fxml/landingpage.fxml";
     }
 
     @Override

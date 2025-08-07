@@ -10,6 +10,9 @@ public class App {
         return "Hello World!";
     }
 
+    /**
+     * Uses a method of the Application class (From which FXAppEntry has been extended) to launch the JavaFX application
+     **/
     public static void main(String[] args) {
         FXAppEntry.launch(FXAppEntry.class, args);
     }

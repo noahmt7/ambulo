@@ -19,12 +19,18 @@ public class ScreenNavigator {
         launchPage(controller);
     }
 
+    /**
+     * This method launches a page of the application. It uses JavaFX to load the FXML file. Then it creates a new
+     * controller using a controller factory to explicitly create the argument controller. Finally, it creates a scene
+     * and binds this to this currentStage, which is displayed to the user.
+     * @param controller specifies the instance of the controller which is being loaded
+     **/
     public void launchPage(ScreenControl controller) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(controller.getFxml()));
             loader.setControllerFactory(param -> controller);
             Parent root = loader.load();
-            controller.init(currentStage);
+            controller.init(currentStage); // This just prints out "Hello World", testing purposes only!
             currentStage.setScene(new Scene(root));
             currentStage.show();
         } catch (IOException e) {
