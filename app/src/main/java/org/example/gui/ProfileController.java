@@ -34,7 +34,7 @@ public class ProfileController extends ScreenControl {
     }
 
     public void onPostClicked() {
-        SystemManager.getNavigator().launchAllTracksPage();
+        SystemManager.getNavigator().launchTrackPage();
     }
 
     public void onHomeClicked() {
