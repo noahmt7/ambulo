@@ -41,21 +41,16 @@ public class TrackPageController extends ScreenControl {
     @Override
     public void init(Stage stage) {
         System.out.println("Track Page!");
-        showMap();
         navigationButtons();
-    }
-
-    public void setTrack(Track track) {
-        this.currentTrack = track;
-        updateTrackInfo();
     }
 
     private void updateTrackInfo() {
         trackNameLabel.setText(currentTrack.getTrackName());
         descriptionLabel.setText(currentTrack.getDescription());
-        difficultyLabel.setText(currentTrack.getDifficulty());
-        lengthLabel.setText(currentTrack.getLength());
-        ratingLabel.setText(String.valueOf(currentTrack.getRating()));
+        difficultyLabel.setText("Difficulty: " + currentTrack.getDifficulty());
+        lengthLabel.setText("Length: " + currentTrack.getLength());
+        ratingLabel.setText("Rating: " + currentTrack.getRating());
+        mapWebView.getEngine().load(currentTrack.getMapURL());
     }
 
 
@@ -64,11 +59,6 @@ public class TrackPageController extends ScreenControl {
         homeButton.setOnAction(e -> {onHomeClick();});
         viewTracksButton.setOnAction(e -> {onViewTracksClick();});
         signUpInButton.setOnAction(e -> {onSignupLoginClick();});
-    }
-    @FXML
-    public void showMap() {
-        String url = "https://maps.app.goo.gl/M7vTiKxzPKmwoETT8";
-        mapWebView.getEngine().load(url);
     }
 
     @FXML
@@ -87,6 +77,8 @@ public class TrackPageController extends ScreenControl {
 
     @Override
     public void onDisplay() {
+        currentTrack = SystemManager.getSelectedTrack();
+        updateTrackInfo();
     }
 
 }

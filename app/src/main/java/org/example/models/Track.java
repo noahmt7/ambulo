@@ -8,8 +8,9 @@ public class Track {
     private String description;
     private String length;
     private String imageURL;
+    private String mapURL;
 
-    public Track(String trackName, Double rating, String wildlife, String difficulty, String description, String length, String imageURL) {
+    public Track(String trackName, Double rating, String wildlife, String difficulty, String description, String length, String imageURL, String mapURL) {
         this.trackName = trackName;
         this.rating = rating;
         this.wildlife = wildlife;
@@ -17,6 +18,7 @@ public class Track {
         this.description = description;
         this.length = length;
         this.imageURL = imageURL;
+        this.mapURL = mapURL;
     }
 
     public String getTrackName() {
@@ -45,5 +47,9 @@ public class Track {
 
     public String getImageURL() {
         return imageURL;
+    }
+
+    public String getMapURL() {
+        return mapURL;
     }
 }
