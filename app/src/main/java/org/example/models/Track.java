@@ -6,13 +6,15 @@ public class Track {
     private String wildlife;
     private String difficulty;
     private String length;
+    private String imageURL;
 
-    public Track(String trackName, Double rating, String wildlife, String difficulty, String length) {
+    public Track(String trackName, Double rating, String wildlife, String difficulty, String length, String imageURL) {
         this.trackName = trackName;
         this.rating = rating;
         this.wildlife = wildlife;
         this.difficulty = difficulty;
         this.length = length;
+        this.imageURL = imageURL;
     }
 
     public String getTrackName() {
@@ -33,5 +35,9 @@ public class Track {
 
     public String getLength() {
         return length;
+    }
+
+    public String getImageURL() {
+        return imageURL;
     }
 }

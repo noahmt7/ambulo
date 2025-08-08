@@ -15,5 +15,6 @@ public class ProfileController extends ScreenControl {
 
     @Override
     public void onDisplay() {
+
     }
 }
