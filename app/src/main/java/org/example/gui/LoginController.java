@@ -20,6 +20,11 @@ public class LoginController extends ScreenControl {
         loginButton.setOnAction((e) -> onLogInClicked());
     }
 
+    @Override
+    public void onDisplay() {
+
+    }
+
     public void onLogInClicked() {
         SystemManager.getNavigator().launchProfilePage();
     }
