@@ -33,6 +33,9 @@ public class SignupController extends ScreenControl {
         signUpButton.setOnAction((e) -> onSignUpClicked());
     }
 
+    @Override
+    public void onDisplay(){};
+
     @FXML
     public void onSignUpClicked() {
         if (SystemManager.getInstance().getValidationService().validateSignup(
