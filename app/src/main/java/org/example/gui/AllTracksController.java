@@ -1,5 +1,6 @@
 package org.example.gui;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -20,6 +21,8 @@ public class AllTracksController extends ScreenControl {
     // FXML Variables
     @FXML
     private VBox allTracksVBox;
+    @FXML
+    private Button homeButton, viewTracksButton, signUpInButton;
 
     // other variables
     private List<Track> allTracks;
@@ -33,6 +36,7 @@ public class AllTracksController extends ScreenControl {
 
         allTracks = new ArrayList<>();
         allTracks.addAll(List.of(track1, track2, track3, track4));
+        navigationButtons();
 
     }
 
@@ -91,5 +95,28 @@ public class AllTracksController extends ScreenControl {
         SystemManager.setSelectedTrack(track);
         SystemManager.getNavigator().launchTrackPage();
     }
+
+    @FXML
+    public void navigationButtons() {
+        homeButton.setOnAction(e -> {onHomeClick();});
+        viewTracksButton.setOnAction(e -> {onViewTracksClick();});
+        signUpInButton.setOnAction(e -> {onSignupLoginClick();});
+    }
+
+    @FXML
+    public void onHomeClick() {
+        SystemManager.getNavigator().launchLandingPage();
+    }
+    @FXML
+    public void onViewTracksClick() {
+        SystemManager.getNavigator().launchAllTracksPage();
+    }
+
+    @FXML
+    public void onSignupLoginClick() {
+        SystemManager.getNavigator().launchSignupLoginPage();
+    }
+
+
 
 }
