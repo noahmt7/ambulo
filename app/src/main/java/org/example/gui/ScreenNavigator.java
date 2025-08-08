@@ -24,8 +24,10 @@ public class ScreenNavigator {
     }
 
     public void launchSignupLoginPage() {
+        System.out.println("LAUNCHING");
         ScreenControl controller = new SignupLoginController();
         launchPage(controller);
+        System.out.println("LAUNCHING");
     }
 
     /**
