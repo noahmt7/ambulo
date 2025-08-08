@@ -38,6 +38,11 @@ public class ScreenNavigator {
         launchPage(controller);
     }
 
+    public void launchTrackPage() {
+        ScreenControl controller = new TrackPageController();
+        launchPage(controller);
+    }
+
     /**
      * This method launches a page of the application. It uses JavaFX to load the FXML file. Then it pipes in the
      * pre-constructed (and non-injected) controller to the controllerFactory. Finally, it creates a scene from this
