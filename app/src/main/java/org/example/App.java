@@ -3,12 +3,17 @@
  */
 package org.example;
 
+import org.example.gui.FXAppEntry;
+
 public class App {
     public String getGreeting() {
         return "Hello World!";
     }
 
+    /**
+     * Uses a method of the Application class (From which FXAppEntry has been extended) to launch the JavaFX application
+     **/
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        FXAppEntry.launch(FXAppEntry.class, args);
     }
 }

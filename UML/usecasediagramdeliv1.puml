@@ -3,28 +3,28 @@
 left to right direction
 
 rectangle Ambulō {
-    (Signup) ..> (Upload Photo): <<extends>>
-    (Find Tracks) ..> (See trail details): <<extends>>
-    (Post track reviews) ..> (Tag Sightings): <<extends>>
-    (Post track reviews) ..> (Upload Photo): <<extends>>
-    (Login)
-    (Interact with other reviews)
-    (See trail details)
-    (Upload Photo)
-    (Signup)
-    (Tag Sightings)
-    (Equip badges)
-    (Find Tracks)
+    (Signup - UC_3) ..> (Upload photo - UC_8): <<extends>>
+    (Find Tracks - UC_1) ..> (See trail details - UC_2): <<extends>>
+    (Post track reviews - UC_5) ..> (Tag Sightings - UC_9): <<extends>>
+    (Post track reviews - UC_5) ..> (Upload photo - UC_8): <<extends>>
+    (Login - UC_4)
+    (Interact with other reviews - UC_6)
+    (See trail details - UC_2)
+    (Upload photo - UC_8)
+    (Signup - UC_3)
+    (Tag Sightings - UC_9)
+    (Equip badges - UC_7)
+    (Find Tracks - UC_1)
 }
 
 
-:User: -- (Login)
-:User: -- (Interact with other reviews)
-:User: -- (Find Tracks)
-:User: -- (Signup)
-:User: -- (Post track reviews)
-:User: -- (Equip badges)
-:GBIF API: -- (Tag Sightings)
+:User: -- (Login - UC_4)
+:User: -- (Interact with other reviews - UC_6)
+:User: -- (Find Tracks - UC_1)
+:User: -- (Signup - UC_3)
+:User: -- (Post track reviews - UC_5)
+:User: -- (Equip badges - UC_7)
+:GBIF API: -- (Tag Sightings - UC_9)
 
 
 
