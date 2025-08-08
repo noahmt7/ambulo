@@ -109,10 +109,13 @@
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <Button alignment="CENTER" mnemonicParsing="false" style="-fx-background-color: #DAEEC9; -fx-border-color: #000000;" text="Log Out">
+                        <Button fx:id="logOutButton" alignment="CENTER" mnemonicParsing="false" prefHeight="52.0" prefWidth="101.0" style="-fx-background-color: #DAEEC9; -fx-border-color: #000000;" text="Log Out">
                            <VBox.margin>
                               <Insets top="20.0" />
                            </VBox.margin>
+                           <font>
+                              <Font size="18.0" />
+                           </font>
                         </Button>
                      </children>
                   </VBox>
@@ -243,7 +246,7 @@
                                           </HBox>
                                           <HBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="1522.0">
                                              <children>
-                                                <Button fx:id="postFour" mnemonicParsing="false" style="-fx-background-color: #FFFFFF;">
+                                                <Button fx:id="postFourButton" mnemonicParsing="false" style="-fx-background-color: #FFFFFF;">
                                                    <graphic>
                                                       <VBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
                                                          <children>
@@ -305,7 +308,281 @@
                               </Tab>
                               <Tab text="Saved Tracks">
                                  <content>
-                                    <VBox prefHeight="200.0" prefWidth="100.0" />
+                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                       <children>
+                                          <VBox fx:id="allTracksVBox" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
+                                             <children>
+                                                <VBox minHeight="-Infinity" prefHeight="450.0" prefWidth="100.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox prefHeight="400.0" prefWidth="400.0" styleClass="all-tracks-container" VBox.vgrow="ALWAYS">
+                                                         <VBox.margin>
+                                                            <Insets />
+                                                         </VBox.margin>
+                                                         <children>
+                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-image: url('../Images/tongarirocircuit.jpg');" styleClass="all-tracks-container__image" />
+                                                            <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" styleClass="all-tracks-container__text" HBox.hgrow="ALWAYS">
+                                                               <children>
+                                                                  <Label text="[TRACK NAME]">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="24.0" />
+                                                                     </font>
+                                                                     <VBox.margin>
+                                                                        <Insets />
+                                                                     </VBox.margin>
+                                                                  </Label>
+                                                                  <Label text="Rating:">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="24.0" />
+                                                                     </font>
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="40.0" />
+                                                                     </VBox.margin>
+                                                                  </Label>
+                                                                  <Label text="Wildlife: ">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="24.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                                  <Label text="Difficulty:">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="24.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                                  <Label text="Length (DOC): ">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="24.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                               </children>
+                                                               <padding>
+                                                                  <Insets left="50.0" />
+                                                               </padding>
+                                                            </VBox>
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                   <padding>
+                                                      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                                                   </padding>
+                                                </VBox>
+                                                <VBox minHeight="-Infinity" prefHeight="450.0" prefWidth="100.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox prefHeight="400.0" prefWidth="400.0" style="-fx-background-radius: 100; -fx-background-color: white;" VBox.vgrow="ALWAYS">
+                                                         <VBox.margin>
+                                                            <Insets />
+                                                         </VBox.margin>
+                                                         <children>
+                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image:'/Images/Routeburntest.jpg';" />
+                                                            <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 0 100 100 0; -fx-background-color: white;" HBox.hgrow="ALWAYS">
+                                                               <children>
+                                                                  <Label text="[TRACK NAME]">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="24.0" />
+                                                                     </font>
+                                                                     <VBox.margin>
+                                                                        <Insets />
+                                                                     </VBox.margin>
+                                                                  </Label>
+                                                                  <Label text="Rating:">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="24.0" />
+                                                                     </font>
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="40.0" />
+                                                                     </VBox.margin>
+                                                                  </Label>
+                                                                  <Label text="Wildlife: ">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="24.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                                  <Label text="Difficulty:">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="24.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                                  <Label text="Length (DOC): ">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="24.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                               </children>
+                                                               <padding>
+                                                                  <Insets left="50.0" />
+                                                               </padding>
+                                                            </VBox>
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                                                   </padding>
+                                                </VBox>
+                                                <VBox layoutX="10.0" layoutY="410.0" minHeight="-Infinity" prefHeight="450.0" prefWidth="100.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox prefHeight="400.0" prefWidth="400.0" style="-fx-background-radius: 100; -fx-background-color: white;" VBox.vgrow="ALWAYS">
+                                                         <VBox.margin>
+                                                            <Insets />
+                                                         </VBox.margin>
+                                                         <children>
+                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image:'/Images/Routeburntest.jpg';" />
+                                                            <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 0 100 100 0; -fx-background-color: white;" HBox.hgrow="ALWAYS">
+                                                               <children>
+                                                                  <Label text="[TRACK NAME]">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="40.0" />
+                                                                     </font>
+                                                                     <VBox.margin>
+                                                                        <Insets />
+                                                                     </VBox.margin>
+                                                                  </Label>
+                                                                  <Label text="Rating:">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="40.0" />
+                                                                     </VBox.margin>
+                                                                  </Label>
+                                                                  <Label text="Wildlife: ">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                                  <Label text="Difficulty:">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                                  <Label text="Length (DOC): ">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                               </children>
+                                                               <padding>
+                                                                  <Insets left="50.0" />
+                                                               </padding>
+                                                            </VBox>
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                                                   </padding>
+                                                </VBox>
+                                                <VBox layoutX="10.0" layoutY="710.0" minHeight="-Infinity" prefHeight="450.0" prefWidth="100.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox prefHeight="400.0" prefWidth="400.0" style="-fx-background-radius: 100; -fx-background-color: white;" VBox.vgrow="ALWAYS">
+                                                         <VBox.margin>
+                                                            <Insets />
+                                                         </VBox.margin>
+                                                         <children>
+                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image:'/Images/Routeburntest.jpg';" />
+                                                            <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 0 100 100 0; -fx-background-color: white;" HBox.hgrow="ALWAYS">
+                                                               <children>
+                                                                  <Label text="[TRACK NAME]">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="40.0" />
+                                                                     </font>
+                                                                     <VBox.margin>
+                                                                        <Insets />
+                                                                     </VBox.margin>
+                                                                  </Label>
+                                                                  <Label text="Rating:">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="40.0" />
+                                                                     </VBox.margin>
+                                                                  </Label>
+                                                                  <Label text="Wildlife: ">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                                  <Label text="Difficulty:">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                                  <Label text="Length (DOC): ">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                               </children>
+                                                               <padding>
+                                                                  <Insets left="50.0" />
+                                                               </padding>
+                                                            </VBox>
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                                                   </padding>
+                                                </VBox>
+                                                <VBox layoutX="10.0" layoutY="1060.0" minHeight="-Infinity" prefHeight="450.0" prefWidth="100.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox prefHeight="400.0" prefWidth="400.0" style="-fx-background-radius: 100; -fx-background-color: white;" VBox.vgrow="ALWAYS">
+                                                         <VBox.margin>
+                                                            <Insets />
+                                                         </VBox.margin>
+                                                         <children>
+                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image: '/Images/Routeburntest.jpg';" />
+                                                            <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 0 100 100 0; -fx-background-color: white;" HBox.hgrow="ALWAYS">
+                                                               <children>
+                                                                  <Label text="[TRACK NAME]">
+                                                                     <font>
+                                                                        <Font name="System Bold" size="40.0" />
+                                                                     </font>
+                                                                     <VBox.margin>
+                                                                        <Insets />
+                                                                     </VBox.margin>
+                                                                  </Label>
+                                                                  <Label text="Rating:">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="40.0" />
+                                                                     </VBox.margin>
+                                                                  </Label>
+                                                                  <Label text="Wildlife: ">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                                  <Label text="Difficulty:">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                                  <Label text="Length (DOC): ">
+                                                                     <font>
+                                                                        <Font size="40.0" />
+                                                                     </font>
+                                                                  </Label>
+                                                               </children>
+                                                               <padding>
+                                                                  <Insets left="50.0" />
+                                                               </padding>
+                                                            </VBox>
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                                                   </padding>
+                                                </VBox>
+                                             </children>
+                                          </VBox>
+                                       </children></VBox>
                                  </content></Tab>
                            </tabs>
                         </TabPane>

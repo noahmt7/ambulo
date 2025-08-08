@@ -11,7 +11,7 @@ public class ProfileController extends ScreenControl {
     private Button postOneButton, postTwoButton, postThreeButton, postFourButton, postFiveButton, postSixButton;
 
     @FXML
-    private Button homeButton, viewTracksButton, profileButton;
+    private Button homeButton, viewTracksButton, profileButton, logOutButton;
 
     @Override
     public String getFxml() {
@@ -30,6 +30,7 @@ public class ProfileController extends ScreenControl {
 
         homeButton.setOnAction((e) -> onHomeClicked());
         viewTracksButton.setOnAction((e) -> onViewTracksClicked());
+        logOutButton.setOnAction((e) -> onLogOutClicked());
     }
 
     public void onPostClicked() {
@@ -42,6 +43,10 @@ public class ProfileController extends ScreenControl {
 
     public void onViewTracksClicked() {
         SystemManager.getNavigator().launchAllTracksPage();
+    }
+
+    public void onLogOutClicked() {
+        SystemManager.getNavigator().launchSignupLoginPage();
     }
 
     @Override
