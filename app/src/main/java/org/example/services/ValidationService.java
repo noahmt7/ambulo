@@ -15,8 +15,8 @@ public class ValidationService {
     public boolean validateLogin(String username, String password) {
         Map<String, String> usersMap = systemManager.getUsersMap();
         for (Map.Entry<String, String> entry: usersMap.entrySet()) {
-            if (entry.getKey() == username) {
-                if (entry.getValue() == password) {
+            if (entry.getKey().equals(username)) {
+                if (entry.getValue().equals(password)) {
                     return true;
                 }
             }
