@@ -36,6 +36,7 @@ public class ValidationService {
         if (!username.isBlank() && !password.isBlank() && !email.isBlank()) {
             return true;
         }
+        System.out.println("Fill in all fields!");
         return false;
     }
 
