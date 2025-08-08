@@ -7,6 +7,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
 import org.example.SystemManager;
+import org.example.models.Track;
 
 public class TrackPageController extends ScreenControl {
     @FXML
@@ -30,6 +31,8 @@ public class TrackPageController extends ScreenControl {
     @FXML
     private WebView mapWebView;
 
+    private Track currentTrack;
+
     @Override
     public String getFxml() {
         return "/FXML/trackpage.fxml";
@@ -41,6 +44,20 @@ public class TrackPageController extends ScreenControl {
         showMap();
         navigationButtons();
     }
+
+    public void setTrack(Track track) {
+        this.currentTrack = track;
+        updateTrackInfo();
+    }
+
+    private void updateTrackInfo() {
+        trackNameLabel.setText(currentTrack.getTrackName());
+        descriptionLabel.setText(currentTrack.getDescription());
+        difficultyLabel.setText(currentTrack.getDifficulty());
+        lengthLabel.setText(currentTrack.getLength());
+        ratingLabel.setText(String.valueOf(currentTrack.getRating()));
+    }
+
 
     @FXML
     public void navigationButtons() {

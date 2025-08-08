@@ -28,8 +28,4 @@ public class LoginController extends ScreenControl {
     public void onLogInClicked() {
         SystemManager.getNavigator().launchProfilePage();
     }
-
-    @Override
-    public void onDisplay() {
-    }
 }

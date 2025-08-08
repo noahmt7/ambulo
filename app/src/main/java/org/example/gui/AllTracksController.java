@@ -23,10 +23,10 @@ public class AllTracksController extends ScreenControl {
 
     // other variables
     private List<Track> allTracks;
-    private Track track1 = new Track("Routeburn", 2.5, "Kea, Blue Penguin, Worm", "Easy", "2:00", "Images/routeburn.jpg");
-    private Track track2 = new Track("Powell Holdsworth", 4.2, "Kiwi, Tuatara, Gecko", "Medium", "1:30", "Images/powell-holdsworth.jpg");
-    private Track track3 = new Track("Tongariro Circuit", 5.0, "Mosquito, Takahe, Sheep", "Advanced", "9:00", "Images/tongarirocircuit.jpg");
-    private Track track4 = new Track("Traverse Sabine", 3.7, "Duck, Seal, Weka", "easy", "2:00", "Images/traverse-sabine.jpg");
+    private Track track1 = new Track("Routeburn", 2.5, "Kea, Blue Penguin, Worm", "Easy", "Nice walk located in the South Island of New Zealand with great alpine scenery", "2:00", "Images/routeburn.jpg");
+    private Track track2 = new Track("Powell Holdsworth", 4.2, "Kiwi, Tuatara, Gecko", "Medium",  "Great hike located in Taraua Forest Park with amazing views over the Taraua Range","1:30", "Images/powell-holdsworth.jpg");
+    private Track track3 = new Track("Tongariro Circuit", 5.0, "Mosquito, Takahe, Sheep", "Advanced",  "Amazing loop in Tongariro National Park with wonderful volcano views","9:00", "Images/tongarirocircuit.jpg");
+    private Track track4 = new Track("Traverse Sabine", 3.7, "Duck, Seal, Weka", "easy",  "Great walk through Nelson Lakes with breathtaking views","2:00", "Images/traverse-sabine.jpg");
 
     public void init(Stage stage) {
         System.out.println("Initializing AllTracksController");
