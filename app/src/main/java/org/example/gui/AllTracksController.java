@@ -1,11 +1,13 @@
 package org.example.gui;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
 import org.example.models.Track;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class AllTracksController extends ScreenControl {
@@ -18,40 +20,65 @@ public class AllTracksController extends ScreenControl {
     @FXML
     private VBox allTracksVBox;
 
+    // other variables
+    private List<Track> allTracks;
+    private Track track1 = new Track("Routeburn", 2.5, "Kea, Blue Penguin, Worm", "Easy", "2:00", "Images/routeburn.jpg");
+    private Track track2 = new Track("Powell Holdsworth", 4.2, "Kiwi, Tuatara, Gecko", "Medium", "1:30", "Images/powell-holdsworth.jpg");
+    private Track track3 = new Track("Tongariro Circuit", 5.0, "Mosquito, Takahe, Sheep", "Advanced", "9:00", "Images/tongarirocircuit.jpg");
+    private Track track4 = new Track("Traverse Sabine", 3.7, "Duck, Seal, Weka", "easy", "2:00", "Images/traverse-sabine.jpg");
+
     public void init(Stage stage) {
         System.out.println("Initializing AllTracksController");
+
+        allTracks = new ArrayList<>();
+        allTracks.addAll(List.of(track1, track2, track3, track4));
+
     }
 
     @Override
     public void onDisplay() {
         allTracksVBox.getChildren().clear();
         System.out.println("Displaying AllTracksController");
-        displayTracks(3);
+        displayTracks(allTracks);
         allTracksVBox.setVisible(true);
     }
 
-    private void displayTracks(int numTracks) {
-        for (int i = 0; i < numTracks; i++) {
+    private void displayTracks(List<Track> tracks) {
+        for (Track track : tracks) {
             // create a new container
-            VBox newTrack = createTrack();
+            VBox newTrack = createTrack(track);
             allTracksVBox.getChildren().add(newTrack);
             VBox.setVgrow(allTracksVBox, Priority.ALWAYS);
         }
 
     }
 
-    private VBox createTrack() {
+    private VBox createTrack(Track track) {
+        // create the containers
         VBox allTracksContainerContainer = new VBox();
         HBox allTracksContainer = new HBox();
         HBox allTracksContainerImage = new HBox();
         VBox allTracksContainerText = new VBox();
 
+        // create the labels based on track information
+        Label trackNameLabel = new Label(track.getTrackName());
+        trackNameLabel.setStyle("-fx-font-weight: bold");
+        Label trackRatingLabel = new Label("Rating: " + track.getRating() + "\n");
+        Label trackWildlifeLabel = new Label("Wildlife: " + track.getWildlife());
+        Label trackLengthLabel = new Label("Length: " + track.getLength() + "Hours");
 
-
+        // add the style classes
         allTracksContainerContainer.getStyleClass().add("all-tracks-container-container");
         allTracksContainer.getStyleClass().add("all-tracks-container");
         allTracksContainerImage.getStyleClass().add("all-tracks-container__image");
+        allTracksContainerImage.setStyle("-fx-background-image: url(" + track.getImageURL() +");");
+
         allTracksContainerText.getStyleClass().add("all-tracks-container__text");
+
+        // assign children
+        allTracksContainerText.getChildren().addAll(trackNameLabel, trackRatingLabel, trackWildlifeLabel, trackLengthLabel);
+        // set HGrow property
+        HBox.setHgrow(allTracksContainerText, Priority.ALWAYS);
         allTracksContainer.getChildren().addAll(allTracksContainerImage, allTracksContainerText);
         allTracksContainerContainer.getChildren().add(allTracksContainer);
         return allTracksContainerContainer;

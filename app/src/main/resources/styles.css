@@ -19,6 +19,7 @@
     -fx-padding: 0 0 0 50;
     -fx-pref-height: 200;
     -fx-pref-width: 100;
+    -fx-font-size: 40px;
 
 }
 
@@ -27,5 +28,4 @@
     -fx-pref-width: 600;
     -fx-background-position: center;
     -fx-background-size: cover;
-    -fx-background-image: url(Images/track_testimgage.jpg);
 }
