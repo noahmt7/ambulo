@@ -3,120 +3,76 @@
 skinparam classAttributeIconSize 0
 
 class ScreenNavigator {
-    +void launchLandingPage()
-    +void launchLoginPage()
-    +void launchResourcesPage()
-    +void launchViewTracksPage()
-    +void launchIndividualTracksPage()
-    +void launchProfilePage()
-    +void launchLoggingPageOneController()
-    +void launchLoggingPageTwoController()
-    +void launchSavedTracksController()
+
 }
 
-class App {
-    +void main(String[] args)
+class FXAppEntry {
+
 }
 
 class SystemManager {
-    Profile currProfile
+
 }
 
-interface ScreenController {
+abstract class ScreenController {
     +String getFxmlFile()
-    +String getTitle()
+    +void init()
 }
 
 class LandingPageController
-class LoginPageController
-class ResourcesPageController
+class LoginSignupPageController
 class ViewTracksPageController
 class IndividualTrackPageController
 class ProfilePageController
-class LoggingPageOneController
-class LoggingPageTwoController
-class SavedTracksController
 
 class LandingPageService
-class LoginPageService
-class ResourcesPageService
+class LoginSignupPageService
 class ViewTracksPageService
 class IndividualTrackPageService
 class ProfilePageService
-class LoggingPageOneService
-class LoggingPageTwoService
-class SavedTracksService
 
 class UserProfile {
-    int userID
-    string userImage
-    string username
-    int tracksReviewed
-    int numPosts
-    double averageRating
-    int badgesEarned
-    string profileBio
-    Badge[] displayedBadges
-    boolean adminPermissions
+
 }
 
 class Track {
-    int trackID
-    ArrayList<Sighting> sightings
+
 }
 
 class Sighting {
-    int sightingID
-}
 
-class HikePlan {
-    Profile connProfile
-    ArrayList<Track> selectedTracks
-    ArrayList<Hut> selectedHuts
-    double totalDistance
-    int numDays
-}
-
-class Hut {
-    int HutID
 }
 
 class Badge {
-    int badgeID
-    int badgeGained
-    string badgeRarity
+
+}
+
+class Review {
+
 }
 
 
 LandingPageController -- LandingPageService
-LoginPageController -- LoginPageService
-ResourcesPageController -- ResourcesPageService
+LoginSignupPageController -- LoginSignupPageService
 ViewTracksPageController -- ViewTracksPageService
 IndividualTrackPageController -- IndividualTrackPageService
 ProfilePageController -- ProfilePageService
-LoggingPageOneController -- LoggingPageOneService
-LoggingPageTwoController -- LoggingPageTwoService
-SavedTracksController -- SavedTracksService
 
-ScreenController <|... LandingPageController
-ScreenController <|... LoginPageController
-ScreenController <|... ResourcesPageController
-ScreenController <|... ViewTracksPageController
-ScreenController <|... IndividualTrackPageController
-ScreenController <|... ProfilePageController
-ScreenController <|... LoggingPageOneController
-ScreenController <|... LoggingPageTwoController
-ScreenController <|... SavedTracksController
+ScreenController <|--- LandingPageController
+ScreenController <|--- LoginSignupPageController
+ScreenController <|--- ViewTracksPageController
+ScreenController <|--- IndividualTrackPageController
+ScreenController <|--- ProfilePageController
 
-App -- SystemManager
+FXAppEntry -- SystemManager
 
-SystemManager -- ScreenNavigator
+SystemManager *-- ScreenNavigator
 
-UserProfile -- Badge
-Track -- Sighting
-HikePlan -- UserProfile
-HikePlan -- Track
-HikePlan -- Hut
+Review ..> UserProfile
+Review --> Track
+UserProfile *-- Badge
+Track *-- Sighting
+
 
 note right of ScreenNavigator: ScreenNavigator loads all the controller classes
 
