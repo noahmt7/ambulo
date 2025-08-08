@@ -17,7 +17,7 @@
          <children>
             <HBox prefHeight="103.0" prefWidth="389.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="102.0" prefWidth="342.0" style="-fx-background-color: #D3D3D3;" text="         Home">
+                  <Button fx:id="homeButton" alignment="CENTER" mnemonicParsing="false" prefHeight="102.0" prefWidth="342.0" style="-fx-background-color: #D3D3D3;" text="         Home">
                      <graphic>
                         <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -36,7 +36,7 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="103.0" prefWidth="388.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="75.0" prefWidth="377.0" style="-fx-background-color: #D3D3D3;" text="     View Tracks">
+                  <Button fx:id="viewTracksButton" alignment="CENTER" mnemonicParsing="false" prefHeight="75.0" prefWidth="377.0" style="-fx-background-color: #D3D3D3;" text="     View Tracks">
                      <graphic>
                         <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -56,7 +56,7 @@
             <HBox prefHeight="103.0" prefWidth="751.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" />
             <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="103.0" prefWidth="389.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="82.0" prefWidth="335.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
+                  <Button fx:id="signUpInButton" alignment="CENTER" mnemonicParsing="false" prefHeight="82.0" prefWidth="335.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
                      <graphic>
                         <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -77,20 +77,20 @@
       </HBox>
       <ScrollPane fitToWidth="true" prefHeight="976.0" prefWidth="1920.0">
          <content>
-            <VBox prefHeight="1650.0" prefWidth="1904.0">
+            <VBox prefHeight="1650.0" prefWidth="1904.0" style="-fx-background-color: 15251C;">
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
                <children>
-                  <Label text="[TRACK NAME]">
+                  <Label fx:id="trackNameLabel" text="[TRACK NAME]">
                      <font>
                         <Font size="36.0" />
                      </font>
                   </Label>
-                  <HBox prefHeight="738.0" prefWidth="1884.0" style="-fx-border-color: black;">
+                  <HBox prefHeight="738.0" prefWidth="1884.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;">
                      <children>
-                        <WebView fx:id="mapWebView" prefHeight="328.0" prefWidth="942.0" />
-                        <VBox prefHeight="600.0" prefWidth="640.0">
+                        <WebView fx:id="mapWebView" prefHeight="736.0" prefWidth="1349.0" />
+                        <VBox prefHeight="736.0" prefWidth="941.0">
                            <children>
                               <Label text="Native Wildlife">
                                  <font>
@@ -118,22 +118,22 @@
                   </HBox>
                   <VBox prefHeight="0.0" prefWidth="1900.0">
                      <children>
-                        <Label text="Description: ">
+                        <Label fx:id="descriptionLabel" text="Description: ">
                            <font>
                               <Font size="24.0" />
                            </font>
                         </Label>
-                        <Label text="Difficulty:">
+                        <Label fx:id="difficultyLabel" text="Difficulty:">
                            <font>
                               <Font size="24.0" />
                            </font>
                         </Label>
-                        <Label text="Length:">
+                        <Label fx:id="lengthLabel" text="Length:">
                            <font>
                               <Font size="24.0" />
                            </font>
                         </Label>
-                        <Label text="Rating:">
+                        <Label fx:id="ratingLabel" text="Rating:">
                            <font>
                               <Font size="24.0" />
                            </font>
@@ -142,7 +142,7 @@
                   </VBox>
                   <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0">
                      <children>
-                        <Button mnemonicParsing="false" text="Make a Post">
+                        <Button fx:id="postButton" mnemonicParsing="false" text="Make a Post">
                            <font>
                               <Font size="18.0" />
                            </font>
@@ -153,120 +153,186 @@
                   </VBox>
                   <VBox prefHeight="435.0" prefWidth="1900.0">
                      <children>
-                        <Label text="Recent Track Posts" />
-                        <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: black;">
+                        <Label text="Reviews:">
+                           <font>
+                              <Font size="36.0" />
+                           </font></Label>
+                        <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;">
                            <children>
-                              <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fx:id="reviewImage" fitHeight="300.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../Images/track_testimgage.jpg" />
                                  </image>
                               </ImageView>
                               <VBox prefHeight="150.0" prefWidth="268.0">
                                  <children>
-                                    <Label text="\@Username">
+                                    <Label fx:id="reviewUsernameLabel" text="\@Username">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Date:">
+                                    <Label fx:id="reviewDateLabel" text="Date:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Rating:">
+                                    <Label fx:id="reviewRatingLabel" text="Rating:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Advice:">
+                                    <Label fx:id="reviewAdviceLabel" text="Advice:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Wildlife Seen:">
+                                    <Label fx:id="reviewWildlifeLabel" text="Wildlife Seen:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                  </children>
                               </VBox>
                            </children>
+                           <VBox.margin>
+                              <Insets bottom="10.0" />
+                           </VBox.margin>
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
                         </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: black;">
+                        <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;">
                            <children>
-                              <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fx:id="reviewImage1" fitHeight="300.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../Images/track_testimgage.jpg" />
                                  </image>
                               </ImageView>
                               <VBox prefHeight="150.0" prefWidth="268.0">
                                  <children>
-                                    <Label text="\@Username">
+                                    <Label fx:id="reviewUsernameLabel1" text="\@Username">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Date:">
+                                    <Label fx:id="reviewDateLabel1" text="Date:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Rating:">
+                                    <Label fx:id="reviewRatingLabel1" text="Rating:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Advice:">
+                                    <Label fx:id="reviewAdviceLabel1" text="Advice:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Wildlife Seen:">
+                                    <Label fx:id="reviewWildlifeLabel1" text="Wildlife Seen:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                  </children>
                               </VBox>
                            </children>
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                           <VBox.margin>
+                              <Insets bottom="10.0" />
+                           </VBox.margin>
                         </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: black;">
+                        <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;">
                            <children>
-                              <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fx:id="reviewImage2" fitHeight="300.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../Images/track_testimgage.jpg" />
                                  </image>
                               </ImageView>
                               <VBox prefHeight="150.0" prefWidth="268.0">
                                  <children>
-                                    <Label text="\@Username">
+                                    <Label fx:id="reviewUsernameLabel2" text="\@Username">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Date:">
+                                    <Label fx:id="reviewDateLabel2" text="Date:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Rating:">
+                                    <Label fx:id="reviewRatingLabel2" text="Rating:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Advice:">
+                                    <Label fx:id="reviewAdviceLabel2" text="Advice:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
-                                    <Label text="Wildlife Seen:">
+                                    <Label fx:id="reviewWildlifeLabel2" text="Wildlife Seen:">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
                                     </Label>
                                  </children>
                               </VBox>
                            </children>
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                           <VBox.margin>
+                              <Insets bottom="10.0" />
+                           </VBox.margin>
                         </HBox>
                      </children>
                   </VBox>
