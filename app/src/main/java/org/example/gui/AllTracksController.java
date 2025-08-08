@@ -5,6 +5,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
+import org.example.SystemManager;
 import org.example.models.Track;
 
 import java.util.ArrayList;
@@ -57,6 +58,8 @@ public class AllTracksController extends ScreenControl {
         // create the containers
         VBox allTracksContainerContainer = new VBox();
         HBox allTracksContainer = new HBox();
+        // set on mouse click
+        allTracksContainer.setOnMouseClicked(event -> {onTrackClicked(track);});
         HBox allTracksContainerImage = new HBox();
         VBox allTracksContainerText = new VBox();
 
@@ -82,6 +85,11 @@ public class AllTracksController extends ScreenControl {
         allTracksContainer.getChildren().addAll(allTracksContainerImage, allTracksContainerText);
         allTracksContainerContainer.getChildren().add(allTracksContainer);
         return allTracksContainerContainer;
+    }
+
+    private void onTrackClicked(Track track) {
+        SystemManager.setSelectedTrack(track);
+        SystemManager.getNavigator().launchTrackPage();
     }
 
 }
