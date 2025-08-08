@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <HBox prefHeight="104.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 0.5;">
          <children>
@@ -83,7 +83,7 @@
                <children>
                   <ImageView fitHeight="839.0" fitWidth="713.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../images/bird3.png" />
+                        <Image url="@../Images/bird3.png" />
                      </image>
                   </ImageView>
                </children>
@@ -108,7 +108,7 @@
                      <children>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <TextField prefHeight="60.0" prefWidth="1060.0" promptText="Username:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
+                              <TextField fx:id="usernameTextField" prefHeight="60.0" prefWidth="1060.0" promptText="Username:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
                                  <font>
                                     <Font size="36.0" />
                                  </font>
@@ -120,7 +120,7 @@
                         </HBox>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <TextField prefHeight="60.0" prefWidth="1060.0" promptText="Password:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
+                              <TextField fx:id="passwordTextField" prefHeight="60.0" prefWidth="1060.0" promptText="Password:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
                                  <font>
                                     <Font size="36.0" />
                                  </font>
@@ -135,7 +135,7 @@
                         </HBox>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <TextField opacity="0.3" prefHeight="60.0" prefWidth="1060.0" promptText="Email:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
+                              <TextField fx:id="emailTextField" opacity="0.3" prefHeight="60.0" prefWidth="1060.0" promptText="Email:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
                                  <font>
                                     <Font size="36.0" />
                                  </font>
@@ -147,7 +147,7 @@
                         </HBox>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <Button alignment="CENTER" mnemonicParsing="false" prefHeight="124.0" prefWidth="1061.0" style="-fx-background-color: #6e6e6e; -fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: #000000;" text="Sign Up" textFill="WHITE">
+                              <Button fx:id="signUpButton" alignment="CENTER" mnemonicParsing="false" prefHeight="124.0" prefWidth="1061.0" style="-fx-background-color: #6e6e6e; -fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: #000000;" text="Sign Up" textFill="WHITE">
                                  <font>
                                     <Font size="36.0" />
                                  </font>

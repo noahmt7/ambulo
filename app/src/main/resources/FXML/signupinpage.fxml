@@ -9,13 +9,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.SignupLoginController">
    <children>
       <HBox prefHeight="104.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 0.5;">
          <children>
             <HBox prefHeight="103.0" prefWidth="389.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="102.0" prefWidth="342.0" style="-fx-background-color: #D3D3D3;" text="         Home">
+                  <Button fx:id="homeButton" alignment="CENTER" mnemonicParsing="false" prefHeight="102.0" prefWidth="342.0" style="-fx-background-color: #D3D3D3;" text="         Home">
                      <graphic>
                         <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -34,7 +34,7 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="103.0" prefWidth="388.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="75.0" prefWidth="377.0" style="-fx-background-color: #D3D3D3;" text="     View Tracks">
+                  <Button fx:id="viewTracksButton" alignment="CENTER" mnemonicParsing="false" prefHeight="75.0" prefWidth="377.0" style="-fx-background-color: #D3D3D3;" text="     View Tracks">
                      <graphic>
                         <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -54,7 +54,7 @@
             <HBox prefHeight="103.0" prefWidth="751.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" />
             <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="103.0" prefWidth="389.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="82.0" prefWidth="335.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
+                  <Button fx:id="signUpInButton" alignment="CENTER" mnemonicParsing="false" prefHeight="82.0" prefWidth="335.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
                      <graphic>
                         <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -82,7 +82,7 @@
                <children>
                   <ImageView fitHeight="839.0" fitWidth="713.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../images/bird3.png" />
+                        <Image url="@../Images/bird3.png" />
                      </image>
                   </ImageView>
                </children>
@@ -112,7 +112,7 @@
                                     <Insets bottom="30.0" left="80.0" right="30.0" top="55.0" />
                                  </VBox.margin>
                                  <children>
-                                    <Label alignment="CENTER" prefHeight="213.0" prefWidth="438.0" text="Log In" textFill="WHITE">
+                                    <Label fx:id="logInButton" alignment="CENTER" prefHeight="213.0" prefWidth="438.0" text="Log In" textFill="WHITE">
                                        <font>
                                           <Font size="48.0" />
                                        </font>
@@ -128,7 +128,7 @@
                                     <Insets bottom="30.0" left="30.0" right="80.0" top="55.0" />
                                  </VBox.margin>
                                  <children>
-                                    <Label alignment="CENTER" prefHeight="198.0" prefWidth="418.0" text="Sign Up" textFill="WHITE">
+                                    <Label fx:id="signUpButton" alignment="CENTER" prefHeight="198.0" prefWidth="418.0" text="Sign Up" textFill="WHITE">
                                        <font>
                                           <Font size="48.0" />
                                        </font>
