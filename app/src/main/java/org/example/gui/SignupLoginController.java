@@ -8,10 +8,10 @@ import org.example.SystemManager;
 
 public class SignupLoginController extends ScreenControl {
     @FXML
-    private Button homeButton, viewTracksButton, signUpInButton;
+    private Button homeButton, viewTracksButton;
 
     @FXML
-    private Button loginButton;
+    private Button loginButton, signupButton;
 
 
     @Override
@@ -22,8 +22,12 @@ public class SignupLoginController extends ScreenControl {
     @Override
     public void init(Stage stage) {
         System.out.println("Initializing SignupLoginController");
+
+        homeButton.setOnAction((e) -> onHomeClicked());
+        viewTracksButton.setOnAction((e) -> onViewTracksClicked());
+
         loginButton.setOnAction((e) -> onLogInClicked());
-//        signUpButton.setOnAction((e) -> onSignUpClicked());
+        signupButton.setOnAction((e) -> onSignUpClicked());
     }
 
     @Override
@@ -38,7 +42,17 @@ public class SignupLoginController extends ScreenControl {
 
     @FXML
     public void onSignUpClicked() {
-        System.out.println("SIGN UP BUTTON IS CLICKED");
+        SystemManager.getNavigator().launchSignupPage();
+    }
+
+    @FXML
+    public void onHomeClicked() {
+        SystemManager.getNavigator().launchLandingPage();
+    }
+
+    @FXML
+    public void onViewTracksClicked() {
+        SystemManager.getNavigator().launchAllTracksPage();
     }
 
 

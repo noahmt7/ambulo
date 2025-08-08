@@ -119,18 +119,14 @@
                         </VBox>
                         <VBox prefHeight="441.0" prefWidth="533.0">
                            <children>
-                              <HBox prefHeight="195.0" prefWidth="529.0" style="-fx-background-color: #6e6e6e; -fx-background-radius: 50; -fx-border-color: #000000; -fx-border-radius: 50;">
+                              <Button fx:id="signupButton" mnemonicParsing="false" prefHeight="198.0" prefWidth="579.0" style="-fx-background-color: #6e6e6e; -fx-border-color: #000000; -fx-background-radius: 50; -fx-border-radius: 50;" text="Sign Up" textAlignment="CENTER" textFill="WHITE">
+                                 <font>
+                                    <Font size="48.0" />
+                                 </font>
                                  <VBox.margin>
                                     <Insets bottom="30.0" left="30.0" right="80.0" top="55.0" />
                                  </VBox.margin>
-                                 <children>
-                                    <Label fx:id="signUpButton" alignment="CENTER" prefHeight="198.0" prefWidth="418.0" text="Sign Up" textFill="WHITE">
-                                       <font>
-                                          <Font size="48.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                              </HBox>
+                              </Button>
                            </children>
                         </VBox>
                      </children>
