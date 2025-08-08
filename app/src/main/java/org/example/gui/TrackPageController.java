@@ -67,4 +67,10 @@ public class TrackPageController extends ScreenControl {
     public void onSignupLoginClick() {
         SystemManager.getNavigator().launchSignupLoginPage();
     }
+
+    @Override
+    public void onDisplay() {
+
+    }
+
 }

@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LoginController">
    <children>
       <HBox prefHeight="104.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 0.5;">
          <children>
@@ -135,7 +135,7 @@
                         </HBox>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <Button fx:id="LogInButton" alignment="CENTER" mnemonicParsing="false" prefHeight="124.0" prefWidth="1061.0" style="-fx-background-color: #6e6e6e; -fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: #000000;" text="Log In" textFill="WHITE">
+                              <Button fx:id="loginButton" alignment="CENTER" mnemonicParsing="false" prefHeight="124.0" prefWidth="1061.0" style="-fx-background-color: #6e6e6e; -fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: #000000;" text="Log In" textFill="WHITE">
                                  <font>
                                     <Font size="36.0" />
                                  </font>

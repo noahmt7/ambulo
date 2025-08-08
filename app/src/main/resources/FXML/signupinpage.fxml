@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.SignupLoginController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.SignupLoginController">
    <children>
       <HBox prefHeight="104.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 0.5;">
          <children>
@@ -107,18 +107,14 @@
                      <children>
                         <VBox prefHeight="441.0" prefWidth="533.0">
                            <children>
-                              <HBox prefHeight="195.0" prefWidth="528.0" style="-fx-background-color: #6e6e6e; -fx-background-radius: 50; -fx-border-color: #000000; -fx-border-radius: 50;">
+                              <Button fx:id="loginButton" mnemonicParsing="false" prefHeight="198.0" prefWidth="418.0" style="-fx-background-color: #6e6e6e; -fx-background-radius: 50; -fx-border-radius: 50; -fx-border-color: #000000;" text="Log In" textAlignment="CENTER" textFill="WHITE">
+                                 <font>
+                                    <Font size="48.0" />
+                                 </font>
                                  <VBox.margin>
                                     <Insets bottom="30.0" left="80.0" right="30.0" top="55.0" />
                                  </VBox.margin>
-                                 <children>
-                                    <Label fx:id="logInButton" alignment="CENTER" prefHeight="213.0" prefWidth="438.0" text="Log In" textFill="WHITE">
-                                       <font>
-                                          <Font size="48.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                              </HBox>
+                              </Button>
                            </children>
                         </VBox>
                         <VBox prefHeight="441.0" prefWidth="533.0">
