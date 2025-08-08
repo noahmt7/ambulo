@@ -3,15 +3,15 @@ package org.example.gui;
 import javafx.fxml.FXML;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
-
+import org.example.SystemManager;
 
 
 public class SignupLoginController extends ScreenControl {
     @FXML
     private Button homeButton, viewTracksButton, signUpInButton;
 
-//    @FXML
-//    private Button logInButton, signUpButton;
+    @FXML
+    private Button loginButton;
 
 
     @Override
@@ -22,13 +22,13 @@ public class SignupLoginController extends ScreenControl {
     @Override
     public void init(Stage stage) {
         System.out.println("Initializing SignupLoginController");
-//        logInButton.setOnAction((e) -> onLogInClicked());
+        loginButton.setOnAction((e) -> onLogInClicked());
 //        signUpButton.setOnAction((e) -> onSignUpClicked());
     }
 
     @FXML
     public void onLogInClicked() {
-        System.out.println("LOGIN BUTTON IS CLICKED");
+        SystemManager.getNavigator().launchLoginPage();
     }
 
     @FXML
