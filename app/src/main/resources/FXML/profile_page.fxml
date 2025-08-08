@@ -84,7 +84,7 @@
       </BorderPane>
       <ScrollPane fitToWidth="true" prefHeight="1244.0" prefWidth="1920.0">
          <content>
-            <HBox prefHeight="1248.0" prefWidth="1904.0">
+            <HBox prefHeight="1745.0" prefWidth="1904.0">
                <children>
                   <VBox alignment="TOP_CENTER" prefHeight="977.0" prefWidth="576.0" style="-fx-background-color: #D3D3D3; -fx-border-width: 0.5; -fx-border-color: #000000;">
                      <children>
@@ -177,7 +177,7 @@
                               </HBox>
                            </children>
                         </VBox>
-                        <TabPane prefHeight="932.0" prefWidth="1522.0" style="-fx-background-color: #FFFFFF;" tabClosingPolicy="UNAVAILABLE" tabMinHeight="40.0" tabMinWidth="200.0">
+                        <TabPane prefHeight="1389.0" prefWidth="1522.0" style="-fx-background-color: #FFFFFF;" tabClosingPolicy="UNAVAILABLE" tabMinHeight="40.0" tabMinWidth="200.0">
                            <tabs>
                               <Tab text="Your Posts">
                                  <content>
@@ -319,7 +319,7 @@
                                                             <Insets />
                                                          </VBox.margin>
                                                          <children>
-                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-image: url('../Images/tongarirocircuit.jpg');" styleClass="all-tracks-container__image" />
+                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-image: url('/Images/tongarirocircuit.jpg');" styleClass="all-tracks-container__image" />
                                                             <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" styleClass="all-tracks-container__text" HBox.hgrow="ALWAYS">
                                                                <children>
                                                                   <Label text="[TRACK NAME]">
@@ -375,7 +375,7 @@
                                                             <Insets />
                                                          </VBox.margin>
                                                          <children>
-                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image:'/Images/Routeburntest.jpg';" />
+                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image: url('/Images/Routeburntest.jpg');" />
                                                             <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 0 100 100 0; -fx-background-color: white;" HBox.hgrow="ALWAYS">
                                                                <children>
                                                                   <Label text="[TRACK NAME]">
@@ -428,12 +428,12 @@
                                                             <Insets />
                                                          </VBox.margin>
                                                          <children>
-                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image:'/Images/Routeburntest.jpg';" />
+                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image: url('/Images/Routeburntest.jpg');" />
                                                             <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 0 100 100 0; -fx-background-color: white;" HBox.hgrow="ALWAYS">
                                                                <children>
                                                                   <Label text="[TRACK NAME]">
                                                                      <font>
-                                                                        <Font name="System Bold" size="40.0" />
+                                                                        <Font name="System Bold" size="24.0" />
                                                                      </font>
                                                                      <VBox.margin>
                                                                         <Insets />
@@ -441,7 +441,7 @@
                                                                   </Label>
                                                                   <Label text="Rating:">
                                                                      <font>
-                                                                        <Font size="40.0" />
+                                                                        <Font name="System Bold" size="24.0" />
                                                                      </font>
                                                                      <VBox.margin>
                                                                         <Insets bottom="40.0" />
@@ -449,17 +449,17 @@
                                                                   </Label>
                                                                   <Label text="Wildlife: ">
                                                                      <font>
-                                                                        <Font size="40.0" />
+                                                                        <Font name="System Bold" size="24.0" />
                                                                      </font>
                                                                   </Label>
                                                                   <Label text="Difficulty:">
                                                                      <font>
-                                                                        <Font size="40.0" />
+                                                                        <Font name="System Bold" size="24.0" />
                                                                      </font>
                                                                   </Label>
                                                                   <Label text="Length (DOC): ">
                                                                      <font>
-                                                                        <Font size="40.0" />
+                                                                        <Font name="System Bold" size="24.0" />
                                                                      </font>
                                                                   </Label>
                                                                </children>
@@ -481,7 +481,7 @@
                                                             <Insets />
                                                          </VBox.margin>
                                                          <children>
-                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image:'/Images/Routeburntest.jpg';" />
+                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image: url('/Images/Routeburntest.jpg');" />
                                                             <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 0 100 100 0; -fx-background-color: white;" HBox.hgrow="ALWAYS">
                                                                <children>
                                                                   <Label text="[TRACK NAME]">
@@ -534,7 +534,7 @@
                                                             <Insets />
                                                          </VBox.margin>
                                                          <children>
-                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image: '/Images/Routeburntest.jpg';" />
+                                                            <HBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-radius: 100 0 0 100; -fx-background-color: grey; -fx-background-image: url('/Images/Routeburntest.jpg');" />
                                                             <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" style="-fx-background-radius: 0 100 100 0; -fx-background-color: white;" HBox.hgrow="ALWAYS">
                                                                <children>
                                                                   <Label text="[TRACK NAME]">
