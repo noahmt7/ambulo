@@ -102,7 +102,7 @@
                            <children>
                               <ImageView fitHeight="512.0" fitWidth="511.0" pickOnBounds="true">
                                  <image>
-                                    <Image url="@../Images/Routeburntest.jpg" />
+                                    <Image url="@../Images/example1.jpg" />
                                  </image>
                               </ImageView>
                               <Label alignment="CENTER" prefHeight="497.0" prefWidth="1414.0" text="Ambulo is your one-stop site for all trail information in NZ!&#10;" wrapText="true">
@@ -135,14 +135,14 @@
                                           </Label>
                                           <ImageView fitHeight="512.0" fitWidth="512.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../Images/Routeburntest.jpg" />
+                                                <Image url="@../Images/example2.jpg" />
                                              </image>
                                           </ImageView>
                                        </children>
                                     </HBox>
                                     <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview2">
                                        <children>
-                                          <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="Carousel example 2" wrapText="true">
+                                          <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="User: archer, Trail: That one in the bush, Sightings: Chunky Kea" wrapText="true">
                                              <font>
                                                 <Font size="25.0" />
                                              </font>
@@ -152,14 +152,14 @@
                                           </Label>
                                           <ImageView fitHeight="512.0" fitWidth="512.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../Images/Routeburntest.jpg" />
+                                                <Image url="@../Images/example3.jpg" />
                                              </image>
                                           </ImageView>
                                        </children>
                                     </HBox>
                                     <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview3">
                                        <children>
-                                          <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="Carousel example 3" wrapText="true">
+                                          <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="Another beautiful photo and it's review..." wrapText="true">
                                              <font>
                                                 <Font size="25.0" />
                                              </font>
@@ -169,14 +169,14 @@
                                           </Label>
                                           <ImageView fitHeight="512.0" fitWidth="512.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../Images/Routeburntest.jpg" />
+                                                <Image url="@../Images/example4.jpg" />
                                              </image>
                                           </ImageView>
                                        </children>
                                     </HBox>
                                     <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview4">
                                        <children>
-                                          <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="Coursel example 4" wrapText="true">
+                                          <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="And one more after this..." wrapText="true">
                                              <font>
                                                 <Font size="25.0" />
                                              </font>
@@ -186,14 +186,14 @@
                                           </Label>
                                           <ImageView fitHeight="512.0" fitWidth="512.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../Images/Routeburntest.jpg" />
+                                                <Image url="@../Images/routeburn.jpg" />
                                              </image>
                                           </ImageView>
                                        </children>
                                     </HBox>
                                     <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview5">
                                        <children>
-                                          <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="Carousel example 5" wrapText="true">
+                                          <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="That chunky kea from earlier" wrapText="true">
                                              <font>
                                                 <Font size="25.0" />
                                              </font>
@@ -203,7 +203,7 @@
                                           </Label>
                                           <ImageView fitHeight="512.0" fitWidth="512.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../Images/Routeburntest.jpg" />
+                                                <Image url="@../Images/keapic.jpg" />
                                              </image>
                                           </ImageView>
                                        </children>
