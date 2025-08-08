@@ -12,4 +12,8 @@ public class ProfileController extends ScreenControl {
     public void init(Stage stage) {
         System.out.println("Initializing ProfileController");
     }
+
+    @Override
+    public void onDisplay() {
+    }
 }

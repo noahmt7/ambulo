@@ -70,7 +70,6 @@ public class TrackPageController extends ScreenControl {
 
     @Override
     public void onDisplay() {
-
     }
 
 }
