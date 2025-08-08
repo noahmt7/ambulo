@@ -9,8 +9,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.web.WebView?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
    <children>
       <HBox style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 0.5;">
          <children>
@@ -76,7 +77,7 @@
       </HBox>
       <ScrollPane fitToWidth="true" prefHeight="976.0" prefWidth="1920.0">
          <content>
-            <VBox prefHeight="982.0" prefWidth="1920.0">
+            <VBox prefHeight="1650.0" prefWidth="1904.0">
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
@@ -86,13 +87,9 @@
                         <Font size="36.0" />
                      </font>
                   </Label>
-                  <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: black;">
+                  <HBox prefHeight="738.0" prefWidth="1884.0" style="-fx-border-color: black;">
                      <children>
-                        <ImageView fitHeight="600.0" fitWidth="800.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../Images/track_testimgage.jpg" />
-                           </image>
-                        </ImageView>
+                        <WebView fx:id="mapWebView" prefHeight="328.0" prefWidth="942.0" />
                         <VBox prefHeight="600.0" prefWidth="640.0">
                            <children>
                               <Label text="Native Wildlife">
@@ -145,7 +142,7 @@
                   </VBox>
                   <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0">
                      <children>
-                        <Button mnemonicParsing="false" text="Generate a Gear List">
+                        <Button mnemonicParsing="false" text="Make a Post">
                            <font>
                               <Font size="18.0" />
                            </font>
