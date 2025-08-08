@@ -43,6 +43,17 @@ javafx {
     modules = [ 'javafx.controls', 'javafx.fxml' , 'javafx.web']
 }
 
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    manifest {
+        attributes 'Main-Class': 'org.example.App'
+    }
+    from {
+        configurations.runtimeClasspath.collect {it.isDirectory()?it:zipTree(it)}
+    }
+}
+
 tasks.named('test') {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
