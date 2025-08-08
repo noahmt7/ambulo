@@ -43,6 +43,11 @@ public class LandingPageController extends ScreenControl {
         btnSignupLogin.setOnAction((e) -> onSignupLoginClick());
     }
 
+    @Override
+    public void onDisplay() {
+
+    }
+
     @FXML
     public void prevReview() {
         hboxIndex.get(currentIndex).setVisible(false);

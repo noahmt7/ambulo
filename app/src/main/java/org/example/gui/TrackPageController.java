@@ -20,4 +20,9 @@ public class TrackPageController extends ScreenControl {
         mapWebView.getEngine().load(url);
     }
 
+    @Override
+    public void onDisplay() {
+
+    }
+
 }

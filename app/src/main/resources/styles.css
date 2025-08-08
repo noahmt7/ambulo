@@ -1,11 +1,20 @@
-.all-tracks__container {
+.all-tracks-container-container {
+    -fx-min-height: -Infinity;
+    -fx-padding: 30;
+    -fx-pref-height: 450;
+    -fx-pref-width: 100;
+    -fx-spacing: 10;
+}
+
+.all-tracks-container {
+    -fx-min-height: 400;
     -fx-pref-height: 400;
     -fx-pref-width: 400;
     -fx-background-color: white;
     -fx-background-radius:  0 100 100 0;
 }
 
-.all-tracks__container--text {
+.all-tracks-container__text {
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 0 0 0 50;
     -fx-pref-height: 200;
@@ -13,7 +22,7 @@
 
 }
 
-.all-tracks__image {
+.all-tracks-container__image {
     -fx-pref-height: 400;
     -fx-pref-width: 600;
     -fx-background-position: center;

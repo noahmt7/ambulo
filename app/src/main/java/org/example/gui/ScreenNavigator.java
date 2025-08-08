@@ -44,6 +44,9 @@ public class ScreenNavigator {
             controller.init(currentStage); // Testing purposes only!
             currentStage.setScene(new Scene(root));
             currentStage.show();
+
+            controller.onDisplay();
+
         } catch (IOException e) {
             e.printStackTrace();
         }

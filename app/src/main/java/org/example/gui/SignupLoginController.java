@@ -26,6 +26,11 @@ public class SignupLoginController extends ScreenControl {
 //        signUpButton.setOnAction((e) -> onSignUpClicked());
     }
 
+    @Override
+    public void onDisplay() {
+
+    }
+
     @FXML
     public void onLogInClicked() {
         System.out.println("LOGIN BUTTON IS CLICKED");
