@@ -1,9 +1,12 @@
 package org.example.gui;
 
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
+
 import java.io.IOException;
 
 public class ScreenNavigator {
@@ -60,9 +63,9 @@ public class ScreenNavigator {
             loader.setControllerFactory(param -> controller);
             Parent root = loader.load();
             controller.init(currentStage); // Testing purposes only!
-            currentStage.setScene(new Scene(root));
+            Rectangle2D bounds = Screen.getPrimary().getBounds();
+            currentStage.setScene(new Scene(root, bounds.getWidth(), bounds.getHeight()));
             currentStage.show();
-
             controller.onDisplay();
 
         } catch (IOException e) {
