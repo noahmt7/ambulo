@@ -3,6 +3,7 @@
  */
 package org.example;
 
+import io.github.cdimascio.dotenv.Dotenv;
 import org.example.gui.FXAppEntry;
 
 public class App {
@@ -14,6 +15,8 @@ public class App {
      * Uses a method of the Application class (From which FXAppEntry has been extended) to launch the JavaFX application
      **/
     public static void main(String[] args) {
+        Dotenv dotenv = Dotenv.load();
+        System.out.println(dotenv.get("MY_VAR_1"));
         FXAppEntry.launch(FXAppEntry.class, args);
     }
 }

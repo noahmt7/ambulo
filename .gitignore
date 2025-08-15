@@ -20,3 +20,7 @@ build/
 
 # Ignore Gradle build output directory
 build
+
+# Ignore .env files
+.env
+

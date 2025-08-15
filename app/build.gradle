@@ -9,11 +9,15 @@ plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     id 'application'
     id 'org.openjfx.javafxplugin' version '0.1.0'
+    //id "org.jetbrains.intellij.platform"
+    //id 'ru.adelf.idea.dotenv'
+    //id 'net.ashald.envfile'
 }
 
 repositories {
     // Use Maven Central for resolving dependencies.
     mavenCentral()
+
 }
 
 dependencies {
@@ -24,6 +28,9 @@ dependencies {
 
     // This dependency is used by the application.
     implementation libs.guava
+
+    // add dotenv files
+    implementation 'io.github.cdimascio:dotenv-java:3.2.0'
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
