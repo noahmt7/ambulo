@@ -61,7 +61,7 @@ public class ScreenNavigator {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(controller.getFxml()));
             loader.setControllerFactory(param -> controller);
             Parent root = loader.load();
-            controller.init(currentStage); // Testing purposes only!
+            controller.init(currentStage); //TODO: Why pass in stage to this method? Update JavaDocs accordingly
             Rectangle2D bounds = Screen.getPrimary().getBounds();
             currentStage.setScene(new Scene(root, bounds.getWidth(), bounds.getHeight()));
             currentStage.show();

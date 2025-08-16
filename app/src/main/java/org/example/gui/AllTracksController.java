@@ -31,6 +31,10 @@ public class AllTracksController extends ScreenControl {
     private Track track3 = new Track("Tongariro Circuit", 5.0, "Mosquito, Takahe, Sheep", "Advanced",  "Amazing loop in Tongariro National Park with wonderful volcano views","9:00", "Images/tongarirocircuit.jpg", "https://maps.app.goo.gl/AcQbSgi88GPc8sMAA");
     private Track track4 = new Track("Traverse Sabine", 3.7, "Duck, Seal, Weka", "easy",  "Great walk through Nelson Lakes with breathtaking views","2:00", "Images/traverse-sabine.jpg", "https://maps.app.goo.gl/ugbPNo9ezcr6HUvG6");
 
+    /**
+     * Initialising the All Tracks page; creating a list of tracks to be displayed to the user and defining the events
+     * for the buttons on this page.
+     **/
     public void init(Stage stage) {
         System.out.println("Initializing AllTracksController");
 
@@ -40,6 +44,7 @@ public class AllTracksController extends ScreenControl {
 
     }
 
+    //TODO: Write JavaDoc for this method. I'm sorry but I could not understand its functionality (Archie)
     @Override
     public void onDisplay() {
         allTracksVBox.getChildren().clear();
@@ -48,6 +53,11 @@ public class AllTracksController extends ScreenControl {
         allTracksVBox.setVisible(true);
     }
 
+    /**
+     * Iterates through every track in the view and creates a Vbox which contains the trails details. Created Vboxes
+     * are set to grow to create a responsive UI
+     * @param tracks is a list of hardcoded track types which contains the information we want to display per track
+     **/
     private void displayTracks(List<Track> tracks) {
         for (Track track : tracks) {
             // create a new container
@@ -58,6 +68,13 @@ public class AllTracksController extends ScreenControl {
 
     }
 
+    /**
+     * This method is responsible for building the individual track views. Because there can be any number of tracks
+     * displayed on the page depending on the users search criteria, this method was needed rather than hard-coding structure
+     * into SceneBuilder through the FXML file itself. This method also handles the use of custom stylesheets for use
+     * @param track This method only creates a Vbox for a single track and as such this track object is passed in
+     * @return Vbox with the correct FXML hierarchy, components and stylesheets attached
+     **/
     private VBox createTrack(Track track) {
         // create the containers
         VBox allTracksContainerContainer = new VBox();
@@ -91,11 +108,20 @@ public class AllTracksController extends ScreenControl {
         return allTracksContainerContainer;
     }
 
+    /**
+     * This method handles the case where the user selects a track for more information. This re-directs them to our
+     * individual track page.
+     * @param track Used to set the SystemManager selected track variable which keeps tabs on which track the user is looking
+     *              at
+     **/
     private void onTrackClicked(Track track) {
         SystemManager.setSelectedTrack(track);
         SystemManager.getNavigator().launchTrackPage();
     }
 
+    /**
+     * Defining the button events for this page
+     **/
     @FXML
     public void navigationButtons() {
         homeButton.setOnAction(e -> {onHomeClick();});
@@ -103,15 +129,25 @@ public class AllTracksController extends ScreenControl {
         signUpInButton.setOnAction(e -> {onSignupLoginClick();});
     }
 
+    /**
+     * This method triggers when the user selects the home button from the nav bar. This re-directs them to our home
+     * page.
+     **/
     @FXML
     public void onHomeClick() {
         SystemManager.getNavigator().launchLandingPage();
     }
+
+    //TODO: Do we need this method if the user is already on the AllTracks page?
     @FXML
     public void onViewTracksClick() {
         SystemManager.getNavigator().launchAllTracksPage();
     }
 
+    /**
+     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
+     * signup/login page.
+     **/
     @FXML
     public void onSignupLoginClick() {
         SystemManager.getNavigator().launchSignupLoginPage();

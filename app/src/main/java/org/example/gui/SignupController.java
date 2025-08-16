@@ -24,6 +24,9 @@ public class SignupController extends ScreenControl {
         return "/FXML/signuppage.fxml";
     }
 
+    /**
+     * This init method is just defining all the button click events for this page
+     **/
     @Override
     public void init(Stage stage) {
         homeButton.setOnAction((e) -> onHomeClicked());
@@ -36,6 +39,12 @@ public class SignupController extends ScreenControl {
     @Override
     public void onDisplay(){};
 
+    /**
+     * This method is called when a user enters their username, password and email and then clicks the signup button.
+     * The method itself checks that all 3 fields entered were valid (validity is defined in the Validation Service class)
+     * and then either launches the profile page if successful or provides feedback to the user to explain why you
+     * cannot sign up.
+     **/
     @FXML
     public void onSignUpClicked() {
         if (SystemManager.getInstance().getValidationService().validateSignup(
@@ -44,16 +53,28 @@ public class SignupController extends ScreenControl {
         }
     }
 
+    /**
+     * This method triggers when the user selects the Home button from the nav bar. This re-directs them to our
+     * landing page.
+     **/
     @FXML
     public void onHomeClicked() {
         SystemManager.getNavigator().launchLandingPage();
     }
 
+    /**
+     * This method triggers when the user selects the view tracks button from the nav bar. This re-directs them to our
+     * All Tracks page.
+     **/
     @FXML
     public void onViewTracksClicked() {
         SystemManager.getNavigator().launchAllTracksPage();
     }
 
+    /**
+     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
+     * signup/login page.
+     **/
     @FXML
     public void onSignupLoginClicked() {
         SystemManager.getNavigator().launchSignupLoginPage();

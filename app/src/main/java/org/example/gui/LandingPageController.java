@@ -24,6 +24,10 @@ public class LandingPageController extends ScreenControl {
         return "/FXML/landingpage.fxml";
     }
 
+    /**
+     * Initialises the hboxIndex Hashmap so that each number is assigned to a review Hbox component. Then only sets
+     * one Hbox to visible (so that you can only see a single review at a time) and finally defines the button events.
+     **/
     @Override
     public void init(Stage stage) {
         System.out.println("Initializing LandingPageController");
@@ -47,6 +51,10 @@ public class LandingPageController extends ScreenControl {
 
     }
 
+    /**
+     * Changes the review to the one previously seen. This method is called when the user clicks the left button on the
+     * carousel.
+     **/
     @FXML
     public void prevReview() {
         hboxIndex.get(currentIndex).setVisible(false);
@@ -54,6 +62,10 @@ public class LandingPageController extends ScreenControl {
         hboxIndex.get(currentIndex).setVisible(true);
     }
 
+    /**
+     * Changes the review to the one next seen. This method is called when the user clicks the right button on the
+     * carousel.
+     **/
     @FXML
     public void nextReview() {
         hboxIndex.get(currentIndex).setVisible(false);
@@ -61,11 +73,19 @@ public class LandingPageController extends ScreenControl {
         hboxIndex.get(currentIndex).setVisible(true);
     }
 
+    /**
+     * This method triggers when the user selects the View Tracks button from the nav bar. This re-directs them to our
+     * all tracks page.
+     **/
     @FXML
     public void onViewTracksClick() {
         SystemManager.getNavigator().launchAllTracksPage();
     }
 
+    /**
+     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
+     * signup/login page.
+     **/
     @FXML
     public void onSignupLoginClick() {
         SystemManager.getNavigator().launchSignupLoginPage();
