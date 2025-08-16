@@ -1,6 +1,5 @@
 package org.example.gui;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
@@ -12,10 +11,10 @@ import java.util.HashMap;
 public class LandingPageController extends ScreenControl {
 
     @FXML
-    private Button btnHome, btnViewTracks, btnSignupLogin, btnPrevReview, btnNextReview;
+    private Button homeButton, viewTracksButton, signUpLoginButton, prevReviewButton, nextReviewButton;
 
     @FXML
-    private HBox hboxReview1, hboxReview2, hboxReview3, hboxReview4, hboxReview5;
+    private HBox review1Hbox, review2Hbox, review3Hbox, review4Hbox, review5Hbox;
 
     HashMap<Integer, HBox> hboxIndex = new  HashMap<>();
     int currentIndex = 0;
@@ -28,19 +27,19 @@ public class LandingPageController extends ScreenControl {
     @Override
     public void init(Stage stage) {
         System.out.println("Initializing LandingPageController");
-        hboxIndex.put(0, hboxReview1);
-        hboxIndex.put(1, hboxReview2);
-        hboxIndex.put(2, hboxReview3);
-        hboxIndex.put(3, hboxReview4);
-        hboxIndex.put(4, hboxReview5);
+        hboxIndex.put(0, review1Hbox);
+        hboxIndex.put(1, review2Hbox);
+        hboxIndex.put(2, review3Hbox);
+        hboxIndex.put(3, review4Hbox);
+        hboxIndex.put(4, review5Hbox);
 
-        hboxReview1.setVisible(true);
+        review1Hbox.setVisible(true);
 
-        btnPrevReview.setOnAction((e) -> prevReview());
-        btnNextReview.setOnAction((e) -> nextReview());
+        prevReviewButton.setOnAction((e) -> prevReview());
+        nextReviewButton.setOnAction((e) -> nextReview());
 
-        btnViewTracks.setOnAction((e) -> onViewTracksClick());
-        btnSignupLogin.setOnAction((e) -> onSignupLoginClick());
+        viewTracksButton.setOnAction((e) -> onViewTracksClick());
+        signUpLoginButton.setOnAction((e) -> onSignupLoginClick());
     }
 
     @Override

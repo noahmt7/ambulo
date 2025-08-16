@@ -22,7 +22,7 @@
                <children>
                   <HBox prefHeight="82.0" prefWidth="208.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                      <children>
-                        <Button alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="251.0" style="-fx-background-color: #D3D3D3;" text="    Home" fx:id="btnHome">
+                        <Button alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="251.0" style="-fx-background-color: #D3D3D3;" text="    Home" fx:id="homeButton">
                            <graphic>
                               <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -41,7 +41,7 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="82.0" prefWidth="250.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                      <children>
-                        <Button alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="288.0" style="-fx-background-color: #D3D3D3;" text="  View Tracks" fx:id="btnViewTracks">
+                        <Button alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="288.0" style="-fx-background-color: #D3D3D3;" text="  View Tracks" fx:id="viewTracksButton">
                            <graphic>
                               <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -64,7 +64,7 @@
          <right>
             <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="82.0" prefWidth="297.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" BorderPane.alignment="CENTER">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="347.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In" fx:id="btnSignupLogin">
+                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="347.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In" fx:id="signUpLoginButton">
                      <graphic>
                         <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -123,7 +123,7 @@
                            <center>
                               <StackPane prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                                  <children>
-                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview1">
+                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="review1Hbox">
                                        <children>
                                           <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="This if your featured image of the week! Courtesy of @Noah Mellish-Temple it is a picture of the Routeburn trail in Queestown" wrapText="true">
                                              <font>
@@ -140,7 +140,7 @@
                                           </ImageView>
                                        </children>
                                     </HBox>
-                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview2">
+                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="review2Hbox">
                                        <children>
                                           <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="User: archer, Trail: That one in the bush, Sightings: Chunky Kea" wrapText="true">
                                              <font>
@@ -157,7 +157,7 @@
                                           </ImageView>
                                        </children>
                                     </HBox>
-                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview3">
+                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="review3Hbox">
                                        <children>
                                           <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="Another beautiful photo and it's review..." wrapText="true">
                                              <font>
@@ -174,7 +174,7 @@
                                           </ImageView>
                                        </children>
                                     </HBox>
-                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview4">
+                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="review4Hbox">
                                        <children>
                                           <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="And one more after this..." wrapText="true">
                                              <font>
@@ -191,7 +191,7 @@
                                           </ImageView>
                                        </children>
                                     </HBox>
-                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="hboxReview5">
+                                    <HBox prefHeight="512.0" prefWidth="1898.0" visible="false" fx:id="review5Hbox">
                                        <children>
                                           <Label alignment="CENTER" prefHeight="512.0" prefWidth="1651.0" text="That chunky kea from earlier" wrapText="true">
                                              <font>
@@ -214,7 +214,7 @@
                            <left>
                               <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
                                  <children>
-                                    <Button alignment="CENTER" mnemonicParsing="false" prefHeight="512.0" prefWidth="124.0" text="Prev" fx:id="btnPrevReview">
+                                    <Button alignment="CENTER" mnemonicParsing="false" prefHeight="512.0" prefWidth="124.0" text="Prev" fx:id="prevReviewButton">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
@@ -225,7 +225,7 @@
                            <right>
                               <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
                                  <children>
-                                    <Button mnemonicParsing="false" prefHeight="527.0" prefWidth="112.0" text="Next" fx:id="btnNextReview">
+                                    <Button mnemonicParsing="false" prefHeight="527.0" prefWidth="112.0" text="Next" fx:id="nextReviewButton">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
