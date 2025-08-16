@@ -9,9 +9,6 @@ plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     id 'application'
     id 'org.openjfx.javafxplugin' version '0.1.0'
-    //id "org.jetbrains.intellij.platform"
-    //id 'ru.adelf.idea.dotenv'
-    //id 'net.ashald.envfile'
 }
 
 repositories {
@@ -23,14 +20,14 @@ repositories {
 dependencies {
     // Use JUnit Jupiter for testing.
     testImplementation libs.junit.jupiter
-
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-
     // This dependency is used by the application.
     implementation libs.guava
-
-    // add dotenv files
+    // This dependency adds .env file support for java
+    // found here: https://github.com/cdimascio/dotenv-java
     implementation 'io.github.cdimascio:dotenv-java:3.2.0'
+    // PostgreSQL support
+    implementation 'org.postgresql:postgresql:42.7.3'
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -52,7 +49,6 @@ javafx {
 
 jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-
     manifest {
         attributes 'Main-Class': 'org.example.App'
     }
