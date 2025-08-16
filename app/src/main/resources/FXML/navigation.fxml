@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.MainController">
+   <children>
+      <BorderPane fx:id="mainPage" prefHeight="1586.0" prefWidth="1920.0">
+         <top>
+            <BorderPane prefHeight="107.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3;" BorderPane.alignment="CENTER">
+               <left>
+                  <HBox prefHeight="82.0" prefWidth="459.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="82.0" prefWidth="208.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+                           <children>
+                              <Button fx:id="homeButton" alignment="CENTER" mnemonicParsing="false" onAction="#test" prefHeight="81.0" prefWidth="251.0" style="-fx-background-color: #D3D3D3;" text="    Home">
+                                 <graphic>
+                                    <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../Images/icons8-home-50.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                                 <padding>
+                                    <Insets top="10.0" />
+                                 </padding>
+                              </Button>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER" prefHeight="82.0" prefWidth="250.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+                           <children>
+                              <Button fx:id="viewTracksButton" alignment="CENTER" mnemonicParsing="false" onAction="#test" prefHeight="81.0" prefWidth="288.0" style="-fx-background-color: #D3D3D3;" text="  View Tracks">
+                                 <graphic>
+                                    <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../Images/icons8-mountain-50.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                                 <padding>
+                                    <Insets top="10.0" />
+                                 </padding>
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+               </left>
+               <right>
+                  <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="82.0" prefWidth="297.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" BorderPane.alignment="CENTER">
+                     <children>
+                        <Button fx:id="signupLoginButton" alignment="CENTER" mnemonicParsing="false" onAction="#test" prefHeight="81.0" prefWidth="347.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
+                           <graphic>
+                              <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../Images/icons8-user-50.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <padding>
+                              <Insets top="10.0" />
+                           </padding>
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Button>
+                     </children>
+                  </HBox>
+               </right>
+            </BorderPane>
+         </top>
+         <center>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="919.0" prefWidth="1920.0" vbarPolicy="ALWAYS" BorderPane.alignment="CENTER" />
+         </center>
+      </BorderPane>
+   </children>
+</VBox>
