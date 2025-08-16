@@ -1,5 +1,6 @@
 package org.example.gui;
 
+import com.sun.tools.javac.Main;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
@@ -18,37 +19,45 @@ public class ScreenNavigator {
 
     public void launchLandingPage() {
         ScreenControl controller = new LandingPageController();
-        launchPage(controller);
+        MainController mainControl = new MainController();
+        launchPage(mainControl, controller);
     }
 
     public void launchAllTracksPage() {
         ScreenControl controller = new AllTracksController();
-        launchPage(controller);
+        MainController mainControl = new MainController();
+        launchPage(mainControl, controller);
     }
 
     public void launchSignupLoginPage() {
+        System.out.println("signup button");
         ScreenControl controller = new SignupLoginController();
-        launchPage(controller);
+        MainController mainControl = new MainController();
+        launchPage(mainControl, controller);
     }
 
     public void launchProfilePage() {
         ScreenControl controller = new ProfileController();
-        launchPage(controller);
+        MainController mainControl = new MainController();
+        launchPage(mainControl, controller);
     }
 
     public void launchLoginPage() {
         ScreenControl controller = new LoginController();
-        launchPage(controller);
+        MainController mainControl = new MainController();
+        launchPage(mainControl, controller);
     }
 
     public void launchTrackPage() {
         ScreenControl controller = new TrackPageController();
-        launchPage(controller);
+        MainController mainControl = new MainController();
+        launchPage(mainControl, controller);
     }
 
     public void launchSignupPage() {
         ScreenControl controller = new SignupController();
-        launchPage(controller);
+        MainController mainControl = new MainController();
+        launchPage(mainControl, controller);
     }
 
     /**
@@ -57,12 +66,13 @@ public class ScreenNavigator {
      * controller and binds this to this currentStage, which is displayed to the user.
      * @param controller A pre-constructed controller which the FXML loader is being forced to use
      **/
-    public void launchPage(ScreenControl controller) {
+    public void launchPage(MainController controller, ScreenControl controller2) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(controller.getFxml()));
             loader.setControllerFactory(param -> controller);
             Parent root = loader.load();
-            controller.init(currentStage); // Testing purposes only!
+            controller.init(currentStage);
+            controller.loadView(currentStage, controller2); // Testing purposes only!
             Rectangle2D bounds = Screen.getPrimary().getBounds();
             currentStage.setScene(new Scene(root, bounds.getWidth(), bounds.getHeight()));
             currentStage.show();

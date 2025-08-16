@@ -22,7 +22,7 @@ public class LandingPageController extends ScreenControl {
 
     @Override
     public String getFxml() {
-        return "/FXML/landingpage.fxml";
+        return "/FXML/landingpage2.fxml";
     }
 
     @Override
@@ -39,8 +39,8 @@ public class LandingPageController extends ScreenControl {
         btnPrevReview.setOnAction((e) -> prevReview());
         btnNextReview.setOnAction((e) -> nextReview());
 
-        btnViewTracks.setOnAction((e) -> onViewTracksClick());
-        btnSignupLogin.setOnAction((e) -> onSignupLoginClick());
+        //btnViewTracks.setOnAction((e) -> onViewTracksClick());
+        //btnSignupLogin.setOnAction((e) -> onSignupLoginClick());
     }
 
     @Override
