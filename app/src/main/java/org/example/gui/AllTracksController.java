@@ -95,7 +95,7 @@ public class AllTracksController extends ScreenControl {
         allTracksContainerContainer.getStyleClass().add("all-tracks-container-container");
         allTracksContainer.getStyleClass().add("all-tracks-container");
         allTracksContainerImage.getStyleClass().add("all-tracks-container__image");
-        allTracksContainerImage.setStyle("-fx-background-image: url(" + track.getImageURL() +");");
+        allTracksContainerImage.setStyle("-fx-background-image: url('" + track.getImageURL() + "');");
 
         allTracksContainerText.getStyleClass().add("all-tracks-container__text");
 
