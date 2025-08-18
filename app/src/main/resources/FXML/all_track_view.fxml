@@ -2,8 +2,8 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.RadioMenuItem?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.SplitMenuButton?>
 <?import javafx.scene.control.TextField?>
@@ -14,15 +14,15 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox nodeOrientation="LEFT_TO_RIGHT" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
+<VBox minHeight="1000.0" nodeOrientation="LEFT_TO_RIGHT" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
    <children>
-      <BorderPane prefHeight="107.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3;">
+      <BorderPane prefHeight="107.0" prefWidth="1920.0" styleClass="navbar__filler">
          <left>
             <HBox prefHeight="82.0" prefWidth="459.0" BorderPane.alignment="CENTER">
                <children>
-                  <HBox prefHeight="82.0" prefWidth="208.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+                  <HBox alignment="CENTER" prefHeight="82.0" prefWidth="208.0" styleClass="navbar__home-button">
                      <children>
-                        <Button fx:id="homeButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="251.0" style="-fx-background-color: #D3D3D3;" text="    Home">
+                        <Button fx:id="homeButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="251.0" styleClass="navbar__home-button" text="  Home">
                            <graphic>
                               <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -30,18 +30,15 @@
                                  </image>
                               </ImageView>
                            </graphic>
-                           <font>
-                              <Font size="24.0" />
-                           </font>
                            <padding>
                               <Insets top="10.0" />
                            </padding>
                         </Button>
                      </children>
                   </HBox>
-                  <HBox alignment="CENTER" prefHeight="82.0" prefWidth="250.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+                  <HBox alignment="CENTER" prefHeight="82.0" prefWidth="250.0" styleClass="navbar__all-tracks-button">
                      <children>
-                        <Button fx:id="viewTracksButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="288.0" style="-fx-background-color: #D3D3D3;" text="  View Tracks">
+                        <Button fx:id="viewTracksButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="288.0" styleClass="navbar__all-tracks-button" text="  View Tracks">
                            <graphic>
                               <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -52,9 +49,6 @@
                            <padding>
                               <Insets top="10.0" />
                            </padding>
-                           <font>
-                              <Font size="24.0" />
-                           </font>
                         </Button>
                      </children>
                   </HBox>
@@ -62,9 +56,9 @@
             </HBox>
          </left>
          <right>
-            <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="82.0" prefWidth="297.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" BorderPane.alignment="CENTER">
+            <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="82.0" prefWidth="297.0" styleClass="navbar__login-signup" BorderPane.alignment="CENTER">
                <children>
-                  <Button fx:id="signUpInButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="347.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
+                  <Button fx:id="signUpInButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="347.0" styleClass="navbar__login-signup" text="Sign Up/ Log In">
                      <graphic>
                         <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -75,9 +69,6 @@
                      <padding>
                         <Insets top="10.0" />
                      </padding>
-                     <font>
-                        <Font size="24.0" />
-                     </font>
                   </Button>
                </children>
             </HBox>
@@ -95,9 +86,8 @@
                         <Font size="24.0" />
                      </font>
                   </TextField>
-                  <SplitMenuButton maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="500.0" prefWidth="500.0" text="Filter" textAlignment="CENTER" HBox.hgrow="SOMETIMES">
+                  <SplitMenuButton maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="500.0" prefWidth="500.0" styleClass="filter-button" text="Filter" textAlignment="CENTER" HBox.hgrow="SOMETIMES">
                      <items>
-                        <RadioMenuItem mnemonicParsing="false" text="Unspecified Action" />
                         <MenuItem mnemonicParsing="false" text="Action 1" />
                         <MenuItem mnemonicParsing="false" text="Action 2" />
                      </items>
@@ -107,9 +97,27 @@
                   </SplitMenuButton>
                </children>
             </HBox>
-            <ScrollPane fitToWidth="true" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
+            <ScrollPane fitToWidth="true" styleClass="all-tracks-scroll-pane" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
                <content>
-                  <VBox fx:id="trackPreviewsVBox" />
+                  <VBox fx:id="trackPreviewsVBox">
+                     <children>
+                        <VBox styleClass="track-preview" VBox.vgrow="ALWAYS">
+                           <children>
+                              <HBox prefHeight="100.0" prefWidth="200.0" styleClass="track-preview__content">
+                                 <children>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: grey;" styleClass="track-preview__content__image" />
+                                    <VBox prefHeight="200.0" prefWidth="100.0" styleClass="track-preview__content__text" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label text="test bold" />
+                                          <Label text="test regular" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
                </content>
             </ScrollPane>
          </children>
