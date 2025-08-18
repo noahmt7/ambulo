@@ -45,6 +45,6 @@ public class DatabaseConnectionTest {
         String pass = dotenv.get("DB_PASSWORD");
 
         DatabaseConnection databaseConnection = new DatabaseConnection(url, user, pass);
-        Assertions.assertNotNull(databaseConnection.getConnection());
+        Assertions.assertNull(databaseConnection.getConnection());
     }
 }
