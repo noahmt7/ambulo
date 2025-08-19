@@ -71,7 +71,7 @@ public class AllTracksController extends ScreenControl {
     /**
      * This method is responsible for building the individual track views. Because there can be any number of tracks
      * displayed on the page depending on the users search criteria, this method was needed rather than hard-coding structure
-     * into SceneBuilder through the FXML file itself. This method also handles the use of custom stylesheets for use
+     * into SceneBuilder through the FXML file itself. This method also handles the use of custom stylesheets
      * @param track This method only creates a Vbox for a single track and as such this track object is passed in
      * @return Vbox with the correct FXML hierarchy, components and stylesheets attached
      **/
