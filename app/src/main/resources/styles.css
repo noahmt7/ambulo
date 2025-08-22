@@ -49,8 +49,34 @@
     -fx-font-size: 24;
 }
 
+
+/* ---------- FILTER BUTTON ---------- */
+
+.split-menu-button > .label {
+    -fx-background-color: #FEC133;
+}
+
+.check-menu-item {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 20;
+}
+
+.split-menu-button > .label > .text {
+    -fx-background-color: #FEC133;
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 24;
+}
+
+.split-menu-button > .arrow-button {
+    -fx-background-color: #FEC133;
+}
+
+.split-menu-button > .arrow-button > .arrow {
+    -fx-background-color: black;
+}
+
 /* ------------------------------
-          CUSTOM CLASSES
+          TRACK PREVIEW
  ------------------------------ */
 
 .track-preview {
@@ -81,24 +107,6 @@
     -fx-pref-height: 200;
     -fx-pref-width: 100;
     -fx-font-size: 40px;
-}
-
-.filter-button .button:openvertically {
-    -fx-background-color: #FEC133;
-}
-
-.filter-button .label{
-    -fx-background-color: #FEC133;
-    -fx-font-family: "Atkinson Hyperlegible Bold";
-    -fx-font-size: 25;
-}
-
-.filter-button .arrow-button{
-    -fx-background-color: #FEC133;
-}
-
-.filter-button .arrow {
-    -fx-background-color: black;
 }
 
 /* ------------------------------
