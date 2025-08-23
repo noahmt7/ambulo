@@ -6,64 +6,57 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
 <?import javafx.scene.web.WebView?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
    <children>
-      <BorderPane prefHeight="107.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3;">
-         <left>
-            <HBox prefHeight="82.0" prefWidth="459.0" BorderPane.alignment="CENTER">
+      <HBox style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 0.5;">
+         <children>
+            <HBox prefHeight="103.0" prefWidth="389.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <HBox prefHeight="82.0" prefWidth="208.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
-                     <children>
-                        <Button fx:id="homeButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="251.0" style="-fx-background-color: #D3D3D3;" text="    Home">
-                           <graphic>
-                              <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../Images/icons8-home-50.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
-                           <font>
-                              <Font size="24.0" />
-                           </font>
-                           <padding>
-                              <Insets top="10.0" />
-                           </padding>
-                        </Button>
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER" prefHeight="82.0" prefWidth="250.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
-                     <children>
-                        <Button fx:id="viewTracksButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="288.0" style="-fx-background-color: #D3D3D3;" text="  View Tracks">
-                           <graphic>
-                              <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../Images/icons8-mountain-50.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
-                           <padding>
-                              <Insets top="10.0" />
-                           </padding>
-                           <font>
-                              <Font size="24.0" />
-                           </font>
-                        </Button>
-                     </children>
-                  </HBox>
+                  <Button fx:id="homeButton" alignment="CENTER" mnemonicParsing="false" prefHeight="102.0" prefWidth="342.0" style="-fx-background-color: #D3D3D3;" text="         Home">
+                     <graphic>
+                        <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Images/icons8-home-50.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Button>
                </children>
             </HBox>
-         </left>
-         <right>
-            <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="82.0" prefWidth="297.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" BorderPane.alignment="CENTER">
+            <HBox alignment="CENTER" prefHeight="103.0" prefWidth="388.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button fx:id="signUpLoginButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="347.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
+                  <Button fx:id="viewTracksButton" alignment="CENTER" mnemonicParsing="false" prefHeight="75.0" prefWidth="377.0" style="-fx-background-color: #D3D3D3;" text="     View Tracks">
+                     <graphic>
+                        <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Images/icons8-mountain-50.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Button>
+               </children>
+            </HBox>
+            <HBox prefHeight="103.0" prefWidth="751.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" />
+            <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="103.0" prefWidth="389.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+               <children>
+                  <Button fx:id="signUpInButton" alignment="CENTER" mnemonicParsing="false" prefHeight="82.0" prefWidth="335.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
                      <graphic>
                         <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -80,13 +73,13 @@
                   </Button>
                </children>
             </HBox>
-         </right>
-      </BorderPane>
-      <ScrollPane fitToWidth="true" pannable="true" prefHeight="976.0" prefWidth="1920.0" VBox.vgrow="ALWAYS">
+         </children>
+      </HBox>
+      <ScrollPane fitToWidth="true" prefHeight="976.0" prefWidth="1920.0">
          <content>
-            <VBox prefHeight="2214.0" spacing="10.0" style="-fx-background-color: 15251C;">
+            <VBox prefHeight="2214.0" prefWidth="1904.0" style="-fx-background-color: 15251C;">
                <padding>
-                  <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
                <children>
                   <Label fx:id="trackNameLabel" text="[TRACK NAME]">
@@ -94,9 +87,9 @@
                         <Font size="36.0" />
                      </font>
                   </Label>
-                  <HBox prefHeight="703.0" prefWidth="1884.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;" VBox.vgrow="ALWAYS">
+                  <HBox prefHeight="703.0" prefWidth="1884.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;">
                      <children>
-                        <WebView prefHeight="697.0" prefWidth="1758.0" />
+                        <WebView fx:id="mapWebView" prefHeight="697.0" prefWidth="1758.0" />
                         <VBox prefHeight="736.0" prefWidth="941.0">
                            <children>
                               <Label text="Native Wildlife">
@@ -123,7 +116,7 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <VBox prefHeight="0.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
+                  <VBox prefHeight="0.0" prefWidth="1900.0">
                      <children>
                         <Label fx:id="descriptionLabel" text="Description: ">
                            <font>
@@ -147,7 +140,7 @@
                         </Label>
                      </children>
                   </VBox>
-                  <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
+                  <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0">
                      <children>
                         <Button fx:id="postButton" mnemonicParsing="false" text="Make a Post">
                            <font>
@@ -155,90 +148,192 @@
                            </font>
                            <padding>
                               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                           </padding>
-                        </Button>
+                           </padding></Button>
                      </children>
                   </VBox>
-                  <VBox prefHeight="435.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
+                  <VBox prefHeight="435.0" prefWidth="1900.0">
                      <children>
                         <Label text="Reviews:">
                            <font>
                               <Font size="36.0" />
-                           </font>
-                           <padding>
-                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                           </padding>
-                        </Label>
-                        <VBox fx:id="allReviewsVBox" stylesheets="@../Styles/track_page.css" VBox.vgrow="ALWAYS">
+                           </font></Label>
+                        <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;">
                            <children>
-                              <VBox styleClass="review_card">
+                              <ImageView fx:id="reviewImage" fitHeight="300.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../Images/track_testimgage.jpg" />
+                                 </image>
+                              </ImageView>
+                              <VBox prefHeight="150.0" prefWidth="268.0">
                                  <children>
-                                    <HBox styleClass="review-card__content">
-                                       <children>
-                                          <HBox styleClass="review-card__content__image" />
-                                          <VBox styleClass="review-card__content__textpane" HBox.hgrow="ALWAYS">
-                                             <children>
-                                                <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
-                                                   <content>
-                                                      <VBox styleClass="review-card__content__textpane__text">
-                                                         <children>
-                                                            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this " wrappingWidth="200.0" />
-                                                         </children>
-                                                      </VBox>
-                                                   </content>
-                                                </ScrollPane>
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </HBox>
-                                 </children>
-                              </VBox>
-                              <VBox layoutX="10.0" layoutY="10.0" styleClass="review_card">
-                                 <children>
-                                    <HBox style="-fx-background-color: #FA8148;" styleClass="review-card__content">
-                                       <children>
-                                          <HBox styleClass="review-card__content__image" />
-                                          <VBox styleClass="review-card__content__textpane" HBox.hgrow="ALWAYS">
-                                             <children>
-                                                <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
-                                                   <content>
-                                                      <VBox styleClass="review-card__content__textpane__text">
-                                                         <children>
-                                                            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this " wrappingWidth="200.0" />
-                                                         </children>
-                                                      </VBox>
-                                                   </content>
-                                                </ScrollPane>
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </HBox>
-                                 </children>
-                              </VBox>
-                              <VBox layoutX="10.0" layoutY="470.0" styleClass="review_card">
-                                 <children>
-                                    <HBox style="-fx-background-color: #B5DE70;" styleClass="review-card__content">
-                                       <children>
-                                          <HBox styleClass="review-card__content__image" />
-                                          <VBox styleClass="review-card__content__textpane" HBox.hgrow="ALWAYS">
-                                             <children>
-                                                <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
-                                                   <content>
-                                                      <VBox styleClass="review-card__content__textpane__text">
-                                                         <children>
-                                                            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this " wrappingWidth="200.0" />
-                                                         </children>
-                                                      </VBox>
-                                                   </content>
-                                                </ScrollPane>
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </HBox>
+                                    <Label fx:id="reviewUsernameLabel" text="\@Username">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewDateLabel" text="Date:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewRatingLabel" text="Rating:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewAdviceLabel" text="Advice:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewWildlifeLabel" text="Wildlife Seen:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
                                  </children>
                               </VBox>
                            </children>
-                        </VBox>
+                           <VBox.margin>
+                              <Insets bottom="10.0" />
+                           </VBox.margin>
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                        </HBox>
+                        <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;">
+                           <children>
+                              <ImageView fx:id="reviewImage1" fitHeight="300.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../Images/track_testimgage.jpg" />
+                                 </image>
+                              </ImageView>
+                              <VBox prefHeight="150.0" prefWidth="268.0">
+                                 <children>
+                                    <Label fx:id="reviewUsernameLabel1" text="\@Username">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewDateLabel1" text="Date:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewRatingLabel1" text="Rating:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewAdviceLabel1" text="Advice:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewWildlifeLabel1" text="Wildlife Seen:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                           <VBox.margin>
+                              <Insets bottom="10.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;">
+                           <children>
+                              <ImageView fx:id="reviewImage2" fitHeight="300.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../Images/track_testimgage.jpg" />
+                                 </image>
+                              </ImageView>
+                              <VBox prefHeight="150.0" prefWidth="268.0">
+                                 <children>
+                                    <Label fx:id="reviewUsernameLabel2" text="\@Username">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewDateLabel2" text="Date:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewRatingLabel2" text="Rating:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewAdviceLabel2" text="Advice:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="reviewWildlifeLabel2" text="Wildlife Seen:">
+                                       <font>
+                                          <Font size="24.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                           <VBox.margin>
+                              <Insets bottom="10.0" />
+                           </VBox.margin>
+                        </HBox>
                      </children>
                   </VBox>
                </children>
