@@ -1,0 +1,65 @@
+/* ------------------------------
+              FONTS
+ ------------------------------ */
+
+@font-face {
+    font-family: Atkinson Hyperlegible;
+    src: url("Fonts/AtkinsonHyperlegible-Regular.ttf");
+}
+
+@font-face {
+    font-family: Atkinson Hyperlegible Bold;
+    src: url("Fonts/AtkinsonHyperlegible-Bold.ttf");
+}
+
+/* ------------------------------
+          TRACK PREVIEW
+ ------------------------------ */
+
+.review_card {
+    -fx-padding: 30;
+    -fx-pref-height: 400;
+    -fx-pref-width: 100;
+    -fx-spacing: 10;
+}
+
+.review-card__content {
+    -fx-min-height: 400;
+    -fx-pref-height: 400;
+    -fx-pref-width: 400;
+    /*-fx-background-color: #B5DE70; */
+    -fx-background-radius:  0 100 100 0;
+}
+
+.review-card__content__image {
+    -fx-pref-height: 400;
+    -fx-pref-width: 600;
+    -fx-background-color: grey;
+    -fx-background-position: center;
+    -fx-background-size: cover;
+}
+
+.review-card__content__textpane {
+    -fx-alignment: CENTER_LEFT;
+    -fx-pref-height: 200;
+    -fx-pref-width: 100;
+
+}
+
+.review-card__content__textpane > .scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background-radius:  0 100 100 0;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.review-card__content__textpane > .scroll-pane > .viewport{
+    -fx-background-color: transparent;
+}
+
+.review-card__content__textpane__text {
+    -fx-padding: 50;
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 30px;
+
+}
