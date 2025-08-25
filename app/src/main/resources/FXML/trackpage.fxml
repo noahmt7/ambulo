@@ -84,7 +84,7 @@
       </BorderPane>
       <ScrollPane fitToWidth="true" pannable="true" prefHeight="976.0" prefWidth="1920.0" VBox.vgrow="ALWAYS">
          <content>
-            <VBox fx:id="trackPageContentVBox" prefHeight="2214.0" spacing="10.0">
+            <VBox prefHeight="2214.0" spacing="10.0" style="-fx-background-color: 15251C;">
                <padding>
                   <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
                </padding>
@@ -94,9 +94,9 @@
                         <Font size="36.0" />
                      </font>
                   </Label>
-                  <HBox fillHeight="false" minHeight="700.0" prefHeight="700.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;" VBox.vgrow="ALWAYS">
+                  <HBox prefHeight="703.0" prefWidth="1884.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;" VBox.vgrow="ALWAYS">
                      <children>
-                        <WebView fx:id="mapWebView" prefHeight="700.0" prefWidth="1800.0" />
+                        <WebView prefHeight="697.0" prefWidth="1758.0" />
                         <VBox prefHeight="736.0" prefWidth="941.0">
                            <children>
                               <Label text="Native Wildlife">
