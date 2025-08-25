@@ -171,57 +171,6 @@
                         </Label>
                         <VBox fx:id="allReviewsVBox" stylesheets="@../Styles/track_page.css" VBox.vgrow="ALWAYS">
                            <children>
-                              <VBox styleClass="review-card">
-                                 <children>
-                                    <HBox styleClass="review-card__content">
-                                       <children>
-                                          <HBox styleClass="review-card__content__image" />
-                                          <VBox styleClass="review-card__content__textpane" HBox.hgrow="ALWAYS">
-                                             <children>
-                                                <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
-                                                   <content>
-                                                      <VBox styleClass="review-card__content__textpane__text">
-                                                         <children>
-                                                            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this " wrappingWidth="200.0" />
-                                                         </children>
-                                                      </VBox>
-                                                   </content>
-                                                </ScrollPane>
-                                                <HBox prefHeight="100.0" prefWidth="200.0" styleClass="review-card__menu">
-                                                   <children>
-                                                      <Button mnemonicParsing="false" styleClass="review-card__menu__like-button--filled" />
-                                                      <Label text="Label" />
-                                                      <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" styleClass="review-card__menu__flag-button--outlined" />
-                                                   </children>
-                                                </HBox>
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </HBox>
-                                 </children>
-                              </VBox>
-                              <VBox layoutX="10.0" layoutY="10.0" styleClass="review-card">
-                                 <children>
-                                    <HBox style="-fx-background-color: #FA8148;" styleClass="review-card__content">
-                                       <children>
-                                          <HBox styleClass="review-card__content__image" />
-                                          <VBox styleClass="review-card__content__textpane" HBox.hgrow="ALWAYS">
-                                             <children>
-                                                <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
-                                                   <content>
-                                                      <VBox styleClass="review-card__content__textpane__text">
-                                                         <children>
-                                                            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this " wrappingWidth="200.0" />
-                                                         </children>
-                                                      </VBox>
-                                                   </content>
-                                                </ScrollPane>
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </HBox>
-                                 </children>
-                              </VBox>
                               <VBox layoutX="10.0" layoutY="470.0" styleClass="review-card">
                                  <children>
                                     <HBox style="-fx-background-color: #B5DE70;" styleClass="review-card__content">
@@ -233,7 +182,7 @@
                                                    <content>
                                                       <VBox styleClass="review-card__content__textpane__text">
                                                          <children>
-                                                            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this " wrappingWidth="200.0" />
+                                                            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this i am testing this " wrappingWidth="500.0" />
                                                          </children>
                                                       </VBox>
                                                    </content>

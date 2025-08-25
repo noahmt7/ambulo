@@ -1,6 +1,17 @@
 package org.example.gui;
 
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import org.example.models.Review;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * This class is used for defining the shared structure of all controller classes in our application
@@ -20,4 +31,153 @@ public abstract class ScreenControl {
 
     //TODO: Write JavaDoc here once I understand its use
     public abstract void onDisplay();
+
+
+    /**
+     * Creates a single review card by calling helper methods
+     * @param review the Review the new Review card is of
+     * @param color the background color of the text component
+     * @param hasMenu weather this Review Card needs a menu or not
+     * @return the created Review Card object
+     */
+    protected VBox createReviewCard(Review review, String color, Boolean hasMenu) {
+        VBox reviewCard = new VBox();
+        reviewCard.getStyleClass().add("review-card");
+        HBox reviewCardImage = createReviewCardImage(review);
+        VBox reviewCardTextpane = createReviewCardTextpane(review, hasMenu);
+        HBox reviewCardContent = createReviewCardContent(review, color);
+        reviewCardContent.getChildren().addAll(reviewCardImage, reviewCardTextpane);
+        reviewCard.getChildren().add(reviewCardContent);
+        return reviewCard;
+    }
+
+    /**
+     * Helper function of {@link #createReviewCard(Review, String, Boolean)}
+     * Creates the Hbox that stores all the Content of the Review card
+     * @param review the Review the new Review card is of
+     * @param color the background color of the content HBox
+     * @return an HBox which will contain all the content of the Review Card
+     */
+    protected HBox createReviewCardContent(Review review, String color) {
+        HBox reviewCardContent = new HBox();
+        reviewCardContent.getStyleClass().add("review-card__content");
+        reviewCardContent.setStyle("-fx-background-color: " + color + ";");
+        HBox.setHgrow(reviewCardContent, Priority.ALWAYS);
+        return reviewCardContent;
+    }
+
+    /**
+     * Helper function of {@link #createReviewCard(Review, String, Boolean)}
+     * Creates the image of the Review Card
+     * @param review the Review the new Review card is of
+     * @return an HBox with the correct background imag
+     */
+    protected HBox createReviewCardImage(Review review) {
+        HBox reviewCardImage = new HBox();
+        reviewCardImage.getStyleClass().add("review-card__content__image");
+        reviewCardImage.setStyle("-fx-background-image: url('" + review.getImageURL() + "');");
+        return reviewCardImage;
+    }
+
+    /**
+     * Helper function of {@link #createReviewCard(Review, String, Boolean)}
+     * Creates the Review Card "textpane" a VBox which stores the text components of the review Card
+     * @param review the Review the new Review card is of
+     * @return a VBox with all the text content of the Review Card
+     */
+    protected VBox createReviewCardTextpane(Review review, Boolean hasMenu) {
+        // main VBox
+        VBox reviewCardTextpane = new VBox();
+        HBox.setHgrow(reviewCardTextpane, Priority.ALWAYS);
+        VBox.setVgrow(reviewCardTextpane, Priority.ALWAYS);
+        reviewCardTextpane.getStyleClass().add("review-card__content__textpane");
+
+        // add key information
+        Label username = new Label("@" + review.getUsername());
+        int MAX_STARS = 5;
+        String stars = "★".repeat(review.getStars()) + "☆".repeat(MAX_STARS - review.getStars());
+        Label rating = new Label(stars);
+
+        // Main Review Content
+        Text reviewCardTextpaneText = new Text(review.getText());
+        reviewCardTextpaneText.setWrappingWidth(500);
+
+        // Vbox which holds the main Text
+        VBox reviewCardTextpaneTextContainer = new VBox();
+        VBox.setVgrow(reviewCardTextpaneTextContainer, Priority.ALWAYS);
+        reviewCardTextpaneTextContainer.getStyleClass().add("review-card__content__textpane__text");
+        reviewCardTextpaneTextContainer.getChildren().add(reviewCardTextpaneText);
+
+        // Scroll Pane which stores the reviewCardTextpaneTextContainer
+        ScrollPane reviewCardTextpaneScrollPane = createReviewCardTextScrollPane();
+        reviewCardTextpaneScrollPane.setContent(reviewCardTextpaneTextContainer);
+
+        if (hasMenu) {
+            HBox reviewCardMenu = createReviewCardMenu(review);
+            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, reviewCardMenu);
+        } else {
+            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane);
+        }
+
+        return reviewCardTextpane;
+    }
+
+    /**
+     * Helper function of {@link #createReviewCardTextpane(Review, Boolean )}
+     * Creates a Scroll Pane where the Main Body of the Review Text is Stored
+     * @return a ScrollPane to put the main review text in
+     */
+    protected ScrollPane createReviewCardTextScrollPane() {
+        ScrollPane reviewCardTextpaneScrollPane = new ScrollPane();
+        reviewCardTextpaneScrollPane.setFitToHeight(false);
+        reviewCardTextpaneScrollPane.setFitToWidth(true);
+        reviewCardTextpaneScrollPane.setPannable(true);
+        // disable the sidebars
+        reviewCardTextpaneScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        reviewCardTextpaneScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        return reviewCardTextpaneScrollPane;
+    }
+
+    /**
+     * Helper function of {@link #createReviewCardTextpane(Review, Boolean)}
+     * If a menu is needed, create one
+     * The consists of a Like button, A Label showing the number of likes, and a Flag Button
+     * @param review the Review the new Review card is of
+     */
+    protected HBox createReviewCardMenu(Review review) {
+        HBox reviewCardMenu = new HBox();
+        HBox.setHgrow(reviewCardMenu, Priority.ALWAYS);
+        reviewCardMenu.getStyleClass().add("review-card__menu");
+
+        Button likeButton = new Button("");
+        likeButton.setOnMouseClicked(event -> {onLikeButtonClicked(review);});
+        likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
+        Label numLikesLabel = new Label("" + review.getNumLikes());
+
+        Button flagButton = new Button("");
+        flagButton.setOnMouseClicked(event -> {onFlagButtonClicked(review);});
+        flagButton.getStyleClass().add("review-card__menu__flag-button--outlined");
+
+        reviewCardMenu.getChildren().addAll(likeButton, numLikesLabel, flagButton);
+        return reviewCardMenu;
+    }
+
+    /**
+     * Method that is called when a review's Flag button is clicked
+     * @param review the review that was flagged
+     */
+    protected void onFlagButtonClicked(Review review) {
+        // implement this method properly
+        System.out.println("flagged review id: " + review.getId());
+    }
+
+    /**
+     * Method that is called when a review's Like button is clicked
+     * @param review the review that was liked
+     */
+    protected void onLikeButtonClicked(Review review) {
+        // implement this method properly
+        System.out.println("liked review id: " + review.getId());
+    }
 }
+
