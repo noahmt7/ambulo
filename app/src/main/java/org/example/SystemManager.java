@@ -26,9 +26,7 @@ public class SystemManager {
         managerInstance = this;
         this.validationService = new ValidationService(this);
         usersMap = new HashMap<>();
-        // TODO: CHANGE BACK TO LAUNCH LANDING PAGE. TESTING ONLY
-        selectedTrack = new Track("Routeburn", 2.5, "Kea, Blue Penguin, Worm", "Easy", "Nice walk located in the South Island of New Zealand with great alpine scenery", "2:00", "Images/routeburn.jpg", "https://maps.app.goo.gl/96VcBkXB3cKk7vzq8");
-        navigator.launchTrackPage();
+        navigator.launchLandingPage();
 
         establishConnection();
     }
