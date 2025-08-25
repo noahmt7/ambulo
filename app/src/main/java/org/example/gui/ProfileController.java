@@ -135,7 +135,7 @@ public class ProfileController extends ScreenControl {
 
         // display reviews
         displayReviews(reviews, userPostsVBox);
-        displayReviews(reviews.reversed(), savedPostsVBox);
+        displayReviews(reviews, savedPostsVBox);
 
 
     }
