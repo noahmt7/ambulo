@@ -84,7 +84,7 @@
       </BorderPane>
       <ScrollPane fitToWidth="true" pannable="true" prefHeight="976.0" prefWidth="1920.0" VBox.vgrow="ALWAYS">
          <content>
-            <VBox prefHeight="2214.0" spacing="10.0" style="-fx-background-color: 15251C;">
+            <VBox fx:id="trackPageContentVBox" prefHeight="2214.0" spacing="10.0">
                <padding>
                   <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
                </padding>
@@ -94,9 +94,9 @@
                         <Font size="36.0" />
                      </font>
                   </Label>
-                  <HBox prefHeight="703.0" prefWidth="1884.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;" VBox.vgrow="ALWAYS">
+                  <HBox fillHeight="false" minHeight="700.0" prefHeight="700.0" style="-fx-border-color: #FA8148; -fx-border-width: 3;" VBox.vgrow="ALWAYS">
                      <children>
-                        <WebView prefHeight="697.0" prefWidth="1758.0" />
+                        <WebView fx:id="mapWebView" prefHeight="700.0" prefWidth="1800.0" />
                         <VBox prefHeight="736.0" prefWidth="941.0">
                            <children>
                               <Label text="Native Wildlife">
@@ -171,7 +171,7 @@
                         </Label>
                         <VBox fx:id="allReviewsVBox" stylesheets="@../Styles/track_page.css" VBox.vgrow="ALWAYS">
                            <children>
-                              <VBox styleClass="review_card">
+                              <VBox styleClass="review-card">
                                  <children>
                                     <HBox styleClass="review-card__content">
                                        <children>
@@ -187,13 +187,20 @@
                                                       </VBox>
                                                    </content>
                                                 </ScrollPane>
+                                                <HBox prefHeight="100.0" prefWidth="200.0" styleClass="review-card__menu">
+                                                   <children>
+                                                      <Button mnemonicParsing="false" styleClass="review-card__menu__like-button--filled" />
+                                                      <Label text="Label" />
+                                                      <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" styleClass="review-card__menu__flag-button--outlined" />
+                                                   </children>
+                                                </HBox>
                                              </children>
                                           </VBox>
                                        </children>
                                     </HBox>
                                  </children>
                               </VBox>
-                              <VBox layoutX="10.0" layoutY="10.0" styleClass="review_card">
+                              <VBox layoutX="10.0" layoutY="10.0" styleClass="review-card">
                                  <children>
                                     <HBox style="-fx-background-color: #FA8148;" styleClass="review-card__content">
                                        <children>
@@ -215,7 +222,7 @@
                                     </HBox>
                                  </children>
                               </VBox>
-                              <VBox layoutX="10.0" layoutY="470.0" styleClass="review_card">
+                              <VBox layoutX="10.0" layoutY="470.0" styleClass="review-card">
                                  <children>
                                     <HBox style="-fx-background-color: #B5DE70;" styleClass="review-card__content">
                                        <children>
