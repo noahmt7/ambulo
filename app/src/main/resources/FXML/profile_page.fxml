@@ -82,106 +82,109 @@
             </HBox>
          </right>
       </BorderPane>
-      <ScrollPane fitToWidth="true" prefHeight="1244.0" prefWidth="1920.0">
-         <content>
-            <HBox prefHeight="1745.0" prefWidth="1904.0">
+      <HBox prefHeight="1745.0" prefWidth="1904.0">
+         <children>
+            <VBox alignment="TOP_CENTER" prefHeight="977.0" prefWidth="576.0" spacing="10.0" style="-fx-background-color: #D3D3D3; -fx-border-width: 0.5; -fx-border-color: #000000;" HBox.hgrow="ALWAYS">
                <children>
-                  <VBox alignment="TOP_CENTER" prefHeight="977.0" prefWidth="576.0" style="-fx-background-color: #D3D3D3; -fx-border-width: 0.5; -fx-border-color: #000000;">
+                  <Label alignment="CENTER" prefHeight="5.0" prefWidth="156.0" text="Username">
+                     <VBox.margin>
+                        <Insets top="25.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="No. Posts">
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="No. Badges">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+                  <Button fx:id="logOutButton" alignment="CENTER" mnemonicParsing="false" prefHeight="52.0" prefWidth="101.0" style="-fx-background-color: #DAEEC9; -fx-border-color: #000000;" text="Log Out">
+                     <VBox.margin>
+                        <Insets top="20.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Button>
+               </children>
+            </VBox>
+            <VBox prefHeight="977.0" prefWidth="1715.0" style="-fx-border-width: 0.5;">
+               <children>
+                  <VBox prefHeight="500.0" prefWidth="1522.0" spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-border-width: 20;" VBox.vgrow="SOMETIMES">
                      <children>
-                        <Label alignment="CENTER" prefHeight="5.0" prefWidth="156.0" text="Username">
-                           <VBox.margin>
-                              <Insets top="25.0" />
-                           </VBox.margin>
-                           <font>
-                              <Font size="24.0" />
-                           </font>
-                        </Label>
-                        <Label alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="No. Posts">
-                           <VBox.margin>
-                              <Insets top="10.0" />
-                           </VBox.margin>
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                        </Label>
-                        <Label alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="No. Badges">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                        </Label>
-                        <Button fx:id="logOutButton" alignment="CENTER" mnemonicParsing="false" prefHeight="52.0" prefWidth="101.0" style="-fx-background-color: #DAEEC9; -fx-border-color: #000000;" text="Log Out">
-                           <VBox.margin>
-                              <Insets top="20.0" />
-                           </VBox.margin>
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                        </Button>
-                     </children>
-                  </VBox>
-                  <VBox prefHeight="977.0" prefWidth="1715.0" style="-fx-border-width: 0.5;">
-                     <children>
-                        <VBox prefHeight="366.0" prefWidth="1522.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #000000; -fx-border-width: 0.5;">
+                        <HBox alignment="TOP_CENTER" prefHeight="78.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;" VBox.vgrow="ALWAYS">
                            <children>
-                              <HBox alignment="TOP_CENTER" prefHeight="78.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;">
+                              <Label prefHeight="29.0" prefWidth="91.0" text="Badges">
+                                 <HBox.margin>
+                                    <Insets top="10.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font name="System Bold" size="24.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <HBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;" VBox.vgrow="ALWAYS">
+                           <children>
+                              <VBox alignment="TOP_CENTER" prefHeight="204.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
                                  <children>
-                                    <Label prefHeight="29.0" prefWidth="91.0" text="Badges">
-                                       <HBox.margin>
+                                    <ImageView fitHeight="179.0" fitWidth="181.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../Images/badge_example.png" />
+                                       </image>
+                                    </ImageView>
+                                    <Label text="Bird Badge">
+                                       <VBox.margin>
                                           <Insets top="10.0" />
-                                       </HBox.margin>
-                                       <font>
-                                          <Font name="System Bold" size="24.0" />
-                                       </font>
+                                       </VBox.margin>
                                     </Label>
                                  </children>
-                              </HBox>
-                              <HBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;">
+                                 <HBox.margin>
+                                    <Insets right="50.0" />
+                                 </HBox.margin>
+                              </VBox>
+                              <VBox alignment="TOP_CENTER" prefHeight="204.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
                                  <children>
-                                    <VBox alignment="TOP_CENTER" prefHeight="204.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
-                                       <children>
-                                          <ImageView fitHeight="179.0" fitWidth="181.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@../Images/badge_example.png" />
-                                             </image>
-                                          </ImageView>
-                                          <Label text="Bird Badge">
-                                             <VBox.margin>
-                                                <Insets top="10.0" />
-                                             </VBox.margin>
-                                          </Label>
-                                       </children>
-                                       <HBox.margin>
-                                          <Insets right="50.0" />
-                                       </HBox.margin>
-                                    </VBox>
-                                    <VBox alignment="TOP_CENTER" prefHeight="204.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
-                                       <children>
-                                          <ImageView fitHeight="179.0" fitWidth="181.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@../Images/bird_badge_example.png" />
-                                             </image>
-                                          </ImageView>
-                                          <Label text="Bird Badge">
-                                             <VBox.margin>
-                                                <Insets top="10.0" />
-                                             </VBox.margin>
-                                          </Label>
-                                       </children>
-                                    </VBox>
-                                    <VBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
-                                       <HBox.margin>
-                                          <Insets left="50.0" />
-                                       </HBox.margin>
-                                    </VBox>
+                                    <ImageView fitHeight="179.0" fitWidth="181.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../Images/bird_badge_example.png" />
+                                       </image>
+                                    </ImageView>
+                                    <Label text="Bird Badge">
+                                       <VBox.margin>
+                                          <Insets top="10.0" />
+                                       </VBox.margin>
+                                    </Label>
                                  </children>
-                              </HBox>
+                              </VBox>
+                              <VBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
+                                 <HBox.margin>
+                                    <Insets left="50.0" />
+                                 </HBox.margin>
+                              </VBox>
                            </children>
-                        </VBox>
-                        <TabPane prefHeight="1389.0" prefWidth="1522.0" style="-fx-background-color: #FFFFFF;" tabClosingPolicy="UNAVAILABLE" tabMinHeight="40.0" tabMinWidth="200.0">
-                           <tabs>
-                              <Tab text="Your Posts">
+                        </HBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </VBox>
+                  <TabPane stylesheets="@../Styles/track_page.css" tabClosingPolicy="UNAVAILABLE" tabMinHeight="40.0" tabMinWidth="200.0" VBox.vgrow="ALWAYS">
+                     <tabs>
+                        <Tab text="Your Posts">
+                           <content>
+                              <ScrollPane fx:id="userPostsScrollPane" fitToWidth="true" hbarPolicy="NEVER" pannable="true">
                                  <content>
-                                    <VBox prefHeight="801.0" prefWidth="1522.0">
+                                    <VBox fx:id="userPostsVBox">
                                        <children>
                                           <HBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="1522.0">
                                              <children>
@@ -305,10 +308,14 @@
                                        </children>
                                     </VBox>
                                  </content>
-                              </Tab>
-                              <Tab text="Saved Tracks">
+                              </ScrollPane>
+                           </content>
+                        </Tab>
+                        <Tab text="Saved Tracks">
+                           <content>
+                              <ScrollPane fx:id="savedPostsScrollPane" fitToWidth="true" hbarPolicy="NEVER" pannable="true">
                                  <content>
-                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                    <VBox fx:id="savedPostsVBox">
                                        <children>
                                           <VBox fx:id="allTracksVBox" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
                                              <children>
@@ -582,15 +589,17 @@
                                                 </VBox>
                                              </children>
                                           </VBox>
-                                       </children></VBox>
-                                 </content></Tab>
-                           </tabs>
-                        </TabPane>
-                     </children>
-                  </VBox>
+                                       </children>
+                                    </VBox>
+                                 </content>
+                              </ScrollPane>
+                           </content>
+                        </Tab>
+                     </tabs>
+                  </TabPane>
                </children>
-            </HBox>
-         </content>
-      </ScrollPane>
+            </VBox>
+         </children>
+      </HBox>
    </children>
 </VBox>

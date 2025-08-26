@@ -31,7 +31,6 @@ public class SystemManager {
         establishConnection();
     }
 
-
     /**
      * Loads Ambulo's Database Credentials from our project's .env file
      * Creates and stores a new instance of a {@link DatabaseConnection} object
