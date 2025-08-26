@@ -5,7 +5,14 @@ import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import kotlinx.serialization.json.*;
 import org.example.SystemManager;
+import org.example.database.SupabaseAuthHelper;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.JSONTokener;
+
+import java.util.List;
 
 public class SignupController extends ScreenControl {
 
@@ -47,6 +54,19 @@ public class SignupController extends ScreenControl {
      **/
     @FXML
     public void onSignUpClicked() {
+        System.out.println("testing new Kotlin script");
+        String functionStr = "selecttrack";
+        SupabaseAuthHelper
+                .javaSignUpCall(emailTextField.getText(), passwordPasswordField.getText())
+                .subscribe();
+        SupabaseAuthHelper
+                .javaQueryDB(functionStr)
+                .subscribe(result -> {
+                            // ✅ You can access `result` here safely
+                    JSONArray jArray = (JSONArray) new JSONTokener(String.valueOf(result)).nextValue();
+                    JSONObject jObject = (JSONObject) jArray.get(0);
+                    System.out.print(jObject.get("name"));
+                });
         if (SystemManager.getInstance().getValidationService().validateSignup(
                 usernameTextField.getText(), passwordPasswordField.getText(), emailTextField.getText())) {
             SystemManager.getNavigator().launchProfilePage();

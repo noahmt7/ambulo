@@ -9,6 +9,9 @@ plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     id 'application'
     id 'org.openjfx.javafxplugin' version '0.1.0'
+
+    // Kotlin Support
+    id 'org.jetbrains.kotlin.jvm' version '2.2.0'
 }
 
 repositories {
@@ -28,6 +31,22 @@ dependencies {
     implementation 'io.github.cdimascio:dotenv-java:3.2.0'
     // PostgreSQL support
     implementation 'org.postgresql:postgresql:42.7.3'
+
+    implementation group: 'org.json', name: 'json', version: '20250517'
+
+
+    // For the Supabase Client
+    implementation platform("io.github.jan-tennert.supabase:bom:2.4.0")
+    implementation 'io.github.jan-tennert.supabase:postgrest-kt'
+    implementation 'io.github.jan-tennert.supabase:auth-kt:3.2.2'
+    implementation 'io.github.jan-tennert.supabase:realtime-kt:3.2.2'
+    implementation("io.ktor:ktor-client-java:3.0.0-rc-1")
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
+    implementation group: 'org.jetbrains.kotlinx', name: 'kotlinx-coroutines-reactor', version: '1.10.2'
+
+    // For use of dotenv files in Kotlin
+    implementation("io.github.cdimascio:dotenv-kotlin:6.4.1")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -60,4 +79,9 @@ jar {
 tasks.named('test') {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+}
+
+// This allows me to run ./gradlew run and still enter in data through the stdin
+run {
+    standardInput = System.in
 }
