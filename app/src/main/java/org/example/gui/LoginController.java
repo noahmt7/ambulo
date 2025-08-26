@@ -6,6 +6,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import org.example.SystemManager;
+import org.example.database.SupabaseAuthHelper;
 import org.example.services.ValidationService;
 
 public class LoginController extends ScreenControl {
@@ -51,11 +52,19 @@ public class LoginController extends ScreenControl {
      **/
     @FXML
     public void onLogInClicked() {
-        if (SystemManager.getInstance().getValidationService().validateLogin(usernameTextField.getText(), passwordPasswordField.getText())) {
+        // TODO: Change this to email
+        SupabaseAuthHelper
+                .javaLogInCall(usernameTextField.getText(), passwordPasswordField.getText())
+                .subscribe();
+
+
+
+
+        /*if (SystemManager.getInstance().getValidationService().validateLogin(usernameTextField.getText(), passwordPasswordField.getText())) {
             SystemManager.getNavigator().launchProfilePage();
         } else {
             System.out.println("Incorrect username or password!");
-        }
+        }*/
     }
 
     /**

@@ -58,6 +58,52 @@ object SupabaseAuthHelper {
     }
 
     /**
+     * Attempts to log in up with given credentials
+     *
+     * @param userEmail the inputted email address
+     * @param userPassword the inputted user password
+     */
+    @JvmStatic
+    suspend fun logIn(userEmail: String, userPassword: String): Unit {
+        // TODO: Error checking and exception handling
+        supabase.auth.signInWith(Email) {
+            this.email = userEmail
+            this.password = userPassword
+        }
+    }
+
+    /**
+     * Allows [logIn] to be called by a Java Class
+     *
+     * @param userEmail the inputted email address
+     * @param userPassword the inputted user password
+     */
+    @JvmStatic
+    fun javaLogInCall(userEmail: String, userPassword: String): Mono<Unit> {
+        // TODO: Research what Mono is more comprehensively
+        return mono {
+            signUp(userEmail, userPassword)
+        }
+    }
+
+    /**
+     * Logs out user and removes the active session
+     */
+    suspend fun logOut(): Unit {
+        supabase.auth.signOut();
+    }
+
+    /**
+     * Allows [logOut] to be called by a Java Class
+     */
+    @JvmStatic
+    fun javaLogOutCall(): Mono<Unit> {
+        return mono {
+            logOut()
+        }
+    }
+
+    /**
      * Given a database function name (defined in our Supabase project)
      * Call the function with the client and return its result
      *
@@ -93,7 +139,7 @@ object SupabaseAuthHelper {
         // Check for existing session
         var session = supabase.auth.currentSessionOrNull()
 
-        if (session == null) {
+        /*if (session == null) {
             // Login with Email/Password provider
             supabase.auth.signInWith(Email) {
                 this.email = userEmail
@@ -102,7 +148,7 @@ object SupabaseAuthHelper {
 
             // Refresh session after login
             session = supabase.auth.currentSessionOrNull()
-        }
+        }*/
 
         return@runBlocking session?.accessToken
     }
