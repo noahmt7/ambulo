@@ -90,6 +90,9 @@ public class TrackPageController extends ScreenControl {
         return "/FXML/trackpage.fxml";
     }
 
+    /**
+     * This init method calls the navigateButtons() method which is used to set all the button events
+     **/
     @Override
     public void init(Stage stage) {
         System.out.println("Track Page!");
@@ -106,6 +109,9 @@ public class TrackPageController extends ScreenControl {
     }
 
 
+    /**
+     * This method sets all the button clicking events for the page
+     **/
     @FXML
     public void navigationButtons() {
         homeButton.setOnAction(e -> {
@@ -119,16 +125,28 @@ public class TrackPageController extends ScreenControl {
         });
     }
 
+    /**
+     * This method triggers when the user selects the Home button from the nav bar. This re-directs them to our
+     * landing page.
+     **/
     @FXML
     public void onHomeClick() {
         SystemManager.getNavigator().launchLandingPage();
     }
 
+    /**
+     * This method triggers when the user selects the view tracks button from the nav bar. This re-directs them to our
+     * All Tracks page.
+     **/
     @FXML
     public void onViewTracksClick() {
         SystemManager.getNavigator().launchAllTracksPage();
     }
 
+    /**
+     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
+     * page where they can chose to signup of login.
+     **/
     @FXML
     public void onSignupLoginClick() {
         SystemManager.getNavigator().launchSignupLoginPage();
