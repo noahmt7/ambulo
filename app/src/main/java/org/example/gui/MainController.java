@@ -28,21 +28,12 @@ public class MainController extends ScreenControl {
         this.navigator = new ScreenNavigator(stage);
     }
 
-    public void test() {
-        navigator.launchSignupLoginPage();
+    public void setUp(Parent root) {
+        mainPage.setCenter(root);
     }
 
-    public void loadView(Stage stage, ScreenControl controller) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(controller.getFxml()));
-            loader.setControllerFactory(param -> controller);
-            Parent elementParent = loader.load();
-            controller.init(stage); // Testing purposes only!
-            mainPage.setCenter(elementParent);
-            System.out.println("setup");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    public void test() {
+        navigator.launchSignupLoginPage();
     }
 
     @Override

@@ -29,3 +29,16 @@
     -fx-background-position: center;
     -fx-background-size: cover;
 }
+
+.signupBackground {
+    -fx-margin: 75;
+    -fx-max-width: 80%;
+    -fx-background-color: #D3D3D3;
+    -fx-background-radius: 90;
+    -fx-alignment: center;
+}
+
+.signupContainer {
+    -fx-max-height: 70%;
+    -fx-padding: 10%;
+}
