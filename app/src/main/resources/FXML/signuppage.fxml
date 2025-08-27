@@ -109,7 +109,7 @@
                      <children>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <TextField fx:id="usernameTextField" prefHeight="60.0" prefWidth="1060.0" promptText="Username:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
+                              <TextField fx:id="emailTextField" prefHeight="60.0" prefWidth="1060.0" promptText="Email:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
                                  <font>
                                     <Font size="36.0" />
                                  </font>
@@ -119,7 +119,7 @@
                               </TextField>
                            </children>
                         </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
+                        <HBox fx:id="passwordTextField" prefHeight="100.0" prefWidth="200.0">
                            <VBox.margin>
                               <Insets />
                            </VBox.margin>
@@ -134,16 +134,13 @@
                               </PasswordField>
                            </children>
                         </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
+                        <HBox alignment="CENTER">
                            <children>
-                              <TextField fx:id="emailTextField" prefHeight="60.0" prefWidth="1060.0" promptText="Email:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
+                              <Label fx:id="signUpErrorLabel" textAlignment="CENTER" textFill="RED">
                                  <font>
-                                    <Font size="36.0" />
+                                    <Font size="25.0" />
                                  </font>
-                                 <HBox.margin>
-                                    <Insets left="200.0" right="200.0" />
-                                 </HBox.margin>
-                              </TextField>
+                              </Label>
                            </children>
                         </HBox>
                         <HBox prefHeight="100.0" prefWidth="200.0">

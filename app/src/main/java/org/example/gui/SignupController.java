@@ -2,6 +2,7 @@ package org.example.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
@@ -20,10 +21,13 @@ public class SignupController extends ScreenControl {
     private Button homeButton, viewTracksButton, signupLoginButton, signUpButton;
 
     @FXML
-    private TextField usernameTextField, emailTextField;
+    private TextField emailTextField;
 
     @FXML
     private PasswordField passwordPasswordField;
+
+    @FXML
+    private Label signUpErrorLabel;
 
 
     @Override
@@ -39,8 +43,9 @@ public class SignupController extends ScreenControl {
         homeButton.setOnAction((e) -> onHomeClicked());
         viewTracksButton.setOnAction((e) -> onViewTracksClicked());
         signupLoginButton.setOnAction((e) -> onSignupLoginClicked());
-
         signUpButton.setOnAction((e) -> onSignUpClicked());
+
+        signUpErrorLabel.setText(""); // clear error label
     }
 
     @Override
@@ -54,22 +59,13 @@ public class SignupController extends ScreenControl {
      **/
     @FXML
     public void onSignUpClicked() {
-        System.out.println("testing new Kotlin script");
-        String functionStr = "selecttrack";
-        SupabaseAuthHelper
-                .javaSignUpCall(emailTextField.getText(), passwordPasswordField.getText())
-                .subscribe();
-        SupabaseAuthHelper
-                .javaQueryDB(functionStr)
-                .subscribe(result -> {
-                            // ✅ You can access `result` here safely
-                    JSONArray jArray = (JSONArray) new JSONTokener(String.valueOf(result)).nextValue();
-                    JSONObject jObject = (JSONObject) jArray.get(0);
-                    System.out.print(jObject.get("name"));
-                });
-        if (SystemManager.getInstance().getValidationService().validateSignup(
-                usernameTextField.getText(), passwordPasswordField.getText(), emailTextField.getText())) {
+        try {
+            SupabaseAuthHelper
+                    .javaSignUpCall(emailTextField.getText(), passwordPasswordField.getText());
+            // TODO: Get the User and Store it in a Model
             SystemManager.getNavigator().launchProfilePage();
+        } catch (IllegalArgumentException e) {
+            signUpErrorLabel.setText(e.getMessage());
         }
     }
 

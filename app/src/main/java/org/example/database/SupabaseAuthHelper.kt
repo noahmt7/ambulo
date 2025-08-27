@@ -3,6 +3,7 @@ package org.example.database
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.exception.AuthRestException
 import io.github.jan.supabase.auth.providers.builtin.Email
 import kotlinx.coroutines.runBlocking
 import io.github.jan.supabase.postgrest.Postgrest
@@ -35,11 +36,16 @@ object SupabaseAuthHelper {
      * @param userPassword the inputted user password
      */
     @JvmStatic
-    suspend fun signUp(userEmail: String, userPassword: String): Unit {
+    @Throws (java.lang.IllegalArgumentException::class)
+    suspend fun signUp(userEmail: String, userPassword: String) {
         // TODO: Error checking and exception handling
-        supabase.auth.signUpWith(Email) {
-            this.email = userEmail
-            this.password = userPassword
+        try {
+            supabase.auth.signUpWith(Email) {
+                this.email = userEmail
+                this.password = userPassword
+            }
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
         }
     }
 
@@ -50,9 +56,9 @@ object SupabaseAuthHelper {
      * @param userPassword the inputted user password
      */
     @JvmStatic
-    fun javaSignUpCall(userEmail: String, userPassword: String): Mono<Unit> {
-        // TODO: Research what Mono is more comprehensively
-        return mono {
+    @Throws (java.lang.IllegalArgumentException::class)
+    fun javaSignUpCall(userEmail: String, userPassword: String) {
+        runBlocking {
             signUp(userEmail, userPassword)
         }
     }
@@ -64,11 +70,16 @@ object SupabaseAuthHelper {
      * @param userPassword the inputted user password
      */
     @JvmStatic
-    suspend fun logIn(userEmail: String, userPassword: String): Unit {
+    @Throws (java.lang.IllegalArgumentException::class)
+    suspend fun logIn(userEmail: String, userPassword: String) {
         // TODO: Error checking and exception handling
-        supabase.auth.signInWith(Email) {
-            this.email = userEmail
-            this.password = userPassword
+        try {
+            supabase.auth.signInWith(Email) {
+                this.email = userEmail
+                this.password = userPassword
+            }
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
         }
     }
 
@@ -79,17 +90,16 @@ object SupabaseAuthHelper {
      * @param userPassword the inputted user password
      */
     @JvmStatic
-    fun javaLogInCall(userEmail: String, userPassword: String): Mono<Unit> {
-        // TODO: Research what Mono is more comprehensively
-        return mono {
-            signUp(userEmail, userPassword)
+    fun javaLogInCall(userEmail: String, userPassword: String) {
+        runBlocking {
+            logIn(userEmail, userPassword)
         }
     }
 
     /**
      * Logs out user and removes the active session
      */
-    suspend fun logOut(): Unit {
+    suspend fun logOut() {
         supabase.auth.signOut();
     }
 
@@ -97,10 +107,10 @@ object SupabaseAuthHelper {
      * Allows [logOut] to be called by a Java Class
      */
     @JvmStatic
-    fun javaLogOutCall(): Mono<Unit> {
-        return mono {
+    fun javaLogOutCall() {
+       runBlocking {
             logOut()
-        }
+       }
     }
 
     /**

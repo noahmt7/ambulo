@@ -2,6 +2,7 @@ package org.example.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
@@ -18,10 +19,13 @@ public class LoginController extends ScreenControl {
     private Button loginButton;
 
     @FXML
-    private TextField usernameTextField;
+    private TextField emailTextField;
 
     @FXML
     private PasswordField passwordPasswordField;
+
+    @FXML
+    private Label logInErrorLabel;
 
     @Override
     public String getFxml() {
@@ -36,8 +40,9 @@ public class LoginController extends ScreenControl {
         homeButton.setOnAction((e) -> onHomeClicked());
         viewTracksButton.setOnAction((e) -> onViewTracksClicked());
         signupLoginButton.setOnAction((e) -> onSignupLoginClicked());
-
         loginButton.setOnAction((e) -> onLogInClicked());
+
+        logInErrorLabel.setText(""); // clear the error label
     }
 
     @Override
@@ -52,19 +57,16 @@ public class LoginController extends ScreenControl {
      **/
     @FXML
     public void onLogInClicked() {
-        // TODO: Change this to email
-        SupabaseAuthHelper
-                .javaLogInCall(usernameTextField.getText(), passwordPasswordField.getText())
-                .subscribe();
+        try {
+            SupabaseAuthHelper
+                    .javaLogInCall(emailTextField.getText(), passwordPasswordField.getText());
 
-
-
-
-        /*if (SystemManager.getInstance().getValidationService().validateLogin(usernameTextField.getText(), passwordPasswordField.getText())) {
+            // TODO: Get the User and Store it in a Model
             SystemManager.getNavigator().launchProfilePage();
-        } else {
-            System.out.println("Incorrect username or password!");
-        }*/
+        }
+        catch (IllegalArgumentException e) {
+            logInErrorLabel.setText(e.getMessage());
+        }
     }
 
     /**
