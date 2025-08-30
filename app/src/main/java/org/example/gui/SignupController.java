@@ -21,7 +21,7 @@ public class SignupController extends ScreenControl {
     private Button homeButton, viewTracksButton, signupLoginButton, signUpButton;
 
     @FXML
-    private TextField emailTextField;
+    private TextField emailTextField, usernameTextField;
 
     @FXML
     private PasswordField passwordPasswordField;
@@ -61,7 +61,8 @@ public class SignupController extends ScreenControl {
     public void onSignUpClicked() {
         try {
             SupabaseAuthHelper
-                    .javaSignUpCall(emailTextField.getText(), passwordPasswordField.getText());
+                    .javaSignUpCall(emailTextField.getText(), passwordPasswordField.getText(), usernameTextField.getText());
+            // TODO: Make Service Class and Ensure Username field is Never Null
             // TODO: Get the User and Store it in a Model
             SystemManager.getNavigator().launchProfilePage();
         } catch (IllegalArgumentException e) {

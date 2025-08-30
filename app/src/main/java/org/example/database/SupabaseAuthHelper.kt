@@ -10,6 +10,8 @@ import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.result.PostgrestResult
 import kotlinx.coroutines.reactor.mono
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import reactor.core.publisher.Mono
 
 object SupabaseAuthHelper {
@@ -51,15 +53,17 @@ object SupabaseAuthHelper {
 
     /**
      * Allows [signUp] to be called by a Java Class
+     * [setUsername] is also called upon signup
      *
      * @param userEmail the inputted email address
      * @param userPassword the inputted user password
      */
     @JvmStatic
     @Throws (java.lang.IllegalArgumentException::class)
-    fun javaSignUpCall(userEmail: String, userPassword: String) {
+    fun javaSignUpCall(userEmail: String, userPassword: String, username: String) {
         runBlocking {
             signUp(userEmail, userPassword)
+            setUsername(username)
         }
     }
 
@@ -79,6 +83,29 @@ object SupabaseAuthHelper {
             }
         } catch (e: AuthRestException) {
             throw java.lang.IllegalArgumentException(e.errorDescription)
+        }
+    }
+
+    /**
+     * Sets the current users username to the given username
+     *
+     * @param username the given display name
+     */
+    suspend fun setUsername(username: String) {
+        val user = supabase.auth.currentUserOrNull();
+        if (user != null) {
+            val userId = user.id;
+            try {
+                val data = supabase.postgrest.rpc(
+                    function = "setusername",
+                    parameters = buildJsonObject {
+                        put("inputid", userId)
+                        put("inputusername", username)
+                    }
+                )
+            } catch (e: AuthRestException) {
+                throw java.lang.IllegalArgumentException(e.errorDescription)
+            }
         }
     }
 
