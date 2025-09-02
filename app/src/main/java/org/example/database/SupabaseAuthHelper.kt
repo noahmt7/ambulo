@@ -7,6 +7,7 @@ import io.github.jan.supabase.auth.exception.AuthRestException
 import io.github.jan.supabase.auth.providers.builtin.Email
 import kotlinx.coroutines.runBlocking
 import io.github.jan.supabase.postgrest.Postgrest
+import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.result.PostgrestResult
 import kotlinx.coroutines.reactor.mono
@@ -14,6 +15,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import reactor.core.publisher.Mono
 
+// TODO: Rename to SupabaseClientHelper?
 object SupabaseAuthHelper {
 
     private val SUPABASE_URL = "https://tldnjgubwkqsprhsadeu.supabase.co"
@@ -48,6 +50,8 @@ object SupabaseAuthHelper {
             }
         } catch (e: AuthRestException) {
             throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
         }
     }
 
@@ -105,6 +109,8 @@ object SupabaseAuthHelper {
                 )
             } catch (e: AuthRestException) {
                 throw java.lang.IllegalArgumentException(e.errorDescription)
+            } catch (e: PostgrestRestException) {
+                throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
             }
         }
     }

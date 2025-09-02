@@ -9,6 +9,7 @@ import javafx.stage.Stage;
 import kotlinx.serialization.json.*;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
+import org.example.services.SignupService;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -30,6 +31,8 @@ public class SignupController extends ScreenControl {
     private Label signUpErrorLabel;
 
 
+    private SignupService signupService;
+
     @Override
     public String getFxml() {
         return "/FXML/signuppage.fxml";
@@ -40,6 +43,9 @@ public class SignupController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
+
+        signupService = new SignupService(SystemManager.getInstance());
+
         homeButton.setOnAction((e) -> onHomeClicked());
         viewTracksButton.setOnAction((e) -> onViewTracksClicked());
         signupLoginButton.setOnAction((e) -> onSignupLoginClicked());
@@ -60,12 +66,10 @@ public class SignupController extends ScreenControl {
     @FXML
     public void onSignUpClicked() {
         try {
-            SupabaseAuthHelper
-                    .javaSignUpCall(emailTextField.getText(), passwordPasswordField.getText(), usernameTextField.getText());
-            // TODO: Make Service Class and Ensure Username field is Never Null
-            // TODO: Get the User and Store it in a Model
+            signupService.attemptSignup(emailTextField.getText(), passwordPasswordField.getText(), usernameTextField.getText());
             SystemManager.getNavigator().launchProfilePage();
         } catch (IllegalArgumentException e) {
+            signUpErrorLabel.setText("");
             signUpErrorLabel.setText(e.getMessage());
         }
     }
