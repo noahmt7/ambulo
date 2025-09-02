@@ -8,85 +8,17 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1351.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
    <children>
-      <BorderPane prefHeight="107.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3;">
-         <left>
-            <HBox prefHeight="82.0" prefWidth="459.0" BorderPane.alignment="CENTER">
-               <children>
-                  <HBox prefHeight="82.0" prefWidth="208.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
-                     <children>
-                        <Button fx:id="homeButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="251.0" style="-fx-background-color: #D3D3D3;" text="    Home">
-                           <graphic>
-                              <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../Images/icons8-home-50.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
-                           <font>
-                              <Font size="24.0" />
-                           </font>
-                           <padding>
-                              <Insets top="10.0" />
-                           </padding>
-                        </Button>
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER" prefHeight="82.0" prefWidth="250.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
-                     <children>
-                        <Button fx:id="viewTracksButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="288.0" style="-fx-background-color: #D3D3D3;" text="  View Tracks">
-                           <graphic>
-                              <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../Images/icons8-mountain-50.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
-                           <padding>
-                              <Insets top="10.0" />
-                           </padding>
-                           <font>
-                              <Font size="24.0" />
-                           </font>
-                        </Button>
-                     </children>
-                  </HBox>
-               </children>
-            </HBox>
-         </left>
-         <right>
-            <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="82.0" prefWidth="297.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" BorderPane.alignment="CENTER">
-               <children>
-                  <Button fx:id="profileButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="347.0" style="-fx-background-color: #D3D3D3;" text="Profile">
-                     <graphic>
-                        <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../Images/icons8-user-50.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                     <padding>
-                        <Insets top="10.0" />
-                     </padding>
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Button>
-               </children>
-            </HBox>
-         </right>
-      </BorderPane>
-      <ScrollPane fitToWidth="true" prefHeight="1244.0" prefWidth="1920.0">
+      <ScrollPane fitToWidth="true" prefHeight="800.0" prefWidth="1280.0">
          <content>
             <HBox prefHeight="1745.0" prefWidth="1904.0">
                <children>
-                  <VBox alignment="TOP_CENTER" prefHeight="977.0" prefWidth="576.0" style="-fx-background-color: #D3D3D3; -fx-border-width: 0.5; -fx-border-color: #000000;">
+                  <VBox alignment="TOP_CENTER" prefHeight="1745.0" prefWidth="197.0" style="-fx-background-color: #D3D3D3; -fx-border-width: 0.5; -fx-border-color: #000000;">
                      <children>
                         <Label alignment="CENTER" prefHeight="5.0" prefWidth="156.0" text="Username">
                            <VBox.margin>
@@ -119,7 +51,7 @@
                         </Button>
                      </children>
                   </VBox>
-                  <VBox prefHeight="977.0" prefWidth="1715.0" style="-fx-border-width: 0.5;">
+                  <VBox prefHeight="1745.0" prefWidth="1069.0" style="-fx-border-width: 0.5;">
                      <children>
                         <VBox prefHeight="366.0" prefWidth="1522.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #000000; -fx-border-width: 0.5;">
                            <children>
