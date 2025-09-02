@@ -4,8 +4,10 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import org.example.SystemManager;
+import javafx.geometry.Rectangle2D;
 
 import java.io.IOException;
 
@@ -20,9 +22,14 @@ public class FXAppEntry extends Application {
             Parent navRoot = navigationLoader.load();
 
             navigation.init(stage);
-            Scene scene = new Scene(navRoot);
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            stage.setX(screenBounds.getMinX());
+            stage.setY(screenBounds.getMinY());
+            stage.setWidth(screenBounds.getWidth());
+            stage.setHeight(screenBounds.getHeight());
+            Scene scene = new Scene(navRoot, screenBounds.getWidth(), screenBounds.getHeight());
+            System.out.println(screenBounds.getWidth() + "+height" + screenBounds.getHeight());
             stage.setScene(scene);
-            stage.sizeToScene();
             stage.show();
             new SystemManager(navigation);
         } catch (IOException e) {

@@ -9,6 +9,8 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.Region;
 
 import java.io.IOException;
 
@@ -16,6 +18,9 @@ public class ScreenNavigator extends ScreenControl {
 
     @FXML
     private BorderPane mainPane;
+
+    @FXML
+    private ScrollPane contentScrollPane;
 
     private static Stage currentStage;
 
@@ -35,7 +40,6 @@ public class ScreenNavigator extends ScreenControl {
 
     public ScreenNavigator(Stage stage) {
         currentStage = stage;
-        stage.sizeToScene();
     }
 
     public void launchLandingPage() {
@@ -49,7 +53,6 @@ public class ScreenNavigator extends ScreenControl {
     }
 
     public void launchSignupLoginPage() {
-        System.out.println("signup button");
         ScreenControl controller = new SignupLoginController();
         launchPage(controller);
     }
@@ -84,8 +87,9 @@ public class ScreenNavigator extends ScreenControl {
 
             FXMLLoader load = new FXMLLoader(getClass().getResource(controller2.getFxml()));
             load.setControllerFactory(param -> controller2);
-
+            Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
             Parent mainRoot = load.load();
+            mainRoot.prefWidth(bounds.getWidth());
             mainPane.setCenter(mainRoot);
         } catch (IOException e) {
             e.printStackTrace();
