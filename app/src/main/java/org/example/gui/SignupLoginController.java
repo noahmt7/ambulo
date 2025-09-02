@@ -23,7 +23,7 @@ public class SignupLoginController extends ScreenControl {
 
     @Override
     public String getFxml() {
-        return "/FXML/signupinpage2.fxml";
+        return "/FXML/signupinpage.fxml";
     }
 
     @Override

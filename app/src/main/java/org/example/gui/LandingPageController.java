@@ -22,7 +22,7 @@ public class LandingPageController extends ScreenControl {
 
     @Override
     public String getFxml() {
-        return "/FXML/landingpage2.fxml";
+        return "/FXML/landingpage.fxml";
     }
 
     @Override
