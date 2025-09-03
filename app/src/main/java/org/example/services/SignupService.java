@@ -1,7 +1,12 @@
 package org.example.services;
 
+import netscape.javascript.JSObject;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
+import org.example.models.User;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.JSONTokener;
 
 /**
  * Signup Service Class
@@ -45,7 +50,12 @@ public class SignupService {
         validateCredentials(email, password, username);
         SupabaseAuthHelper.javaSignUpCall(email, password, username);
 
-        // TODO: if successful, get user and create it - store active user in system manager
+        // TODO: Store User in System Manager, Make a Separate Function for this
+        JSONArray result = (JSONArray) new JSONTokener(String.valueOf(SupabaseAuthHelper.javaGetCurrentUser())).nextValue();
+        JSONObject userJson = (JSONObject) result.get(0);
+        User user = new User(userJson);
+        System.out.println("User: " + user.getUsername());
     }
 
 }
+

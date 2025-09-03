@@ -11,8 +11,8 @@ import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.result.PostgrestResult
 import kotlinx.coroutines.reactor.mono
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
+import kotlinx.serialization.json.*
+import org.json.JSONObject
 import reactor.core.publisher.Mono
 
 // TODO: Rename to SupabaseClientHelper?
@@ -51,7 +51,7 @@ object SupabaseAuthHelper {
         } catch (e: AuthRestException) {
             throw java.lang.IllegalArgumentException(e.errorDescription)
         } catch (e: PostgrestRestException) {
-            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later. - SIGN UP")
         }
     }
 
@@ -95,7 +95,7 @@ object SupabaseAuthHelper {
      *
      * @param username the given display name
      */
-    suspend fun setUsername(username: String) {
+    private suspend fun setUsername(username: String) {
         val user = supabase.auth.currentUserOrNull();
         if (user != null) {
             val userId = user.id;
@@ -110,7 +110,7 @@ object SupabaseAuthHelper {
             } catch (e: AuthRestException) {
                 throw java.lang.IllegalArgumentException(e.errorDescription)
             } catch (e: PostgrestRestException) {
-                throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+                throw java.lang.IllegalArgumentException("Something went wrong. Try again later. - SET USERNAME")
             }
         }
     }
@@ -193,5 +193,35 @@ object SupabaseAuthHelper {
         }*/
 
         return@runBlocking session?.accessToken
+    }
+
+
+    suspend fun getCurrentUser() : Any {
+        val session = supabase.auth.currentSessionOrNull()
+        if (session != null) {
+            try {
+                val userId = session.user?.id;
+                val result = supabase.postgrest.rpc(
+                    function = "select_user_with_id",
+                    parameters = buildJsonObject {
+                        put("user_id", userId)
+                    }
+                )
+                return result.data
+
+            } catch (e: AuthRestException) {
+                throw java.lang.IllegalArgumentException(e.errorDescription)
+            } catch (e: PostgrestRestException) {
+                throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+            }
+        }
+        return -1 // if some other error occurred or no current user
+    }
+
+    @JvmStatic
+    fun javaGetCurrentUser() : Any {
+        return runBlocking {
+            getCurrentUser()
+        }
     }
 }
