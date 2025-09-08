@@ -233,7 +233,6 @@ object SupabaseAuthHelper {
         }
     }
 
-
     /**
      * Given a Username, check if the username is taken.
      *
@@ -255,7 +254,6 @@ object SupabaseAuthHelper {
             throw java.lang.IllegalArgumentException("Something went wrong. Try again later. - USERNAME AVAILABILITY")
         }
     }
-
 
     /**
      * Allows [isUsernameAvailable] to be called by a Java Class

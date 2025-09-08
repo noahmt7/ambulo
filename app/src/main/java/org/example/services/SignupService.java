@@ -25,7 +25,6 @@ public class SignupService {
 
     }
 
-
     /**
      * Helper function of {@link #attemptSignup(String, String, String)}
      * Checks that the User has filled in all fields.
@@ -44,6 +43,11 @@ public class SignupService {
         }
     }
 
+    /**
+     * Helper function of {@link #validateCredentials(String, String, String)}
+     * Checks if the given Username is taken
+     * @param username the inputted username
+     */
     private void validateUsername(String username) {
         // check that the username is unique
         boolean available = Boolean.parseBoolean((String) SupabaseAuthHelper.javaIsUsernameAvailable(username.strip()));
