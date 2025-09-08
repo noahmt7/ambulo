@@ -12,6 +12,7 @@ import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.result.PostgrestResult
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
+import org.example.database.SupabaseAuthHelper.isUsernameAvailable
 import org.json.JSONObject
 import reactor.core.publisher.Mono
 
@@ -195,7 +196,11 @@ object SupabaseAuthHelper {
         return@runBlocking session?.accessToken
     }
 
-
+    /**
+     * Gets the current logged in User (if there is one)
+     *
+     * @return the User's information.
+     */
     suspend fun getCurrentUser() : Any {
         val session = supabase.auth.currentSessionOrNull()
         if (session != null) {
@@ -218,10 +223,52 @@ object SupabaseAuthHelper {
         return -1 // if some other error occurred or no current user
     }
 
+    /**
+     * Allows [getCurrentUser] to be called by a Java Class
+     */
     @JvmStatic
     fun javaGetCurrentUser() : Any {
         return runBlocking {
             getCurrentUser()
         }
     }
+
+
+    /**
+     * Given a Username, check if the username is taken.
+     *
+     * @param username the given username
+     */
+    suspend fun isUsernameAvailable(username: String): Any {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "is_username_taken",
+                parameters = buildJsonObject {
+                    put("inputusername", username)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later. - USERNAME AVAILABILITY")
+        }
+    }
+
+
+    /**
+     * Allows [isUsernameAvailable] to be called by a Java Class
+     *
+     * @param username the given username
+     */
+    @JvmStatic
+    fun javaIsUsernameAvailable(username: String) : Any {
+        return runBlocking {
+            isUsernameAvailable(username)
+        }
+    }
+
 }
+
+

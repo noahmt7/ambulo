@@ -22,12 +22,14 @@ public class SignupService {
      */
     public SignupService(SystemManager systemManager) {
         this.systemManager = systemManager;
+
     }
 
 
     /**
      * Helper function of {@link #attemptSignup(String, String, String)}
      * Checks that the User has filled in all fields.
+     * If Username field isn't blank, call {@link #validateUsername(String)}
      * @param username the inputted username
      * @param password the inputted password
      * @param email the inputted email
@@ -35,6 +37,18 @@ public class SignupService {
     public void validateCredentials(String username, String password, String email) {
         if (username.isBlank() || password.isBlank() || email.isBlank()) {
             throw new IllegalArgumentException("Please fill in all fields.");
+        }
+
+        if (!username.isBlank()) {
+            validateUsername(username);
+        }
+    }
+
+    private void validateUsername(String username) {
+        // check that the username is unique
+        boolean available = Boolean.parseBoolean((String) SupabaseAuthHelper.javaIsUsernameAvailable(username.strip()));
+        if (!available) {
+            throw new IllegalArgumentException("Username is not available.");
         }
     }
 
