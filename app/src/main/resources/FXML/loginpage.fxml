@@ -105,11 +105,11 @@
                         </Label>
                      </children>
                   </VBox>
-                  <VBox prefHeight="443.0" prefWidth="1057.0">
+                  <VBox alignment="TOP_CENTER" prefHeight="443.0" prefWidth="1057.0">
                      <children>
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
-                              <TextField fx:id="usernameTextField" prefHeight="60.0" prefWidth="1060.0" promptText="Username:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
+                              <TextField fx:id="emailTextField" prefHeight="60.0" prefWidth="1060.0" promptText="Email:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
                                  <font>
                                     <Font size="36.0" />
                                  </font>
@@ -132,6 +132,15 @@
                                     <Insets left="200.0" right="200.0" />
                                  </HBox.margin>
                               </PasswordField>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER">
+                           <children>
+                              <Label fx:id="logInErrorLabel" textAlignment="CENTER" textFill="RED">
+                                 <font>
+                                    <Font size="25.0" />
+                                 </font>
+                              </Label>
                            </children>
                         </HBox>
                         <HBox prefHeight="100.0" prefWidth="200.0">

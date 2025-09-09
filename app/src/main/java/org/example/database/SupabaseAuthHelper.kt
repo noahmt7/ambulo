@@ -1,0 +1,272 @@
+package org.example.database
+
+import io.github.jan.supabase.createSupabaseClient
+import io.github.jan.supabase.auth.Auth
+import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.exception.AuthRestException
+import io.github.jan.supabase.auth.providers.builtin.Email
+import kotlinx.coroutines.runBlocking
+import io.github.jan.supabase.postgrest.Postgrest
+import io.github.jan.supabase.postgrest.exception.PostgrestRestException
+import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.postgrest.result.PostgrestResult
+import kotlinx.coroutines.reactor.mono
+import kotlinx.serialization.json.*
+import org.example.database.SupabaseAuthHelper.isUsernameAvailable
+import org.json.JSONObject
+import reactor.core.publisher.Mono
+
+// TODO: Rename to SupabaseClientHelper?
+object SupabaseAuthHelper {
+
+    private val SUPABASE_URL = "https://tldnjgubwkqsprhsadeu.supabase.co"
+    private val SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsZG5qZ3Vid2txc3ByaHNhZGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTUwNzY0NzYsImV4cCI6MjA3MDY1MjQ3Nn0.d3jjRaT9RLuv14t6PO-tE4KihdLCNKF_JN817_mzO48"
+
+    private val userEmail: String = ""
+    private val userPassword: String = ""
+
+
+    private val supabase = createSupabaseClient(
+        supabaseUrl = SUPABASE_URL,
+        supabaseKey = SUPABASE_ANON_KEY
+    ) {
+        install(Auth)
+        install(Postgrest)
+    }
+
+    /**
+     * Attempts to sign up with given credentials
+     *
+     * @param userEmail the inputted email address
+     * @param userPassword the inputted user password
+     */
+    @JvmStatic
+    @Throws (java.lang.IllegalArgumentException::class)
+    suspend fun signUp(userEmail: String, userPassword: String) {
+        // TODO: Error checking and exception handling
+        try {
+            supabase.auth.signUpWith(Email) {
+                this.email = userEmail
+                this.password = userPassword
+            }
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later. - SIGN UP")
+        }
+    }
+
+    /**
+     * Allows [signUp] to be called by a Java Class
+     * [setUsername] is also called upon signup
+     *
+     * @param userEmail the inputted email address
+     * @param userPassword the inputted user password
+     */
+    @JvmStatic
+    @Throws (java.lang.IllegalArgumentException::class)
+    fun javaSignUpCall(userEmail: String, userPassword: String, username: String) {
+        runBlocking {
+            signUp(userEmail, userPassword)
+            setUsername(username)
+        }
+    }
+
+    /**
+     * Attempts to log in up with given credentials
+     *
+     * @param userEmail the inputted email address
+     * @param userPassword the inputted user password
+     */
+    @JvmStatic
+    @Throws (java.lang.IllegalArgumentException::class)
+    suspend fun logIn(userEmail: String, userPassword: String) {
+        try {
+            supabase.auth.signInWith(Email) {
+                this.email = userEmail
+                this.password = userPassword
+            }
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        }
+    }
+
+    /**
+     * Sets the current users username to the given username
+     *
+     * @param username the given display name
+     */
+    private suspend fun setUsername(username: String) {
+        val user = supabase.auth.currentUserOrNull();
+        if (user != null) {
+            val userId = user.id;
+            try {
+                val data = supabase.postgrest.rpc(
+                    function = "setusername",
+                    parameters = buildJsonObject {
+                        put("inputid", userId)
+                        put("inputusername", username)
+                    }
+                )
+            } catch (e: AuthRestException) {
+                throw java.lang.IllegalArgumentException(e.errorDescription)
+            } catch (e: PostgrestRestException) {
+                throw java.lang.IllegalArgumentException("Something went wrong. Try again later. - SET USERNAME")
+            }
+        }
+    }
+
+    /**
+     * Allows [logIn] to be called by a Java Class
+     *
+     * @param userEmail the inputted email address
+     * @param userPassword the inputted user password
+     */
+    @JvmStatic
+    fun javaLogInCall(userEmail: String, userPassword: String) {
+        runBlocking {
+            logIn(userEmail, userPassword)
+        }
+    }
+
+    /**
+     * Logs out user and removes the active session
+     */
+    suspend fun logOut() {
+        supabase.auth.signOut();
+    }
+
+    /**
+     * Allows [logOut] to be called by a Java Class
+     */
+    @JvmStatic
+    fun javaLogOutCall() {
+       runBlocking {
+            logOut()
+       }
+    }
+
+    /**
+     * Given a database function name (defined in our Supabase project)
+     * Call the function with the client and return its result
+     *
+     * @param functionStr the name of the database function we are calling
+     */
+    @JvmStatic
+    suspend fun queryDB(functionStr: String) : Any {
+        val data: PostgrestResult = supabase.postgrest.rpc(functionStr)
+        return data.data
+    }
+
+    /**
+     * Allows [queryDB] to be called by a Java Class
+     *
+     * @param functionStr the name of the database function we are calling
+     */
+    @JvmStatic
+    fun javaQueryDB(functionStr: String): Mono<Any> {
+        return mono {
+            val data = queryDB(functionStr)
+            return@mono data
+        }
+    }
+
+    /**
+     * Logs in with the shared account if not already logged in,
+     * then returns the JWT access token.
+     *
+     * Can be called directly from Java.
+     */
+    @JvmStatic
+    fun getJwtToken(): String? = runBlocking {
+        // Check for existing session
+        var session = supabase.auth.currentSessionOrNull()
+
+        /*if (session == null) {
+            // Login with Email/Password provider
+            supabase.auth.signInWith(Email) {
+                this.email = userEmail
+                this.password = userPassword
+            }
+
+            // Refresh session after login
+            session = supabase.auth.currentSessionOrNull()
+        }*/
+
+        return@runBlocking session?.accessToken
+    }
+
+    /**
+     * Gets the current logged in User (if there is one)
+     *
+     * @return the User's information.
+     */
+    suspend fun getCurrentUser() : Any {
+        val session = supabase.auth.currentSessionOrNull()
+        if (session != null) {
+            try {
+                val userId = session.user?.id;
+                val result = supabase.postgrest.rpc(
+                    function = "select_user_with_id",
+                    parameters = buildJsonObject {
+                        put("user_id", userId)
+                    }
+                )
+                return result.data
+
+            } catch (e: AuthRestException) {
+                throw java.lang.IllegalArgumentException(e.errorDescription)
+            } catch (e: PostgrestRestException) {
+                throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+            }
+        }
+        return -1 // if some other error occurred or no current user
+    }
+
+    /**
+     * Allows [getCurrentUser] to be called by a Java Class
+     */
+    @JvmStatic
+    fun javaGetCurrentUser() : Any {
+        return runBlocking {
+            getCurrentUser()
+        }
+    }
+
+    /**
+     * Given a Username, check if the username is taken.
+     *
+     * @param username the given username
+     */
+    suspend fun isUsernameAvailable(username: String): Any {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "is_username_taken",
+                parameters = buildJsonObject {
+                    put("inputusername", username)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later. - USERNAME AVAILABILITY")
+        }
+    }
+
+    /**
+     * Allows [isUsernameAvailable] to be called by a Java Class
+     *
+     * @param username the given username
+     */
+    @JvmStatic
+    fun javaIsUsernameAvailable(username: String) : Any {
+        return runBlocking {
+            isUsernameAvailable(username)
+        }
+    }
+
+}
+
+

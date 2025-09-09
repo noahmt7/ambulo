@@ -2,6 +2,7 @@ package org.example.models;
 
 public class Review {
     // TODO: figure out how to store and display time posted/duration
+    // TODO: Add timestamps
     private int id;
     private String username;
     private int stars;
