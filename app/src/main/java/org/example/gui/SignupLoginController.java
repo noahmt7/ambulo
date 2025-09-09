@@ -26,6 +26,10 @@ public class SignupLoginController extends ScreenControl {
         return "/FXML/signupinpage.fxml";
     }
 
+
+    /**
+     * This init method is just defining all the button click events for this page
+     **/
     @Override
     public void init(Stage stage) {
         System.out.println("Initializing SignupLoginController");
@@ -49,21 +53,38 @@ public class SignupLoginController extends ScreenControl {
 
     }
 
+    /**
+     * This method triggers when the user selects the Login button from the current window. This re-directs them to our
+     * login page.
+     **/
     @FXML
     public void onLogInClicked() {
         SystemManager.getNavigator().launchLoginPage();
     }
 
+
+    /**
+     * This method triggers when the user selects the Sign Up button from the current window. This re-directs them to our
+     * signup page.
+     **/
     @FXML
     public void onSignUpClicked() {
         SystemManager.getNavigator().launchSignupPage();
     }
 
+    /**
+     * This method triggers when the user selects the Home button from the nav bar. This re-directs them to our
+     * landing page.
+     **/
     @FXML
     public void onHomeClicked() {
         SystemManager.getNavigator().launchLandingPage();
     }
 
+    /**
+     * This method triggers when the user selects the view tracks button from the nav bar. This re-directs them to our
+     * All Tracks page.
+     **/
     @FXML
     public void onViewTracksClicked() {
         SystemManager.getNavigator().launchAllTracksPage();

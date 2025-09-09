@@ -13,6 +13,9 @@ import java.io.IOException;
 
 public class FXAppEntry extends Application {
 
+    /**
+     * Create a new instance of SystemManager and ScreenNavigator before launching the JavaFX application
+     **/
     @Override
     public void start(Stage stage) throws IOException {
         try {

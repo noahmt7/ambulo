@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Screen;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.Region;
@@ -76,6 +77,7 @@ public class ScreenNavigator extends ScreenControl {
         ScreenControl controller = new SignupController();
         launchPage(controller);
     }
+
     /**
      * This method launches a page of the application. It uses JavaFX to load the FXML file. Then it pipes in the
      * pre-constructed (and non-injected) controller to the controllerFactory. Finally, it creates a scene from this

@@ -1,44 +1,131 @@
-.all-tracks-container-container {
-    -fx-min-height: -Infinity;
+/* TODO: MAKE SEPARATE CSS STYLESHEETS PER PAGE?*/
+/* TODO: DELETE ME !!! */
+/* TODO: MOVE ME INTO STYLES FOLDER !!!! */
+.color-references {
+    -fx-background-color: #FEC133;
+    -fx-background-color: #FA8148;
+    -fx-background-color: #B5DE70;
+    -fx-background-color: #029155;
+    -fx-background-color: #15251C;
+}
+
+/* ------------------------------
+              FONTS
+ ------------------------------ */
+
+@font-face {
+    font-family: Atkinson Hyperlegible;
+    src: url("Fonts/AtkinsonHyperlegible-Regular.ttf");
+}
+
+@font-face {
+    font-family: Atkinson Hyperlegible Bold;
+    src: url("Fonts/AtkinsonHyperlegible-Bold.ttf");
+}
+
+/* ------------------------------
+      JAVAFX BUILT IN CLASSES
+ ------------------------------ */
+
+.label {
+    -fx-font-family: "Atkinson Hyperlegible";
+}
+
+.button {
+    -fx-font-family: "Atkinson Hyperlegible Bold";
+    -fx-font-size: 24;
+}
+
+.all-tracks-scroll-pane .scroll-bar {
+    -fx-pref-width: 30;
+}
+
+.text-field {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 24;
+}
+
+.text-field .text {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 24;
+}
+
+
+/* ---------- FILTER BUTTON ---------- */
+
+.split-menu-button > .label {
+    -fx-background-color: #FEC133;
+}
+
+.check-menu-item {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 20;
+}
+
+.split-menu-button > .label > .text {
+    -fx-background-color: #FEC133;
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 24;
+}
+
+.split-menu-button > .arrow-button {
+    -fx-background-color: #FEC133;
+}
+
+.split-menu-button > .arrow-button > .arrow {
+    -fx-background-color: black;
+}
+
+/* ------------------------------
+          TRACK PREVIEW
+ ------------------------------ */
+
+.track-preview {
     -fx-padding: 30;
     -fx-pref-height: 450;
     -fx-pref-width: 100;
     -fx-spacing: 10;
 }
 
-.all-tracks-container {
+.track-preview__content {
     -fx-min-height: 400;
     -fx-pref-height: 400;
     -fx-pref-width: 400;
-    -fx-background-color: white;
+    -fx-background-color: #B5DE70;
     -fx-background-radius:  0 100 100 0;
 }
 
-.all-tracks-container__text {
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 0 0 0 50;
-    -fx-pref-height: 200;
-    -fx-pref-width: 100;
-    -fx-font-size: 40px;
-
-}
-
-.all-tracks-container__image {
+.track-preview__content__image {
     -fx-pref-height: 400;
     -fx-pref-width: 600;
     -fx-background-position: center;
     -fx-background-size: cover;
 }
 
-.signupBackground {
-    -fx-margin: 75;
-    -fx-max-width: 80%;
-    -fx-background-color: #D3D3D3;
-    -fx-background-radius: 90;
-    -fx-alignment: center;
+.track-preview__content__text {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 50;
+    -fx-pref-height: 200;
+    -fx-pref-width: 100;
+    -fx-font-size: 40px;
 }
 
-.signupContainer {
-    -fx-max-height: 70%;
-    -fx-padding: 10%;
+/* ------------------------------
+             NAVBAR
+ ------------------------------ */
+/* TODO: DELETE ME / MOVE ME TO SEPARATE STYLESHEET */
+.navbar__home-button {
+    -fx-background-color: #FEC133;
+}
+
+.navbar__all-tracks-button {
+    -fx-background-color: #FA8148;
+}
+
+.navbar__filler {
+    -fx-background-color: #B5DE70;
+}
+
+.navbar__login-signup {
+    -fx-background-color: #029155;
 }
