@@ -1,5 +1,6 @@
 package org.example.services;
 
+import kotlin.coroutines.Continuation;
 import netscape.javascript.JSObject;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
@@ -67,13 +68,19 @@ public class SignupService {
     public void attemptSignup(String email, String password, String username) throws IllegalArgumentException {
         validateCredentials(email, password, username);
         SupabaseAuthHelper.javaSignUpCall(email, password, username);
-
-        // TODO: Store User in System Manager, Make a Separate Function for this
-        JSONArray result = (JSONArray) new JSONTokener(String.valueOf(SupabaseAuthHelper.javaGetCurrentUser())).nextValue();
-        JSONObject userJson = (JSONObject) result.get(0);
-        User user = new User(userJson);
-        System.out.println("User: " + user.getUsername());
     }
 
+    /**
+     * Calls {@link SupabaseAuthHelper#getCurrentUser(Continuation)}, 
+     * Converts result JSON into User Object and stores it in the System manager by calling 
+     * {@link SystemManager#setUser(User)}
+     */
+    public void storeCurrentUser() {
+        JSONArray result = (JSONArray) new JSONTokener(String.valueOf(SupabaseAuthHelper.javaGetCurrentUser())).nextValue();
+        //TODO: Add error checking if this doesn't work? 
+        JSONObject userJson = (JSONObject) result.get(0);
+        User user = new User(userJson);
+        systemManager.setUser(user);
+    }
 }
 
