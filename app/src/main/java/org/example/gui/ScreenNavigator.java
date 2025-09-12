@@ -82,17 +82,19 @@ public class ScreenNavigator extends ScreenControl {
      * This method launches a page of the application. It uses JavaFX to load the FXML file. Then it pipes in the
      * pre-constructed (and non-injected) controller to the controllerFactory. Finally, it creates a scene from this
      * controller and binds this to this currentStage, which is displayed to the user.
-     * @param controller2 A pre-constructed controller which the FXML loader is being forced to use
+     * @param controller A pre-constructed controller which the FXML loader is being forced to use
      **/
-    public void launchPage(ScreenControl controller2) {
+    public void launchPage(ScreenControl controller) {
         try {
 
-            FXMLLoader load = new FXMLLoader(getClass().getResource(controller2.getFxml()));
-            load.setControllerFactory(param -> controller2);
+            FXMLLoader load = new FXMLLoader(getClass().getResource(controller.getFxml()));
+            load.setControllerFactory(param -> controller);
             Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
             Parent mainRoot = load.load();
             mainRoot.prefWidth(bounds.getWidth());
             mainPane.setCenter(mainRoot);
+            controller.init(currentStage);
+            controller.onDisplay();
         } catch (IOException e) {
             e.printStackTrace();
         }
