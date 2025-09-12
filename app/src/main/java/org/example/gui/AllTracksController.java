@@ -21,8 +21,6 @@ public class AllTracksController extends ScreenControl {
     // FXML Variables
     @FXML
     private VBox trackPreviewsVBox;
-    @FXML
-    private Button homeButton, viewTracksButton, signUpInButton;
 
     // other variables
     // TODO: DELETE ME !!!
@@ -43,8 +41,6 @@ public class AllTracksController extends ScreenControl {
 
         allTracks = new ArrayList<>();
         allTracks.addAll(List.of(track1, track2, track3, track4));
-        navigationButtons();
-
     }
 
     /**
@@ -160,16 +156,6 @@ public class AllTracksController extends ScreenControl {
         SystemManager.getNavigator().launchTrackPage();
     }
 
-    // TODO: replace all of this with main nav bar page
-    /**
-     * Defining the button events for this page
-     **/
-    @FXML
-    public void navigationButtons() {
-        homeButton.setOnAction(e -> {onHomeClick();});
-        viewTracksButton.setOnAction(e -> {onViewTracksClick();});
-        signUpInButton.setOnAction(e -> {onSignupLoginClick();});
-    }
 
     /**
      * This method triggers when the user selects the home button from the nav bar. This re-directs them to our home
