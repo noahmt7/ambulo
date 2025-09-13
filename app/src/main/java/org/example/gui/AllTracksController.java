@@ -2,12 +2,17 @@ package org.example.gui;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
 import org.example.SystemManager;
+import org.example.models.Review;
 import org.example.models.Track;
+import org.example.models.Track1;
+import org.example.services.TrackService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +26,10 @@ public class AllTracksController extends ScreenControl {
     // FXML Variables
     @FXML
     private VBox trackPreviewsVBox;
+
+    private TrackService trackService;
+
+    List<Track1> tracksList = new ArrayList<>();
 
     // other variables
     // TODO: DELETE ME !!!
@@ -38,6 +47,9 @@ public class AllTracksController extends ScreenControl {
      **/
     public void init(Stage stage) {
         System.out.println("Initializing AllTracksController");
+
+        trackService = new TrackService(SystemManager.getInstance());
+        tracksList = trackService.getTracks();
 
         allTracks = new ArrayList<>();
         allTracks.addAll(List.of(track1, track2, track3, track4));
@@ -157,28 +169,110 @@ public class AllTracksController extends ScreenControl {
     }
 
 
-    /**
-     * This method triggers when the user selects the home button from the nav bar. This re-directs them to our home
-     * page.
-     **/
-    @FXML
-    public void onHomeClick() {
-        SystemManager.getNavigator().launchLandingPage();
-    }
-
-    //TODO: Do we need this method if the user is already on the AllTracks page?
-    @FXML
-    public void onViewTracksClick() {
-        SystemManager.getNavigator().launchAllTracksPage();
+    private void displayTracks(List<Track1> tracks, VBox tracksVBox) {
+        List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
+        int colorIndex = 0;
+        for (Track1 track : tracks) {
+            VBox newReview = createTrackCard(track, trackCardColors.get(colorIndex));
+            tracksVBox.getChildren().add(newReview);
+            colorIndex = (colorIndex + 1) % trackCardColors.size();
+        }
     }
 
     /**
-     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
-     * signup/login page.
-     **/
-    @FXML
-    public void onSignupLoginClick() {
-        SystemManager.getNavigator().launchSignupLoginPage();
+     * Creates a single review card by calling helper methods
+     * @param track the Review the new Review card is of
+     * @param color the background color of the text component
+     * @return the created Review Card object
+     */
+    protected VBox createTrackCard(Track1 track, String color) {
+        VBox trackCard = new VBox();
+        trackCard.getStyleClass().add("track-card");
+        HBox trackCardImage = createTrackCardImage(track);
+        VBox trackCardTextpane = createTrackCardTextpane(track);
+        HBox trackCardContent = createTrackCardContent(track, color);
+        trackCardContent.getChildren().addAll(trackCardImage, trackCardTextpane);
+        trackCard.getChildren().add(trackCardContent);
+        return trackCard;
     }
+
+    /**
+     * Helper function of {@link #createTrackCard(Track1, String)}
+     * Creates the Hbox that stores all the Content of the Review card
+     * @param track the Review the new Review card is of
+     * @param color the background color of the content HBox
+     * @return an HBox which will contain all the content of the Review Card
+     */
+    protected HBox createTrackCardContent(Track1 track, String color) {
+        HBox trackCardContent = new HBox();
+        trackCardContent.getStyleClass().add("track-card__content");
+        trackCardContent.setStyle("-fx-background-color: " + color + ";");
+        HBox.setHgrow(trackCardContent, Priority.ALWAYS);
+        return trackCardContent;
+    }
+
+    /**
+     * Helper function of {@link #createTrackCard(Track1, String)}
+     * Creates the image of the Track Card
+     * @param track the Track the new Track card is of
+     * @return an HBox with the correct background imag
+     */
+    protected HBox createTrackCardImage(Track1 track) {
+        HBox trackCardImage = new HBox();
+        trackCardImage.getStyleClass().add("track-card__content__image");
+        trackCardImage.setStyle("-fx-background-image: url('" + track.getImageURL() + "');");
+        return trackCardImage;
+    }
+
+    /**
+     * Helper function of {@link #createTrackCard(Track1, String)}
+     * Creates the Track Card "textpane" a VBox which stores the text components of the track Card
+     * @param track the Track the new Track card is of
+     * @return a VBox with all the text content of the Track Card
+     */
+    protected VBox createTrackCardTextpane(Track1 track) {
+        // main VBox
+        VBox trackCardTextpane = new VBox();
+        HBox.setHgrow(trackCardTextpane, Priority.ALWAYS);
+        VBox.setVgrow(trackCardTextpane, Priority.ALWAYS);
+        trackCardTextpane.getStyleClass().add("track-card__content__textpane");
+
+        Label name = new Label(track.getName());
+        Text description = new Text(track.getDescription());
+        description.setWrappingWidth(500);
+        Label difficulty = new Label(track.getDifficulty());
+        Label duration = new Label(""+track.getDuration());
+
+        // Vbox which holds the main Text
+        VBox descriptionContainer = new VBox();
+        VBox.setVgrow(descriptionContainer, Priority.ALWAYS);
+        descriptionContainer.getStyleClass().add("track-card__content__textpane__text");
+        descriptionContainer.getChildren().add(description);
+
+        // Scroll Pane which stores the trackCardTextpaneTextContainer
+        ScrollPane trackCardTextpaneScrollPane = createTrackCardTextScrollPane();
+        trackCardTextpaneScrollPane.setContent(descriptionContainer);
+
+        trackCardTextpane.getChildren().addAll(name, description, difficulty, duration);
+
+        return trackCardTextpane;
+    }
+
+    /**
+     * Helper function of {@link #createTrackCardTextpane(Track1)}
+     * Creates a Scroll Pane where the Main Body of the Track Text is Stored
+     * @return a ScrollPane to put the main track text in
+     */
+    protected ScrollPane createTrackCardTextScrollPane() {
+        ScrollPane trackCardTextpaneScrollPane = new ScrollPane();
+        trackCardTextpaneScrollPane.setFitToHeight(false);
+        trackCardTextpaneScrollPane.setFitToWidth(true);
+        trackCardTextpaneScrollPane.setPannable(true);
+        // disable the sidebars
+        trackCardTextpaneScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        trackCardTextpaneScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        return trackCardTextpaneScrollPane;
+    }
+
 
 }
