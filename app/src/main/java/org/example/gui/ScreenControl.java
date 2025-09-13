@@ -8,6 +8,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 
 import java.util.ArrayList;
@@ -75,7 +76,7 @@ public abstract class ScreenControl {
     protected HBox createReviewCardImage(Review review) {
         HBox reviewCardImage = new HBox();
         reviewCardImage.getStyleClass().add("review-card__content__image");
-        reviewCardImage.setStyle("-fx-background-image: url('" + review.getImageURL() + "');");
+        reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
         return reviewCardImage;
     }
 

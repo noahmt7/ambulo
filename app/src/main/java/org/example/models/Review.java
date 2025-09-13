@@ -28,7 +28,7 @@ public class Review {
         this.stars = stars;
         // TODO: Change this to actually take the image param - when buckets are created
         //TODO: Add wildlife tags
-        this.imageURL = "Images/weka_image.jpg";
+        this.imageURL = imageURL;
         this.text = text;
         this.numLikes = numLikes;
     }

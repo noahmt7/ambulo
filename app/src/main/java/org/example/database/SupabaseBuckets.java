@@ -1,5 +1,7 @@
 package org.example.database;
 
+import io.github.cdimascio.dotenv.Dotenv;
+import javafx.scene.image.Image;
 import org.json.HTTP;
 
 import java.io.File;
@@ -14,6 +16,15 @@ import java.nio.file.Path;
 public class SupabaseBuckets {
 
     private static HttpClient client = HttpClient.newHttpClient();
+
+    public static String bucketGet(String imageName) {
+
+        String url = SupabaseAuthHelper.getSupabaseURL();
+
+        url += "/storage/v1/object/UserImages/" + imageName;
+
+        return url;
+    }
 
     public static void bucketPost(Path filePath) {
 

@@ -71,9 +71,9 @@ public class ReviewService {
         String username = SystemManager.getInstance().getUser().getUsername();
         String imageURL;
         if (selectedImage != null) {
-            imageURL = selectedImage.toString();
+            imageURL = selectedImage.getFileName().toString();
         } else {
-            imageURL = "defaultReview.png";
+            imageURL = "defaultReview.jpg";
         }
         String[] sightings = new String[]{};
         int stars = (int)sliderStars;
