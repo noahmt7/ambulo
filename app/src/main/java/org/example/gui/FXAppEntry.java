@@ -1,8 +1,15 @@
 package org.example.gui;
 
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import org.example.SystemManager;
+import javafx.geometry.Rectangle2D;
+
+import java.io.IOException;
 
 public class FXAppEntry extends Application {
 
@@ -11,6 +18,25 @@ public class FXAppEntry extends Application {
      **/
     @Override
     public void start(Stage stage) {
-        new SystemManager(new ScreenNavigator(stage));
+        try {
+            ScreenNavigator navigation = new ScreenNavigator(stage);
+            FXMLLoader navigationLoader = new FXMLLoader(getClass().getResource(navigation.getFxml()));
+            navigationLoader.setControllerFactory(param -> navigation);
+            Parent navRoot = navigationLoader.load();
+
+            navigation.init(stage);
+//            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            stage.setMaximized(true);
+//            stage.setX(screenBounds.getMinX());
+//            stage.setY(screenBounds.getMinY());
+//            stage.setWidth(screenBounds.getWidth());
+//            stage.setHeight(screenBounds.getHeight());
+            Scene scene = new Scene(navRoot);
+            stage.setScene(scene);
+            stage.show();
+            new SystemManager(navigation);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

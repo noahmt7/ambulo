@@ -21,8 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TrackPageController extends ScreenControl {
-    @FXML
-    private Button homeButton, viewTracksButton, signUpLoginButton;
 
     @FXML
     private Label trackNameLabel;
@@ -98,7 +96,9 @@ public class TrackPageController extends ScreenControl {
     @Override
     public void init(Stage stage) {
         System.out.println("Track Page!");
-        navigationButtons();
+        postButton.setOnAction(e -> {
+            onPostButtonClick();
+        });
     }
 
     private void updateTrackInfo() {
@@ -111,52 +111,15 @@ public class TrackPageController extends ScreenControl {
     }
 
 
-    /**
-     * This method sets all the button clicking events for the page
-     **/
-    @FXML
-    public void navigationButtons() {
-        homeButton.setOnAction(e -> {
-            onHomeClick();
-        });
-        viewTracksButton.setOnAction(e -> {
-            onViewTracksClick();
-        });
-        signUpLoginButton.setOnAction(e -> {
-            onSignupLoginClick();
-        });
-        postButton.setOnAction(e -> {
-            onPostButtonClick();
-        });
-    }
+    @Override
+    public void onDisplay() {
+        VBox.setVgrow(trackPageContentVBox, Priority.ALWAYS);
+        currentTrack = SystemManager.getSelectedTrack();
+        updateTrackInfo();
+        allReviewsVBox.getChildren().clear();
+        displayReviews(reviews);
 
-    /**
-     * This method triggers when the user selects the Home button from the nav bar. This re-directs them to our
-     * landing page.
-     **/
-    @FXML
-    public void onHomeClick() {
-        SystemManager.getNavigator().launchLandingPage();
     }
-
-    /**
-     * This method triggers when the user selects the view tracks button from the nav bar. This re-directs them to our
-     * All Tracks page.
-     **/
-    @FXML
-    public void onViewTracksClick() {
-        SystemManager.getNavigator().launchAllTracksPage();
-    }
-
-    /**
-     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
-     * page where they can chose to signup of login.
-     **/
-    @FXML
-    public void onSignupLoginClick() {
-        SystemManager.getNavigator().launchSignupLoginPage();
-    }
-
 
     @FXML
     public void onPostButtonClick() {
@@ -166,16 +129,6 @@ public class TrackPageController extends ScreenControl {
         } else {
             System.out.println("You are not logged in");
         }
-    }
-
-    @Override
-    public void onDisplay() {
-        VBox.setVgrow(trackPageContentVBox, Priority.ALWAYS);
-        currentTrack = SystemManager.getSelectedTrack();
-        updateTrackInfo();
-        allReviewsVBox.getChildren().clear();
-        displayReviews(reviews);
-
     }
 
     /**

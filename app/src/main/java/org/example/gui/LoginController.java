@@ -15,9 +15,6 @@ import org.example.services.ValidationService;
 public class LoginController extends ScreenControl {
 
     @FXML
-    private Button homeButton, viewTracksButton, signupLoginButton;
-
-    @FXML
     private Button loginButton;
 
     @FXML
@@ -43,9 +40,6 @@ public class LoginController extends ScreenControl {
     public void init(Stage stage) {
         loginService = new LoginService(SystemManager.getInstance());
 
-        homeButton.setOnAction((e) -> onHomeClicked());
-        viewTracksButton.setOnAction((e) -> onViewTracksClicked());
-        signupLoginButton.setOnAction((e) -> onSignupLoginClicked());
         loginButton.setOnAction((e) -> onLogInClicked());
 
         logInErrorLabel.setText(""); // clear the error label
@@ -70,36 +64,8 @@ public class LoginController extends ScreenControl {
 
             // TODO: Get the User and Store it in a Model
             SystemManager.getNavigator().launchProfilePage();
-        }
-        catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) {
             logInErrorLabel.setText(e.getMessage());
         }
-    }
-
-    /**
-     * This method triggers when the user selects the Home button from the nav bar. This re-directs them to our
-     * home page.
-     **/
-    @FXML
-    public void onHomeClicked() {
-        SystemManager.getNavigator().launchLandingPage();
-    }
-
-    /**
-     * This method triggers when the user selects the View Tracks button from the nav bar. This re-directs them to our
-     * all tracks page.
-     **/
-    @FXML
-    public void onViewTracksClicked() {
-        SystemManager.getNavigator().launchAllTracksPage();
-    }
-
-    /**
-     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
-     * signup/login page.
-     **/
-    @FXML
-    public void onSignupLoginClicked() {
-        SystemManager.getNavigator().launchSignupLoginPage();
     }
 }
