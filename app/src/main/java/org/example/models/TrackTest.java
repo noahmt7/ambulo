@@ -1,6 +1,6 @@
 package org.example.models;
 
-public class Track {
+public class TrackTest {
     private String trackName;
     private Double rating;
     private String wildlife;
@@ -21,7 +21,7 @@ public class Track {
      * @param imageURL this Track's imageURL
      * @param mapURL this Track's mapURL
      */
-    public Track(String trackName, Double rating, String wildlife, String difficulty, String description, String length, String imageURL, String mapURL) {
+    public TrackTest(String trackName, Double rating, String wildlife, String difficulty, String description, String length, String imageURL, String mapURL) {
         this.trackName = trackName;
         this.rating = rating;
         this.wildlife = wildlife;

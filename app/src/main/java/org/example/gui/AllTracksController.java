@@ -8,7 +8,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
 import org.example.SystemManager;
-import org.example.models.Track;
+//import org.example.models.Track;
 import org.example.models.Track1;
 import org.example.services.TrackService;
 
@@ -78,11 +78,11 @@ public class AllTracksController extends ScreenControl {
      * @param track This method only creates a Vbox for a single track and as such this track object is passed in
      * @return Vbox with the correct FXML hierarchy, components and stylesheets attached
      **/
-    private VBox createTrackPreview(Track track) {
+    private VBox createTrackPreview(Track1 track) {
         // create the image of the track preview
         HBox trackPreviewImage = createTrackPreviewImage(track);
         // create the labels based on track information
-        VBox trackPreviewText = createTrackPreviewText(track);
+        VBox trackPreviewText = createTrackCardTextpane(track);
         // Create the track preview content
         HBox trackPreviewContent = createTrackPreviewContent(trackPreviewImage, trackPreviewText, track);
         // Create and set the children of the track preview object
@@ -94,7 +94,7 @@ public class AllTracksController extends ScreenControl {
     }
 
     /**
-     * Helper Function for {@link #createTrackPreview(Track)}
+     * Helper Function for {@link #createTrackPreview(Track1)}
      * Creates an HBOx. Adds the given track preview image and text containers as children,
      * sets on click property
      * @param trackPreviewImage the image of this track preview
@@ -102,7 +102,7 @@ public class AllTracksController extends ScreenControl {
      * @param track the Track we are creating a track preview of
      * @return an HBox with the associated track's image, text and on mouse click method
      */
-    private HBox createTrackPreviewContent(HBox trackPreviewImage, VBox trackPreviewText, Track track) {
+    private HBox createTrackPreviewContent(HBox trackPreviewImage, VBox trackPreviewText, Track1 track) {
         HBox trackPreviewContent = new HBox();
         trackPreviewContent.setOnMouseClicked(event -> {
             onTrackPreviewClicked(track);});
@@ -112,12 +112,12 @@ public class AllTracksController extends ScreenControl {
     }
 
     /**
-     * Helper Function for {@link #createTrackPreview(Track)}
+     * Helper Function for {@link #createTrackPreview(Track1)}
      * Creates a HBox with the image associated with the given Track object
      * @param track the Track we are creating a track preview of
      * @return an HBox with a background image associated with the given Track
      */
-    private HBox createTrackPreviewImage(Track track) {
+    private HBox createTrackPreviewImage(Track1 track) {
         HBox allTracksContainerImage = new HBox();
         allTracksContainerImage.getStyleClass().add("track-preview__content__image");
         allTracksContainerImage.setStyle("-fx-background-image: url('" + track.getImageURL() + "');");
@@ -125,34 +125,32 @@ public class AllTracksController extends ScreenControl {
     }
 
     /**
-     * Helper Function for {@link #createTrackPreview(Track)}
+     * Helper Function for {@link #createTrackPreview(Track1)}
      * Creates labels describing the associated Track object, placing them inside a parent VBOX
      * @param track the Track we are creating a track preview of
      * @return a VBOX with labels describing the given Track object
      */
-    private VBox createTrackPreviewText(Track track) {
-        // create the parent vbox  for the track labels to go in
-        VBox trackPreviewText = new VBox();
-        trackPreviewText.getStyleClass().add("track-preview__content__text");
-        // get the track information from the given Track object
-        Label trackNameLabel = new Label(track.getTrackName());
-        trackNameLabel.setStyle("-fx-font-weight: bold");
-        Label trackRatingLabel = new Label("Rating: " + track.getRating() + "\n");
-        Label trackWildlifeLabel = new Label("Wildlife: " + track.getWildlife());
-        Label trackLengthLabel = new Label("Length: " + track.getLength() + "Hours");
-        // set HGrow property
-        HBox.setHgrow(trackPreviewText, Priority.ALWAYS);
-        // assign children
-        trackPreviewText.getChildren().addAll(trackNameLabel, trackRatingLabel, trackWildlifeLabel, trackLengthLabel);
-        return trackPreviewText;
-    }
+//    private VBox createTrackPreviewText(Track1 track) {
+//        // create the parent vbox  for the track labels to go in
+//        VBox trackPreviewText = new VBox();
+//        trackPreviewText.getStyleClass().add("track-preview__content__text");
+//        // get the track information from the given Track object
+//        Label trackRatingLabel = new Label("Rating: " + track.getRating() + "\n");
+//        Label trackWildlifeLabel = new Label("Wildlife: " + track.getWildlife());
+//        Label trackLengthLabel = new Label("Length: " + track.getLength() + "Hours");
+//        // set HGrow property
+//        HBox.setHgrow(trackPreviewText, Priority.ALWAYS);
+//        // assign children
+//        trackPreviewText.getChildren().addAll(trackNameLabel, trackRatingLabel, trackWildlifeLabel, trackLengthLabel);
+//        return trackPreviewText;
+//    }
 
     /**
      * This method handles the case where the user selects a track for more information. This re-directs them to our
      * individual track page.
      * @param track Used to set the SystemManager selected track variable which keeps tabs on which track the user is looking at
      **/
-    private void onTrackPreviewClicked(Track track) {
+    protected void onTrackPreviewClicked(Track1 track) {
         SystemManager.setSelectedTrack(track);
         SystemManager.getNavigator().launchTrackPage();
     }
@@ -177,6 +175,7 @@ public class AllTracksController extends ScreenControl {
     protected VBox createTrackCard(Track1 track, String color) {
         VBox trackCard = new VBox();
         trackCard.getStyleClass().add("track-card");
+        trackCard.setOnMouseClicked(event -> onTrackPreviewClicked(track));
         HBox trackCardImage = createTrackCardImage(track);
         VBox trackCardTextpane = createTrackCardTextpane(track);
         HBox trackCardContent = createTrackCardContent(track, color);
@@ -227,6 +226,7 @@ public class AllTracksController extends ScreenControl {
         trackCardTextpane.getStyleClass().add("track-card__content__textpane");
 
         Label name = new Label(track.getName());
+        name.setStyle("-fx-font-weight: bold");
         Text description = new Text(track.getDescription());
         description.setWrappingWidth(500);
         Label difficulty = new Label(track.getDifficulty());
@@ -262,6 +262,5 @@ public class AllTracksController extends ScreenControl {
         trackCardTextpaneScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         return trackCardTextpaneScrollPane;
     }
-
 
 }
