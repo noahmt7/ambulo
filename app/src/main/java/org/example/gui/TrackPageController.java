@@ -19,8 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TrackPageController extends ScreenControl {
-    @FXML
-    private Button homeButton, viewTracksButton, signUpLoginButton;
 
     @FXML
     private Label trackNameLabel;
@@ -96,7 +94,6 @@ public class TrackPageController extends ScreenControl {
     @Override
     public void init(Stage stage) {
         System.out.println("Track Page!");
-        navigationButtons();
     }
 
     private void updateTrackInfo() {
@@ -108,49 +105,6 @@ public class TrackPageController extends ScreenControl {
         mapWebView.getEngine().load(currentTrack.getMapURL());
     }
 
-
-    /**
-     * This method sets all the button clicking events for the page
-     **/
-    @FXML
-    public void navigationButtons() {
-        homeButton.setOnAction(e -> {
-            onHomeClick();
-        });
-        viewTracksButton.setOnAction(e -> {
-            onViewTracksClick();
-        });
-        signUpLoginButton.setOnAction(e -> {
-            onSignupLoginClick();
-        });
-    }
-
-    /**
-     * This method triggers when the user selects the Home button from the nav bar. This re-directs them to our
-     * landing page.
-     **/
-    @FXML
-    public void onHomeClick() {
-        SystemManager.getNavigator().launchLandingPage();
-    }
-
-    /**
-     * This method triggers when the user selects the view tracks button from the nav bar. This re-directs them to our
-     * All Tracks page.
-     **/
-    @FXML
-    public void onViewTracksClick() {
-        SystemManager.getNavigator().launchAllTracksPage();
-    }
-
-    /**
-     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
-     * page where they can chose to signup of login.
-     **/
-    @FXML
-    public void onSignupLoginClick() {
-        SystemManager.getNavigator().launchSignupLoginPage();
-    }
 
     @Override
     public void onDisplay() {
