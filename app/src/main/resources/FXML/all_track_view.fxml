@@ -13,10 +13,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
    <children>
-      <VBox nodeOrientation="LEFT_TO_RIGHT" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.topAnchor="0" stylesheets="@../styles.css">
+      <VBox nodeOrientation="LEFT_TO_RIGHT" stylesheets="@../styles.css" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
          <children>
             <VBox VBox.vgrow="ALWAYS">
                <children>
@@ -25,7 +24,7 @@
                         <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
                      </VBox.margin>
                      <children>
-                        <TextField maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="95.0" prefWidth="1320.0" promptText="Search (name): " HBox.hgrow="ALWAYS">
+                        <TextField fx:id="searchBarAllTracks" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="95.0" prefWidth="1320.0" promptText="Search (name): " HBox.hgrow="ALWAYS">
                            <font>
                               <Font size="24.0" />
                            </font>
@@ -49,7 +48,7 @@
                         </SplitMenuButton>
                      </children>
                   </HBox>
-                  <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="all-tracks-scroll-pane" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
+                  <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="all-tracks-scroll-pane" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
                      <content>
                         <VBox fx:id="trackPreviewsVBox">
                            <children>

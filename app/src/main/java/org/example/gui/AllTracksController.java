@@ -2,16 +2,21 @@ package org.example.gui;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
+import kotlinx.serialization.json.JsonArray;
 import org.example.SystemManager;
 import org.example.models.Track;
 import org.example.models.Track1;
 import org.example.services.TrackService;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,6 +29,8 @@ public class AllTracksController extends ScreenControl {
     // FXML Variables
     @FXML
     private VBox trackPreviewsVBox;
+    @FXML
+    private TextField searchBarAllTracks;
 
     private TrackService trackService;
 
@@ -55,6 +62,20 @@ public class AllTracksController extends ScreenControl {
         trackPreviewsVBox.getChildren().clear();
         VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
         displayTracks(tracksList, trackPreviewsVBox);
+        searchBarAllTracks.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                System.out.println("ENTERRR");
+                searchTracks(searchBarAllTracks.getText());
+            }
+        });
+    }
+
+    private void searchTracks(String searchRequest) {
+        System.out.println("Here!!!! STELBAHBKJ@LW");
+        ArrayList<Track1> tracksWithName = TrackService.getTracksWithName(searchRequest);
+        System.out.println(tracksWithName);
+        trackPreviewsVBox.getChildren().clear();
+        displayTracks(tracksWithName, trackPreviewsVBox);
     }
 
 //    /**

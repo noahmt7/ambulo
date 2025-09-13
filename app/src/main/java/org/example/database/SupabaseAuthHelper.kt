@@ -171,6 +171,30 @@ object SupabaseAuthHelper {
         }
     }
 
+    @JvmStatic
+    fun javaQueryDBTrackName(functionStr: String, params: Map<String, Any?>): Mono<Any?> {
+        return mono {
+            val data = queryDBTrackName(functionStr, params)
+            return@mono data
+        }
+    }
+
+    @JvmStatic
+    suspend fun queryDBTrackName(functionStr: String, params: Map<String, Any?>) : Any {
+        val jsonParams = mapToJson(params);
+        val data: PostgrestResult = supabase.postgrest.rpc(functionStr, jsonParams)
+        return data.data
+    }
+
+    fun mapToJson(params: Map<String, Any?>): JsonObject {
+        return buildJsonObject {
+            params.forEach { (key, value) ->
+                when (value) {
+                    is String -> put(key, value)
+                }
+            }
+        }
+    }
     /**
      * Logs in with the shared account if not already logged in,
      * then returns the JWT access token.
