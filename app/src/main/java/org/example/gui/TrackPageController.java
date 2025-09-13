@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.models.Review;
 import org.example.models.Track;
+import org.example.services.TrackService;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -84,6 +85,8 @@ public class TrackPageController extends ScreenControl {
                     21)
     ));
 
+    private TrackService trackservice;
+
 
     @Override
     public String getFxml() {
@@ -97,6 +100,7 @@ public class TrackPageController extends ScreenControl {
     public void init(Stage stage) {
         System.out.println("Track Page!");
         navigationButtons();
+        trackservice.getTrackReviews(SystemManager.getSelectedTrack());
     }
 
     private void updateTrackInfo() {
