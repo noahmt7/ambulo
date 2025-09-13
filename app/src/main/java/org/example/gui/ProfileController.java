@@ -99,6 +99,8 @@ public class ProfileController extends ScreenControl {
 
         profileService = new ProfileService(SystemManager.getInstance());
         reviewsList = profileService.getUserReviews("449b8d7d-b3d6-4da5-a688-b4d49fadda03");
+
+        profileService.paramTest();
     }
 
     /**

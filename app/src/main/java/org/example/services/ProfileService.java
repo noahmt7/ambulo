@@ -7,7 +7,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ProfileService {
     private final SystemManager systemManager;
@@ -43,4 +45,13 @@ public class ProfileService {
 
 //    TODO derived value
     public void getReviewLikes() {}
+
+    public void paramTest() {
+        Map<String, Integer> params = new HashMap<>();
+        params.put("str", 10);
+        params.put("strr", 4);
+//        String pp = "thisisastring";
+        String result = (String) SupabaseAuthHelper.javaPQueryDB("test_param", params).block();
+        System.out.println("FINAL RESULT: " + result);
+    }
 }

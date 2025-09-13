@@ -12,8 +12,7 @@ import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.result.PostgrestResult
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
-import org.example.database.SupabaseAuthHelper.isUsernameAvailable
-import org.json.JSONObject
+import org.example.database.SupabaseAuthHelper.isUsernameTaken
 import reactor.core.publisher.Mono
 
 // TODO: Rename to SupabaseClientHelper?
@@ -170,6 +169,28 @@ object SupabaseAuthHelper {
             return@mono data
         }
     }
+    @JvmStatic
+    fun javaPQueryDB(functionStr: String, params: Map<String, kotlin.Int>): Mono<Any> {
+//        parameters: Map<String, Any?>
+        return mono {
+            val data = pQueryDB(functionStr, params)
+            return@mono data
+        }
+    }
+
+    @JvmStatic
+    suspend fun pQueryDB(functionStr: String, params: Map<String, kotlin.Int>) : Any {
+//        params: Map<String, Any?>
+//        val data: PostgrestResult = supabase.postgrest.rpc(function = functionStr, parameters = buildJsonObject {params});
+
+        val paramss = buildJsonObject {
+            put("str", params["str"])
+            put("strr", params["strr"])
+        }
+        val data: PostgrestResult = supabase.postgrest.rpc("test_param", paramss)
+
+        return data.data
+    }
 
     /**
      * Logs in with the shared account if not already logged in,
@@ -238,7 +259,7 @@ object SupabaseAuthHelper {
      *
      * @param username the given username
      */
-    suspend fun isUsernameAvailable(username: String): Any {
+    suspend fun isUsernameTaken(username: String): Any {
         try {
             val result = supabase.postgrest.rpc(
                 function = "is_username_taken",
@@ -256,14 +277,14 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Allows [isUsernameAvailable] to be called by a Java Class
+     * Allows [isUsernameTaken] to be called by a Java Class
      *
      * @param username the given username
      */
     @JvmStatic
     fun javaIsUsernameAvailable(username: String) : Any {
         return runBlocking {
-            isUsernameAvailable(username)
+            isUsernameTaken(username)
         }
     }
 
