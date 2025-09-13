@@ -45,8 +45,8 @@ public class TrackService {
         return tracksList;
     }
 
-    public static ArrayList<Track1> getTracksWithName(String name) {
-        ArrayList<Track1> tracksList = new ArrayList<>();
+    public static ArrayList<Track> getTracksWithName(String name) {
+        ArrayList<Track> tracksList = new ArrayList<>();
         Map<String, Object> params = new HashMap<>();
         params.put("search_term", name);
         String result = (String) SupabaseAuthHelper.javaQueryDBTrackName("get_tracks_with_name", params).block();
@@ -55,7 +55,7 @@ public class TrackService {
 
             for (int i = 0; i < tracks.length(); i++) {
                 JSONObject trackRow = tracks.getJSONObject(i);
-                Track1 track = new Track1(
+                Track track = new Track(
                         trackRow.getInt("id"),
                         trackRow.getString("name"),
                         trackRow.getString("description"),
