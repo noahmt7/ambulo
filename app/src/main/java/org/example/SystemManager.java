@@ -1,6 +1,6 @@
 package org.example;
 import org.example.gui.ScreenNavigator;
-import org.example.models.Track1;
+import org.example.models.Track;
 import org.example.models.User;
 import org.example.services.ValidationService;
 import java.util.HashMap;
@@ -13,7 +13,7 @@ public class SystemManager {
     private ValidationService validationService;
     Map<String, String> usersMap;
 
-    private static Track1 selectedTrack;
+    private static Track selectedTrack;
     private User user;
 
     public SystemManager(ScreenNavigator navigator) {
@@ -33,9 +33,9 @@ public class SystemManager {
         return navigator;
     }
 
-    public static Track1 getSelectedTrack() { return selectedTrack; }
+    public static Track getSelectedTrack() { return selectedTrack; }
 
-    public static void setSelectedTrack(Track1 newSelectedTrack) { selectedTrack = newSelectedTrack; }
+    public static void setSelectedTrack(Track newSelectedTrack) { selectedTrack = newSelectedTrack; }
 
     public ValidationService getValidationService() {
         return this.validationService;

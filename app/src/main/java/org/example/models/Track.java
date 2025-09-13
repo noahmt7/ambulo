@@ -1,6 +1,6 @@
 package org.example.models;
 
-public class Track1 {
+public class Track {
     private int id;
     private String name;
     private String description;
@@ -10,7 +10,7 @@ public class Track1 {
     private Double latitude;
     private String imageURL;
 
-    public Track1(int id, String name, String description, String difficulty, int duration, Double longitude, Double latitude, String imageURL) {
+    public Track(int id, String name, String description, String difficulty, int duration, Double longitude, Double latitude, String imageURL) {
         this.id = id;
         this.name = name;
         this.description = description;
