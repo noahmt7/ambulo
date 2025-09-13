@@ -26,7 +26,6 @@ object SupabaseAuthHelper {
     private val userEmail: String = ""
     private val userPassword: String = ""
 
-
     private val supabase = createSupabaseClient(
         supabaseUrl = SUPABASE_URL,
         supabaseKey = SUPABASE_ANON_KEY
@@ -181,18 +180,8 @@ object SupabaseAuthHelper {
     @JvmStatic
     fun getJwtToken(): String? = runBlocking {
         // Check for existing session
+
         var session = supabase.auth.currentSessionOrNull()
-
-        /*if (session == null) {
-            // Login with Email/Password provider
-            supabase.auth.signInWith(Email) {
-                this.email = userEmail
-                this.password = userPassword
-            }
-
-            // Refresh session after login
-            session = supabase.auth.currentSessionOrNull()
-        }*/
 
         return@runBlocking session?.accessToken
     }
@@ -274,6 +263,7 @@ object SupabaseAuthHelper {
         if (user != null) {
             val userId = user.id;
             try {
+                println(inputData.imageURL)
                 val data = supabase.postgrest.rpc(
                     function = "add_review",
                     parameters = buildJsonObject {
@@ -299,6 +289,11 @@ object SupabaseAuthHelper {
         return runBlocking {
             insertReviewDB(inputData, trackId)
         }
+    }
+
+    @JvmStatic
+    public fun getSupabaseURL(): String {
+        return SUPABASE_URL;
     }
 
 }

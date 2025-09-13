@@ -38,7 +38,7 @@ public class Review {
         this.username = username;
         this.stars = stars;
 
-        this.imageURL = "Images/weka_image.jpg";
+        this.imageURL = imageURL;
         this.text = comment;
         this.duration = duration;
         this.tags = sightings;

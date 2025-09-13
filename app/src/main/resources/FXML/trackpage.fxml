@@ -16,7 +16,6 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.web.WebView?>
 
-
 <StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
    <children>
       <VBox fx:id="individualTrackPageVbox" stylesheets="@../styles.css" visible="false">
@@ -194,6 +193,7 @@
                   </Label>
                   <Button fx:id="continueButton" layoutX="713.0" layoutY="652.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="90.0" text="Continue" />
                   <Button fx:id="backButton" layoutX="414.0" layoutY="652.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="90.0" text="Back" />
+                  <Label fx:id="imageNameLabel" layoutX="593.0" layoutY="332.0" text="Image not selected. Default will be used!" />
                </children>
             </Pane>
          </children>

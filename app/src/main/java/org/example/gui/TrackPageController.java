@@ -2,21 +2,15 @@ package org.example.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
 import org.example.SystemManager;
-import org.example.database.SupabaseAuthHelper;
 import org.example.models.Review;
 import org.example.models.Track;
 import org.example.services.ReviewService;
-import org.example.services.SignupService;
 
-import java.lang.reflect.Array;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,7 +23,7 @@ public class TrackPageController extends ScreenControl {
     private Button postButton, continueButton, backButton, uploadButton;
 
     @FXML
-    private Label descriptionLabel, difficultyLabel, lengthLabel, ratingLabel;
+    private Label descriptionLabel, difficultyLabel, lengthLabel, ratingLabel, imageNameLabel;
 
     @FXML
     private WebView mapWebView;
@@ -121,6 +115,9 @@ public class TrackPageController extends ScreenControl {
         backButton.setOnAction(e -> {
             onBackButtonClick();
         });
+        uploadButton.setOnAction(e -> {
+            onUploadButtonClick();
+        });
         reviewService = new ReviewService(SystemManager.getInstance());
     }
 
@@ -140,6 +137,8 @@ public class TrackPageController extends ScreenControl {
         updateTrackInfo();
         allReviewsVBox.getChildren().clear();
         displayReviews(reviews);
+        individualTrackPageVbox.setVisible(true);
+        writeReviewVbox.setVisible(false);
     }
 
     @FXML
@@ -159,15 +158,11 @@ public class TrackPageController extends ScreenControl {
         String minutes = minutesTextField.getText();
         String comment = commentTextArea.getText();
         if (reviewService.checkDuration(hours, minutes) && reviewService.checkComment(comment)) {
-            int duration = Integer.parseInt(hours)*60 + Integer.parseInt(minutes);
-            String username = SystemManager.getInstance().getUser().getUsername();
-            int stars = (int)starsSlider.getValue();
-            String imageURL = "default.png";
-            String[] sightings = new String[]{};
-            Review newReview = new Review(username, stars, imageURL, comment, duration, sightings);
-            reviewService.writeReviewtoDatabase(newReview, currentTrack.getId());
+            reviewService.processReview(hours, minutes, starsSlider.getValue(), comment, currentTrack.getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
+        } else {
+            reviewService.setImage(null);
         }
     }
 
@@ -175,6 +170,13 @@ public class TrackPageController extends ScreenControl {
     public void onBackButtonClick() {
         writeReviewVbox.setVisible(false);
         individualTrackPageVbox.setVisible(true);
+        reviewService.setImage(null);
+    }
+
+    @FXML
+    public void onUploadButtonClick() {
+        reviewService.uploadImage();
+        imageNameLabel.setText(reviewService.getImagePath().toString());
     }
 
     /**
