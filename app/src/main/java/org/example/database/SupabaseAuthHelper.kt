@@ -14,6 +14,7 @@ import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
 import org.example.database.SupabaseAuthHelper.isUsernameTaken
 import reactor.core.publisher.Mono
+import java.util.*
 
 // TODO: Rename to SupabaseClientHelper?
 object SupabaseAuthHelper {
@@ -169,28 +170,6 @@ object SupabaseAuthHelper {
             return@mono data
         }
     }
-    @JvmStatic
-    fun javaPQueryDB(functionStr: String, params: Map<String, kotlin.Int>): Mono<Any> {
-//        parameters: Map<String, Any?>
-        return mono {
-            val data = pQueryDB(functionStr, params)
-            return@mono data
-        }
-    }
-
-    @JvmStatic
-    suspend fun pQueryDB(functionStr: String, params: Map<String, kotlin.Int>) : Any {
-//        params: Map<String, Any?>
-//        val data: PostgrestResult = supabase.postgrest.rpc(function = functionStr, parameters = buildJsonObject {params});
-
-        val paramss = buildJsonObject {
-            put("str", params["str"])
-            put("strr", params["strr"])
-        }
-        val data: PostgrestResult = supabase.postgrest.rpc("test_param", paramss)
-
-        return data.data
-    }
 
     /**
      * Logs in with the shared account if not already logged in,
@@ -282,9 +261,83 @@ object SupabaseAuthHelper {
      * @param username the given username
      */
     @JvmStatic
-    fun javaIsUsernameAvailable(username: String) : Any {
+    fun javaIsUsernameTaken(username: String) : Any {
         return runBlocking {
             isUsernameTaken(username)
+        }
+    }
+
+    /**
+     * Allows [getUserReviews] to be called by a Java Class
+     *
+     * @param userId the given user id
+     */
+    @JvmStatic
+    fun javaGetUserReviews(userId: String): Any {
+        return runBlocking {
+            getUserReviews(userId)
+        }
+    }
+
+    /**
+     * Receives the current logged in users id
+     *
+     * @param userId the given user id
+     *
+     * @return the User's reviews they have created.
+     */
+    @JvmStatic
+    suspend fun getUserReviews(userId: String): Any {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_user_reviews",
+                parameters = buildJsonObject {
+                    put("user_id", userId)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+        }
+    }
+
+    /**
+     * Allows [getReviewLikes] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaGetReviewLikes(reviewId: Int): Int {
+        return runBlocking {
+            getReviewLikes(reviewId)
+        }
+    }
+
+    /**
+     * Receives a review id
+     *
+     * @param reviewId the given review id
+     *
+     * @return the number of likes the review has.
+     */
+    @JvmStatic
+    suspend fun getReviewLikes(reviewId: Int) : Int {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_review_num_likes",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
+            return result.data.toInt()
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
         }
     }
 
