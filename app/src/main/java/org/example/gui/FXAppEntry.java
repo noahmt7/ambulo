@@ -17,7 +17,7 @@ public class FXAppEntry extends Application {
      * Create a new instance of SystemManager and ScreenNavigator before launching the JavaFX application
      **/
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage stage) {
         try {
             ScreenNavigator navigation = new ScreenNavigator(stage);
             FXMLLoader navigationLoader = new FXMLLoader(getClass().getResource(navigation.getFxml()));
@@ -25,13 +25,13 @@ public class FXAppEntry extends Application {
             Parent navRoot = navigationLoader.load();
 
             navigation.init(stage);
-            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
-            stage.setX(screenBounds.getMinX());
-            stage.setY(screenBounds.getMinY());
-            stage.setWidth(screenBounds.getWidth());
-            stage.setHeight(screenBounds.getHeight());
-            Scene scene = new Scene(navRoot, screenBounds.getWidth(), screenBounds.getHeight());
-            System.out.println(screenBounds.getWidth() + "+height" + screenBounds.getHeight());
+//            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+            stage.setMaximized(true);
+//            stage.setX(screenBounds.getMinX());
+//            stage.setY(screenBounds.getMinY());
+//            stage.setWidth(screenBounds.getWidth());
+//            stage.setHeight(screenBounds.getHeight());
+            Scene scene = new Scene(navRoot);
             stage.setScene(scene);
             stage.show();
             new SystemManager(navigation);
