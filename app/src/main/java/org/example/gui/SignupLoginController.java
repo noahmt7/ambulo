@@ -9,8 +9,6 @@ import javafx.scene.image.ImageView;
 
 
 public class SignupLoginController extends ScreenControl {
-    @FXML
-    private Button homeButton, viewTracksButton;
 
     @FXML
     private Button loginButton, signupButton;

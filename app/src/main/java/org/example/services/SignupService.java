@@ -81,7 +81,7 @@ public class SignupService {
      * @param username the inputted username
      */
     public void attemptSignup(String email, String password, String username) throws IllegalArgumentException {
-        validateCredentials(email, password, username);
+        validateCredentials(username, password, email);
         SupabaseAuthHelper.javaSignUpCall(email, password, username);
         storeCurrentUser();
     }
