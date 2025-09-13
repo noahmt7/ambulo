@@ -13,10 +13,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
+<AnchorPane stylesheets="@../Styles/track_page.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
    <children>
-      <VBox nodeOrientation="LEFT_TO_RIGHT" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.topAnchor="0" stylesheets="@../styles.css">
+      <VBox nodeOrientation="LEFT_TO_RIGHT" stylesheets="@../styles.css" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
          <children>
             <VBox VBox.vgrow="ALWAYS">
                <children>
@@ -49,7 +48,7 @@
                         </SplitMenuButton>
                      </children>
                   </HBox>
-                  <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="all-tracks-scroll-pane" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
+                  <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="all-tracks-scroll-pane" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
                      <content>
                         <VBox fx:id="trackPreviewsVBox">
                            <children>
