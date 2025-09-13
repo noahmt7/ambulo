@@ -46,29 +46,10 @@ public class AllTracksController extends ScreenControl {
      */
     @Override
     public void onDisplay() {
-//        trackPreviewsVBox.getChildren().clear();
-//        System.out.println("Displaying AllTracksController");
-//        displayTracks(tracksList);
-//        trackPreviewsVBox.setVisible(true);
-
         trackPreviewsVBox.getChildren().clear();
         VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
         displayTracks(tracksList, trackPreviewsVBox);
     }
-
-//    /**
-//     * Iterates through every track in the view and creates a Vbox which contains the trails details. Created Vboxes
-//     * are set to grow to create a responsive UI
-//     * @param tracks is a list of hardcoded track types which contains the information we want to display per track
-//     **/
-//    private void displayTracks(List<Track> tracks) {
-//        for (Track track : tracks) {
-//            // create a new container
-//            VBox newTrack = createTrackPreview(track);
-//            trackPreviewsVBox.getChildren().add(newTrack);
-//            VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
-//        }
-//    }
 
     /**
      * This method is responsible for building the individual track views. Because there can be any number of tracks
@@ -124,27 +105,6 @@ public class AllTracksController extends ScreenControl {
     }
 
     /**
-     * Helper Function for {@link #createTrackPreview(Track1)}
-     * Creates labels describing the associated Track object, placing them inside a parent VBOX
-     * @param track the Track we are creating a track preview of
-     * @return a VBOX with labels describing the given Track object
-     */
-//    private VBox createTrackPreviewText(Track1 track) {
-//        // create the parent vbox  for the track labels to go in
-//        VBox trackPreviewText = new VBox();
-//        trackPreviewText.getStyleClass().add("track-preview__content__text");
-//        // get the track information from the given Track object
-//        Label trackRatingLabel = new Label("Rating: " + track.getRating() + "\n");
-//        Label trackWildlifeLabel = new Label("Wildlife: " + track.getWildlife());
-//        Label trackLengthLabel = new Label("Length: " + track.getLength() + "Hours");
-//        // set HGrow property
-//        HBox.setHgrow(trackPreviewText, Priority.ALWAYS);
-//        // assign children
-//        trackPreviewText.getChildren().addAll(trackNameLabel, trackRatingLabel, trackWildlifeLabel, trackLengthLabel);
-//        return trackPreviewText;
-//    }
-
-    /**
      * This method handles the case where the user selects a track for more information. This re-directs them to our
      * individual track page.
      * @param track Used to set the SystemManager selected track variable which keeps tabs on which track the user is looking at
@@ -159,8 +119,8 @@ public class AllTracksController extends ScreenControl {
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
         for (Track track : tracks) {
-            VBox newReview = createTrackCard(track, trackCardColors.get(colorIndex));
-            tracksVBox.getChildren().add(newReview);
+            VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
+            tracksVBox.getChildren().add(newTrack);
             colorIndex = (colorIndex + 1) % trackCardColors.size();
         }
     }
