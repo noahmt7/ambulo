@@ -9,15 +9,15 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.SignupLoginController">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.SignupLoginController">
    <children>
-      <VBox alignment="CENTER" prefHeight="773.0" prefWidth="1180.0">
+      <VBox alignment="CENTER" prefHeight="702.0" prefWidth="1280.0">
          <children>
-            <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #D3D3D3; -fx-background-radius: 120;">
+            <HBox prefHeight="741.0" prefWidth="1240.0" style="-fx-background-color: #D3D3D3; -fx-background-radius: 120;">
                <children>
                   <VBox prefHeight="826.0" prefWidth="792.0" style="-fx-background-image: 2;">
                      <children>
-                        <ImageView fitHeight="647.0" fitWidth="475.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="668.0" fitWidth="596.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../Images/bird3.png" />
                            </image>
@@ -40,34 +40,38 @@
                               </Label>
                            </children>
                         </VBox>
-                        <HBox prefHeight="441.0" prefWidth="1066.0">
+                        <VBox alignment="TOP_CENTER" prefHeight="443.0" prefWidth="1057.0">
                            <children>
-                              <VBox prefHeight="441.0" prefWidth="533.0">
+                              <HBox prefHeight="441.0" prefWidth="1066.0">
                                  <children>
-                                    <Button fx:id="loginButton" mnemonicParsing="false" onAction="#onLogInClicked" prefHeight="198.0" prefWidth="418.0" style="-fx-background-color: #6e6e6e; -fx-background-radius: 50; -fx-border-radius: 50; -fx-border-color: #000000;" text="Log In" textAlignment="CENTER" textFill="WHITE">
-                                       <font>
-                                          <Font size="48.0" />
-                                       </font>
-                                       <VBox.margin>
-                                          <Insets bottom="30.0" left="80.0" right="30.0" top="55.0" />
-                                       </VBox.margin>
-                                    </Button>
+                                    <VBox prefHeight="403.0" prefWidth="528.0">
+                                       <children>
+                                          <Button fx:id="loginButton" mnemonicParsing="false" onAction="#onLogInClicked" prefHeight="198.0" prefWidth="418.0" style="-fx-background-color: #6e6e6e; -fx-background-radius: 50; -fx-border-radius: 50; -fx-border-color: #000000;" text="Log In" textAlignment="CENTER" textFill="WHITE">
+                                             <font>
+                                                <Font size="36.0" />
+                                             </font>
+                                             <VBox.margin>
+                                                <Insets bottom="30.0" left="40.0" right="30.0" top="55.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                       </children>
+                                    </VBox>
+                                    <VBox prefHeight="441.0" prefWidth="533.0">
+                                       <children>
+                                          <Button fx:id="signupButton" mnemonicParsing="false" onAction="#onSignUpClicked" prefHeight="198.0" prefWidth="579.0" style="-fx-background-color: #6e6e6e; -fx-border-color: #000000; -fx-background-radius: 50; -fx-border-radius: 50;" text="Sign Up" textAlignment="CENTER" textFill="WHITE">
+                                             <font>
+                                                <Font size="36.0" />
+                                             </font>
+                                             <VBox.margin>
+                                                <Insets bottom="30.0" left="30.0" right="40.0" top="55.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                       </children>
+                                    </VBox>
                                  </children>
-                              </VBox>
-                              <VBox prefHeight="441.0" prefWidth="533.0">
-                                 <children>
-                                    <Button fx:id="signupButton" mnemonicParsing="false" onAction="#onSignUpClicked" prefHeight="198.0" prefWidth="579.0" style="-fx-background-color: #6e6e6e; -fx-border-color: #000000; -fx-background-radius: 50; -fx-border-radius: 50;" text="Sign Up" textAlignment="CENTER" textFill="WHITE">
-                                       <font>
-                                          <Font size="48.0" />
-                                       </font>
-                                       <VBox.margin>
-                                          <Insets bottom="30.0" left="30.0" right="80.0" top="55.0" />
-                                       </VBox.margin>
-                                    </Button>
-                                 </children>
-                              </VBox>
+                              </HBox>
                            </children>
-                        </HBox>
+                        </VBox>
                      </children>
                   </VBox>
                </children>
