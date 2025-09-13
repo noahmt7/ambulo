@@ -11,9 +11,11 @@ import javafx.scene.text.Text;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
 import org.example.SystemManager;
+import org.example.database.SupabaseAuthHelper;
 import org.example.models.Review;
 import org.example.models.Track;
 
+import java.lang.reflect.Array;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -123,6 +125,9 @@ public class TrackPageController extends ScreenControl {
         signUpLoginButton.setOnAction(e -> {
             onSignupLoginClick();
         });
+        postButton.setOnAction(e -> {
+            onPostButtonClick();
+        });
     }
 
     /**
@@ -150,6 +155,17 @@ public class TrackPageController extends ScreenControl {
     @FXML
     public void onSignupLoginClick() {
         SystemManager.getNavigator().launchSignupLoginPage();
+    }
+
+
+    @FXML
+    public void onPostButtonClick() {
+        if (SystemManager.getInstance().getUser() != null) {
+            String[] reviewData = new String[]{"2", "990", "defaultreview.png", "Me and the dogs favourite!", "3412"};
+            SupabaseAuthHelper.javainsertReviewDB(reviewData);
+        } else {
+            System.out.println("You are not logged in");
+        }
     }
 
     @Override

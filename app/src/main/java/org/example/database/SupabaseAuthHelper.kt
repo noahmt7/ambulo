@@ -267,6 +267,39 @@ object SupabaseAuthHelper {
         }
     }
 
+
+    suspend fun insertReviewDB(inputData: Array<String>) {
+        val user = supabase.auth.currentUserOrNull();
+        if (user != null) {
+            val userId = user.id;
+            try {
+                val data = supabase.postgrest.rpc(
+                    function = "add_review",
+                    parameters = buildJsonObject {
+                        put("stars", inputData[0].toInt())
+                        put("duration", inputData[1].toInt())
+                        put("image", inputData[2])
+                        put("comment", inputData[3])
+                        put("track", inputData[4].toInt())
+                        put("curr_user", userId)
+                    }
+                )
+                println("Review successfully inserted")
+            } catch (e: AuthRestException) {
+                throw java.lang.IllegalArgumentException(e.errorDescription)
+            } catch (e: PostgrestRestException) {
+                throw java.lang.IllegalArgumentException(e.message)
+            }
+        }
+    }
+
+    @JvmStatic
+    fun javainsertReviewDB(inputData: Array<String>) {
+        return runBlocking {
+            insertReviewDB(inputData)
+        }
+    }
+
 }
 
 
