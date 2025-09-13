@@ -19,7 +19,7 @@ public class ProfileController extends ScreenControl {
     private Button postOneButton, postTwoButton, postThreeButton, postFourButton, postFiveButton, postSixButton;
 
     @FXML
-    private Button homeButton, viewTracksButton, profileButton, logOutButton;
+    private Button logOutButton;
 
     @FXML
     private VBox userPostsVBox, savedPostsVBox;
@@ -92,8 +92,6 @@ public class ProfileController extends ScreenControl {
         postFiveButton.setOnAction((e) -> onPostClicked());
         postSixButton.setOnAction((e) -> onPostClicked());
 
-        homeButton.setOnAction((e) -> onHomeClicked());
-        viewTracksButton.setOnAction((e) -> onViewTracksClicked());
         logOutButton.setOnAction((e) -> onLogOutClicked());
 
 
@@ -107,22 +105,6 @@ public class ProfileController extends ScreenControl {
      **/
     public void onPostClicked() {
         SystemManager.getNavigator().launchTrackPage();
-    }
-
-    /**
-     * This method triggers when the user selects the Home button from the nav bar. This re-directs them to our
-     * home page.
-     **/
-    public void onHomeClicked() {
-        SystemManager.getNavigator().launchLandingPage();
-    }
-
-    /**
-     * This method triggers when the user selects the view tracks button from the nav bar. This re-directs them to our
-     * view tracks page.
-     **/
-    public void onViewTracksClicked() {
-        SystemManager.getNavigator().launchAllTracksPage();
     }
 
     /**
