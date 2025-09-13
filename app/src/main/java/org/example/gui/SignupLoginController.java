@@ -39,13 +39,12 @@ public class SignupLoginController extends ScreenControl {
 
         loginButton.setOnAction((e) -> onLogInClicked());
         signupButton.setOnAction((e) -> onSignUpClicked());
-        signupImage.setPreserveRatio(true);
-        ColumnConstraints column = new ColumnConstraints();
-        column.setPercentWidth(80);
-        RowConstraints row = new RowConstraints();
-        row.setPercentHeight(90);
-        container.getColumnConstraints().add(column);
-        container.getRowConstraints().add(row);
+        //ColumnConstraints column = new ColumnConstraints();
+        //column.setPercentWidth(80);
+        //RowConstraints row = new RowConstraints();
+        //row.setPercentHeight(90);
+        //container.getColumnConstraints().add(column);
+        //container.getRowConstraints().add(row);
     }
 
     @Override
@@ -71,24 +70,5 @@ public class SignupLoginController extends ScreenControl {
     public void onSignUpClicked() {
         SystemManager.getNavigator().launchSignupPage();
     }
-
-    /**
-     * This method triggers when the user selects the Home button from the nav bar. This re-directs them to our
-     * landing page.
-     **/
-    @FXML
-    public void onHomeClicked() {
-        SystemManager.getNavigator().launchLandingPage();
-    }
-
-    /**
-     * This method triggers when the user selects the view tracks button from the nav bar. This re-directs them to our
-     * All Tracks page.
-     **/
-    @FXML
-    public void onViewTracksClicked() {
-        SystemManager.getNavigator().launchAllTracksPage();
-    }
-
 
 }
