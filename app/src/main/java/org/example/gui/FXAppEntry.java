@@ -25,16 +25,12 @@ public class FXAppEntry extends Application {
             Parent navRoot = navigationLoader.load();
 
             navigation.init(stage);
-//            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
             stage.setMaximized(true);
-//            stage.setX(screenBounds.getMinX());
-//            stage.setY(screenBounds.getMinY());
-//            stage.setWidth(screenBounds.getWidth());
-//            stage.setHeight(screenBounds.getHeight());
             Scene scene = new Scene(navRoot);
             stage.setScene(scene);
             stage.show();
             new SystemManager(navigation);
+
         } catch (IOException e) {
             e.printStackTrace();
         }
