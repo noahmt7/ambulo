@@ -1,6 +1,10 @@
 package org.example.services;
 
 import org.example.SystemManager;
+import org.example.database.SupabaseAuthHelper;
+import org.example.models.Review;
+
+import java.util.ArrayList;
 
 public class ReviewService {
 
@@ -52,6 +56,10 @@ public class ReviewService {
             return false;
         }
         return true;
+    }
+
+    public void writeReviewtoDatabase(Review reviews, int trackId) {
+        SupabaseAuthHelper.javainsertReviewDB(reviews, trackId);
     }
 
 }

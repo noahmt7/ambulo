@@ -13,6 +13,7 @@ import io.github.jan.supabase.postgrest.result.PostgrestResult
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
 import org.example.database.SupabaseAuthHelper.isUsernameAvailable
+import org.example.models.Review
 import org.json.JSONObject
 import reactor.core.publisher.Mono
 
@@ -268,7 +269,7 @@ object SupabaseAuthHelper {
     }
 
 
-    suspend fun insertReviewDB(inputData: Array<String>) {
+    suspend fun insertReviewDB(inputData: Review, trackId: Int) {
         val user = supabase.auth.currentUserOrNull();
         if (user != null) {
             val userId = user.id;
@@ -276,11 +277,11 @@ object SupabaseAuthHelper {
                 val data = supabase.postgrest.rpc(
                     function = "add_review",
                     parameters = buildJsonObject {
-                        put("stars", inputData[0].toInt())
-                        put("duration", inputData[1].toInt())
-                        put("image", inputData[2])
-                        put("comment", inputData[3])
-                        put("track", inputData[4].toInt())
+                        put("stars", inputData.stars)
+                        put("duration", inputData.duration)
+                        put("image", inputData.imageURL)
+                        put("comment", inputData.text)
+                        put("track", trackId)
                         put("curr_user", userId)
                     }
                 )
@@ -294,9 +295,9 @@ object SupabaseAuthHelper {
     }
 
     @JvmStatic
-    fun javainsertReviewDB(inputData: Array<String>) {
+    fun javainsertReviewDB(inputData: Review, trackId: Int) {
         return runBlocking {
-            insertReviewDB(inputData)
+            insertReviewDB(inputData, trackId)
         }
     }
 

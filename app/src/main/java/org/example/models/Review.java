@@ -10,6 +10,9 @@ public class Review {
     private String text;
     private int numLikes;
 
+    private int duration;
+    private String[] tags;
+
     /**
      * Constructor for Review
      * @param id this Review's ID
@@ -28,6 +31,17 @@ public class Review {
         this.imageURL = "Images/weka_image.jpg";
         this.text = text;
         this.numLikes = numLikes;
+    }
+
+    // Second constructor to avoid conflicts
+    public Review(String username, int stars, String imageURL, String comment, int duration, String[] sightings) {
+        this.username = username;
+        this.stars = stars;
+
+        this.imageURL = "Images/weka_image.jpg";
+        this.text = comment;
+        this.duration = duration;
+        this.tags = sightings;
     }
 
     /**
@@ -76,6 +90,11 @@ public class Review {
      */
     public int getNumLikes() {
         return numLikes;
+    }
+
+
+    public int getDuration() {
+        return duration;
     }
 }
 
