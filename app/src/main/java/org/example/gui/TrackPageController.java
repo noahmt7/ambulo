@@ -97,12 +97,11 @@ public class TrackPageController extends ScreenControl {
     }
 
     private void updateTrackInfo() {
-        trackNameLabel.setText(currentTrack.getTrackName());
+        trackNameLabel.setText(currentTrack.getName());
         descriptionLabel.setText(currentTrack.getDescription());
         difficultyLabel.setText("Difficulty: " + currentTrack.getDifficulty());
-        lengthLabel.setText("Length: " + currentTrack.getLength());
-        ratingLabel.setText("Rating: " + currentTrack.getRating());
-        mapWebView.getEngine().load(currentTrack.getMapURL());
+        lengthLabel.setText("Duration: " + currentTrack.getDuration());
+//        mapWebView.getEngine().load(currentTrack.getMapURL());
     }
 
 
