@@ -84,7 +84,7 @@
                   </HBox>
                   <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
                      <children>
-                        <Button fx:id="postButton" mnemonicParsing="false" text="Make a Post">
+                        <Button fx:id="postButton" mnemonicParsing="false" prefHeight="74.0" prefWidth="205.0" style="-fx-background-color: #fa8148;" text="Make a Post" textFill="WHITE">
                            <font>
                               <Font size="40.0" />
                            </font>
