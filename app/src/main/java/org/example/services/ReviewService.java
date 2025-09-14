@@ -97,8 +97,8 @@ public class ReviewService {
 
         FileChooser.ExtensionFilter imageFilter =
                 new FileChooser.ExtensionFilter(
-                        "Image files (*.jpg, *.jpeg, *.png, *.gif, *.webp)",
-                        "*.jpg", "*.jpeg", "*.png", "*.gif", "*.webp"
+                        "Image files (*.jpg, *.jpeg, *.png, *.webp)",
+                        "*.jpg", "*.jpeg", "*.png", "*.webp"
                 );
         fc.getExtensionFilters().add(imageFilter);
 
@@ -106,8 +106,7 @@ public class ReviewService {
         if (selected != null) {
             String filename = selected.getName().toLowerCase();
             if (!(filename.endsWith(".jpg") || filename.endsWith(".jpeg") ||
-                    filename.endsWith(".png") || filename.endsWith(".gif") ||
-                    filename.endsWith(".webp"))) {
+                    filename.endsWith(".png") || filename.endsWith(".webp"))) {
                 System.out.println("Unsupported image format: " + filename);
                 selectedImage = null;
             } else {
