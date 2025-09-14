@@ -120,4 +120,41 @@ public class ReviewService {
         return selectedImage;
     }
 
+    /**
+     * Method revives string of all reviews and converts it to a JSONArray then to JSONObjects,
+     * and creates Review object for each review
+     * @param result the String of reviews
+     * @return Arraylist of Review objects
+     */
+    public ArrayList<Review> parseReviewsFromJson(String result) {
+        ArrayList<Review> reviewsList = new ArrayList<>();
+        JSONArray reviews = new JSONArray(result);
+
+        for (int i = 0; i < reviews.length(); i++) {
+            JSONObject reviewRow = reviews.getJSONObject(i);
+
+            int numLikes = getReviewLikes(reviewRow.getInt("id"));
+
+            Review review = new Review(
+                    reviewRow.getInt("id"),
+                    reviewRow.getString("username"),
+                    reviewRow.getInt("stars"),
+                    reviewRow.getString("image"),
+                    reviewRow.getString("text"),
+                    numLikes
+            );
+            reviewsList.add(review);
+        }
+        return reviewsList;
+    }
+
+    /**
+     * Method to calculate the integer value of how many likes a review has
+     * @param review_id the given review id
+     * @return an integer of how many likes the review has
+     */
+    public int getReviewLikes(int review_id) {
+        return SupabaseAuthHelper.javaGetReviewLikes(review_id);
+    }
+
 }

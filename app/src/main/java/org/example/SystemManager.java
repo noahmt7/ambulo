@@ -2,6 +2,9 @@ package org.example;
 import org.example.gui.ScreenNavigator;
 import org.example.models.Track;
 import org.example.models.User;
+import org.example.services.ProfileService;
+import org.example.services.ReviewService;
+import org.example.services.TrackService;
 import org.example.services.ValidationService;
 import java.util.HashMap;
 import java.util.Map;
@@ -10,7 +13,10 @@ import java.util.Map;
 public class SystemManager {
     private static ScreenNavigator navigator;
     private static SystemManager managerInstance;
-    private ValidationService validationService;
+    private final ValidationService validationService;
+    private final ReviewService reviewService;
+    private final TrackService trackService;
+    private final ProfileService profileService;
     Map<String, String> usersMap;
 
     private static Track selectedTrack;
@@ -20,6 +26,9 @@ public class SystemManager {
         this.navigator = navigator;
         managerInstance = this;
         this.validationService = new ValidationService(this);
+        this.reviewService = new ReviewService(this);
+        this.trackService = new TrackService(this);
+        this.profileService = new ProfileService(this);
         usersMap = new HashMap<>();
         navigator.launchLandingPage();
 
@@ -40,6 +49,9 @@ public class SystemManager {
     public ValidationService getValidationService() {
         return this.validationService;
     }
+    public ReviewService getReviewService() {return this.reviewService;}
+    public TrackService getTrackService() {return this.trackService;}
+    public ProfileService getProfileService() {return this.profileService;}
 
     public User getUser() { return user; }
 

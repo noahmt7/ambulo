@@ -9,6 +9,7 @@ import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.models.Review;
 import org.example.services.ProfileService;
+import org.example.services.ReviewService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,13 +33,11 @@ public class ProfileController extends ScreenControl {
         return "/FXML/profile_page.fxml";
     }
 
-    private ProfileService profileService;
-
     List<Review> reviewsList = new ArrayList<>();
 
-
     /**
-     * This init method is just defining all the button click events for this page
+     * This init method is just defining all the button click events for this page and
+     * creating an instance of ProfileService then calling getUserReviews
      **/
     @Override
     public void init(Stage stage) {
@@ -52,8 +51,9 @@ public class ProfileController extends ScreenControl {
 
         logOutButton.setOnAction((e) -> onLogOutClicked());
 
+        SystemManager systemManager = SystemManager.getInstance();
 
-        profileService = new ProfileService(SystemManager.getInstance());
+        ProfileService profileService = systemManager.getProfileService();
         reviewsList = profileService.getUserReviews();
     }
 

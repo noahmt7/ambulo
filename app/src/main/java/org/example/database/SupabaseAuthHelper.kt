@@ -262,7 +262,7 @@ object SupabaseAuthHelper {
      * @param userId the given user id
      */
     @JvmStatic
-    fun javaGetUserReviews(userId: String): Any {
+    fun javaGetUserReviews(userId: String): String {
         return runBlocking {
             getUserReviews(userId)
         }
@@ -276,7 +276,7 @@ object SupabaseAuthHelper {
      * @return the User's reviews they have created.
      */
     @JvmStatic
-    suspend fun getUserReviews(userId: String): Any {
+    suspend fun getUserReviews(userId: String): String {
         try {
             val result = supabase.postgrest.rpc(
                 function = "get_user_reviews",

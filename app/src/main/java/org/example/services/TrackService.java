@@ -11,6 +11,7 @@ import java.util.ArrayList;
 
 public class TrackService {
     private final SystemManager systemManager;
+    private final ReviewService reviewService;
 
     /**
      * Constructor for TrackService
@@ -18,6 +19,7 @@ public class TrackService {
      */
     public TrackService(SystemManager systemManager) {
         this.systemManager = systemManager;
+        this.reviewService = systemManager.getReviewService();
     }
 
     public ArrayList<Track> getTracks() {
@@ -42,28 +44,16 @@ public class TrackService {
         return tracksList;
     }
 
+    /**
+     * Method to retrieve all reviews for a track stored in the database
+     * @param track
+     * @return Arraylist of all tracks reviews
+     */
     public ArrayList<Review> getTrackReviews(Track track) {
-        ArrayList<Review> reviewsList = new ArrayList<>();
+
         int trackId = track.getId();
-        String result = (String) SupabaseAuthHelper.javaGetTrackReviews(trackId);
-//        System.out.println(result);
-        if (result != null) {
-            JSONArray reviews = new JSONArray(result);
+        String result = SupabaseAuthHelper.javaGetTrackReviews(trackId);
 
-            for (int i = 0; i < reviews.length(); i++) {
-                JSONObject reviewRow = reviews.getJSONObject(i);
-
-                Review review = new Review(
-                        reviewRow.getInt("id"),
-                        reviewRow.getString("username"),
-                        reviewRow.getInt("stars"),
-                        reviewRow.getString("image"),
-                        reviewRow.getString("text"),
-                        0
-                );
-                reviewsList.add(review);
-            }
-        }
-        return reviewsList;
+        return reviewService.parseReviewsFromJson(result);
     }
 }

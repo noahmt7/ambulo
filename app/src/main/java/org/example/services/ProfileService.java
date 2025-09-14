@@ -14,56 +14,26 @@ import java.util.ArrayList;
 public class ProfileService {
 
     private final SystemManager systemManager;
+    private final ReviewService reviewService;
 
     /**
-     * Constructor creates new ProfileService with the given SystemManager
+     * Constructor creates new ReviewService with the given SystemManager
      * @param systemManager is used by this service
      */
     public ProfileService(SystemManager systemManager) {
         this.systemManager = systemManager;
+        this.reviewService = systemManager.getReviewService();
     }
 
     /**
-     * Method to retrieve all reviews made by a user stored in the database,
-     * and create a Review object with that information
+     * Method to retrieve all reviews made by a user stored in the database
      * @return Arraylist of all users reviews
      */
     public ArrayList<Review> getUserReviews() {
+        String sessionUsersId = systemManager.getUser().getId();
 
-        String currentUserResult = (String) SupabaseAuthHelper.javaGetCurrentUser();
-        JSONArray resArr = new JSONArray(currentUserResult);
-        JSONObject userObj = resArr.getJSONObject(0);
-        String sessionUsersId = userObj.getString("id");
+        String result = SupabaseAuthHelper.javaGetUserReviews(sessionUsersId);
 
-        ArrayList<Review> reviewsList = new ArrayList<>();
-
-        String result = (String) SupabaseAuthHelper.javaGetUserReviews(sessionUsersId);
-        JSONArray reviews = new JSONArray(result);
-
-        for (int i = 0; i < reviews.length(); i++) {
-            JSONObject reviewRow = reviews.getJSONObject(i);
-
-            int numLikes = getReviewLikes(reviewRow.getInt("id"));
-
-            Review review = new Review(
-                    reviewRow.getInt("id"),
-                    reviewRow.getString("username"),
-                    reviewRow.getInt("stars"),
-                    reviewRow.getString("image"),
-                    reviewRow.getString("text"),
-                    numLikes
-            );
-            reviewsList.add(review);
-        }
-        return reviewsList;
-    }
-
-    /**
-     * Method to calculate the integer value of how many likes a review has
-     * @param review_id the given review id
-     * @return an integer of how many likes the review has
-     */
-    public int getReviewLikes(int review_id) {
-        return SupabaseAuthHelper.javaGetReviewLikes(review_id);
+        return reviewService.parseReviewsFromJson(result);
     }
 }
