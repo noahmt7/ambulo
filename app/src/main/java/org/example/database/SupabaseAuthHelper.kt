@@ -422,7 +422,7 @@ object SupabaseAuthHelper {
     suspend fun getTrackReviews(trackId: Int): String {
         try {
             val result = supabase.postgrest.rpc(
-                function = "test_get_track_reviews",
+                function = "get_track_reviews",
                 parameters = buildJsonObject {
                     put("track_id", trackId)
                 }
