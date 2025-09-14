@@ -42,29 +42,30 @@ public class TrackService {
             }
         }
         return tracksList;
-    public ArrayList<Track> getTrackReviews(Track track) {
-        ArrayList<Track> reviewsList = new ArrayList<>();
-        System.out.println(track.get)
-//        Test sql function: test_get_reviews
-        String result = (String) SupabaseAuthHelper.javaQueryDB("test_get_reviews").block();
-//        if (result != null) {
-//            JSONArray reviews = new JSONArray(result);
-//
-//            for (int i = 0; i < reviews.length(); i++) {
-//                JSONObject reviewRow = reviews.getJSONObject(i);
-//
-//                Review review = new Review(
-//                        reviewRow.getInt("id"),
-//                        reviewRow.getString("username"),
-//                        reviewRow.getInt("stars"),
-//                        reviewRow.getString("image"),
-//                        reviewRow.getString("text"),
-//                        0
-//                );
-//
-//                reviewsList.add(review);
-//            }
-//        }
+    }
+
+    public ArrayList<Review> getTrackReviews(Track track) {
+        ArrayList<Review> reviewsList = new ArrayList<>();
+        int trackId = track.getId();
+        String result = (String) SupabaseAuthHelper.javaGetTrackReviews(trackId);
+//        System.out.println(result);
+        if (result != null) {
+            JSONArray reviews = new JSONArray(result);
+
+            for (int i = 0; i < reviews.length(); i++) {
+                JSONObject reviewRow = reviews.getJSONObject(i);
+
+                Review review = new Review(
+                        reviewRow.getInt("id"),
+                        reviewRow.getString("username"),
+                        reviewRow.getInt("stars"),
+                        reviewRow.getString("image"),
+                        reviewRow.getString("text"),
+                        0
+                );
+                reviewsList.add(review);
+            }
+        }
         return reviewsList;
     }
 }
