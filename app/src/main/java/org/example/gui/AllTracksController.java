@@ -142,11 +142,21 @@ public class AllTracksController extends ScreenControl {
     private void displayTracks(List<Track> tracks, VBox tracksVBox) {
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
-        for (Track track : tracks) {
+
+        int maxResults = Math.min(tracks.size(), 25);
+
+        for (int i = 0; i < maxResults; i++) {
+            Track track = tracks.get(i);
             VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
             tracksVBox.getChildren().add(newTrack);
             colorIndex = (colorIndex + 1) % trackCardColors.size();
         }
+
+//        for (Track track : tracks) {
+//            VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
+//            tracksVBox.getChildren().add(newTrack);
+//            colorIndex = (colorIndex + 1) % trackCardColors.size();
+//        }
     }
 
     /**
@@ -210,23 +220,28 @@ public class AllTracksController extends ScreenControl {
 
         Label name = new Label(track.getName());
         name.setStyle("-fx-font-size: 50px; -fx-font-weight: 1000px");
+        name.setWrapText(true);
         Text description = new Text(track.getDescription());
-        description.setWrappingWidth(500);
+        description.setWrappingWidth(700);
         description.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label difficulty = new Label("Difficulty: " + track.getDifficulty());
+        difficulty.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label duration = new Label("Duration: " + track.getDuration());
+        duration.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
 
-        // Vbox which holds the main Text
-        VBox descriptionContainer = new VBox();
-        VBox.setVgrow(descriptionContainer, Priority.ALWAYS);
-        descriptionContainer.getStyleClass().add("review-card__content__textpane__text");
-        descriptionContainer.getChildren().add(description);
+        VBox scrollableContainer = new VBox();
+        scrollableContainer.getChildren().addAll(description, difficulty, duration);
+        scrollableContainer.getStyleClass().add("review-card__content__textpane__text");
 
-        // Scroll Pane which stores the trackCardTextpaneTextContainer
-        ScrollPane trackCardTextpaneScrollPane = createTrackCardTextScrollPane();
-        trackCardTextpaneScrollPane.setContent(descriptionContainer);
+        ScrollPane contentScrollPane = new ScrollPane();
+        contentScrollPane.setContent(scrollableContainer);
+        contentScrollPane.setFitToWidth(true);
+        contentScrollPane.setFitToHeight(true);
+        contentScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        contentScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        contentScrollPane.setMaxHeight(250);
 
-        trackCardTextpane.getChildren().addAll(name, description, difficulty, duration);
+        trackCardTextpane.getChildren().addAll(name, contentScrollPane);
 
         return trackCardTextpane;
     }
