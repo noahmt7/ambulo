@@ -8,6 +8,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import org.example.SystemManager;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 
@@ -179,6 +180,7 @@ public abstract class ScreenControl {
     protected void onLikeButtonClicked(Review review) {
         // implement this method properly
         System.out.println("liked review id: " + review.getId());
+        SystemManager.getInstance().getReviewService().likeReview(review.getId());
     }
 }
 
