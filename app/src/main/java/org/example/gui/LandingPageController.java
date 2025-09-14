@@ -1,5 +1,6 @@
 package org.example.gui;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
@@ -11,7 +12,7 @@ import java.util.HashMap;
 public class LandingPageController extends ScreenControl {
 
     @FXML
-    private Button homeButton, viewTracksButton, signUpLoginButton, prevReviewButton, nextReviewButton;
+    private Button prevReviewButton, nextReviewButton;
 
     @FXML
     private HBox review1Hbox, review2Hbox, review3Hbox, review4Hbox, review5Hbox;
@@ -42,8 +43,6 @@ public class LandingPageController extends ScreenControl {
         prevReviewButton.setOnAction((e) -> prevReview());
         nextReviewButton.setOnAction((e) -> nextReview());
 
-        viewTracksButton.setOnAction((e) -> onViewTracksClick());
-        signUpLoginButton.setOnAction((e) -> onSignupLoginClick());
     }
 
     @Override

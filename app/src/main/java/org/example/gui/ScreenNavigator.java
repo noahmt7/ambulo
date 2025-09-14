@@ -1,15 +1,43 @@
 package org.example.gui;
 
+import com.sun.tools.javac.Main;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Screen;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.Region;
+
 import java.io.IOException;
 
-public class ScreenNavigator {
+public class ScreenNavigator extends ScreenControl {
+
+    @FXML
+    private BorderPane mainPane;
+
+    @FXML
+    private ScrollPane contentScrollPane;
+
     private static Stage currentStage;
+
+    @Override
+    public String getFxml() {
+        return "/FXML/navigation.fxml";
+    }
+
+    @Override
+    public void init(Stage stage) {
+        this.currentStage = stage;
+    }
+
+    @Override
+    public void onDisplay() {
+    }
 
     public ScreenNavigator(Stage stage) {
         currentStage = stage;
@@ -58,16 +86,15 @@ public class ScreenNavigator {
      **/
     public void launchPage(ScreenControl controller) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(controller.getFxml()));
-            loader.setControllerFactory(param -> controller);
-            Parent root = loader.load();
-            controller.init(currentStage); //TODO: Why pass in stage to this method? Update JavaDocs accordingly
-            Rectangle2D bounds = Screen.getPrimary().getBounds();
-            currentStage.setScene(new Scene(root, bounds.getWidth(), bounds.getHeight()));
-            currentStage.show();
 
+            FXMLLoader load = new FXMLLoader(getClass().getResource(controller.getFxml()));
+            load.setControllerFactory(param -> controller);
+            Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+            Parent mainRoot = load.load();
+            mainRoot.prefWidth(bounds.getWidth());
+            mainPane.setCenter(mainRoot);
+            controller.init(currentStage);
             controller.onDisplay();
-
         } catch (IOException e) {
             e.printStackTrace();
         }

@@ -19,9 +19,6 @@ import java.util.List;
 public class SignupController extends ScreenControl {
 
     @FXML
-    private Button homeButton, viewTracksButton, signupLoginButton, signUpButton;
-
-    @FXML
     private TextField emailTextField, usernameTextField;
 
     @FXML
@@ -45,12 +42,6 @@ public class SignupController extends ScreenControl {
     public void init(Stage stage) {
 
         signupService = new SignupService(SystemManager.getInstance());
-
-        homeButton.setOnAction((e) -> onHomeClicked());
-        viewTracksButton.setOnAction((e) -> onViewTracksClicked());
-        signupLoginButton.setOnAction((e) -> onSignupLoginClicked());
-        signUpButton.setOnAction((e) -> onSignUpClicked());
-
         signUpErrorLabel.setText(""); // clear error label
     }
 
@@ -72,32 +63,5 @@ public class SignupController extends ScreenControl {
             signUpErrorLabel.setText("");
             signUpErrorLabel.setText(e.getMessage());
         }
-    }
-
-    /**
-     * This method triggers when the user selects the Home button from the nav bar. This re-directs them to our
-     * landing page.
-     **/
-    @FXML
-    public void onHomeClicked() {
-        SystemManager.getNavigator().launchLandingPage();
-    }
-
-    /**
-     * This method triggers when the user selects the view tracks button from the nav bar. This re-directs them to our
-     * All Tracks page.
-     **/
-    @FXML
-    public void onViewTracksClicked() {
-        SystemManager.getNavigator().launchAllTracksPage();
-    }
-
-    /**
-     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
-     * signup/login page.
-     **/
-    @FXML
-    public void onSignupLoginClicked() {
-        SystemManager.getNavigator().launchSignupLoginPage();
     }
 }
