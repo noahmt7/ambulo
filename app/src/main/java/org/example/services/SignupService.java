@@ -66,7 +66,7 @@ public class SignupService {
         }
 
         // check that the username is unique
-        boolean available = Boolean.parseBoolean((String) SupabaseAuthHelper.javaIsUsernameAvailable(username.strip()));
+        boolean available = !Boolean.parseBoolean((String) SupabaseAuthHelper.javaIsUsernameAvailable(username.strip()));
         if (!available) {
             throw new IllegalArgumentException("Username is not available.");
         }

@@ -13,6 +13,7 @@ import io.github.jan.supabase.postgrest.result.PostgrestResult
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
 import org.example.database.SupabaseAuthHelper.isUsernameAvailable
+import org.example.models.Review
 import org.json.JSONObject
 import reactor.core.publisher.Mono
 
@@ -24,7 +25,6 @@ object SupabaseAuthHelper {
 
     private val userEmail: String = ""
     private val userPassword: String = ""
-
 
     private val supabase = createSupabaseClient(
         supabaseUrl = SUPABASE_URL,
@@ -180,18 +180,8 @@ object SupabaseAuthHelper {
     @JvmStatic
     fun getJwtToken(): String? = runBlocking {
         // Check for existing session
+
         var session = supabase.auth.currentSessionOrNull()
-
-        /*if (session == null) {
-            // Login with Email/Password provider
-            supabase.auth.signInWith(Email) {
-                this.email = userEmail
-                this.password = userPassword
-            }
-
-            // Refresh session after login
-            session = supabase.auth.currentSessionOrNull()
-        }*/
 
         return@runBlocking session?.accessToken
     }
@@ -265,6 +255,45 @@ object SupabaseAuthHelper {
         return runBlocking {
             isUsernameAvailable(username)
         }
+    }
+
+
+    suspend fun insertReviewDB(inputData: Review, trackId: Int) {
+        val user = supabase.auth.currentUserOrNull();
+        if (user != null) {
+            val userId = user.id;
+            try {
+                println(inputData.imageURL)
+                val data = supabase.postgrest.rpc(
+                    function = "add_review",
+                    parameters = buildJsonObject {
+                        put("stars", inputData.stars)
+                        put("duration", inputData.duration)
+                        put("image", inputData.imageURL)
+                        put("comment", inputData.text)
+                        put("track", trackId)
+                        put("curr_user", userId)
+                    }
+                )
+                println("Review successfully inserted")
+            } catch (e: AuthRestException) {
+                throw java.lang.IllegalArgumentException(e.errorDescription)
+            } catch (e: PostgrestRestException) {
+                throw java.lang.IllegalArgumentException(e.message)
+            }
+        }
+    }
+
+    @JvmStatic
+    fun javainsertReviewDB(inputData: Review, trackId: Int) {
+        return runBlocking {
+            insertReviewDB(inputData, trackId)
+        }
+    }
+
+    @JvmStatic
+    public fun getSupabaseURL(): String {
+        return SUPABASE_URL;
     }
 
     /**
