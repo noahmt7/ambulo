@@ -1,17 +1,10 @@
 package org.example.gui;
 
-import com.sun.tools.javac.Main;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
-import javafx.stage.Screen;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.Region;
 
 import java.io.IOException;
 
