@@ -8,14 +8,11 @@ import javafx.scene.layout.Priority;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
-import kotlinx.serialization.json.JsonArray;
 import org.example.SystemManager;
 import org.example.models.Track;
 import org.example.services.TrackService;
 import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -148,12 +145,6 @@ public class AllTracksController extends ScreenControl {
             tracksVBox.getChildren().add(newTrack);
             colorIndex = (colorIndex + 1) % trackCardColors.size();
         }
-
-//        for (Track track : tracks) {
-//            VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
-//            tracksVBox.getChildren().add(newTrack);
-//            colorIndex = (colorIndex + 1) % trackCardColors.size();
-//        }
     }
 
     /**
@@ -219,7 +210,7 @@ public class AllTracksController extends ScreenControl {
         name.setStyle("-fx-font-size: 50px; -fx-font-weight: 1000px");
         name.setWrapText(true);
         Text description = new Text(track.getDescription());
-        description.setWrappingWidth(700);
+        description.setWrappingWidth(1000);
         description.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label difficulty = new Label("Difficulty: " + track.getDifficulty());
         difficulty.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
@@ -230,12 +221,8 @@ public class AllTracksController extends ScreenControl {
         scrollableContainer.getChildren().addAll(description, difficulty, duration);
         scrollableContainer.getStyleClass().add("review-card__content__textpane__text");
 
-        ScrollPane contentScrollPane = new ScrollPane();
+        ScrollPane contentScrollPane = createTrackCardTextScrollPane();
         contentScrollPane.setContent(scrollableContainer);
-        contentScrollPane.setFitToWidth(true);
-        contentScrollPane.setFitToHeight(true);
-        contentScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        contentScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         contentScrollPane.setMaxHeight(250);
 
         trackCardTextpane.getChildren().addAll(name, contentScrollPane);
