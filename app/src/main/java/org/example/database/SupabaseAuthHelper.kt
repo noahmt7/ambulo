@@ -12,7 +12,6 @@ import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.result.PostgrestResult
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
-import org.example.database.SupabaseAuthHelper.isUsernameAvailable
 import org.example.models.Review
 import org.json.JSONObject
 import reactor.core.publisher.Mono
