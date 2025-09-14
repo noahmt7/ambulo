@@ -22,24 +22,22 @@ public class TrackService {
 
     public ArrayList<Track> getTracks() {
         ArrayList<Track> tracksList = new ArrayList<>();
-        String result = (String) SupabaseAuthHelper.javaQueryDB("get_tracks").block();
-        if (result != null) {
-            JSONArray tracks = new JSONArray(result);
+        String result = SupabaseAuthHelper.javaQueryDB("get_tracks");
+        JSONArray tracks = new JSONArray(result);
 
-            for (int i = 0; i < tracks.length(); i++) {
-                JSONObject trackRow = tracks.getJSONObject(i);
-                Track track = new Track(
-                        trackRow.getInt("id"),
-                        trackRow.getString("name"),
-                        trackRow.getString("description"),
-                        trackRow.getString("difficulty"),
-                        trackRow.getInt("duration"),
-                        trackRow.getDouble("longitude"),
-                        trackRow.getDouble("latitude"),
-                        trackRow.getString("image")
-                );
-                tracksList.add(track);
-            }
+        for (int i = 0; i < tracks.length(); i++) {
+            JSONObject trackRow = tracks.getJSONObject(i);
+            Track track = new Track(
+                    trackRow.getInt("id"),
+                    trackRow.getString("name"),
+                    trackRow.getString("description"),
+                    trackRow.getString("difficulty"),
+                    trackRow.getInt("duration"),
+                    trackRow.getDouble("longitude"),
+                    trackRow.getDouble("latitude"),
+                    trackRow.getString("image")
+            );
+            tracksList.add(track);
         }
         return tracksList;
     }

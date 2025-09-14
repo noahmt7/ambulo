@@ -153,7 +153,7 @@ object SupabaseAuthHelper {
      * @param functionStr the name of the database function we are calling
      */
     @JvmStatic
-    suspend fun queryDB(functionStr: String) : Any {
+    suspend fun queryDB(functionStr: String) : String {
         val data: PostgrestResult = supabase.postgrest.rpc(functionStr)
         return data.data
     }
@@ -164,10 +164,9 @@ object SupabaseAuthHelper {
      * @param functionStr the name of the database function we are calling
      */
     @JvmStatic
-    fun javaQueryDB(functionStr: String): Mono<Any> {
-        return mono {
-            val data = queryDB(functionStr)
-            return@mono data
+    fun javaQueryDB(functionStr: String): String {
+        return runBlocking {
+            queryDB(functionStr)
         }
     }
 
@@ -332,14 +331,41 @@ object SupabaseAuthHelper {
     }
 
 
-    suspend fun insertReviewDB(inputData: Review, trackId: Int) {
+    suspend fun insertSigthingDB(sightings: Array<String>, reviewId: Int) {
+        try {
+            for (s in sightings) {
+                val data = supabase.postgrest.rpc(
+                    function = "add_sighting",
+                    parameters = buildJsonObject {
+                        put("review", reviewId)
+                        put("sighted_species", s)
+                    }
+                )
+            }
+            println("Sightings successfully inserted")
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    @JvmStatic
+    fun javainsertSightingDB(sightings: Array<String>, reviewId: Int) {
+        return runBlocking {
+            insertSigthingDB(sightings, reviewId)
+        }
+    }
+
+
+    suspend fun insertReviewDB(inputData: Review, trackId: Int): String {
         val user = supabase.auth.currentUserOrNull();
         if (user != null) {
             val userId = user.id;
             try {
                 println(inputData.imageURL)
                 val data = supabase.postgrest.rpc(
-                    function = "add_review",
+                    function = "add_review_new",
                     parameters = buildJsonObject {
                         put("stars", inputData.stars)
                         put("duration", inputData.duration)
@@ -350,18 +376,21 @@ object SupabaseAuthHelper {
                     }
                 )
                 println("Review successfully inserted")
+                return data.data;
             } catch (e: AuthRestException) {
                 throw java.lang.IllegalArgumentException(e.errorDescription)
             } catch (e: PostgrestRestException) {
                 throw java.lang.IllegalArgumentException(e.message)
             }
+        } else {
+            return "null";
         }
     }
 
     @JvmStatic
-    fun javainsertReviewDB(inputData: Review, trackId: Int) {
+    fun javainsertReviewDB(inputData: Review, trackId: Int): String {
         return runBlocking {
-            insertReviewDB(inputData, trackId)
+           insertReviewDB(inputData, trackId);
         }
     }
 
