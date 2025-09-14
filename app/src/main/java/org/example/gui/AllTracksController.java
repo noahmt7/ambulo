@@ -64,8 +64,11 @@ public class AllTracksController extends ScreenControl {
         });
     }
 
+    /**
+     *
+     * @param searchRequest
+     */
     private void searchTracks(String searchRequest) {
-        System.out.println("Here!!!! STELBAHBKJ@LW");
         ArrayList<Track> tracksWithName = TrackService.getTracksWithName(searchRequest);
         System.out.println(tracksWithName);
         trackPreviewsVBox.getChildren().clear();
