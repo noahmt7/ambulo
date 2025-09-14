@@ -13,12 +13,6 @@ public class SignupLoginController extends ScreenControl {
     @FXML
     private Button loginButton, signupButton;
 
-    @FXML
-    private ImageView signupImage;
-
-    @FXML
-    private GridPane container;
-
     @Override
     public String getFxml() {
         return "/FXML/signupinpage.fxml";
@@ -30,19 +24,8 @@ public class SignupLoginController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Initializing SignupLoginController");
-
-        //homeButton.setOnAction((e) -> onHomeClicked());
-        //viewTracksButton.setOnAction((e) -> onViewTracksClicked());
-
         loginButton.setOnAction((e) -> onLogInClicked());
         signupButton.setOnAction((e) -> onSignUpClicked());
-        //ColumnConstraints column = new ColumnConstraints();
-        //column.setPercentWidth(80);
-        //RowConstraints row = new RowConstraints();
-        //row.setPercentHeight(90);
-        //container.getColumnConstraints().add(column);
-        //container.getRowConstraints().add(row);
     }
 
     @Override

@@ -171,6 +171,26 @@ object SupabaseAuthHelper {
         }
     }
 
+    /**
+     * Given a database function name (defined in our Supabase project) and a track name we are searching for
+     * Calls the function with the client and return its result
+     *
+     * @param params the string we are searching for in the database
+     * @param functionStr the name of the database function we are calling
+     */
+    @JvmStatic
+    suspend fun queryDBTrackName(functionStr: String, params: Map<String, Any?>) : Any {
+        val jsonParams = mapToJson(params);
+        val data: PostgrestResult = supabase.postgrest.rpc(functionStr, jsonParams)
+        return data.data
+    }
+
+    /**
+     * Allows[queryDBTrackName] to be called by a Java Class
+     *
+     * @param params the track name the user is searching for
+     * @param functionStr the name of the database function we are calling
+     */
     @JvmStatic
     fun javaQueryDBTrackName(functionStr: String, params: Map<String, Any?>): Mono<Any?> {
         return mono {
@@ -179,13 +199,13 @@ object SupabaseAuthHelper {
         }
     }
 
-    @JvmStatic
-    suspend fun queryDBTrackName(functionStr: String, params: Map<String, Any?>) : Any {
-        val jsonParams = mapToJson(params);
-        val data: PostgrestResult = supabase.postgrest.rpc(functionStr, jsonParams)
-        return data.data
-    }
-
+    /**
+     * Converts a String map to a JSonObject
+     * Only entries with String are included (as the user input only supplies String data)
+     *
+     * @param params the map of strings being turned into a JsonObject
+     * @return the JSON object containing String entries
+     */
     fun mapToJson(params: Map<String, Any?>): JsonObject {
         return buildJsonObject {
             params.forEach { (key, value) ->

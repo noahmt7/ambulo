@@ -21,6 +21,13 @@ public class TrackService {
         this.systemManager = systemManager;
     }
 
+    /**
+     * This method uses the SupabaseAuthHelper class to query the "get_tracks" function in the database. Then the
+     * function sets up a JSON array of this result  and iterates through this. Each track in the JSON array gets set
+     * up to be a Track object and then the function then returns an array of these tracks.
+     *
+     * @return tracksList, an array of Track objects
+     */
     public ArrayList<Track> getTracks() {
         ArrayList<Track> tracksList = new ArrayList<>();
         String result = (String) SupabaseAuthHelper.javaQueryDB("get_tracks").block();
@@ -45,6 +52,14 @@ public class TrackService {
         return tracksList;
     }
 
+    /**
+     * This method uses the SupabaseAuthHelper class to query the "get_tracks_with_name" function in the database.
+     * Then the function sets up a JSON array of this result  and iterates through this. Each track in the JSON array
+     * gets set up to be a Track object and then the function then returns an array of these tracks.
+     *
+     * @param name track name we are searching the database for
+     * @return tracksList, an array of Track objects that contain this name (in either the track name or description)
+     */
     public static ArrayList<Track> getTracksWithName(String name) {
         ArrayList<Track> tracksList = new ArrayList<>();
         Map<String, Object> params = new HashMap<>();

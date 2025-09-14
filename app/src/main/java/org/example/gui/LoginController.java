@@ -43,10 +43,12 @@ public class LoginController extends ScreenControl {
         logInErrorLabel.setText(""); // clear the error label
     }
 
+    /**
+     * This display method initialises the login button to be functional when clicked.
+     */
     @Override
     public void onDisplay() {
         loginButton.setOnAction((e) -> onLogInClicked());
-
     }
 
     /**

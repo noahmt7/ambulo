@@ -115,6 +115,10 @@ public class ProfileController extends ScreenControl {
         SystemManager.getNavigator().launchSignupLoginPage();
     }
 
+    /**
+     * This display method clears the parent VBox's for both user posts and saved tracks. Then it sets these VBox's to
+     * be able to grow and calls for the reviews to be displayed.
+     */
     @Override
     public void onDisplay() {
         // clear the VBoxes

@@ -14,7 +14,10 @@ import java.io.IOException;
 public class FXAppEntry extends Application {
 
     /**
-     * Create a new instance of SystemManager and ScreenNavigator before launching the JavaFX application
+     * Launches the main navigation bar and creates a new instances of SystemManager and ScreenNavigator
+     * before launching the JavaFX application. The launch method uses JavaFX to load the FXML file. Then it pipes in
+     * the pre-constructed (and non-injected) controller (ScreenNavigator) to the controllerFactory. Then, it creates a
+     * scene from this controller and binds this to this currentStage, which is displayed to the user.
      **/
     @Override
     public void start(Stage stage) {
@@ -30,7 +33,6 @@ public class FXAppEntry extends Application {
             stage.setScene(scene);
             stage.show();
             new SystemManager(navigation);
-
         } catch (IOException e) {
             e.printStackTrace();
         }
