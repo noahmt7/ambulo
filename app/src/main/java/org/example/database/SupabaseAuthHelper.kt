@@ -257,14 +257,14 @@ object SupabaseAuthHelper {
     }
 
 
-    suspend fun insertSigthingDB(sightings: Array<String>, reviewId: Int) {
+    suspend fun insertSigthingDB(sightings: Array<Int>, reviewId: Int) {
         try {
             for (s in sightings) {
                 val data = supabase.postgrest.rpc(
                     function = "add_sighting",
                     parameters = buildJsonObject {
                         put("review", reviewId)
-                        put("sighted_species", s)
+                        put("species", s)
                     }
                 )
             }
@@ -277,7 +277,7 @@ object SupabaseAuthHelper {
     }
 
     @JvmStatic
-    fun javainsertSightingDB(sightings: Array<String>, reviewId: Int) {
+    fun javainsertSightingDB(sightings: Array<Int>, reviewId: Int) {
         return runBlocking {
             insertSigthingDB(sightings, reviewId)
         }
