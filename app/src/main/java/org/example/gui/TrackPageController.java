@@ -1,5 +1,7 @@
 package org.example.gui;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
@@ -55,39 +57,39 @@ public class TrackPageController extends ScreenControl {
     // fake reviews made by ChatGPT just to test review creation code
     // this is not how it will be implemented
     List<Review> reviews = new ArrayList<>(List.of(
-            new Review(1, "Alice", 5, "images/track1.jpg",
+            new Review(1, "Alice", 5, "track1.jpg",
                     "Beautiful trail with amazing views of the valley. The path is well-marked and perfect for a relaxing afternoon walk.",
                     23),
-            new Review(2, "Ben", 4, "images/track2.jpg",
+            new Review(2, "Ben", 4, "track2.jpg",
                     "Great hike overall. Some steep sections but worth it for the scenery at the top.",
                     15),
-            new Review(3, "Clara", 5, "images/track3.jpg",
+            new Review(3, "Clara", 5, "track3.jpg",
                     "Absolutely stunning! I took my time and spent about four hours wandering along this track. The wildflowers were in bloom, "
                             + "and there were plenty of places to stop and rest. I especially enjoyed the lookout point about halfway through, "
                             + "where you can see the entire valley stretch out beneath you. Highly recommend bringing water and snacks.",
                     42),
-            new Review(4, "Dan", 3, "images/track4.jpg",
+            new Review(4, "Dan", 3, "track4.jpg",
                     "Nice walk but it got crowded around midday.",
                     7),
-            new Review(5, "Ella", 5, "images/track5.jpg",
+            new Review(5, "Ella", 5, "track5.jpg",
                     "This is hands down my favorite track. The forest is lush and peaceful, and the birdsong makes the entire walk feel magical. "
                             + "The loop at the end was a pleasant surprise too. I’ll definitely be coming back here again and again!",
                     56),
-            new Review(6, "Finn", 4, "images/track6.jpg",
+            new Review(6, "Finn", 4, "track6.jpg",
                     "Challenging at parts, but the waterfalls make it worth it. If you go after heavy rain, expect muddy shoes!",
                     19),
-            new Review(7, "Grace", 5, "images/track7.jpg",
+            new Review(7, "Grace", 5, "track7.jpg",
                     "If you’re looking for a quiet escape, this is it. Hardly ran into anyone on the trail. The long stretches through open fields "
                             + "were a bit tiring, but the shaded forest sections were perfect. Pack sunscreen though—the sun gets strong in the open areas.",
                     33),
-            new Review(8, "Henry", 2, "images/track8.jpg",
+            new Review(8, "Henry", 2, "track8.jpg",
                     "Not the best maintained. Lots of overgrown areas and a couple of fallen trees blocking the way.",
                     4),
-            new Review(9, "Ivy", 5, "images/track9.jpg",
+            new Review(9, "Ivy", 5, "track9.jpg",
                     "Such a hidden gem! It felt like stepping into another world. The sound of the river accompanied us for most of the walk, "
                             + "and there were butterflies everywhere. It’s long, but never boring. Take your camera—you’ll want to remember this one.",
                     48),
-            new Review(10, "Jack", 4, "images/track10.jpg",
+            new Review(10, "Jack", 4, "track10.jpg",
                     "Pretty good overall. Some parts were a little slippery, but manageable with good shoes. The final viewpoint was spectacular "
                             + "and worth the climb.",
                     21)
@@ -152,6 +154,8 @@ public class TrackPageController extends ScreenControl {
         if (SystemManager.getInstance().getUser() != null) {
             individualTrackPageVbox.setVisible(false);
             writeReviewVbox.setVisible(true);
+            List<String> speciesList = reviewService.getSpecies();
+            speciesComboBox.setItems(FXCollections.observableArrayList(speciesList));
             System.out.println("Post button pressed! Setting buttons to enabled.");
         } else {
             System.out.println("You are not logged in");
