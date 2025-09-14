@@ -13,11 +13,11 @@
    <children>
       <VBox alignment="CENTER" prefHeight="702.0" prefWidth="1280.0">
          <children>
-            <HBox prefHeight="741.0" prefWidth="1240.0" style="-fx-background-color: #b4df71; -fx-background-radius: 120;">
+            <HBox prefHeight="630.0" prefWidth="1240.0" style="-fx-background-color: #b4df71; -fx-background-radius: 120;">
                <children>
-                  <VBox prefHeight="826.0" prefWidth="792.0" style="-fx-background-image: 2;">
+                  <VBox prefHeight="630.0" prefWidth="541.0" style="-fx-background-image: 2;">
                      <children>
-                        <ImageView fitHeight="668.0" fitWidth="596.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="630.0" fitWidth="541.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../Images/bird3.png" />
                            </image>
@@ -81,7 +81,7 @@
             <Insets />
          </VBox.margin>
          <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            <Insets bottom="10.0" left="20.0" right="20.0" />
          </padding>
       </VBox>
    </children>
