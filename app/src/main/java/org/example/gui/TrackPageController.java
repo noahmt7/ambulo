@@ -20,7 +20,7 @@ public class TrackPageController extends ScreenControl {
     private Label trackNameLabel;
 
     @FXML
-    private Button postButton, continueButton, backButton, uploadButton;
+    private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingsButton;
 
     @FXML
     private Label descriptionLabel, difficultyLabel, lengthLabel, ratingLabel, imageNameLabel;
@@ -118,6 +118,12 @@ public class TrackPageController extends ScreenControl {
         uploadButton.setOnAction(e -> {
             onUploadButtonClick();
         });
+        addSightingButton.setOnAction(e -> {
+            onAddSightingButtonClick();
+        });
+        clearSightingsButton.setOnAction(e -> {
+            onClearSightingsButtonClick();
+        });
         reviewService = new ReviewService(SystemManager.getInstance());
     }
 
@@ -177,6 +183,18 @@ public class TrackPageController extends ScreenControl {
     public void onUploadButtonClick() {
         reviewService.uploadImage();
         imageNameLabel.setText(reviewService.getImagePath().toString());
+    }
+
+    @FXML
+    public void onAddSightingButtonClick() {
+        if (!speciesComboBox.getEditor().getText().isEmpty()) {
+
+        }
+    }
+
+    @FXML
+    public void onClearSightingsButtonClick() {
+
     }
 
     /**

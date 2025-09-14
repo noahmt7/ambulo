@@ -8,11 +8,13 @@ import org.example.models.Review;
 
 import java.io.File;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 public class ReviewService {
 
     private final SystemManager systemManager;
     private Path selectedImage;
+    ArrayList<String> sightings = new ArrayList<>();
 
     /**
      * Constructor for ReviewService
@@ -101,5 +103,9 @@ public class ReviewService {
     public Path getImagePath() {
         return selectedImage;
     }
+
+    public void addSighting(String sighting) {sightings.add(sighting);}
+
+    public void clearSightings() {sightings.clear();}
 
 }
