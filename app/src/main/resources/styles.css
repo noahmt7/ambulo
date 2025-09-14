@@ -29,9 +29,20 @@
 
 .label {
     -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 24px;
 }
 
-.button {
+#subheading {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 36px;
+}
+
+#main_heading {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 120px;
+}
+
+.button, .button:hover, .button:pressed, .button:focused {
     -fx-font-family: "Atkinson Hyperlegible Bold";
     -fx-font-size: 24;
 }
@@ -129,4 +140,11 @@
 
 .navbar__login-signup {
     -fx-background-color: #029155;
+}
+
+/* ------------------------------
+             TAB PANES
+ ------------------------------ */
+.tab-header-background {
+    -fx-background-color: #14251d;
 }

@@ -14,13 +14,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="1171.0" prefWidth="1920.0" stylesheets="@../styles.css" vbarPolicy="ALWAYS" vvalue="1.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="1171.0" prefWidth="1920.0" stylesheets="@../styles.css" vbarPolicy="ALWAYS" vvalue="0.14" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
    <content>
       <VBox prefHeight="2048.0" prefWidth="1905.0">
          <children>
             <VBox prefHeight="512.0" prefWidth="1905.0">
                <children>
-                  <Label alignment="CENTER" prefHeight="523.0" prefWidth="1901.0" style="-fx-border-color: black; -fx-background-color: #009053;" text="Ambulō" textFill="#14251d">
+                  <Label fx:id="main_heading" alignment="CENTER" prefHeight="523.0" prefWidth="1901.0" style="-fx-border-color: black; -fx-background-color: #009053;" text="Ambulō" textFill="#14251d">
                      <font>
                         <Font size="150.0" />
                      </font>
@@ -36,7 +36,7 @@
                               <Image url="@../Images/example1.jpg" />
                            </image>
                         </ImageView>
-                        <Label alignment="CENTER" prefHeight="497.0" prefWidth="1414.0" text="Ambulo is your one-stop site for all trail information in NZ!&#10;" wrapText="true">
+                        <Label fx:id="subheading" alignment="CENTER" prefHeight="497.0" prefWidth="1414.0" text="Ambulo is your one-stop site for all trail information in NZ!&#10;" wrapText="true">
                            <font>
                               <Font size="36.0" />
                            </font>
@@ -189,7 +189,7 @@
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
-                                    <Label text="Safety">
+                                    <Label fx:id="subheading" text="Safety">
                                        <font>
                                           <Font size="36.0" />
                                        </font>
@@ -213,7 +213,7 @@
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
-                                    <Label text="About Us">
+                                    <Label fx:id="subheading" text="About Us">
                                        <font>
                                           <Font size="36.0" />
                                        </font>
@@ -237,7 +237,7 @@
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
-                                    <Label text="Gear List Ideas">
+                                    <Label fx:id="subheading" text="Gear List Ideas">
                                        <font>
                                           <Font size="36.0" />
                                        </font>
