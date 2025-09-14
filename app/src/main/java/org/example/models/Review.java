@@ -26,8 +26,7 @@ public class Review {
         this.id = id;
         this.username = username;
         this.stars = stars;
-        // TODO: Change this to actually take the image param - when buckets are created
-        //TODO: Add wildlife tags
+
         this.imageURL = imageURL;
         this.text = text;
         this.numLikes = numLikes;

@@ -28,15 +28,8 @@ public class SupabaseBuckets {
 
     public static void bucketPost(Path filePath) {
 
-        File file = new File("./src/main/resources/");
-        String path;
-        if (file.exists()) {
-            path = "./src/main/resources/";
-        } else {
-            path = "./";
-        }
-
         String url = SupabaseAuthHelper.getSupabaseURL();
+        String imageName = filePath.getFileName().toString();
 
         try {
             // Read the file bytes
@@ -57,7 +50,7 @@ public class SupabaseBuckets {
             }
 
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(url + "/storage/v1/object/UserImages/testing.jpg"))
+                    .uri(URI.create(url + "/storage/v1/object/UserImages/" + imageName))
                     .header("Authorization", "Bearer " + jwt)
                     .header("Content-Type", contentType)
                     .PUT(HttpRequest.BodyPublishers.ofByteArray(fileBytes)) //TODO: Document how this part works! (and then
