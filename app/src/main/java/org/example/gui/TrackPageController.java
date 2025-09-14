@@ -1,5 +1,7 @@
 package org.example.gui;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
@@ -146,6 +148,8 @@ public class TrackPageController extends ScreenControl {
         if (SystemManager.getInstance().getUser() != null) {
             individualTrackPageVbox.setVisible(false);
             writeReviewVbox.setVisible(true);
+            List<String> speciesList = reviewService.getSpecies();
+            speciesComboBox.setItems(FXCollections.observableArrayList(speciesList));
             System.out.println("Post button pressed! Setting buttons to enabled.");
         } else {
             System.out.println("You are not logged in");

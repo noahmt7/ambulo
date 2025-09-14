@@ -19,7 +19,7 @@ public class ProfileService {
     public ArrayList<Review> getUserReviews(String id) {
         ArrayList<Review> reviewsList = new ArrayList<>();
 //        Test sql function: test_get_reviews
-        String result = (String) SupabaseAuthHelper.javaQueryDB("test_get_reviews").block();
+        String result = (String) SupabaseAuthHelper.javaQueryDB("test_get_reviews");
         if (result != null) {
             JSONArray reviews = new JSONArray(result);
 

@@ -5,9 +5,13 @@ import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
+import org.example.models.Track;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.io.File;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 public class ReviewService {
 
@@ -93,7 +97,21 @@ public class ReviewService {
     }
 
     public void writeReviewtoDatabase(Review newReview, int trackId) {
-        SupabaseAuthHelper.javainsertReviewDB(newReview, trackId);
+        String newReviewId = SupabaseAuthHelper.javainsertReviewDB(newReview, trackId);
+//        SupabaseAuthHelper.javainsertSightingDB(, newReviewId);
+    }
+
+    public ArrayList<String> getSpecies() {
+        ArrayList<String> species = new ArrayList<>();
+        var result = SupabaseAuthHelper.javaQueryDB("get_vernacular_names");
+        System.out.println(result);
+        JSONArray speciesNames = new JSONArray(result);
+
+        for (int i = 0; i < speciesNames.length(); i++) {
+            species.add(speciesNames.getString(i));
+        }
+        System.out.println("returning all vernacular names");
+        return species;
     }
 
     public void setImage(Path imagePath) {this.selectedImage = imagePath;}
