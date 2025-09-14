@@ -9,8 +9,6 @@ import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.services.LoginService;
-import org.example.services.SignupService;
-import org.example.services.ValidationService;
 
 public class LoginController extends ScreenControl {
 
@@ -38,6 +36,8 @@ public class LoginController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
+        System.out.println("Initializing Login Controller");
+
         loginService = new LoginService(SystemManager.getInstance());
 
         logInErrorLabel.setText(""); // clear the error label

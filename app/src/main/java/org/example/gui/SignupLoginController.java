@@ -1,11 +1,9 @@
 package org.example.gui;
 
 import javafx.fxml.FXML;
-import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import org.example.SystemManager;
-import javafx.scene.image.ImageView;
 
 
 public class SignupLoginController extends ScreenControl {
@@ -24,13 +22,14 @@ public class SignupLoginController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        loginButton.setOnAction((e) -> onLogInClicked());
-        signupButton.setOnAction((e) -> onSignUpClicked());
+        System.out.println("Initializing SignUp/ LogIn Controller");
+
     }
 
     @Override
     public void onDisplay() {
-
+        loginButton.setOnAction((e) -> onLogInClicked());
+        signupButton.setOnAction((e) -> onSignUpClicked());
     }
 
     /**
