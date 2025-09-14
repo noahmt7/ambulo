@@ -1,7 +1,6 @@
 package org.example.services;
 
 import kotlin.coroutines.Continuation;
-import netscape.javascript.JSObject;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.models.User;
@@ -66,8 +65,8 @@ public class SignupService {
         }
 
         // check that the username is unique
-        boolean available = !Boolean.parseBoolean((String) SupabaseAuthHelper.javaIsUsernameAvailable(username.strip()));
-        if (!available) {
+        boolean taken = Boolean.parseBoolean((String) SupabaseAuthHelper.javaIsUsernameTaken(username.strip()));
+        if (taken) {
             throw new IllegalArgumentException("Username is not available.");
         }
     }
@@ -81,7 +80,7 @@ public class SignupService {
      * @param username the inputted username
      */
     public void attemptSignup(String email, String password, String username) throws IllegalArgumentException {
-        validateCredentials(username, password, email);
+        validateCredentials(username,password, email);
         SupabaseAuthHelper.javaSignUpCall(email, password, username);
         storeCurrentUser();
     }
