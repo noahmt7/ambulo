@@ -40,13 +40,12 @@ public class LoginController extends ScreenControl {
     public void init(Stage stage) {
         loginService = new LoginService(SystemManager.getInstance());
 
-        loginButton.setOnAction((e) -> onLogInClicked());
-
         logInErrorLabel.setText(""); // clear the error label
     }
 
     @Override
     public void onDisplay() {
+        loginButton.setOnAction((e) -> onLogInClicked());
 
     }
 
