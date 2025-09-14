@@ -47,7 +47,6 @@ public class LandingPageController extends ScreenControl {
 
     @Override
     public void onDisplay() {
-
     }
 
     /**
@@ -70,23 +69,5 @@ public class LandingPageController extends ScreenControl {
         hboxIndex.get(currentIndex).setVisible(false);
         currentIndex = (currentIndex + 1) % 5;
         hboxIndex.get(currentIndex).setVisible(true);
-    }
-
-    /**
-     * This method triggers when the user selects the View Tracks button from the nav bar. This re-directs them to our
-     * all tracks page.
-     **/
-    @FXML
-    public void onViewTracksClick() {
-        SystemManager.getNavigator().launchAllTracksPage();
-    }
-
-    /**
-     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
-     * signup/login page.
-     **/
-    @FXML
-    public void onSignupLoginClick() {
-        SystemManager.getNavigator().launchSignupLoginPage();
     }
 }

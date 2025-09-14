@@ -14,22 +14,22 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="1171.0" prefWidth="1920.0" vbarPolicy="ALWAYS" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="1171.0" prefWidth="1920.0" stylesheets="@../styles.css" vbarPolicy="ALWAYS" vvalue="1.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
    <content>
       <VBox prefHeight="2048.0" prefWidth="1905.0">
          <children>
             <VBox prefHeight="512.0" prefWidth="1905.0">
                <children>
-                  <Label alignment="CENTER" prefHeight="523.0" prefWidth="1901.0" style="-fx-border-color: black;" text="Ambulō">
+                  <Label alignment="CENTER" prefHeight="523.0" prefWidth="1901.0" style="-fx-border-color: black; -fx-background-color: #009053;" text="Ambulō" textFill="#14251d">
                      <font>
-                        <Font size="96.0" />
+                        <Font size="150.0" />
                      </font>
                   </Label>
                </children>
             </VBox>
-            <VBox prefHeight="512.0" prefWidth="1905.0" style="-fx-border-color: black;">
+            <VBox prefHeight="512.0" prefWidth="1905.0" style="-fx-background-color: #14251d;">
                <children>
-                  <HBox prefHeight="492.0" prefWidth="1903.0">
+                  <HBox prefHeight="492.0" prefWidth="1903.0" style="-fx-background-radius: 120; -fx-background-color: white;">
                      <children>
                         <ImageView fitHeight="512.0" fitWidth="511.0" pickOnBounds="true">
                            <image>
@@ -145,21 +145,35 @@
                      <left>
                         <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
                            <children>
-                              <Button fx:id="prevReviewButton" alignment="CENTER" mnemonicParsing="false" prefHeight="512.0" prefWidth="124.0" text="Prev">
+                              <Button fx:id="prevReviewButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="512.0" prefWidth="124.0" style="-fx-background-color: #009053;">
                                  <font>
                                     <Font size="24.0" />
                                  </font>
+                                 <graphic>
+                                    <ImageView fitHeight="130.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true" style="-fx-rotate: 180;">
+                                       <image>
+                                          <Image url="@../Images/arrow_icon.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
                               </Button>
                            </children>
                         </VBox>
                      </left>
                      <right>
-                        <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
                            <children>
-                              <Button fx:id="nextReviewButton" mnemonicParsing="false" prefHeight="527.0" prefWidth="112.0" text="Next">
+                              <Button fx:id="nextReviewButton" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="527.0" prefWidth="112.0" style="-fx-background-color: #009053;">
                                  <font>
                                     <Font size="24.0" />
                                  </font>
+                                 <graphic>
+                                    <ImageView fitHeight="130.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../Images/arrow_icon.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
                               </Button>
                            </children>
                         </VBox>
@@ -171,29 +185,45 @@
                <children>
                   <TabPane prefHeight="512.0" prefWidth="1905.0" tabClosingPolicy="UNAVAILABLE" tabMinHeight="60.0" tabMinWidth="120.0">
                      <tabs>
-                        <Tab closable="false" text="Safety">
+                        <Tab fx:id="safetyTab" closable="false" style="-fx-background-color: #ffbf32;" text="Safety">
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
-                                    <Label prefHeight="444.0" text="For your own safety please prepare well before any hike. Take plenty of food, water and clothes. Prepare for the worst by taking emergency first aid kits, PLBs and always, always inform loved ones of your plans before leaving" wrapText="true">
+                                    <Label text="Safety">
+                                       <font>
+                                          <Font size="36.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets bottom="50.0" left="20.0" right="50.0" top="50.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label prefHeight="186.0" prefWidth="1880.0" text="For your own safety please prepare well before any hike. Take plenty of food, water and clothes. Prepare for the worst by taking emergency first aid kits, PLBs and always, always inform loved ones of your plans before leaving" wrapText="true">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
                                        <padding>
-                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                          <Insets bottom="10.0" left="20.0" right="10.0" top="10.0" />
                                        </padding>
                                     </Label>
                                  </children>
                               </VBox>
                            </content>
                         </Tab>
-                        <Tab text="About Us">
+                        <Tab fx:id="aboutUsTab" style="-fx-background-color: #fa8148;" text="About Us">
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
-                                    <Label prefHeight="459.0" text="Ambulo is brought to you by a group of second year Software Engineering students at UC. Please contact us at nme51@uclive.ac.nz if you have any questions!" wrapText="true">
+                                    <Label text="About Us">
+                                       <font>
+                                          <Font size="36.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets left="20.0" top="50.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label prefHeight="285.0" prefWidth="1680.0" text="Ambulo is brought to you by a group of second year Software Engineering students at UC. Please contact us at nme51@uclive.ac.nz if you have any questions!" wrapText="true">
                                        <padding>
-                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                          <Insets bottom="10.0" left="20.0" right="10.0" top="10.0" />
                                        </padding>
                                        <font>
                                           <Font size="24.0" />
@@ -203,11 +233,19 @@
                               </VBox>
                            </content>
                         </Tab>
-                        <Tab text="Gear List Ideas">
+                        <Tab fx:id="gearListTab" style="-fx-background-color: #b4df71;" text="Gear List Ideas">
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
-                                    <Label prefHeight="443.0" text="This is not personalised advice. The following list contains gear most people will need: Food, Water, Clothes (Walking &amp; Hut Clothes), Toiletetries, Lights, Cooking Utensils, Games &amp; Your best attitude!" wrapText="true">
+                                    <Label text="Gear List Ideas">
+                                       <font>
+                                          <Font size="36.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets left="20.0" top="50.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label prefHeight="251.0" prefWidth="1904.0" text="This is not personalised advice. The following list contains gear most people will need: Food, Water, Clothes (Walking &amp; Hut Clothes), Toiletetries, Lights, Cooking Utensils, Games &amp; Your best attitude!" wrapText="true">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
