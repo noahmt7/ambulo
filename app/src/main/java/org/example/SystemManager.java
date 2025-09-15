@@ -22,6 +22,18 @@ public class SystemManager {
     private static Track selectedTrack;
     private User user;
 
+    /**
+     * Constructor of SystemManager to be used for testing
+     */
+    public SystemManager() {
+        managerInstance = this;
+        this.validationService = new ValidationService(this);
+        this.reviewService = new ReviewService(this);
+        this.trackService = new TrackService(this);
+        this.profileService = new ProfileService(this);
+        usersMap = new HashMap<>(); //TODO: delete this
+    }
+
     public SystemManager(ScreenNavigator navigator) {
         this.navigator = navigator;
         managerInstance = this;
