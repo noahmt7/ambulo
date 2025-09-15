@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane stylesheets="@../Styles/track_page.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
+<AnchorPane stylesheets="@../Styles/track_page.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
    <children>
       <VBox nodeOrientation="LEFT_TO_RIGHT" stylesheets="@../styles.css" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
          <children>
@@ -36,14 +36,14 @@
                               </ContextMenu>
                            </contextMenu>
                         </TextField>
-                        <SplitMenuButton maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="500.0" prefWidth="500.0" styleClass="filter-button" text="Filter" textAlignment="CENTER" HBox.hgrow="SOMETIMES">
+                        <SplitMenuButton fx:id="menu" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="500.0" prefWidth="500.0" styleClass="filter-button" text="Filter" textAlignment="CENTER" HBox.hgrow="SOMETIMES">
                            <font>
                               <Font size="24.0" />
                            </font>
                            <items>
-                              <CheckMenuItem mnemonicParsing="false" text="Easy" />
-                              <CheckMenuItem mnemonicParsing="false" text="Medium" />
-                              <CheckMenuItem mnemonicParsing="false" text="Hard" />
+                              <CheckMenuItem fx:id="easyFilter" mnemonicParsing="false" text="Easy" />
+                              <CheckMenuItem fx:id="mediumFilter" mnemonicParsing="false" text="Intermediate" />
+                              <CheckMenuItem fx:id="hardFilter" mnemonicParsing="false" text="Advanced" />
                            </items>
                         </SplitMenuButton>
                      </children>

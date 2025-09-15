@@ -1,8 +1,6 @@
 package org.example.gui;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.text.Text;
@@ -27,10 +25,15 @@ public class AllTracksController extends ScreenControl {
     private VBox trackPreviewsVBox;
     @FXML
     private TextField searchBarAllTracks;
+    @FXML
+    private CheckMenuItem easyFilter, mediumFilter, hardFilter;
+    @FXML
+    private SplitMenuButton menu;
 
     private TrackService trackService;
 
     List<Track> tracksList = new ArrayList<>();
+    List<String> selectedFilters = new ArrayList<>();
 
     // TODO: Match this Javadoc to what the init will make once the database is connected
     /**
@@ -55,10 +58,28 @@ public class AllTracksController extends ScreenControl {
         displayTracks(tracksList, trackPreviewsVBox);
         searchBarAllTracks.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
-                System.out.println("ENTERRR");
                 searchTracks(searchBarAllTracks.getText());
             }
         });
+
+        easyFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
+        mediumFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
+        hardFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
+    }
+
+    private void updateFilters() {
+        for (MenuItem item : menu.getItems()) {
+            CheckMenuItem checkItem = (CheckMenuItem) item;
+            if (checkItem.isSelected()) {
+                if (!selectedFilters.contains(checkItem.getText())) {
+                    selectedFilters.add(checkItem.getText());
+                }
+            } else {
+                if (selectedFilters.contains(checkItem.getText())) {
+                    selectedFilters.remove(checkItem.getText());
+                }
+            }
+        }
     }
 
     /**
@@ -66,8 +87,7 @@ public class AllTracksController extends ScreenControl {
      * @param searchRequest
      */
     private void searchTracks(String searchRequest) {
-        ArrayList<Track> tracksWithName = TrackService.getTracksWithName(searchRequest);
-        System.out.println(tracksWithName);
+        ArrayList<Track> tracksWithName = TrackService.getTracksWithName(searchRequest, selectedFilters);
         trackPreviewsVBox.getChildren().clear();
         displayTracks(tracksWithName, trackPreviewsVBox);
     }
