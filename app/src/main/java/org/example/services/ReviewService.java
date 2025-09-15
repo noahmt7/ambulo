@@ -87,8 +87,11 @@ public class ReviewService {
         String[] sightings = new String[]{};
         int stars = (int)sliderStars;
         Review newReview = new Review(username, stars, imageURL, comment, duration, sightings);
-        writeReviewtoDatabase(newReview, trackId);
-        SupabaseBuckets.bucketPost(selectedImage);
+        String[] imageSplit = imageURL.split("\\.");
+        String imageType = imageSplit[imageSplit.length - 1];
+        imageType = "." + imageType;
+        int newReviewId = writeReviewtoDatabase(newReview, imageType, trackId);
+        SupabaseBuckets.bucketPost(selectedImage, imageType, newReviewId);
         System.out.println("Review image uploaded to bucket");
     }
 
@@ -117,11 +120,12 @@ public class ReviewService {
         }
     }
 
-    public void writeReviewtoDatabase(Review newReview, int trackId) {
-        String newReviewId = SupabaseAuthHelper.javainsertReviewDB(newReview, trackId);
+    public int writeReviewtoDatabase(Review newReview, String imageType, int trackId) {
+        String newReviewId = SupabaseAuthHelper.javainsertReviewDB(newReview, imageType, trackId);
         System.out.println(sightings);
         Integer[] kotlinSightings = sightings.toArray(new Integer[0]);
         SupabaseAuthHelper.javainsertSightingDB(kotlinSightings, Integer.parseInt(newReviewId));
+        return Integer.parseInt(newReviewId);
     }
 
     public void getInitialSpecies() {
@@ -136,6 +140,7 @@ public class ReviewService {
         }
         System.out.println("returning all vernacular names and id's");
     }
+
 
     public void setImage(Path imagePath) {this.selectedImage = imagePath;}
 

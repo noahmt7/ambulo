@@ -284,7 +284,7 @@ object SupabaseAuthHelper {
     }
 
 
-    suspend fun insertReviewDB(inputData: Review, trackId: Int): String {
+    suspend fun insertReviewDB(inputData: Review, imageType:String, trackId: Int): String {
         val user = supabase.auth.currentUserOrNull();
         if (user != null) {
             val userId = user.id;
@@ -295,7 +295,7 @@ object SupabaseAuthHelper {
                     parameters = buildJsonObject {
                         put("stars", inputData.stars)
                         put("duration", inputData.duration)
-                        put("image", inputData.imageURL)
+                        put("image", imageType)
                         put("comment", inputData.text)
                         put("track", trackId)
                         put("curr_user", userId)
@@ -314,9 +314,9 @@ object SupabaseAuthHelper {
     }
 
     @JvmStatic
-    fun javainsertReviewDB(inputData: Review, trackId: Int): String {
+    fun javainsertReviewDB(inputData: Review, imageType:String, trackId: Int): String {
         return runBlocking {
-           insertReviewDB(inputData, trackId);
+           insertReviewDB(inputData, imageType, trackId);
         }
     }
 
