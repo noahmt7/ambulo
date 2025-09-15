@@ -179,8 +179,8 @@ object SupabaseAuthHelper {
      * @param functionStr the name of the database function we are calling
      */
     @JvmStatic
-    suspend fun queryDBTrackName(functionStr: String, params: Map<String, Any?>) : Any {
-        val jsonParams = mapToJson(params);
+    suspend fun queryDBTrackName(functionStr: String, name: String, selectedFilters: List<String>) : Any {
+        val jsonParams = mapToJson(name, selectedFilters);
         val data: PostgrestResult = supabase.postgrest.rpc(functionStr, jsonParams)
         return data.data
     }
@@ -192,9 +192,9 @@ object SupabaseAuthHelper {
      * @param functionStr the name of the database function we are calling
      */
     @JvmStatic
-    fun javaQueryDBTrackName(functionStr: String, params: Map<String, Any?>): Mono<Any?> {
+    fun javaQueryDBTrackName(functionStr: String, params: String, selectedFilters: List<String>): Mono<Any?> {
         return mono {
-            val data = queryDBTrackName(functionStr, params)
+            val data = queryDBTrackName(functionStr, params, selectedFilters)
             return@mono data
         }
     }
@@ -206,15 +206,20 @@ object SupabaseAuthHelper {
      * @param params the map of strings being turned into a JsonObject
      * @return the JSON object containing String entries
      */
-    fun mapToJson(params: Map<String, Any?>): JsonObject {
+    fun mapToJson(name: String, selectedFilters: List<String>): JsonObject {
+        val filters = buildJsonArray {
+            selectedFilters.forEach {
+                add(it)
+            }
+        }
         return buildJsonObject {
-            params.forEach { (key, value) ->
-                when (value) {
-                    is String -> put(key, value)
-                }
+            name.forEach {
+                put("search_term", name)
+                put("filters", filters)
             }
         }
     }
+
     /**
      * Logs in with the shared account if not already logged in,
      * then returns the JWT access token.

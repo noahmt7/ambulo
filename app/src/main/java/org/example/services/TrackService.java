@@ -8,6 +8,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class TrackService {
@@ -60,11 +61,11 @@ public class TrackService {
      * @param name track name we are searching the database for
      * @return tracksList, an array of Track objects that contain this name (in either the track name or description)
      */
-    public static ArrayList<Track> getTracksWithName(String name) {
+    public static ArrayList<Track> getTracksWithName(String name, List<String> selectedFilters) {
         ArrayList<Track> tracksList = new ArrayList<>();
         Map<String, Object> params = new HashMap<>();
         params.put("search_term", name);
-        String result = (String) SupabaseAuthHelper.javaQueryDBTrackName("get_tracks_with_name", params).block();
+        String result = (String) SupabaseAuthHelper.javaQueryDBTrackName("get_tracks_with_name", name, selectedFilters).block();
         if (result != null) {
             JSONArray tracks = new JSONArray(result);
 
