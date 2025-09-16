@@ -1,6 +1,8 @@
 package org.example.gui;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.text.Text;
@@ -10,8 +12,10 @@ import org.example.SystemManager;
 import org.example.models.Track;
 import org.example.services.TrackService;
 import javafx.scene.input.KeyCode;
+import javafx.scene.image.ImageView;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class AllTracksController extends ScreenControl {
@@ -26,14 +30,25 @@ public class AllTracksController extends ScreenControl {
     @FXML
     private TextField searchBarAllTracks;
     @FXML
-    private CheckMenuItem easyFilter, mediumFilter, hardFilter;
+    private CheckMenuItem easyFilter, mediumFilter, hardFilter, expertFilter;
     @FXML
     private SplitMenuButton menu;
+    @FXML
+    private ComboBox<String> sortByComboBox;
+    @FXML
+    private Label durationLabel, durationValue;
+    @FXML
+    private Slider durationSlider;
+    @FXML
+    private ImageView arrowImage;
+    @FXML
+    private Button arrowButton;
 
     private TrackService trackService;
 
     List<Track> tracksList = new ArrayList<>();
     List<String> selectedFilters = new ArrayList<>();
+    List<Track> currentTracks = new ArrayList<>();
 
     // TODO: Match this Javadoc to what the init will make once the database is connected
     /**
@@ -53,6 +68,11 @@ public class AllTracksController extends ScreenControl {
      */
     @Override
     public void onDisplay() {
+        sortByComboBox.setItems(FXCollections.observableArrayList("Featured", "Rating", "Duration"));
+        sortByComboBox.setOnAction(e -> {
+            String selected = sortByComboBox.getSelectionModel().getSelectedItem();
+            sorting(selected);
+        });
         trackPreviewsVBox.getChildren().clear();
         VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
         displayTracks(tracksList, trackPreviewsVBox);
@@ -61,10 +81,13 @@ public class AllTracksController extends ScreenControl {
                 searchTracks(searchBarAllTracks.getText());
             }
         });
-
+        arrowButton.setOnAction((e) -> {
+            sorting("Arrow");
+        });
         easyFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         mediumFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         hardFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
+        expertFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
     }
 
     private void updateFilters() {
@@ -73,10 +96,16 @@ public class AllTracksController extends ScreenControl {
             if (checkItem.isSelected()) {
                 if (!selectedFilters.contains(checkItem.getText())) {
                     selectedFilters.add(checkItem.getText());
+                    if (checkItem.getText() == "Easy") {
+                        selectedFilters.add("Easiest");
+                    }
                 }
             } else {
                 if (selectedFilters.contains(checkItem.getText())) {
                     selectedFilters.remove(checkItem.getText());
+                    if (checkItem.getText() == "Easy") {
+                        selectedFilters.remove("Easiest");
+                    }
                 }
             }
         }
@@ -87,9 +116,11 @@ public class AllTracksController extends ScreenControl {
      * @param searchRequest
      */
     private void searchTracks(String searchRequest) {
-        ArrayList<Track> tracksWithName = TrackService.getTracksWithName(searchRequest, selectedFilters);
+        tracksList = TrackService.getTracksWithName(searchRequest, selectedFilters);
         trackPreviewsVBox.getChildren().clear();
-        displayTracks(tracksWithName, trackPreviewsVBox);
+        displayTracks(tracksList, trackPreviewsVBox);
+        String selected = sortByComboBox.getSelectionModel().getSelectedItem();
+        sorting(selected);
     }
 
     /**
@@ -155,11 +186,36 @@ public class AllTracksController extends ScreenControl {
         SystemManager.getNavigator().launchTrackPage();
     }
 
+    private void sorting(String selected) {
+        if (selected != null) {
+            if (selected == "Duration") {
+                currentTracks.sort(Comparator.comparing(Track::getDuration));
+                trackPreviewsVBox.getChildren().clear();
+                if (arrowImage.getRotate() != 0) {
+                    displayTracks(currentTracks.reversed(), trackPreviewsVBox);
+                } else {
+                    displayTracks(currentTracks, trackPreviewsVBox);
+                }
+            } else if (selected == "Arrow") {
+                arrowImage.setRotate(arrowImage.getRotate() + 180);
+                currentTracks = currentTracks.reversed();
+                trackPreviewsVBox.getChildren().clear();
+                displayTracks(currentTracks, trackPreviewsVBox);
+            } else if (selected == "Featured") {
+                trackPreviewsVBox.getChildren().clear();
+                displayTracks(tracksList, trackPreviewsVBox);
+            }
+        }
+    }
+
+    private void durationSelected() {
+        durationValue.setText("" + durationSlider.getValue());
+    }
 
     private void displayTracks(List<Track> tracks, VBox tracksVBox) {
+        currentTracks = new ArrayList<>();
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
-
         int maxResults = Math.min(tracks.size(), 25);
 
         for (int i = 0; i < maxResults; i++) {
@@ -167,6 +223,7 @@ public class AllTracksController extends ScreenControl {
             VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
             tracksVBox.getChildren().add(newTrack);
             colorIndex = (colorIndex + 1) % trackCardColors.size();
+            currentTracks.add(track);
         }
     }
 
