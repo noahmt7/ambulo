@@ -2,9 +2,6 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Desktop.seng202-25-team4.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Desktop.seng202-25-team4.app.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Desktop.seng202-25-team4.app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Desktop.seng202-25-team4.app.main.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Desktop.seng202-25-team4.app.test.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Desktop.seng202-25-team4.app.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/IdeaProjects.seng202-25-team4.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/IdeaProjects.seng202-25-team4.app.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/IdeaProjects.seng202-25-team4.app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/app/IdeaProjects.seng202-25-team4.app.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/IdeaProjects.seng202-25-team4.app.test.iml" filepath="$PROJECT_DIR$/.idea/modules/app/IdeaProjects.seng202-25-team4.app.test.iml" />
