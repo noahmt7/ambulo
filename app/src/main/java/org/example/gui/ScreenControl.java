@@ -147,12 +147,14 @@ public abstract class ScreenControl {
      * @param review the Review the new Review card is of
      */
     protected HBox createReviewCardMenu(Review review) {
+//        System.out.println(review.getId());
         HBox reviewCardMenu = new HBox();
         HBox.setHgrow(reviewCardMenu, Priority.ALWAYS);
         reviewCardMenu.getStyleClass().add("review-card__menu");
 
         Button likeButton = new Button("");
         likeButton.setOnMouseClicked(event -> {onLikeButtonClicked(review, likeButton);});
+//        String likeState = SystemManager.getInstance().getReviewService();
         likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
         Label numLikesLabel = new Label("" + review.getNumLikes());
 
@@ -179,11 +181,11 @@ public abstract class ScreenControl {
      */
     protected void onLikeButtonClicked(Review review, Button likeButton) {
         // implement this method properly
-        System.out.println("liked review id: " + review.getId());
-        if (SystemManager.getInstance().getReviewService().likeReview(review.getId())) {
-            updateLikeButton(likeButton);
-        }
+//        System.out.println("liked review id: " + review.getId());
+        boolean wasLiked = likeButton.getStyleClass().contains("review-card__menu__like-button--filled");
 
+        SystemManager.getInstance().getReviewService().likeReview(review.getId(), wasLiked);
+        updateLikeButton(likeButton);
     }
 
     protected void updateLikeButton(Button likeButton) {

@@ -9,7 +9,7 @@ public class Review {
     private String imageURL;
     private String text;
     private int numLikes;
-
+    private boolean likedByUser;
     private int duration;
     private String[] tags;
 

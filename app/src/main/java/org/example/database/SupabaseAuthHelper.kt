@@ -487,9 +487,10 @@ object SupabaseAuthHelper {
 
 
     /**
-     * Allows [getTrackReviews] to be called by a Java Class
+     * Allows [likeReview] to be called by a Java Class
      *
-     * @param trackId the given track id
+     * @param reviewId the given review id
+     * @param userId the given user id
      */
     @JvmStatic
     fun javaLikeReview(reviewId: Int, userId: String) {
@@ -499,11 +500,10 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Receives the a track id
+     * Receives a review and the user who liked it
      *
-     * @param trackId the given track id
-     *
-     * @return the tracks reviews
+     * @param reviewId the given review id
+     * @param userId the given user id
      */
     @JvmStatic
     suspend fun likeReview(reviewId: Int, userId: String) {
@@ -523,6 +523,42 @@ object SupabaseAuthHelper {
         }
     }
 
+    /**
+     * Allows [unlikeReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    fun javaUnlikeReview(reviewId: Int, userId: String) {
+        return runBlocking {
+            unlikeReview(reviewId, userId)
+        }
+    }
+
+    /**
+     * Receives a review and the user who unliked it
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    suspend fun unlikeReview(reviewId: Int, userId: String) {
+        try {
+            supabase.postgrest.rpc(
+                function = "unlike_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                    put("user_id", userId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
 }
 
 

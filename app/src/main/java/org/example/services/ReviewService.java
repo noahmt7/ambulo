@@ -167,7 +167,7 @@ public class ReviewService {
             JSONObject reviewRow = reviews.getJSONObject(i);
 
             int numLikes = getReviewLikes(reviewRow.getInt("id"));
-
+            System.out.println(reviewRow.getString("username"));
             Review review = new Review(
                     reviewRow.getInt("id"),
                     reviewRow.getString("username"),
@@ -183,15 +183,20 @@ public class ReviewService {
 
     /**
      * Method to calculate the integer value of how many likes a review has
-     * @param review_id the given review id
+     * @param reviewId the given review id
      * @return an integer of how many likes the review has
      */
-    public int getReviewLikes(int review_id) {
-        return SupabaseAuthHelper.javaGetReviewLikes(review_id);
+    public int getReviewLikes(int reviewId) {
+        return SupabaseAuthHelper.javaGetReviewLikes(reviewId);
     }
 
-    public boolean likeReview(int review_id) {
-        return true;
+    public void likeReview(int reviewId, boolean wasLiked) {
+        String userId = systemManager.getInstance().getUser().getId();
+        if (wasLiked) {
+            SupabaseAuthHelper.javaUnlikeReview(reviewId, userId);
+        } else {
+            SupabaseAuthHelper.javaLikeReview(reviewId, userId);
+        }
     }
 
 }
