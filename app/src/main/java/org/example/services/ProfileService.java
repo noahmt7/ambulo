@@ -38,6 +38,10 @@ public class ProfileService {
         return reviewService.parseReviewsFromJson(result);
     }
 
+    /**
+     * Method to retrieve the current users' username
+     * @return String of the username
+     */
     public String getUserName() {
         return systemManager.getUser().getUsername();
     }

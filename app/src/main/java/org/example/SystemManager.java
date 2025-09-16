@@ -68,21 +68,36 @@ public class SystemManager {
     public TrackService getTrackService() {return this.trackService;}
     public ProfileService getProfileService() {return this.profileService;}
 
+    /**
+     * Method that returns the current user
+     * @return User - the current logged-in user
+     */
     public User getUser() {
         return user;
     }
 
+    /**
+     * Method that sets the current stored user to be a user
+     * @param user - the new current user
+     */
     public void setUser(User user) {
-        System.out.println("USERRRR" + user);
         this.user = user;
     }
 
     public Map<String, String> getUsersMap() { return usersMap; }
 
+    /**
+     * A method that returns whether the end user is logged in or not
+     * @return Boolean of whether the user is logged in
+     */
     public static Boolean getSignedIn() {
         return signedIn;
     }
 
+    /**
+     * Method that updates whether the end user is logged in
+     * @param value Boolean value of whether the end user is logged in
+     */
     public static void updateSignedIn(Boolean value) {
         signedIn = value;
     }

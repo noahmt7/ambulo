@@ -26,9 +26,11 @@ public class ScreenNavigator extends ScreenControl {
 
     @Override
     public void init(Stage stage) {
-        this.currentStage = stage;
     }
 
+    /**
+     * Method that sets up the action events for when each navigation bar is pressed.
+     */
     @Override
     public void onDisplay() {
         homeButton.setOnAction((e) -> launchLandingPage());
@@ -36,6 +38,18 @@ public class ScreenNavigator extends ScreenControl {
         signupLoginButton.setOnAction((e) -> signupProfileLaunch());
     }
 
+    /**
+     * Initialiser for the ScreenNavigator controller
+     * @param stage, the current stage that the navigator bar is set up on
+     */
+    public ScreenNavigator(Stage stage) {
+        currentStage = stage;
+    }
+
+    /**
+     * Method that redirects the user to either the logged-in profile page or the signup/ login page
+     * depending on whether the user is logged-in or not.
+     */
     public void signupProfileLaunch() {
         if (SystemManager.getSignedIn()) {
             launchProfilePage();
@@ -44,16 +58,16 @@ public class ScreenNavigator extends ScreenControl {
         }
     }
 
+    /**
+     * Method that updates what text the signup/ profile button is displayed as based on whether
+     * the user is logged-in or not.
+     */
     public void updateProfileButton() {
         if (SystemManager.getSignedIn()) {
             signupLoginButton.setText("Profile");
         } else {
             signupLoginButton.setText("Sign Up/ Log In");
         }
-    }
-
-    public ScreenNavigator(Stage stage) {
-        currentStage = stage;
     }
 
     /**

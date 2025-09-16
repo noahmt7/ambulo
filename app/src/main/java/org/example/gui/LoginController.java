@@ -54,7 +54,8 @@ public class LoginController extends ScreenControl {
     /**
      * This method triggers when the user clicks login. The users entered credentials are checked against the stored data
      * and if they are correct, the user is taken to their Profile. If the user did not enter the right sign in details
-     * they will not be signed in.
+     * they will not be signed in. If successful, the method also calls to change the navigation bar to update the
+     * profile page button.
      **/
     @FXML
     public void onLogInClicked() {

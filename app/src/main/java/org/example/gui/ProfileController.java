@@ -38,7 +38,8 @@ public class ProfileController extends ScreenControl {
 
     /**
      * This init method is just defining all the button click events for this page and
-     * creating an instance of ProfileService then calling getUserReviews
+     * creating an instance of ProfileService then calling getUserReviews. Then the method
+     * updates the users username label and no. of posts label.
      **/
     @Override
     public void init(Stage stage) {
@@ -55,7 +56,7 @@ public class ProfileController extends ScreenControl {
 
     /**
      * This method triggers when the user selects the logout button from their profile. This re-directs them to our
-     * signup/login page.
+     * signup/login page and updates that the user has signed out.
      **/
     public void onLogOutClicked() {
         SystemManager.getInstance().updateSignedIn(false);
