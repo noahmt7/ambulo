@@ -1,7 +1,6 @@
 package org.example.gui;
 
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
@@ -24,7 +23,7 @@ public class TrackPageController extends ScreenControl {
     private Label trackNameLabel;
 
     @FXML
-    private Button postButton, continueButton, backButton, uploadButton;
+    private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton;
 
     @FXML
     private Label descriptionLabel, difficultyLabel, lengthLabel, ratingLabel, imageNameLabel;
@@ -76,25 +75,7 @@ public class TrackPageController extends ScreenControl {
             new Review(5, "Ella", 5, "track5.jpg",
                     "This is hands down my favorite track. The forest is lush and peaceful, and the birdsong makes the entire walk feel magical. "
                             + "The loop at the end was a pleasant surprise too. I’ll definitely be coming back here again and again!",
-                    56),
-            new Review(6, "Finn", 4, "track6.jpg",
-                    "Challenging at parts, but the waterfalls make it worth it. If you go after heavy rain, expect muddy shoes!",
-                    19),
-            new Review(7, "Grace", 5, "track7.jpg",
-                    "If you’re looking for a quiet escape, this is it. Hardly ran into anyone on the trail. The long stretches through open fields "
-                            + "were a bit tiring, but the shaded forest sections were perfect. Pack sunscreen though—the sun gets strong in the open areas.",
-                    33),
-            new Review(8, "Henry", 2, "track8.jpg",
-                    "Not the best maintained. Lots of overgrown areas and a couple of fallen trees blocking the way.",
-                    4),
-            new Review(9, "Ivy", 5, "track9.jpg",
-                    "Such a hidden gem! It felt like stepping into another world. The sound of the river accompanied us for most of the walk, "
-                            + "and there were butterflies everywhere. It’s long, but never boring. Take your camera—you’ll want to remember this one.",
-                    48),
-            new Review(10, "Jack", 4, "track10.jpg",
-                    "Pretty good overall. Some parts were a little slippery, but manageable with good shoes. The final viewpoint was spectacular "
-                            + "and worth the climb.",
-                    21)
+                    56)
     ));
 
     private TrackService trackservice;
@@ -127,7 +108,16 @@ public class TrackPageController extends ScreenControl {
         uploadButton.setOnAction(e -> {
             onUploadButtonClick();
         });
+        addSightingButton.setOnAction(e -> {
+            onAddSightingButtonClick();
+        });
+        clearSightingButton.setOnAction(e -> {
+            onClearSightingButtonClick();
+        });
         reviewService = new ReviewService(SystemManager.getInstance());
+        reviewService.getInitialSpecies();
+        individualTrackPageVbox.setVisible(true);
+        writeReviewVbox.setVisible(false);
     }
 
     private void updateTrackInfo() {
@@ -155,8 +145,7 @@ public class TrackPageController extends ScreenControl {
         if (SystemManager.getInstance().getUser() != null) {
             individualTrackPageVbox.setVisible(false);
             writeReviewVbox.setVisible(true);
-            List<String> speciesList = reviewService.getSpecies();
-            speciesComboBox.setItems(FXCollections.observableArrayList(speciesList));
+            speciesComboBox.setItems(FXCollections.observableArrayList(reviewService.getSpecies().keySet()));
             System.out.println("Post button pressed! Setting buttons to enabled.");
         } else {
             System.out.println("You are not logged in");
@@ -170,6 +159,7 @@ public class TrackPageController extends ScreenControl {
         String minutes = minutesTextField.getText();
         String comment = commentTextArea.getText();
         if (reviewService.checkDuration(hours, minutes) && reviewService.checkComment(comment)) {
+            System.out.println("Uploading Review!");
             reviewService.processReview(hours, minutes, starsSlider.getValue(), comment, currentTrack.getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
@@ -189,6 +179,26 @@ public class TrackPageController extends ScreenControl {
     public void onUploadButtonClick() {
         reviewService.uploadImage();
         imageNameLabel.setText(reviewService.getImagePath().toString());
+    }
+
+    @FXML
+    public void onAddSightingButtonClick() {
+        String currSelected = speciesComboBox.getEditor().getText().trim();
+        if (currSelected.isEmpty()) {
+            System.out.println("Add sighting button pressed! But no species selected.");
+        } else {
+            reviewService.addSighting(currSelected);
+            speciesComboBox.getSelectionModel().clearSelection();
+            speciesComboBox.getEditor().clear();
+            speciesComboBox.getItems().remove(currSelected);
+        }
+    }
+
+    @FXML
+    public void onClearSightingButtonClick() {
+        speciesComboBox.getSelectionModel().clearSelection();
+        speciesComboBox.getEditor().clear();
+        speciesComboBox.setItems(FXCollections.observableArrayList(reviewService.getSpecies().keySet()));
     }
 
     /**

@@ -26,10 +26,10 @@ public class SupabaseBuckets {
         return url;
     }
 
-    public static void bucketPost(Path filePath) {
+    public static void bucketPost(Path filePath, String imageType, int newReviewId) {
 
         String url = SupabaseAuthHelper.getSupabaseURL();
-        String imageName = filePath.getFileName().toString();
+        String imageName = "review" + newReviewId + imageType;
 
         try {
             // Read the file bytes

@@ -1,23 +1,15 @@
 package org.example.gui;
 
 import javafx.fxml.FXML;
-import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import org.example.SystemManager;
-import javafx.scene.image.ImageView;
 
 
 public class SignupLoginController extends ScreenControl {
 
     @FXML
     private Button loginButton, signupButton;
-
-    @FXML
-    private ImageView signupImage;
-
-    @FXML
-    private GridPane container;
 
     @Override
     public String getFxml() {
@@ -30,24 +22,14 @@ public class SignupLoginController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Initializing SignupLoginController");
+        System.out.println("Initializing SignUp/ LogIn Controller");
 
-        //homeButton.setOnAction((e) -> onHomeClicked());
-        //viewTracksButton.setOnAction((e) -> onViewTracksClicked());
-
-        loginButton.setOnAction((e) -> onLogInClicked());
-        signupButton.setOnAction((e) -> onSignUpClicked());
-        //ColumnConstraints column = new ColumnConstraints();
-        //column.setPercentWidth(80);
-        //RowConstraints row = new RowConstraints();
-        //row.setPercentHeight(90);
-        //container.getColumnConstraints().add(column);
-        //container.getRowConstraints().add(row);
     }
 
     @Override
     public void onDisplay() {
-
+        loginButton.setOnAction((e) -> onLogInClicked());
+        signupButton.setOnAction((e) -> onSignUpClicked());
     }
 
     /**

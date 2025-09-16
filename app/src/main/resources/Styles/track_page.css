@@ -54,6 +54,12 @@
     -fx-font-weight: bold;
 }
 
+.review-card__content__textpane > Text {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
 .review-card__content__textpane > .scroll-pane {
     -fx-background-color: transparent;
     -fx-background-radius:  0 100 100 0;
@@ -69,7 +75,6 @@
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 30px;
 }
-
 
 /* ------------------------------
         REVIEW CARD MENU

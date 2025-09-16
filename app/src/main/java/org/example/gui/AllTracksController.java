@@ -1,7 +1,8 @@
 package org.example.gui;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
+import javafx.scene.control.*;
+import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.text.Text;
@@ -10,8 +11,11 @@ import javafx.scene.layout.VBox;
 import org.example.SystemManager;
 import org.example.models.Track;
 import org.example.services.TrackService;
+import javafx.scene.input.KeyCode;
+import javafx.scene.image.ImageView;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class AllTracksController extends ScreenControl {
@@ -23,10 +27,28 @@ public class AllTracksController extends ScreenControl {
     // FXML Variables
     @FXML
     private VBox trackPreviewsVBox;
+    @FXML
+    private TextField searchBarAllTracks;
+    @FXML
+    private CheckMenuItem easyFilter, mediumFilter, hardFilter, expertFilter;
+    @FXML
+    private SplitMenuButton menu;
+    @FXML
+    private ComboBox<String> sortByComboBox;
+    @FXML
+    private Label durationLabel, durationValue;
+    @FXML
+    private Slider durationSlider;
+    @FXML
+    private ImageView arrowImage;
+    @FXML
+    private Button arrowButton;
 
     private TrackService trackService;
 
     List<Track> tracksList = new ArrayList<>();
+    List<String> selectedFilters = new ArrayList<>();
+    List<Track> currentTracks = new ArrayList<>();
 
     // TODO: Match this Javadoc to what the init will make once the database is connected
     /**
@@ -46,9 +68,59 @@ public class AllTracksController extends ScreenControl {
      */
     @Override
     public void onDisplay() {
+        sortByComboBox.setItems(FXCollections.observableArrayList("Featured", "Duration"));
+        sortByComboBox.setOnAction(e -> {
+            String selected = sortByComboBox.getSelectionModel().getSelectedItem();
+            sorting(selected);
+        });
         trackPreviewsVBox.getChildren().clear();
         VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
         displayTracks(tracksList, trackPreviewsVBox);
+        searchBarAllTracks.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                searchTracks(searchBarAllTracks.getText());
+            }
+        });
+        arrowButton.setOnAction((e) -> {
+            sorting("Arrow");
+        });
+        easyFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
+        mediumFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
+        hardFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
+        expertFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
+    }
+
+    private void updateFilters() {
+        for (MenuItem item : menu.getItems()) {
+            CheckMenuItem checkItem = (CheckMenuItem) item;
+            if (checkItem.isSelected()) {
+                if (!selectedFilters.contains(checkItem.getText())) {
+                    selectedFilters.add(checkItem.getText());
+                    if (checkItem.getText() == "Easy") {
+                        selectedFilters.add("Easiest");
+                    }
+                }
+            } else {
+                if (selectedFilters.contains(checkItem.getText())) {
+                    selectedFilters.remove(checkItem.getText());
+                    if (checkItem.getText() == "Easy") {
+                        selectedFilters.remove("Easiest");
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     *
+     * @param searchRequest
+     */
+    private void searchTracks(String searchRequest) {
+        tracksList = TrackService.getTracksWithName(searchRequest, selectedFilters);
+        trackPreviewsVBox.getChildren().clear();
+        displayTracks(tracksList, trackPreviewsVBox);
+        String selected = sortByComboBox.getSelectionModel().getSelectedItem();
+        sorting(selected);
     }
 
     /**
@@ -114,14 +186,45 @@ public class AllTracksController extends ScreenControl {
         SystemManager.getNavigator().launchTrackPage();
     }
 
+    private void sorting(String selected) {
+        if (selected != null) {
+            if (selected == "Duration") {
+                currentTracks.sort(Comparator.comparing(Track::getDuration));
+                trackPreviewsVBox.getChildren().clear();
+                if (arrowImage.getRotate() != 90) {
+                    System.out.println(arrowImage.getRotate());
+                    displayTracks(currentTracks.reversed(), trackPreviewsVBox);
+                } else {
+                    displayTracks(currentTracks, trackPreviewsVBox);
+                }
+            } else if (selected == "Arrow") {
+                arrowImage.setRotate(arrowImage.getRotate() + 180);
+                currentTracks = currentTracks.reversed();
+                trackPreviewsVBox.getChildren().clear();
+                displayTracks(currentTracks, trackPreviewsVBox);
+            } else if (selected == "Featured") {
+                trackPreviewsVBox.getChildren().clear();
+                displayTracks(tracksList, trackPreviewsVBox);
+            }
+        }
+    }
+
+    private void durationSelected() {
+        durationValue.setText("" + durationSlider.getValue());
+    }
 
     private void displayTracks(List<Track> tracks, VBox tracksVBox) {
+        currentTracks = new ArrayList<>();
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
-        for (Track track : tracks) {
+        int maxResults = Math.min(tracks.size(), 25);
+
+        for (int i = 0; i < maxResults; i++) {
+            Track track = tracks.get(i);
             VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
             tracksVBox.getChildren().add(newTrack);
             colorIndex = (colorIndex + 1) % trackCardColors.size();
+            currentTracks.add(track);
         }
     }
 
@@ -186,23 +289,27 @@ public class AllTracksController extends ScreenControl {
 
         Label name = new Label(track.getName());
         name.setStyle("-fx-font-size: 50px; -fx-font-weight: 1000px");
+        name.setWrapText(true);
         Text description = new Text(track.getDescription());
-        description.setWrappingWidth(500);
+        description.setWrappingWidth(600);
         description.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label difficulty = new Label("Difficulty: " + track.getDifficulty());
-        Label duration = new Label("Duration: " + track.getDuration());
+        difficulty.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
+        Label duration = new Label("Duration: " + (track.getDuration() / 60) + " Hrs");
+        if ((track.getDuration() / 60) == 0) {
+            duration = new Label("Duration: - Hrs");
+        }
+        duration.setStyle("-fx-fnt-size: 30px; -fx-font-weight: bold");
 
-        // Vbox which holds the main Text
-        VBox descriptionContainer = new VBox();
-        VBox.setVgrow(descriptionContainer, Priority.ALWAYS);
-        descriptionContainer.getStyleClass().add("review-card__content__textpane__text");
-        descriptionContainer.getChildren().add(description);
+        VBox scrollableContainer = new VBox();
+        scrollableContainer.getChildren().addAll(difficulty, duration, description);
+        scrollableContainer.getStyleClass().add("review-card__content__textpane__text");
 
-        // Scroll Pane which stores the trackCardTextpaneTextContainer
-        ScrollPane trackCardTextpaneScrollPane = createTrackCardTextScrollPane();
-        trackCardTextpaneScrollPane.setContent(descriptionContainer);
+        ScrollPane contentScrollPane = createTrackCardTextScrollPane();
+        contentScrollPane.setContent(scrollableContainer);
+        contentScrollPane.setMaxHeight(250);
 
-        trackCardTextpane.getChildren().addAll(name, description, difficulty, duration);
+        trackCardTextpane.getChildren().addAll(name, contentScrollPane);
 
         return trackCardTextpane;
     }

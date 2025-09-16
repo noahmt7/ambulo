@@ -9,8 +9,6 @@ import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.services.LoginService;
-import org.example.services.SignupService;
-import org.example.services.ValidationService;
 
 public class LoginController extends ScreenControl {
 
@@ -38,16 +36,19 @@ public class LoginController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        loginService = new LoginService(SystemManager.getInstance());
+        System.out.println("Initializing Login Controller");
 
-        loginButton.setOnAction((e) -> onLogInClicked());
+        loginService = new LoginService(SystemManager.getInstance());
 
         logInErrorLabel.setText(""); // clear the error label
     }
 
+    /**
+     * This display method initialises the login button to be functional when clicked.
+     */
     @Override
     public void onDisplay() {
-
+        loginButton.setOnAction((e) -> onLogInClicked());
     }
 
     /**

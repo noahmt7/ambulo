@@ -185,7 +185,7 @@
                      </font>
                   </Label>
                   <TextArea fx:id="commentTextArea" layoutX="513.0" layoutY="445.0" prefHeight="137.0" prefWidth="290.0" />
-                  <ComboBox fx:id="speciesComboBox" editable="true" layoutX="513.0" layoutY="383.0" prefWidth="150.0" promptText="Species" visibleRowCount="5" />
+                  <ComboBox fx:id="speciesComboBox" editable="true" layoutX="513.0" layoutY="383.0" prefHeight="25.0" prefWidth="153.0" promptText="Species" visibleRowCount="5" />
                   <Label layoutX="424.0" layoutY="382.0" text="Sightings:">
                      <font>
                         <Font size="18.0" />
@@ -194,6 +194,8 @@
                   <Button fx:id="continueButton" layoutX="713.0" layoutY="652.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="90.0" text="Continue" />
                   <Button fx:id="backButton" layoutX="414.0" layoutY="652.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="90.0" text="Back" />
                   <Label fx:id="imageNameLabel" layoutX="593.0" layoutY="332.0" text="Image not selected. Default will be used!" />
+                  <Button fx:id="addSightingButton" layoutX="688.0" layoutY="383.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="43.0" text="Add" />
+                  <Button fx:id="clearSightingButton" layoutX="748.0" layoutY="383.0" mnemonicParsing="false" text="Clear" />
                </children>
             </Pane>
          </children>

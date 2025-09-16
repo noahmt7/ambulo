@@ -1,5 +1,6 @@
 package org.example.services;
 
+import javafx.collections.ObservableList;
 import javafx.stage.FileChooser;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
@@ -12,11 +13,15 @@ import org.json.JSONObject;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
 public class ReviewService {
 
     private final SystemManager systemManager;
     private Path selectedImage;
+    ArrayList<Integer> sightings = new ArrayList<>();
+    HashMap<String, Integer> species = new HashMap<>();
 
     /**
      * Constructor for ReviewService
@@ -82,37 +87,60 @@ public class ReviewService {
         String[] sightings = new String[]{};
         int stars = (int)sliderStars;
         Review newReview = new Review(username, stars, imageURL, comment, duration, sightings);
-        writeReviewtoDatabase(newReview, trackId);
-        SupabaseBuckets.bucketPost(selectedImage);
+        String[] imageSplit = imageURL.split("\\.");
+        String imageType = imageSplit[imageSplit.length - 1];
+        imageType = "." + imageType;
+        int newReviewId = writeReviewtoDatabase(newReview, imageType, trackId);
+        SupabaseBuckets.bucketPost(selectedImage, imageType, newReviewId);
+        System.out.println("Review image uploaded to bucket");
     }
 
     public void uploadImage() {
         FileChooser fc = new FileChooser();
+
+        FileChooser.ExtensionFilter imageFilter =
+                new FileChooser.ExtensionFilter(
+                        "Image files (*.jpg, *.jpeg, *.png, *.webp)",
+                        "*.jpg", "*.jpeg", "*.png", "*.webp"
+                );
+        fc.getExtensionFilters().add(imageFilter);
+
         File selected = fc.showOpenDialog(null);
         if (selected != null) {
-            selectedImage = selected.toPath();
+            String filename = selected.getName().toLowerCase();
+            if (!(filename.endsWith(".jpg") || filename.endsWith(".jpeg") ||
+                    filename.endsWith(".png") || filename.endsWith(".webp"))) {
+                System.out.println("Unsupported image format: " + filename);
+                selectedImage = null;
+            } else {
+                selectedImage = selected.toPath();
+            }
         } else {
             selectedImage = null;
         }
     }
 
-    public void writeReviewtoDatabase(Review newReview, int trackId) {
-        String newReviewId = SupabaseAuthHelper.javainsertReviewDB(newReview, trackId);
-//        SupabaseAuthHelper.javainsertSightingDB(, newReviewId);
+    public int writeReviewtoDatabase(Review newReview, String imageType, int trackId) {
+        String newReviewId = SupabaseAuthHelper.javainsertReviewDB(newReview, imageType, trackId);
+        System.out.println(sightings);
+        Integer[] kotlinSightings = sightings.toArray(new Integer[0]);
+        SupabaseAuthHelper.javainsertSightingDB(kotlinSightings, Integer.parseInt(newReviewId));
+        return Integer.parseInt(newReviewId);
     }
 
-    public ArrayList<String> getSpecies() {
-        ArrayList<String> species = new ArrayList<>();
+    public void getInitialSpecies() {
         var result = SupabaseAuthHelper.javaQueryDB("get_vernacular_names");
         System.out.println(result);
         JSONArray speciesNames = new JSONArray(result);
 
         for (int i = 0; i < speciesNames.length(); i++) {
-            species.add(speciesNames.getString(i));
+            JSONObject speciesName = speciesNames.getJSONObject(i);
+
+            species.put(speciesName.getString("vernacular"), speciesName.getInt("species_id"));
         }
-        System.out.println("returning all vernacular names");
-        return species;
+        System.out.println("returning all vernacular names and id's");
     }
+
 
     public void setImage(Path imagePath) {this.selectedImage = imagePath;}
 
@@ -120,6 +148,11 @@ public class ReviewService {
         return selectedImage;
     }
 
+    public void addSighting(String sighting) {sightings.add(species.get(sighting));}
+
+    public void clearSightings() {sightings.clear();}
+
+    public HashMap<String, Integer> getSpecies() {return species;}
     /**
      * Method revives string of all reviews and converts it to a JSONArray then to JSONObjects,
      * and creates Review object for each review
