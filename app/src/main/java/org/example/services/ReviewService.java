@@ -157,8 +157,8 @@ public class ReviewService {
         return SupabaseAuthHelper.javaGetReviewLikes(review_id);
     }
 
-    public void likeReview(int review_id) {
-
+    public boolean likeReview(int review_id) {
+        return true;
     }
 
 }

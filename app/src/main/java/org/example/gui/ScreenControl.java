@@ -152,7 +152,7 @@ public abstract class ScreenControl {
         reviewCardMenu.getStyleClass().add("review-card__menu");
 
         Button likeButton = new Button("");
-        likeButton.setOnMouseClicked(event -> {onLikeButtonClicked(review);});
+        likeButton.setOnMouseClicked(event -> {onLikeButtonClicked(review, likeButton);});
         likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
         Label numLikesLabel = new Label("" + review.getNumLikes());
 
@@ -177,10 +177,24 @@ public abstract class ScreenControl {
      * Method that is called when a review's Like button is clicked
      * @param review the review that was liked
      */
-    protected void onLikeButtonClicked(Review review) {
+    protected void onLikeButtonClicked(Review review, Button likeButton) {
         // implement this method properly
         System.out.println("liked review id: " + review.getId());
-        SystemManager.getInstance().getReviewService().likeReview(review.getId());
+        if (SystemManager.getInstance().getReviewService().likeReview(review.getId())) {
+            updateLikeButton(likeButton);
+        }
+
+    }
+
+    protected void updateLikeButton(Button likeButton) {
+        if (likeButton.getStyleClass().contains("review-card__menu__like-button--filled")) {
+            likeButton.getStyleClass().remove("review-card__menu__like-button--filled");
+            likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
+        } else {
+            likeButton.getStyleClass().remove("review-card__menu__like-button--outlined");
+            likeButton.getStyleClass().add("review-card__menu__like-button--filled");
+        }
+
     }
 }
 
