@@ -68,9 +68,14 @@ public class SystemManager {
     public TrackService getTrackService() {return this.trackService;}
     public ProfileService getProfileService() {return this.profileService;}
 
-    public User getUser() { return user; }
+    public User getUser() {
+        return user;
+    }
 
-    public void setUser(User user) { this.user = user; }
+    public void setUser(User user) {
+        System.out.println("USERRRR" + user);
+        this.user = user;
+    }
 
     public Map<String, String> getUsersMap() { return usersMap; }
 

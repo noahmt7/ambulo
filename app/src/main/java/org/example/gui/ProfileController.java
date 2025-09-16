@@ -2,6 +2,7 @@ package org.example.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -25,6 +26,9 @@ public class ProfileController extends ScreenControl {
     @FXML
     private ScrollPane userPostsScrollPane, savedPostsScrollPane;
 
+    @FXML
+    private Label usernameLabel, postsNumberLabel, badgesNumberLabel;
+
     @Override
     public String getFxml() {
         return "/FXML/profile_page.fxml";
@@ -45,6 +49,8 @@ public class ProfileController extends ScreenControl {
 
         ProfileService profileService = systemManager.getProfileService();
         reviewsList = profileService.getUserReviews();
+        usernameLabel.setText("@" + profileService.getUserName());
+        postsNumberLabel.setText("No. Posts: " + reviewsList.size());
     }
 
     /**

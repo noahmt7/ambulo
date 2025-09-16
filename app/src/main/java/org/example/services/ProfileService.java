@@ -3,6 +3,7 @@ package org.example.services;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.models.Review;
+import org.example.models.User;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -35,5 +36,9 @@ public class ProfileService {
         String result = SupabaseAuthHelper.javaGetUserReviews(sessionUsersId);
 
         return reviewService.parseReviewsFromJson(result);
+    }
+
+    public String getUserName() {
+        return systemManager.getUser().getUsername();
     }
 }
