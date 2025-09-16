@@ -64,6 +64,8 @@ public class LoginController extends ScreenControl {
                     .javaLogInCall(emailTextField.getText(), passwordPasswordField.getText());
 
             // TODO: Get the User and Store it in a Model
+            SystemManager.updateSignedIn(true);
+            SystemManager.getNavigator().updateProfileButton();
             SystemManager.getNavigator().launchProfilePage();
         } catch (IllegalArgumentException e) {
             logInErrorLabel.setText(e.getMessage());

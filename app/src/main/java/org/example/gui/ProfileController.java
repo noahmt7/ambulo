@@ -52,6 +52,8 @@ public class ProfileController extends ScreenControl {
      * signup/login page.
      **/
     public void onLogOutClicked() {
+        SystemManager.getInstance().updateSignedIn(false);
+        SystemManager.getNavigator().updateProfileButton();
         SystemManager.getNavigator().launchSignupLoginPage();
     }
 

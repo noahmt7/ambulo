@@ -1,4 +1,5 @@
 package org.example;
+import javafx.scene.layout.BorderPane;
 import org.example.gui.ScreenNavigator;
 import org.example.models.Track;
 import org.example.models.User;
@@ -18,6 +19,7 @@ public class SystemManager {
     private final TrackService trackService;
     private final ProfileService profileService;
     Map<String, String> usersMap;
+    private static Boolean signedIn;
 
     private static Track selectedTrack;
     private User user;
@@ -32,6 +34,7 @@ public class SystemManager {
         this.trackService = new TrackService(this);
         this.profileService = new ProfileService(this);
         usersMap = new HashMap<>(); //TODO: delete this
+        signedIn = false;
     }
 
     public SystemManager(ScreenNavigator navigator) {
@@ -42,8 +45,8 @@ public class SystemManager {
         this.trackService = new TrackService(this);
         this.profileService = new ProfileService(this);
         usersMap = new HashMap<>();
+        signedIn = false;
         navigator.launchLandingPage();
-
     }
 
     public static SystemManager getInstance() {
@@ -70,4 +73,12 @@ public class SystemManager {
     public void setUser(User user) { this.user = user; }
 
     public Map<String, String> getUsersMap() { return usersMap; }
+
+    public static Boolean getSignedIn() {
+        return signedIn;
+    }
+
+    public static void updateSignedIn(Boolean value) {
+        signedIn = value;
+    }
 }

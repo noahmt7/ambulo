@@ -3,8 +3,10 @@ package org.example.gui;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import org.example.SystemManager;
 
 import java.io.IOException;
 
@@ -12,6 +14,8 @@ public class ScreenNavigator extends ScreenControl {
 
     @FXML
     private BorderPane mainPane;
+    @FXML
+    private Button homeButton, viewTracksButton, signupLoginButton;
 
     private static Stage currentStage;
 
@@ -27,6 +31,25 @@ public class ScreenNavigator extends ScreenControl {
 
     @Override
     public void onDisplay() {
+        homeButton.setOnAction((e) -> launchLandingPage());
+        viewTracksButton.setOnAction((e) -> launchAllTracksPage());
+        signupLoginButton.setOnAction((e) -> signupProfileLaunch());
+    }
+
+    public void signupProfileLaunch() {
+        if (SystemManager.getSignedIn()) {
+            launchProfilePage();
+        } else {
+            launchSignupLoginPage();
+        }
+    }
+
+    public void updateProfileButton() {
+        if (SystemManager.getSignedIn()) {
+            signupLoginButton.setText("Profile");
+        } else {
+            signupLoginButton.setText("Sign Up/ Log In");
+        }
     }
 
     public ScreenNavigator(Stage stage) {
