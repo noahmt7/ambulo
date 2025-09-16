@@ -68,7 +68,7 @@ public class AllTracksController extends ScreenControl {
      */
     @Override
     public void onDisplay() {
-        sortByComboBox.setItems(FXCollections.observableArrayList("Featured", "Rating", "Duration"));
+        sortByComboBox.setItems(FXCollections.observableArrayList("Featured", "Duration"));
         sortByComboBox.setOnAction(e -> {
             String selected = sortByComboBox.getSelectionModel().getSelectedItem();
             sorting(selected);
@@ -291,7 +291,7 @@ public class AllTracksController extends ScreenControl {
         name.setStyle("-fx-font-size: 50px; -fx-font-weight: 1000px");
         name.setWrapText(true);
         Text description = new Text(track.getDescription());
-        description.setWrappingWidth(1000);
+        description.setWrappingWidth(600);
         description.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label difficulty = new Label("Difficulty: " + track.getDifficulty());
         difficulty.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
@@ -302,7 +302,7 @@ public class AllTracksController extends ScreenControl {
         duration.setStyle("-fx-fnt-size: 30px; -fx-font-weight: bold");
 
         VBox scrollableContainer = new VBox();
-        scrollableContainer.getChildren().addAll(description, difficulty, duration);
+        scrollableContainer.getChildren().addAll(difficulty, duration, description);
         scrollableContainer.getStyleClass().add("review-card__content__textpane__text");
 
         ScrollPane contentScrollPane = createTrackCardTextScrollPane();
