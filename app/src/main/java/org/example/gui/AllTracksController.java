@@ -191,7 +191,8 @@ public class AllTracksController extends ScreenControl {
             if (selected == "Duration") {
                 currentTracks.sort(Comparator.comparing(Track::getDuration));
                 trackPreviewsVBox.getChildren().clear();
-                if (arrowImage.getRotate() != 0) {
+                if (arrowImage.getRotate() != 90) {
+                    System.out.println(arrowImage.getRotate());
                     displayTracks(currentTracks.reversed(), trackPreviewsVBox);
                 } else {
                     displayTracks(currentTracks, trackPreviewsVBox);
@@ -294,8 +295,11 @@ public class AllTracksController extends ScreenControl {
         description.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label difficulty = new Label("Difficulty: " + track.getDifficulty());
         difficulty.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
-        Label duration = new Label("Duration: " + track.getDuration());
-        duration.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
+        Label duration = new Label("Duration: " + (track.getDuration() / 60) + " Hrs");
+        if ((track.getDuration() / 60) == 0) {
+            duration = new Label("Duration: - Hrs");
+        }
+        duration.setStyle("-fx-fnt-size: 30px; -fx-font-weight: bold");
 
         VBox scrollableContainer = new VBox();
         scrollableContainer.getChildren().addAll(description, difficulty, duration);
