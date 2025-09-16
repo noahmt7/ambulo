@@ -189,7 +189,7 @@
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
-                                    <Label fx:id="subheading" text="Safety">
+                                    <Label fx:id="subheading1" text="Safety">
                                        <font>
                                           <Font size="36.0" />
                                        </font>
@@ -213,7 +213,7 @@
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
-                                    <Label fx:id="subheading" text="About Us">
+                                    <Label fx:id="subheading2" text="About Us">
                                        <font>
                                           <Font size="36.0" />
                                        </font>
@@ -237,7 +237,7 @@
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
-                                    <Label fx:id="subheading" text="Gear List Ideas">
+                                    <Label fx:id="subheading3" text="Gear List Ideas">
                                        <font>
                                           <Font size="36.0" />
                                        </font>

@@ -32,7 +32,7 @@
     -fx-font-size: 24px;
 }
 
-#subheading {
+#subheading, #subheading1, #subheading2, #subheading3 {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 36px;
 }
