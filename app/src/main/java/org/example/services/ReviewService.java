@@ -167,14 +167,14 @@ public class ReviewService {
             JSONObject reviewRow = reviews.getJSONObject(i);
 
             int numLikes = getReviewLikes(reviewRow.getInt("id"));
-            System.out.println(reviewRow.getString("username"));
             Review review = new Review(
                     reviewRow.getInt("id"),
                     reviewRow.getString("username"),
                     reviewRow.getInt("stars"),
                     reviewRow.getString("image"),
                     reviewRow.getString("text"),
-                    numLikes
+                    numLikes,
+                    reviewRow.getBoolean("liked")
             );
             reviewsList.add(review);
         }
@@ -190,12 +190,12 @@ public class ReviewService {
         return SupabaseAuthHelper.javaGetReviewLikes(reviewId);
     }
 
-    public void likeReview(int reviewId, boolean wasLiked) {
+    public void likeReview(Review review) {
         String userId = systemManager.getInstance().getUser().getId();
-        if (wasLiked) {
-            SupabaseAuthHelper.javaUnlikeReview(reviewId, userId);
+        if (review.getLikedByUser()) {
+            SupabaseAuthHelper.javaUnlikeReview(review.getId(), userId);
         } else {
-            SupabaseAuthHelper.javaLikeReview(reviewId, userId);
+            SupabaseAuthHelper.javaLikeReview(review.getId(), userId);
         }
     }
 

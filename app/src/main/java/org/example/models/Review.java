@@ -22,14 +22,14 @@ public class Review {
      * @param text the content of this Review
      * @param numLikes the number of Likes this review has recieved
      */
-    public Review(int id, String username, int stars, String imageURL, String text, int numLikes) {
+    public Review(int id, String username, int stars, String imageURL, String text, int numLikes, boolean likedByUser) {
         this.id = id;
         this.username = username;
         this.stars = stars;
-
         this.imageURL = imageURL;
         this.text = text;
         this.numLikes = numLikes;
+        this.likedByUser = likedByUser;
     }
 
     // Second constructor to avoid conflicts
@@ -91,6 +91,11 @@ public class Review {
     public int getNumLikes() {
         return numLikes;
     }
+    public void incrementNumLikes() {this.numLikes++;}
+    public void decrementNumLikes() {if (this.numLikes > 0) {this.numLikes--;}}
+
+    public boolean getLikedByUser() {return this.likedByUser;}
+    public void setLikedByUser(boolean likedByUser) {this.likedByUser = likedByUser;}
 
 
     public int getDuration() {

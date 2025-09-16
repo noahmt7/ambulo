@@ -454,9 +454,9 @@ object SupabaseAuthHelper {
      * @param trackId the given track id
      */
     @JvmStatic
-    fun javaGetTrackReviews(trackId: Int): String {
+    fun javaGetTrackReviews(trackId: Int, userId: String): String {
         return runBlocking {
-            getTrackReviews(trackId)
+            getTrackReviews(trackId, userId)
         }
     }
 
@@ -468,12 +468,13 @@ object SupabaseAuthHelper {
      * @return the tracks reviews
      */
     @JvmStatic
-    suspend fun getTrackReviews(trackId: Int): String {
+    suspend fun getTrackReviews(trackId: Int, userId: String): String {
         try {
             val result = supabase.postgrest.rpc(
                 function = "get_track_reviews",
                 parameters = buildJsonObject {
                     put("track_id", trackId)
+                    put("user_id", userId)
                 }
             )
             return result.data

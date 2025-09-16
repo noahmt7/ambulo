@@ -96,7 +96,9 @@ public class TrackService {
     public ArrayList<Review> getTrackReviews(Track track) {
 
         int trackId = track.getId();
-        String result = SupabaseAuthHelper.javaGetTrackReviews(trackId);
+        String sessionUsersId = systemManager.getUser().getId();
+
+        String result = SupabaseAuthHelper.javaGetTrackReviews(trackId, sessionUsersId);
 
         return reviewService.parseReviewsFromJson(result);
     }

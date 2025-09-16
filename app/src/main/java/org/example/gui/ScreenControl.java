@@ -147,16 +147,19 @@ public abstract class ScreenControl {
      * @param review the Review the new Review card is of
      */
     protected HBox createReviewCardMenu(Review review) {
-//        System.out.println(review.getId());
         HBox reviewCardMenu = new HBox();
         HBox.setHgrow(reviewCardMenu, Priority.ALWAYS);
         reviewCardMenu.getStyleClass().add("review-card__menu");
 
         Button likeButton = new Button("");
-        likeButton.setOnMouseClicked(event -> {onLikeButtonClicked(review, likeButton);});
-//        String likeState = SystemManager.getInstance().getReviewService();
-        likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
         Label numLikesLabel = new Label("" + review.getNumLikes());
+
+        likeButton.setOnMouseClicked(event -> {onLikeButtonClicked(review, likeButton, numLikesLabel);});
+        if (review.getLikedByUser()) {
+            likeButton.getStyleClass().add("review-card__menu__like-button--filled");
+        } else {
+            likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
+        }
 
         Button flagButton = new Button("");
         flagButton.setOnMouseClicked(event -> {onFlagButtonClicked(review);});
@@ -179,22 +182,22 @@ public abstract class ScreenControl {
      * Method that is called when a review's Like button is clicked
      * @param review the review that was liked
      */
-    protected void onLikeButtonClicked(Review review, Button likeButton) {
-        // implement this method properly
-//        System.out.println("liked review id: " + review.getId());
-        boolean wasLiked = likeButton.getStyleClass().contains("review-card__menu__like-button--filled");
-
-        SystemManager.getInstance().getReviewService().likeReview(review.getId(), wasLiked);
-        updateLikeButton(likeButton);
+    protected void onLikeButtonClicked(Review review, Button likeButton, Label numLikesLabel) {
+        SystemManager.getInstance().getReviewService().likeReview(review);
+        updateLikeButton(review, likeButton);
+        review.setLikedByUser(!review.getLikedByUser());
+        numLikesLabel.setText("" + review.getNumLikes());
     }
 
-    protected void updateLikeButton(Button likeButton) {
-        if (likeButton.getStyleClass().contains("review-card__menu__like-button--filled")) {
+    protected void updateLikeButton(Review review, Button likeButton) {
+        if (review.getLikedByUser()) {
             likeButton.getStyleClass().remove("review-card__menu__like-button--filled");
             likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
+            review.decrementNumLikes();
         } else {
             likeButton.getStyleClass().remove("review-card__menu__like-button--outlined");
             likeButton.getStyleClass().add("review-card__menu__like-button--filled");
+            review.incrementNumLikes();
         }
 
     }
