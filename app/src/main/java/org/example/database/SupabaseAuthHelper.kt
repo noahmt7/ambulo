@@ -171,6 +171,55 @@ object SupabaseAuthHelper {
     }
 
     /**
+     * Given a database function name (defined in our Supabase project) and a track name we are searching for
+     * Calls the function with the client and return its result
+     *
+     * @param params the string we are searching for in the database
+     * @param functionStr the name of the database function we are calling
+     */
+    @JvmStatic
+    suspend fun queryDBTrackName(functionStr: String, name: String, selectedFilters: List<String>) : Any {
+        val jsonParams = mapToJson(name, selectedFilters);
+        val data: PostgrestResult = supabase.postgrest.rpc(functionStr, jsonParams)
+        return data.data
+    }
+
+    /**
+     * Allows[queryDBTrackName] to be called by a Java Class
+     *
+     * @param params the track name the user is searching for
+     * @param functionStr the name of the database function we are calling
+     */
+    @JvmStatic
+    fun javaQueryDBTrackName(functionStr: String, params: String, selectedFilters: List<String>): Mono<Any?> {
+        return mono {
+            val data = queryDBTrackName(functionStr, params, selectedFilters)
+            return@mono data
+        }
+    }
+
+    /**
+     * Converts a String map to a JSonObject
+     * Only entries with String are included (as the user input only supplies String data)
+     *
+     * @param params the map of strings being turned into a JsonObject
+     * @return the JSON object containing String entries
+     */
+    fun mapToJson(name: String, selectedFilters: List<String>): JsonObject {
+        val filters = buildJsonArray {
+            selectedFilters.forEach {
+                add(it)
+            }
+        }
+        return buildJsonObject {
+            name.forEach {
+                put("search_term", name)
+                put("filters", filters)
+            }
+        }
+    }
+
+    /**
      * Logs in with the shared account if not already logged in,
      * then returns the JWT access token.
      *

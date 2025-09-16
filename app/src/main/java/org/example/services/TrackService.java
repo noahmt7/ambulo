@@ -7,6 +7,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class TrackService {
     private final SystemManager systemManager;
@@ -19,6 +22,13 @@ public class TrackService {
         this.systemManager = systemManager;
     }
 
+    /**
+     * This method uses the SupabaseAuthHelper class to query the "get_tracks" function in the database. Then the
+     * function sets up a JSON array of this result  and iterates through this. Each track in the JSON array gets set
+     * up to be a Track object and then the function then returns an array of these tracks.
+     *
+     * @return tracksList, an array of Track objects
+     */
     public ArrayList<Track> getTracks() {
         ArrayList<Track> tracksList = new ArrayList<>();
         String result = SupabaseAuthHelper.javaQueryDB("get_tracks");
@@ -37,6 +47,40 @@ public class TrackService {
                     trackRow.getString("image")
             );
             tracksList.add(track);
+        }
+        return tracksList;
+    }
+
+    /**
+     * This method uses the SupabaseAuthHelper class to query the "get_tracks_with_name" function in the database.
+     * Then the function sets up a JSON array of this result  and iterates through this. Each track in the JSON array
+     * gets set up to be a Track object and then the function then returns an array of these tracks.
+     *
+     * @param name track name we are searching the database for
+     * @return tracksList, an array of Track objects that contain this name (in either the track name or description)
+     */
+    public static ArrayList<Track> getTracksWithName(String name, List<String> selectedFilters) {
+        ArrayList<Track> tracksList = new ArrayList<>();
+        Map<String, Object> params = new HashMap<>();
+        params.put("search_term", name);
+        String result = (String) SupabaseAuthHelper.javaQueryDBTrackName("get_tracks_with_name", name, selectedFilters).block();
+        if (result != null) {
+            JSONArray tracks = new JSONArray(result);
+
+            for (int i = 0; i < tracks.length(); i++) {
+                JSONObject trackRow = tracks.getJSONObject(i);
+                Track track = new Track(
+                        trackRow.getInt("id"),
+                        trackRow.getString("name"),
+                        trackRow.getString("description"),
+                        trackRow.getString("difficulty"),
+                        trackRow.getInt("duration"),
+                        trackRow.getDouble("longitude"),
+                        trackRow.getDouble("latitude"),
+                        trackRow.getString("image")
+                );
+                tracksList.add(track);
+            }
         }
         return tracksList;
     }
