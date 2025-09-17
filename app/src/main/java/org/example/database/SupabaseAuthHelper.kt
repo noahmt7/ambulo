@@ -461,9 +461,10 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Receives the a track id
+     * Calls get_track_reviews database function to get all the reviews for a track
      *
      * @param trackId the given track id
+     * @param userId the given user id
      *
      * @return the tracks reviews
      */
@@ -501,7 +502,7 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Receives a review and the user who liked it
+     * Calls like_review database function to like a review
      *
      * @param reviewId the given review id
      * @param userId the given user id
@@ -538,7 +539,7 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Receives a review and the user who unliked it
+     * Calls unlike_review database function to unlike a review
      *
      * @param reviewId the given review id
      * @param userId the given user id
@@ -548,6 +549,80 @@ object SupabaseAuthHelper {
         try {
             supabase.postgrest.rpc(
                 function = "unlike_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                    put("user_id", userId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [flagReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    fun javaFlagReview(reviewId: Int, userId: String) {
+        return runBlocking {
+            flagReview(reviewId, userId)
+        }
+    }
+
+    /**
+     * Calls the database function flag_review to flag a review
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    suspend fun flagReview(reviewId: Int, userId: String) {
+        try {
+            supabase.postgrest.rpc(
+                function = "flag_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                    put("user_id", userId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [unflagReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    fun javaUnflagReview(reviewId: Int, userId: String) {
+        return runBlocking {
+            unflagReview(reviewId, userId)
+        }
+    }
+
+    /**
+     * Calls the database function unflag_review to unflag a review
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    suspend fun unflagReview(reviewId: Int, userId: String) {
+        try {
+            supabase.postgrest.rpc(
+                function = "unflag_review",
                 parameters = buildJsonObject {
                     put("review_id", reviewId)
                     put("user_id", userId)

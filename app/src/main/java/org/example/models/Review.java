@@ -10,6 +10,7 @@ public class Review {
     private String text;
     private int numLikes;
     private boolean likedByUser;
+    private boolean flaggedByUser;
     private int duration;
     private String[] tags;
 
@@ -22,7 +23,7 @@ public class Review {
      * @param text the content of this Review
      * @param numLikes the number of Likes this review has recieved
      */
-    public Review(int id, String username, int stars, String imageURL, String text, int numLikes, boolean likedByUser) {
+    public Review(int id, String username, int stars, String imageURL, String text, int numLikes, boolean likedByUser, boolean flaggedByUser, int duration, String[] tags) {
         this.id = id;
         this.username = username;
         this.stars = stars;
@@ -30,6 +31,7 @@ public class Review {
         this.text = text;
         this.numLikes = numLikes;
         this.likedByUser = likedByUser;
+        this.flaggedByUser = flaggedByUser;
     }
 
     // Second constructor to avoid conflicts
@@ -91,11 +93,40 @@ public class Review {
     public int getNumLikes() {
         return numLikes;
     }
+
+    /**
+     * Increments number of likes for Review object by 1
+     */
     public void incrementNumLikes() {this.numLikes++;}
+
+    /**
+     * Decrements number of likes for Review object by 1
+     */
     public void decrementNumLikes() {if (this.numLikes > 0) {this.numLikes--;}}
 
+    /**
+     * Getter for likedByUser variable
+     * @return likedByUser
+     */
     public boolean getLikedByUser() {return this.likedByUser;}
+
+    /**
+     * Setter for likedByUser
+     * @param likedByUser the new boolean value getting set to this.likedByUser
+     */
     public void setLikedByUser(boolean likedByUser) {this.likedByUser = likedByUser;}
+
+    /**
+     * Getter for flaggedByUser variable
+     * @return flaggedByUser
+     */
+    public boolean getFlaggedByUser() {return this.flaggedByUser;}
+
+    /**
+     * Setter for flaggedByUser
+     * @param flaggedByUser the new boolean value getting set to this.flaggedByUser
+     */
+    public void setFlaggedByUser(boolean flaggedByUser) {this.flaggedByUser = flaggedByUser;}
 
 
     public int getDuration() {

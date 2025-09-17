@@ -167,6 +167,7 @@ public class ReviewService {
             JSONObject reviewRow = reviews.getJSONObject(i);
 
             int numLikes = getReviewLikes(reviewRow.getInt("id"));
+            String[] arr = new String[0];
             Review review = new Review(
                     reviewRow.getInt("id"),
                     reviewRow.getString("username"),
@@ -174,7 +175,10 @@ public class ReviewService {
                     reviewRow.getString("image"),
                     reviewRow.getString("text"),
                     numLikes,
-                    reviewRow.getBoolean("liked")
+                    reviewRow.getBoolean("liked"),
+                    reviewRow.getBoolean("flagged"),
+                    0,
+                    arr
             );
             reviewsList.add(review);
         }
@@ -190,12 +194,33 @@ public class ReviewService {
         return SupabaseAuthHelper.javaGetReviewLikes(reviewId);
     }
 
-    public void likeReview(Review review) {
+    /**
+     * Method updates the like status of a review
+     * Calls the relevant query and increments/decrements the number of likes
+     * @param review the relevant Review object
+     */
+    public void updateReviewLikeStatus(Review review) {
         String userId = systemManager.getInstance().getUser().getId();
         if (review.getLikedByUser()) {
             SupabaseAuthHelper.javaUnlikeReview(review.getId(), userId);
+            review.decrementNumLikes();
         } else {
             SupabaseAuthHelper.javaLikeReview(review.getId(), userId);
+            review.incrementNumLikes();
+        }
+    }
+
+    /**
+     * Method updates the flag status of a review
+     * Calls the relevant query
+     * @param review the relevant Review object
+     */
+    public void updateReviewFlagStatus(Review review) {
+        String userId = systemManager.getInstance().getUser().getId();
+        if (review.getFlaggedByUser()) {
+            SupabaseAuthHelper.javaUnflagReview(review.getId(), userId);
+        } else {
+            SupabaseAuthHelper.javaFlagReview(review.getId(), userId);
         }
     }
 

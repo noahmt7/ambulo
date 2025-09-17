@@ -151,8 +151,24 @@ public abstract class ScreenControl {
         HBox.setHgrow(reviewCardMenu, Priority.ALWAYS);
         reviewCardMenu.getStyleClass().add("review-card__menu");
 
-        Button likeButton = new Button("");
         Label numLikesLabel = new Label("" + review.getNumLikes());
+        Button likeButton = createLikeButton(review, numLikesLabel);
+        Button flagButton = createFlagButton(review);
+
+        reviewCardMenu.getChildren().addAll(likeButton, numLikesLabel, flagButton);
+        return reviewCardMenu;
+    }
+
+    /**
+     * Helper function of {@link #createReviewCardMenu(Review)}
+     * Method creates like button and sets icon to reflect previous interactions
+     * Sets event if like button is clicked
+     * @param review the relevant Review object
+     * @param numLikesLabel the relevant label for displaying the reviews current amount of likes
+     * @return setup likeButton
+     */
+    private Button createLikeButton(Review review, Label numLikesLabel) {
+        Button likeButton = new Button("");
 
         likeButton.setOnMouseClicked(event -> {onLikeButtonClicked(review, likeButton, numLikesLabel);});
         if (review.getLikedByUser()) {
@@ -160,46 +176,77 @@ public abstract class ScreenControl {
         } else {
             likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
         }
-
-        Button flagButton = new Button("");
-        flagButton.setOnMouseClicked(event -> {onFlagButtonClicked(review);});
-        flagButton.getStyleClass().add("review-card__menu__flag-button--outlined");
-
-        reviewCardMenu.getChildren().addAll(likeButton, numLikesLabel, flagButton);
-        return reviewCardMenu;
+        return likeButton;
     }
 
     /**
-     * Method that is called when a review's Flag button is clicked
-     * @param review the review that was flagged
+     * Helper function of {@link #createReviewCardMenu(Review)}
+     * Method creates flag button and sets icon to reflect previous interactions
+     * Sets event if flag button is clicked
+     * @param review the relevant Review object
+     * @return setup flagButton
      */
-    protected void onFlagButtonClicked(Review review) {
-        // implement this method properly
-        System.out.println("flagged review id: " + review.getId());
+    private Button createFlagButton(Review review) {
+        Button flagButton = new Button("");
+        flagButton.setOnMouseClicked(event -> {onFlagButtonClicked(review, flagButton);});
+
+        if (review.getFlaggedByUser()) {
+            flagButton.getStyleClass().add("review-card__menu__flag-button--filled");
+        } else {
+            flagButton.getStyleClass().add("review-card__menu__flag-button--outlined");
+        }
+        return flagButton;
     }
 
     /**
      * Method that is called when a review's Like button is clicked
      * @param review the review that was liked
      */
-    protected void onLikeButtonClicked(Review review, Button likeButton, Label numLikesLabel) {
-        SystemManager.getInstance().getReviewService().likeReview(review);
+    private void onLikeButtonClicked(Review review, Button likeButton, Label numLikesLabel) {
+        SystemManager.getInstance().getReviewService().updateReviewLikeStatus(review);
         updateLikeButton(review, likeButton);
         review.setLikedByUser(!review.getLikedByUser());
         numLikesLabel.setText("" + review.getNumLikes());
     }
 
-    protected void updateLikeButton(Review review, Button likeButton) {
+    /**
+     * Method sets what the like button icon should look like after it has been clicked
+     * @param review the review that was liked
+     * @param likeButton the like button that was clicked
+     */
+    private void updateLikeButton(Review review, Button likeButton) {
         if (review.getLikedByUser()) {
             likeButton.getStyleClass().remove("review-card__menu__like-button--filled");
             likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
-            review.decrementNumLikes();
         } else {
             likeButton.getStyleClass().remove("review-card__menu__like-button--outlined");
             likeButton.getStyleClass().add("review-card__menu__like-button--filled");
-            review.incrementNumLikes();
         }
+    }
 
+    /**
+     * Method that is called when a review's Flag button is clicked
+     * @param review the review that was flagged
+     */
+    private void onFlagButtonClicked(Review review, Button flagButton) {
+        SystemManager.getInstance().getReviewService().updateReviewFlagStatus(review);
+        updateFlagButton(review, flagButton);
+        review.setFlaggedByUser(!review.getFlaggedByUser());
+    }
+
+    /**
+     * Method sets what the flag button icon should look like after it has been clicked
+     * @param review the review that was flagged
+     * @param flagButton the flag button that was clicked
+     */
+    private void updateFlagButton(Review review, Button flagButton) {
+        if (review.getFlaggedByUser()) {
+            flagButton.getStyleClass().remove("review-card__menu__flag-button--filled");
+            flagButton.getStyleClass().add("review-card__menu__flag-button--outlined");
+        } else {
+            flagButton.getStyleClass().remove("review-card__menu__flag-button--outlined");
+            flagButton.getStyleClass().add("review-card__menu__flag-button--filled");
+        }
     }
 }
 
