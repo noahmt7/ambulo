@@ -17,6 +17,7 @@ import javafx.scene.image.ImageView;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 public class AllTracksController extends ScreenControl {
 
@@ -69,7 +70,7 @@ public class AllTracksController extends ScreenControl {
      */
     @Override
     public void onDisplay() {
-        sortByComboBox.setItems(FXCollections.observableArrayList("Featured", "Duration"));
+        sortByComboBox.setItems(FXCollections.observableArrayList("Default", "Duration"));
         sortByComboBox.setOnAction(e -> {
             String selected = sortByComboBox.getSelectionModel().getSelectedItem();
             sortingTracks(selected);
@@ -102,14 +103,14 @@ public class AllTracksController extends ScreenControl {
             if (checkItem.isSelected()) {
                 if (!selectedFilters.contains(checkItem.getText())) {
                     selectedFilters.add(checkItem.getText());
-                    if (checkItem.getText() == "Easy") {
+                    if (Objects.equals(checkItem.getText(), "Easy")) {
                         selectedFilters.add("Easiest");
                     }
                 }
             } else {
                 if (selectedFilters.contains(checkItem.getText())) {
                     selectedFilters.remove(checkItem.getText());
-                    if (checkItem.getText() == "Easy") {
+                    if (Objects.equals(checkItem.getText(), "Easy")) {
                         selectedFilters.remove("Easiest");
                     }
                 }
@@ -196,8 +197,8 @@ public class AllTracksController extends ScreenControl {
 
     /**
      * This method is for how the user chooses to sort the displayed tracks. If the user selects duration, the method
-     * sorts the current tracks shown by duration. If the user chooses featured, the tracks are shown in the randomised
-     * order from the database. The user can also change between ascending and descending by clicking the arrow button
+     * sorts the current tracks shown by duration. If the user chooses featured, the tracks are shown in the original order
+     * that comes from the database. The user can also change between ascending and descending by clicking the arrow button
      * (which reverses the tracks list).
      * @param selected the selected sorting method by the user
      */
@@ -211,7 +212,7 @@ public class AllTracksController extends ScreenControl {
                 } else {
                     displayTracks(currentTracks, trackPreviewsVBox);
                 }
-            } else if (selected.equals("Featured")) {
+            } else if (selected.equals("Default")) {
                 trackPreviewsVBox.getChildren().clear();
                 displayTracks(tracksList, trackPreviewsVBox);
             } else if (selected.equals("Arrow")) {
