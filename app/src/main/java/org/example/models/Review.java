@@ -11,6 +11,7 @@ public class Review {
     private int numLikes;
     private boolean likedByUser;
     private boolean flaggedByUser;
+    private boolean isHidden;
     private int duration;
     private String[] tags;
 
@@ -23,7 +24,7 @@ public class Review {
      * @param text the content of this Review
      * @param numLikes the number of Likes this review has recieved
      */
-    public Review(int id, String username, int stars, String imageURL, String text, int numLikes, boolean likedByUser, boolean flaggedByUser, int duration, String[] tags) {
+    public Review(int id, String username, int stars, String imageURL, String text, int numLikes, boolean likedByUser, boolean flaggedByUser, boolean isHidden, int duration, String[] tags) {
         this.id = id;
         this.username = username;
         this.stars = stars;
@@ -32,6 +33,7 @@ public class Review {
         this.numLikes = numLikes;
         this.likedByUser = likedByUser;
         this.flaggedByUser = flaggedByUser;
+        this.isHidden = isHidden;
     }
 
     // Second constructor to avoid conflicts
@@ -128,6 +130,11 @@ public class Review {
      */
     public void setFlaggedByUser(boolean flaggedByUser) {this.flaggedByUser = flaggedByUser;}
 
+    /**
+     * Getter for isHidden variable
+     * @return isHidden
+     */
+    public boolean getHidden() {return this.isHidden;}
 
     public int getDuration() {
         return duration;

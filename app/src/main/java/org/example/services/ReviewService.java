@@ -177,6 +177,7 @@ public class ReviewService {
                     numLikes,
                     reviewRow.getBoolean("liked"),
                     reviewRow.getBoolean("flagged"),
+                    reviewRow.getBoolean("hidden"),
                     0,
                     arr
             );
