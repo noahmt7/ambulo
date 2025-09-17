@@ -412,13 +412,19 @@ object SupabaseAuthHelper {
         if (user != null) {
             val userId = user.id;
             try {
-                println(inputData.imageURL)
+                println("Image uploading to DB:" + inputData.imageURL)
+                var inputImage: String = imageType;
+                var functionName: String = "add_review_new"
+                if (inputData.imageURL == "defaultReview.jpg") {
+                    inputImage = inputData.imageURL;
+                    functionName = "add_review_default";
+                }
                 val data = supabase.postgrest.rpc(
-                    function = "add_review_new",
+                    function = functionName,
                     parameters = buildJsonObject {
                         put("stars", inputData.stars)
                         put("duration", inputData.duration)
-                        put("image", imageType)
+                        put("image", inputImage)
                         put("comment", inputData.text)
                         put("track", trackId)
                         put("curr_user", userId)

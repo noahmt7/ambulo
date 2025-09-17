@@ -12,6 +12,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -23,6 +25,8 @@ public class ReviewService {
     private Path selectedImage;
     ArrayList<Integer> sightings = new ArrayList<>();
     HashMap<String, Integer> species = new HashMap<>();
+    int newReviewHours;
+    int newReviewMinutes;
 
     /**
      * Constructor for ReviewService
@@ -37,16 +41,19 @@ public class ReviewService {
         int hour;
         int minute;
 
+        String inputHours = hours.trim();
+        String inputMinutes = minutes.trim();
+
         try {
             try {
-                if (hours.isEmpty()) {
-                    hours = "0";
+                if (inputHours.isEmpty()) {
+                    inputHours = "0";
                 }
-                if (minutes.isEmpty()) {
-                    minutes = "0";
+                if (inputMinutes.isEmpty()) {
+                    inputMinutes = "0";
                 }
-                hour = Integer.parseInt(hours);
-                minute = Integer.parseInt(minutes);
+                hour = Integer.parseInt(inputHours);
+                minute = Integer.parseInt(inputMinutes);
             } catch (NumberFormatException e) {
                 System.out.println("Invalid hours or minutes");
                 throw new InvalidInputException("Hours and minutes must be integers");
@@ -61,6 +68,8 @@ public class ReviewService {
                 System.out.println("Walk must take at least 1 minute");
                 throw new InvalidInputException("Walk must take at least 1 minute");
             }
+            newReviewHours = hour;
+            newReviewMinutes = minute;
             return null;
 
         } catch (InvalidInputException e) {
@@ -86,7 +95,7 @@ public class ReviewService {
     }
 
     public void processReview(String hours, String minutes, double sliderStars, String comment, int trackId) {
-        int duration = Integer.parseInt(hours)*60 + Integer.parseInt(minutes);
+        int duration = newReviewHours * 60 + newReviewMinutes;
         String username = SystemManager.getInstance().getUser().getUsername();
         String imageURL;
         if (selectedImage != null) {
@@ -101,9 +110,14 @@ public class ReviewService {
         String imageType = imageSplit[imageSplit.length - 1];
         imageType = "." + imageType;
         int newReviewId = writeReviewtoDatabase(newReview, imageType, trackId);
-        SupabaseBuckets.bucketPost(selectedImage, imageType, newReviewId);
-        System.out.println("Review image uploaded to bucket");
+        if (!imageURL.equals("defaultReview.jpg")) {
+            SupabaseBuckets.bucketPost(selectedImage, imageType, newReviewId);
+            System.out.println("Review image uploaded to bucket");
+        } else {
+            System.out.println("Default image used");
+        }
     }
+
 
     public void uploadImage() {
         FileChooser fc = new FileChooser();
@@ -202,6 +216,26 @@ public class ReviewService {
 
     public boolean likeReview(int review_id) {
         return true;
+    }
+
+    public boolean underUploadSize() {
+        boolean result = true;
+        try {
+            long sizeInBytes = Files.size(selectedImage);
+
+            // 2MB = 2 * 1024 * 1024 bytes
+            if (sizeInBytes > 2 * 1024 * 1024) {
+                System.out.println("File is larger than 2MB");
+                result = false;
+            }
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+        return result;
+    }
+
+    public void resetSelectedImage() {
+        this.selectedImage = null;
     }
 
 }

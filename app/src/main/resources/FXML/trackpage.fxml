@@ -149,9 +149,9 @@
             </ScrollPane>
          </children>
       </VBox>
-      <VBox fx:id="writeReviewVbox" prefHeight="200.0" prefWidth="100.0">
+      <VBox fx:id="writeReviewVbox" prefHeight="200.0" prefWidth="100.0" visible="false">
          <children>
-            <Pane prefHeight="802.0" prefWidth="1280.0" visible="false">
+            <Pane prefHeight="802.0" prefWidth="1280.0">
                <children>
                   <Label layoutX="482.0" layoutY="204.0" text="Stars:">
                      <font>
@@ -196,7 +196,7 @@
                   <Label fx:id="imageNameLabel" layoutX="622.0" layoutY="327.0" text="Image not selected. Default will be used!" />
                   <Button fx:id="addSightingButton" layoutX="717.0" layoutY="378.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="43.0" text="Add" />
                   <Button fx:id="clearSightingButton" layoutX="777.0" layoutY="378.0" mnemonicParsing="false" text="Clear" />
-                  <Label fx:id="inputErrorsLabel" layoutX="1187.0" layoutY="610.0" textFill="RED" />
+                  <Label fx:id="inputErrorsLabel" layoutX="667.0" layoutY="602.0" textFill="RED" />
                </children>
             </Pane>
          </children>
