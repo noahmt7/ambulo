@@ -5,6 +5,7 @@ import javafx.stage.FileChooser;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
+import org.example.gui.InvalidInputException;
 import org.example.models.Review;
 import org.example.models.Track;
 import org.json.JSONArray;
@@ -31,48 +32,57 @@ public class ReviewService {
         this.systemManager = systemManager;
     }
 
-    public boolean checkDuration(String hours, String minutes) {
+
+    public String checkDuration(String hours, String minutes) {
         int hour;
         int minute;
 
         try {
-            if (hours.isEmpty()) {
-                hours = "0";
+            try {
+                if (hours.isEmpty()) {
+                    hours = "0";
+                }
+                if (minutes.isEmpty()) {
+                    minutes = "0";
+                }
+                hour = Integer.parseInt(hours);
+                minute = Integer.parseInt(minutes);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid hours or minutes");
+                throw new InvalidInputException("Hours and minutes must be integers");
             }
-            if (minutes.isEmpty()) {
-                minutes = "0";
+
+            if (hour < 0 || minute < 0 || hour > 1000 || minute > 59) {
+                System.out.println("Invalid hours or minutes");
+                throw new InvalidInputException("Hours must be between 0 and 1000. Minutes between 0 and 59");
             }
-            hour = Integer.parseInt(hours);
-            minute = Integer.parseInt(minutes);
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid hours or minutes");
-            return false;
-        }
 
-        if (hour < 0 || minute < 0 || hour > 1000 || minute > 1000) {
-            System.out.println("Invalid hours or minutes");
-            return false;
-        }
+            if (hour == 0 && minute == 0) {
+                System.out.println("Walk must take at least 1 minute");
+                throw new InvalidInputException("Walk must take at least 1 minute");
+            }
+            return null;
 
-        if (hour == 0 && minute == 0) {
-            System.out.println("Walk must take at least 1 minute");
-            return false;
+        } catch (InvalidInputException e) {
+            return e.getMessage();
         }
-
-        return true;
     }
 
 
-    public boolean checkComment(String comment) {
-        if (comment.isEmpty()) {
-            System.out.println("Please enter something for the review comment");
-            return false;
+    public String checkComment(String comment) {
+        try {
+            if (comment.strip().length() < 4) {
+                System.out.println("Please enter something for the review comment");
+                throw new InvalidInputException("Please enter at least 4 non-whitespace characters for your comment");
+            }
+            if (comment.length() >= 200) {
+                System.out.println("Invalid comment: Comment is too long");
+                throw new InvalidInputException("Invalid comment: Comment must be less than 200 characters");
+            }
+            return null;
+        } catch (InvalidInputException e) {
+            return e.getMessage();
         }
-        if (comment.length() > 1000) {
-            System.out.println("Invalid comment: Comment is too long");
-            return false;
-        }
-        return true;
     }
 
     public void processReview(String hours, String minutes, double sliderStars, String comment, int trackId) {

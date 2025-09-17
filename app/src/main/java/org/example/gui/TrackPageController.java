@@ -20,7 +20,7 @@ import java.util.List;
 public class TrackPageController extends ScreenControl {
 
     @FXML
-    private Label trackNameLabel;
+    private Label trackNameLabel, inputErrorsLabel;
 
     @FXML
     private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton;
@@ -138,6 +138,7 @@ public class TrackPageController extends ScreenControl {
         displayReviews(reviewsList);
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
+        inputErrorsLabel.setText("");
     }
 
     @FXML
@@ -158,12 +159,20 @@ public class TrackPageController extends ScreenControl {
         String hours = hoursTextField.getText();
         String minutes = minutesTextField.getText();
         String comment = commentTextArea.getText();
-        if (reviewService.checkDuration(hours, minutes) && reviewService.checkComment(comment)) {
+        String errorMessageDuration = reviewService.checkDuration(hours, minutes);
+        String errorMessageComment = reviewService.checkComment(comment);
+        if (errorMessageDuration == null &&  errorMessageComment == null) {
             System.out.println("Uploading Review!");
             reviewService.processReview(hours, minutes, starsSlider.getValue(), comment, currentTrack.getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
+            SystemManager.getNavigator().launchTrackPage();
         } else {
+            if (errorMessageDuration != null) {
+                inputErrorsLabel.setText(errorMessageComment);
+            } else {
+                inputErrorsLabel.setText(errorMessageDuration);
+            }
             reviewService.setImage(null);
         }
     }
@@ -178,7 +187,9 @@ public class TrackPageController extends ScreenControl {
     @FXML
     public void onUploadButtonClick() {
         reviewService.uploadImage();
-        imageNameLabel.setText(reviewService.getImagePath().toString());
+        if (reviewService.getImagePath() != null) {
+            imageNameLabel.setText(reviewService.getImagePath().toString());
+        }
     }
 
     @FXML

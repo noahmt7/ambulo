@@ -474,6 +474,7 @@ object SupabaseAuthHelper {
                 function = "get_track_reviews",
                 parameters = buildJsonObject {
                     put("track_id", trackId)
+                    put("user_id", supabase.auth.currentUserOrNull()!!.id)
                 }
             )
             return result.data
