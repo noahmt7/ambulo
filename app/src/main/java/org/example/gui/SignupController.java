@@ -52,12 +52,13 @@ public class SignupController extends ScreenControl {
      * This method is called when a user enters their username, password and email and then clicks the signup button.
      * The method itself checks that all 3 fields entered were valid (validity is defined in the Validation Service class)
      * and then either launches the profile page if successful or provides feedback to the user to explain why you
-     * cannot sign up.
+     * cannot sign up. If successful, it also calls to change the navigation bar to update the profile page button.
      **/
     @FXML
     public void onSignUpClicked() {
         try {
             signupService.attemptSignup(emailTextField.getText(), passwordPasswordField.getText(), usernameTextField.getText());
+            SystemManager.getNavigator().updateProfileButton();
             SystemManager.getNavigator().launchProfilePage();
         } catch (IllegalArgumentException e) {
             signUpErrorLabel.setText("");

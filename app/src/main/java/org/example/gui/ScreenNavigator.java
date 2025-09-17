@@ -3,8 +3,10 @@ package org.example.gui;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import org.example.SystemManager;
 
 import java.io.IOException;
 
@@ -12,6 +14,8 @@ public class ScreenNavigator extends ScreenControl {
 
     @FXML
     private BorderPane mainPane;
+    @FXML
+    private Button homeButton, viewTracksButton, signupLoginButton;
 
     private static Stage currentStage;
 
@@ -22,15 +26,59 @@ public class ScreenNavigator extends ScreenControl {
 
     @Override
     public void init(Stage stage) {
-        this.currentStage = stage;
     }
 
+    /**
+     * Method that sets up the action events for when each navigation bar is pressed.
+     */
     @Override
     public void onDisplay() {
+        homeButton.setOnAction((e) -> launchLandingPage());
+        viewTracksButton.setOnAction((e) -> allTracksCheck());
+        signupLoginButton.setOnAction((e) -> signupProfileCheck());
     }
 
+    /**
+     * Initialiser for the ScreenNavigator controller
+     * @param stage, the current stage that the navigator bar is set up on
+     */
     public ScreenNavigator(Stage stage) {
         currentStage = stage;
+    }
+
+    /**
+     * This method checks whether the user is signed in or not. If they are signed in, they are directed
+     * to launch their profile page otherwise they are redirected to the sign-in page.
+     */
+    public void signupProfileCheck() {
+        if (SystemManager.getSignedIn()) {
+            launchProfilePage();
+        } else {
+            launchSignupLoginPage();
+        }
+    }
+
+    /**
+     * This method checks whether the user is signed in or not. If they are signed in, they are directed
+     * to launch the all tracks page otherwise they are redirected to the sign-in page.
+     */
+    public void allTracksCheck() {
+        if (SystemManager.getSignedIn()) {
+            launchAllTracksPage();
+        } else {
+            launchSignupLoginPage();
+        }
+    }
+    /**
+     * Method that updates what text the signup/ profile button is displayed as based on whether
+     * the user is logged-in or not.
+     */
+    public void updateProfileButton() {
+        if (SystemManager.getSignedIn()) {
+            signupLoginButton.setText("Profile");
+        } else {
+            signupLoginButton.setText("Sign Up/ Log In");
+        }
     }
 
     /**
@@ -42,7 +90,7 @@ public class ScreenNavigator extends ScreenControl {
     }
 
     /**
-     * This method calls the to launch the all tracks page.
+     * This method calls the to launch the all tracks page
      */
     public void launchAllTracksPage() {
         ScreenControl controller = new AllTracksController();

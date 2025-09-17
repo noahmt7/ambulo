@@ -54,7 +54,8 @@ public class LoginController extends ScreenControl {
     /**
      * This method triggers when the user clicks login. The users entered credentials are checked against the stored data
      * and if they are correct, the user is taken to their Profile. If the user did not enter the right sign in details
-     * they will not be signed in.
+     * they will not be signed in. If successful, the method also calls to change the navigation bar to update the
+     * profile page button.
      **/
     @FXML
     public void onLogInClicked() {
@@ -64,6 +65,8 @@ public class LoginController extends ScreenControl {
                     .javaLogInCall(emailTextField.getText(), passwordPasswordField.getText());
 
             // TODO: Get the User and Store it in a Model
+            SystemManager.updateSignedIn(true);
+            SystemManager.getNavigator().updateProfileButton();
             SystemManager.getNavigator().launchProfilePage();
         } catch (IllegalArgumentException e) {
             logInErrorLabel.setText(e.getMessage());

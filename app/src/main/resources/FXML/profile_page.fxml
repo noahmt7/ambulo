@@ -17,9 +17,9 @@
    <children>
       <HBox>
          <children>
-            <VBox alignment="TOP_CENTER" prefHeight="800.0" prefWidth="500.0" spacing="10.0" style="-fx-background-color: #14251d; -fx-border-width: 0.5; -fx-border-color: #000000;" HBox.hgrow="ALWAYS">
+            <VBox alignment="TOP_CENTER" prefHeight="977.0" prefWidth="560.0" spacing="10.0" style="-fx-background-color: #14251d; -fx-border-width: 0.5; -fx-border-color: #000000;" HBox.hgrow="ALWAYS">
                <children>
-                  <Label alignment="CENTER" prefHeight="5.0" prefWidth="156.0" text="Username" textFill="#b4db74">
+                  <Label fx:id="usernameLabel" alignment="CENTER" prefHeight="63.0" prefWidth="156.0" text="Username" textFill="#b4db74" wrapText="true">
                      <VBox.margin>
                         <Insets top="25.0" />
                      </VBox.margin>
@@ -27,7 +27,7 @@
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="No. Posts" textFill="#b4db74">
+                  <Label fx:id="postsNumberLabel" alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="No. Posts" textFill="#b4db74">
                      <VBox.margin>
                         <Insets top="10.0" />
                      </VBox.margin>
@@ -35,7 +35,7 @@
                         <Font size="18.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="No. Badges" textFill="#b4db74">
+                  <Label fx:id="badgesNumberLabel" alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="No. Badges" textFill="#b4db74" visible="false">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -69,18 +69,6 @@
                         <HBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;" VBox.vgrow="ALWAYS">
                            <children>
                               <VBox alignment="TOP_CENTER" prefHeight="204.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
-                                 <children>
-                                    <ImageView fitHeight="179.0" fitWidth="181.0" pickOnBounds="true" preserveRatio="true">
-                                       <image>
-                                          <Image url="@../Images/badge_example.png" />
-                                       </image>
-                                    </ImageView>
-                                    <Label text="Bird Badge">
-                                       <VBox.margin>
-                                          <Insets top="10.0" />
-                                       </VBox.margin>
-                                    </Label>
-                                 </children>
                                  <HBox.margin>
                                     <Insets right="50.0" />
                                  </HBox.margin>
@@ -92,7 +80,7 @@
                                           <Image url="@../Images/bird_badge_example.png" />
                                        </image>
                                     </ImageView>
-                                    <Label text="Bird Badge">
+                                    <Label text="Welcome to Ambulō!">
                                        <VBox.margin>
                                           <Insets top="10.0" />
                                        </VBox.margin>

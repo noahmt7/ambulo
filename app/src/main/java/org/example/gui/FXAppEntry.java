@@ -26,6 +26,7 @@ public class FXAppEntry extends Application {
             Parent navRoot = navigationLoader.load();
 
             navigation.init(stage);
+            navigation.onDisplay();
             stage.setMaximized(true);
             Scene scene = new Scene(navRoot);
             stage.setScene(scene);
