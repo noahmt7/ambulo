@@ -49,6 +49,7 @@ public class AllTracksController extends ScreenControl {
     List<Track> tracksList = new ArrayList<>();
     List<String> selectedFilters = new ArrayList<>();
     List<Track> currentTracks = new ArrayList<>();
+    String currentSearch = " ";
 
     // TODO: Match this Javadoc to what the init will make once the database is connected
     /**
@@ -78,6 +79,7 @@ public class AllTracksController extends ScreenControl {
         displayTracks(tracksList, trackPreviewsVBox);
         searchBarAllTracks.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
+                currentSearch = searchBarAllTracks.getText();
                 searchTracks(searchBarAllTracks.getText());
             }
         });
@@ -109,6 +111,7 @@ public class AllTracksController extends ScreenControl {
                 }
             }
         }
+        searchTracks(currentSearch);
     }
 
     /**
