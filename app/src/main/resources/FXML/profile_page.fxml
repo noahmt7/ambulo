@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
+<VBox xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
    <children>
       <HBox>
          <children>
@@ -52,9 +52,9 @@
             </VBox>
             <VBox prefHeight="977.0" prefWidth="1715.0" style="-fx-border-width: 0.5;">
                <children>
-                  <VBox prefHeight="500.0" prefWidth="1522.0" spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-border-width: 20;" VBox.vgrow="SOMETIMES">
+                  <VBox prefWidth="1522.0" spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-border-width: 20;" VBox.vgrow="NEVER">
                      <children>
-                        <HBox alignment="TOP_CENTER" prefHeight="78.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;" VBox.vgrow="ALWAYS">
+                        <HBox alignment="TOP_CENTER" prefHeight="78.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;" VBox.vgrow="NEVER">
                            <children>
                               <Label prefHeight="29.0" prefWidth="91.0" text="Badges">
                                  <HBox.margin>
@@ -66,7 +66,7 @@
                               </Label>
                            </children>
                         </HBox>
-                        <HBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;" VBox.vgrow="ALWAYS">
+                        <HBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;" VBox.vgrow="NEVER">
                            <children>
                               <VBox alignment="TOP_CENTER" prefHeight="204.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
                                  <children>
@@ -117,129 +117,7 @@
                            <content>
                               <ScrollPane fx:id="userPostsScrollPane" fitToWidth="true" hbarPolicy="NEVER" pannable="true">
                                  <content>
-                                    <VBox fx:id="userPostsVBox">
-                                       <children>
-                                          <HBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="1225.0">
-                                             <children>
-                                                <Button fx:id="postOneButton" mnemonicParsing="false" prefHeight="396.0" prefWidth="367.0" style="-fx-background-color: #FFFFFF;">
-                                                   <graphic>
-                                                      <VBox alignment="TOP_CENTER" prefHeight="304.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
-                                                         <children>
-                                                            <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="350.0" style="-fx-background-image: url('Images/kokako_image.jpg'); -fx-background-size: 500;" />
-                                                            <Label alignment="TOP_CENTER" text="Track Name">
-                                                               <font>
-                                                                  <Font size="18.0" />
-                                                               </font>
-                                                            </Label>
-                                                            <Label text="Likes:" />
-                                                         </children>
-                                                      </VBox>
-                                                   </graphic>
-                                                   <HBox.margin>
-                                                      <Insets right="20.0" />
-                                                   </HBox.margin>
-                                                </Button>
-                                                <Button fx:id="postTwoButton" mnemonicParsing="false" style="-fx-background-color: #FFFFFF;">
-                                                   <graphic>
-                                                      <VBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
-                                                         <children>
-                                                            <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('Images/fantail_image.jpg'); -fx-background-size: 500;" />
-                                                            <Label alignment="TOP_CENTER" text="Track Name">
-                                                               <font>
-                                                                  <Font size="18.0" />
-                                                               </font>
-                                                            </Label>
-                                                            <Label text="Likes:" />
-                                                         </children>
-                                                      </VBox>
-                                                   </graphic>
-                                                   <HBox.margin>
-                                                      <Insets left="20.0" right="20.0" />
-                                                   </HBox.margin>
-                                                </Button>
-                                                <Button fx:id="postThreeButton" mnemonicParsing="false" style="-fx-background-color: #FFFFFF;">
-                                                   <graphic>
-                                                      <VBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
-                                                         <children>
-                                                            <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('Images/example1.jpg'); -fx-background-size: 500;" />
-                                                            <Label alignment="TOP_CENTER" text="Track Name">
-                                                               <font>
-                                                                  <Font size="18.0" />
-                                                               </font>
-                                                            </Label>
-                                                            <Label text="Likes:" />
-                                                         </children>
-                                                      </VBox>
-                                                   </graphic>
-                                                   <HBox.margin>
-                                                      <Insets left="50.0" />
-                                                   </HBox.margin>
-                                                </Button>
-                                             </children>
-                                             <VBox.margin>
-                                                <Insets bottom="50.0" top="30.0" />
-                                             </VBox.margin>
-                                          </HBox>
-                                          <HBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="1522.0">
-                                             <children>
-                                                <Button fx:id="postFourButton" mnemonicParsing="false" style="-fx-background-color: #FFFFFF;">
-                                                   <graphic>
-                                                      <VBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
-                                                         <children>
-                                                            <HBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-background-image: url('Images/example3.jpg'); -fx-background-size: 300;" />
-                                                            <Label alignment="TOP_CENTER" text="Track Name">
-                                                               <font>
-                                                                  <Font size="18.0" />
-                                                               </font>
-                                                            </Label>
-                                                            <Label text="Label" />
-                                                         </children>
-                                                      </VBox>
-                                                   </graphic>
-                                                   <HBox.margin>
-                                                      <Insets right="50.0" />
-                                                   </HBox.margin>
-                                                </Button>
-                                                <Button fx:id="postFiveButton" mnemonicParsing="false" style="-fx-background-color: #FFFFFF;">
-                                                   <graphic>
-                                                      <VBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
-                                                         <children>
-                                                            <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('Images/example4.jpg'); -fx-background-size: 350;" />
-                                                            <Label alignment="TOP_CENTER" text="Track Name">
-                                                               <font>
-                                                                  <Font size="18.0" />
-                                                               </font>
-                                                            </Label>
-                                                            <Label text="Likes:" />
-                                                         </children>
-                                                      </VBox>
-                                                   </graphic>
-                                                   <HBox.margin>
-                                                      <Insets left="50.0" right="50.0" />
-                                                   </HBox.margin>
-                                                </Button>
-                                                <Button fx:id="postSixButton" mnemonicParsing="false" style="-fx-background-color: #FFFFFF;">
-                                                   <graphic>
-                                                      <VBox alignment="TOP_CENTER" prefHeight="350.0" prefWidth="350.0" style="-fx-border-color: #000000; -fx-border-width: 2;">
-                                                         <children>
-                                                            <HBox alignment="TOP_CENTER" prefHeight="380.0" prefWidth="380.0" style="-fx-background-image: url('Images/example_bird_image.jpg'); -fx-background-size: 500;" />
-                                                            <Label alignment="TOP_CENTER" text="Track Name">
-                                                               <font>
-                                                                  <Font size="18.0" />
-                                                               </font>
-                                                            </Label>
-                                                            <Label text="Likes:" />
-                                                         </children>
-                                                      </VBox>
-                                                   </graphic>
-                                                   <HBox.margin>
-                                                      <Insets left="50.0" />
-                                                   </HBox.margin>
-                                                </Button>
-                                             </children>
-                                          </HBox>
-                                       </children>
-                                    </VBox>
+                                    <VBox fx:id="userPostsVBox" />
                                  </content>
                               </ScrollPane>
                            </content>
