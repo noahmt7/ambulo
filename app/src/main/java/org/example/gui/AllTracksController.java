@@ -92,6 +92,10 @@ public class AllTracksController extends ScreenControl {
         expertFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
     }
 
+    /**
+     * This method updates which filters are being applied to tracks in each search. When the user selects the
+     * difficulty "Easy", the method also adds tracks described as "Easiest".
+     */
     private void updateFilters() {
         for (MenuItem item : menu.getItems()) {
             CheckMenuItem checkItem = (CheckMenuItem) item;
@@ -115,7 +119,8 @@ public class AllTracksController extends ScreenControl {
     }
 
     /**
-     *
+     * This method searches calls to the database for tracks containing what the user is searching for. Then using these
+     * returned tracks, it displays the tracks in the search page.
      * @param searchRequest
      */
     private void searchTracks(String searchRequest) {
@@ -189,31 +194,33 @@ public class AllTracksController extends ScreenControl {
         SystemManager.getNavigator().launchTrackPage();
     }
 
+    /**
+     * This method is for how the user chooses to sort the displayed tracks. If the user selects duration, the method
+     * sorts the current tracks shown by duration. If the user chooses featured, the tracks are shown in the randomised
+     * order from the database. The user can also change between ascending and descending by clicking the arrow button
+     * (which reverses the tracks list).
+     * @param selected the selected sorting method by the user
+     */
     private void sorting(String selected) {
         if (selected != null) {
-            if (selected == "Duration") {
+            if (selected.equals("Duration")) {
                 currentTracks.sort(Comparator.comparing(Track::getDuration));
                 trackPreviewsVBox.getChildren().clear();
                 if (arrowImage.getRotate() != 90) {
-                    System.out.println(arrowImage.getRotate());
                     displayTracks(currentTracks.reversed(), trackPreviewsVBox);
                 } else {
                     displayTracks(currentTracks, trackPreviewsVBox);
                 }
-            } else if (selected == "Arrow") {
+            } else if (selected.equals("Arrow")) {
                 arrowImage.setRotate(arrowImage.getRotate() + 180);
                 currentTracks = currentTracks.reversed();
                 trackPreviewsVBox.getChildren().clear();
                 displayTracks(currentTracks, trackPreviewsVBox);
-            } else if (selected == "Featured") {
+            } else if (selected.equals("Featured")) {
                 trackPreviewsVBox.getChildren().clear();
                 displayTracks(tracksList, trackPreviewsVBox);
             }
         }
-    }
-
-    private void durationSelected() {
-        durationValue.setText("" + durationSlider.getValue());
     }
 
     private void displayTracks(List<Track> tracks, VBox tracksVBox) {
