@@ -34,8 +34,8 @@ public class ScreenNavigator extends ScreenControl {
     @Override
     public void onDisplay() {
         homeButton.setOnAction((e) -> launchLandingPage());
-        viewTracksButton.setOnAction((e) -> launchAllTracksPage());
-        signupLoginButton.setOnAction((e) -> signupProfileLaunch());
+        viewTracksButton.setOnAction((e) -> allTracksCheck());
+        signupLoginButton.setOnAction((e) -> signupProfileCheck());
     }
 
     /**
@@ -47,10 +47,10 @@ public class ScreenNavigator extends ScreenControl {
     }
 
     /**
-     * Method that redirects the user to either the logged-in profile page or the signup/ login page
-     * depending on whether the user is logged-in or not.
+     * This method checks whether the user is signed in or not. If they are signed in, they are directed
+     * to launch their profile page otherwise they are redirected to the sign-in page.
      */
-    public void signupProfileLaunch() {
+    public void signupProfileCheck() {
         if (SystemManager.getSignedIn()) {
             launchProfilePage();
         } else {
@@ -58,6 +58,17 @@ public class ScreenNavigator extends ScreenControl {
         }
     }
 
+    /**
+     * This method checks whether the user is signed in or not. If they are signed in, they are directed
+     * to launch the all tracks page otherwise they are redirected to the sign-in page.
+     */
+    public void allTracksCheck() {
+        if (SystemManager.getSignedIn()) {
+            launchAllTracksPage();
+        } else {
+            launchSignupLoginPage();
+        }
+    }
     /**
      * Method that updates what text the signup/ profile button is displayed as based on whether
      * the user is logged-in or not.
@@ -79,7 +90,7 @@ public class ScreenNavigator extends ScreenControl {
     }
 
     /**
-     * This method calls the to launch the all tracks page.
+     * This method calls the to launch the all tracks page
      */
     public void launchAllTracksPage() {
         ScreenControl controller = new AllTracksController();
