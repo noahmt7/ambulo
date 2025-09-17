@@ -32,7 +32,7 @@ public class AllTracksController extends ScreenControl {
     @FXML
     private CheckMenuItem easyFilter, mediumFilter, hardFilter, expertFilter;
     @FXML
-    private SplitMenuButton menu;
+    private SplitMenuButton sortingMenu;
     @FXML
     private ComboBox<String> sortByComboBox;
     @FXML
@@ -72,7 +72,7 @@ public class AllTracksController extends ScreenControl {
         sortByComboBox.setItems(FXCollections.observableArrayList("Featured", "Duration"));
         sortByComboBox.setOnAction(e -> {
             String selected = sortByComboBox.getSelectionModel().getSelectedItem();
-            sorting(selected);
+            sortingTracks(selected);
         });
         trackPreviewsVBox.getChildren().clear();
         VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
@@ -84,7 +84,7 @@ public class AllTracksController extends ScreenControl {
             }
         });
         arrowButton.setOnAction((e) -> {
-            sorting("Arrow");
+            sortingTracks("Arrow");
         });
         easyFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         mediumFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
@@ -97,7 +97,7 @@ public class AllTracksController extends ScreenControl {
      * difficulty "Easy", the method also adds tracks described as "Easiest".
      */
     private void updateFilters() {
-        for (MenuItem item : menu.getItems()) {
+        for (MenuItem item : sortingMenu.getItems()) {
             CheckMenuItem checkItem = (CheckMenuItem) item;
             if (checkItem.isSelected()) {
                 if (!selectedFilters.contains(checkItem.getText())) {
@@ -128,7 +128,7 @@ public class AllTracksController extends ScreenControl {
         trackPreviewsVBox.getChildren().clear();
         displayTracks(tracksList, trackPreviewsVBox);
         String selected = sortByComboBox.getSelectionModel().getSelectedItem();
-        sorting(selected);
+        sortingTracks(selected);
     }
 
     /**
@@ -201,7 +201,7 @@ public class AllTracksController extends ScreenControl {
      * (which reverses the tracks list).
      * @param selected the selected sorting method by the user
      */
-    private void sorting(String selected) {
+    private void sortingTracks(String selected) {
         if (selected != null) {
             if (selected.equals("Duration")) {
                 currentTracks.sort(Comparator.comparing(Track::getDuration));
@@ -211,14 +211,14 @@ public class AllTracksController extends ScreenControl {
                 } else {
                     displayTracks(currentTracks, trackPreviewsVBox);
                 }
+            } else if (selected.equals("Featured")) {
+                trackPreviewsVBox.getChildren().clear();
+                displayTracks(tracksList, trackPreviewsVBox);
             } else if (selected.equals("Arrow")) {
                 arrowImage.setRotate(arrowImage.getRotate() + 180);
                 currentTracks = currentTracks.reversed();
                 trackPreviewsVBox.getChildren().clear();
                 displayTracks(currentTracks, trackPreviewsVBox);
-            } else if (selected.equals("Featured")) {
-                trackPreviewsVBox.getChildren().clear();
-                displayTracks(tracksList, trackPreviewsVBox);
             }
         }
     }
