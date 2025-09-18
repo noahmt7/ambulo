@@ -117,6 +117,11 @@ public class TrackPageController extends ScreenControl {
         inputErrorsLabel.setText("");
     }
 
+    /**
+     * The post button can only be clicked when the user is logged in. If this condition is met then user is taken to
+     * the write review GUI (which is still on the same individual track page as it uses a stack pane) and the
+     * sightings comboBox is populated with all the possible sighting species.
+     **/
     @FXML
     public void onPostButtonClick() {
         if (SystemManager.getInstance().getUser() != null) {
@@ -130,6 +135,12 @@ public class TrackPageController extends ScreenControl {
     }
 
 
+    /**
+     * When the user clicks the continue button, they are submitting their review. There is lots of data input validation
+     * being done here and then the processReview() method is called to write the review to the DB and upload the image
+     * (if a custom image was used). The individual track page is then reloaded so that the new review appears. If any
+     * of the validation fails then an error message appears as a red label
+     **/
     @FXML
     public void onContinueButtonClick() {
         String hours = hoursTextField.getText();
