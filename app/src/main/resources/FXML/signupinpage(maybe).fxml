@@ -84,7 +84,7 @@
                <children>
                   <ImageView fitHeight="839.0" fitWidth="713.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../images/bird3.png" />
+                        <Image url="@../Images/bird3.png" />
                      </image>
                   </ImageView>
                </children>
