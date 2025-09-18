@@ -53,13 +53,19 @@ public class ReviewServiceTest {
     @Test
     public void testCommentLengthTooLong() {
         // Valid
-        String comment = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut " +
-                "labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris\n";
-        Assertions.assertEquals(comment.length(), 191);
+        String comment = "Curiosity drives progress, and progress depends on persistence. Every person who sets out to " +
+                "learn something new eventually collides with confusion, doubt, and frustration. That struggle isn’t a " +
+                "sign of weakness, but a sign that you are right at the edge of what you know, pressing into new ground. " +
+                "Think of it as a boundary you are stretching outward, not a wall you can’t cross. Knowledge compounds " +
+                "in the same way that savings do: small, consistent efforts accumulate into powerful returns. The key is" +
+                " not perfection, but consistency, even when progress feels painfully slow. You don’t need massive leaps" +
+                " each day—only the willingness to keep moving forward, even by inches. If you can sustain that, growth" +
+                " becomes inevitable, and mastery simply a matter of time.";
+        Assertions.assertEquals(comment.length(), 766);
 
         Assertions.assertNull(reviewService.checkComment(comment));
-        String correctErrorMessage = "Invalid comment: Comment must be less than 200 characters";
-        Assertions.assertEquals(correctErrorMessage, reviewService.checkComment(comment + "Now it's over 200!"));
+        String correctErrorMessage = "Invalid comment: Comment must be less than 800 characters";
+        Assertions.assertEquals(correctErrorMessage, reviewService.checkComment(comment + "Now it's got to be over 800! In this case an error should be thrown!"));
     }
 
     @Test

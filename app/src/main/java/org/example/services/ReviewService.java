@@ -118,9 +118,9 @@ public class ReviewService {
                 System.out.println("Please enter something for the review comment");
                 throw new InvalidInputException("Please enter at least 4 non-whitespace characters for your comment");
             }
-            if (comment.length() >= 200) {
+            if (comment.length() >= 800) {
                 System.out.println("Invalid comment: Comment is too long");
-                throw new InvalidInputException("Invalid comment: Comment must be less than 200 characters");
+                throw new InvalidInputException("Invalid comment: Comment must be less than 800 characters");
             }
             return null;
         } catch (InvalidInputException e) {
