@@ -17,6 +17,7 @@ import javafx.scene.image.ImageView;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 public class AllTracksController extends ScreenControl {
 
@@ -32,7 +33,7 @@ public class AllTracksController extends ScreenControl {
     @FXML
     private CheckMenuItem easyFilter, mediumFilter, hardFilter, expertFilter;
     @FXML
-    private SplitMenuButton menu;
+    private SplitMenuButton sortingMenu;
     @FXML
     private ComboBox<String> sortByComboBox;
     @FXML
@@ -49,6 +50,7 @@ public class AllTracksController extends ScreenControl {
     List<Track> tracksList = new ArrayList<>();
     List<String> selectedFilters = new ArrayList<>();
     List<Track> currentTracks = new ArrayList<>();
+    String currentSearch = " ";
 
     // TODO: Match this Javadoc to what the init will make once the database is connected
     /**
@@ -68,21 +70,22 @@ public class AllTracksController extends ScreenControl {
      */
     @Override
     public void onDisplay() {
-        sortByComboBox.setItems(FXCollections.observableArrayList("Featured", "Duration"));
+        sortByComboBox.setItems(FXCollections.observableArrayList("Default", "Duration"));
         sortByComboBox.setOnAction(e -> {
             String selected = sortByComboBox.getSelectionModel().getSelectedItem();
-            sorting(selected);
+            sortingTracks(selected);
         });
         trackPreviewsVBox.getChildren().clear();
         VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
         displayTracks(tracksList, trackPreviewsVBox);
         searchBarAllTracks.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
+                currentSearch = searchBarAllTracks.getText();
                 searchTracks(searchBarAllTracks.getText());
             }
         });
         arrowButton.setOnAction((e) -> {
-            sorting("Arrow");
+            sortingTracks("Arrow");
         });
         easyFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         mediumFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
@@ -90,29 +93,35 @@ public class AllTracksController extends ScreenControl {
         expertFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
     }
 
+    /**
+     * This method updates which filters are being applied to tracks in each search. When the user selects the
+     * difficulty "Easy", the method also adds tracks described as "Easiest".
+     */
     private void updateFilters() {
-        for (MenuItem item : menu.getItems()) {
+        for (MenuItem item : sortingMenu.getItems()) {
             CheckMenuItem checkItem = (CheckMenuItem) item;
             if (checkItem.isSelected()) {
                 if (!selectedFilters.contains(checkItem.getText())) {
                     selectedFilters.add(checkItem.getText());
-                    if (checkItem.getText() == "Easy") {
+                    if (Objects.equals(checkItem.getText(), "Easy")) {
                         selectedFilters.add("Easiest");
                     }
                 }
             } else {
                 if (selectedFilters.contains(checkItem.getText())) {
                     selectedFilters.remove(checkItem.getText());
-                    if (checkItem.getText() == "Easy") {
+                    if (Objects.equals(checkItem.getText(), "Easy")) {
                         selectedFilters.remove("Easiest");
                     }
                 }
             }
         }
+        searchTracks(currentSearch);
     }
 
     /**
-     *
+     * This method searches calls to the database for tracks containing what the user is searching for. Then using these
+     * returned tracks, it displays the tracks in the search page.
      * @param searchRequest
      */
     private void searchTracks(String searchRequest) {
@@ -120,7 +129,7 @@ public class AllTracksController extends ScreenControl {
         trackPreviewsVBox.getChildren().clear();
         displayTracks(tracksList, trackPreviewsVBox);
         String selected = sortByComboBox.getSelectionModel().getSelectedItem();
-        sorting(selected);
+        sortingTracks(selected);
     }
 
     /**
@@ -186,31 +195,33 @@ public class AllTracksController extends ScreenControl {
         SystemManager.getNavigator().launchTrackPage();
     }
 
-    private void sorting(String selected) {
+    /**
+     * This method is for how the user chooses to sort the displayed tracks. If the user selects duration, the method
+     * sorts the current tracks shown by duration. If the user chooses featured, the tracks are shown in the original order
+     * that comes from the database. The user can also change between ascending and descending by clicking the arrow button
+     * (which reverses the tracks list).
+     * @param selected the selected sorting method by the user
+     */
+    private void sortingTracks(String selected) {
         if (selected != null) {
-            if (selected == "Duration") {
+            if (selected.equals("Duration")) {
                 currentTracks.sort(Comparator.comparing(Track::getDuration));
                 trackPreviewsVBox.getChildren().clear();
                 if (arrowImage.getRotate() != 90) {
-                    System.out.println(arrowImage.getRotate());
                     displayTracks(currentTracks.reversed(), trackPreviewsVBox);
                 } else {
                     displayTracks(currentTracks, trackPreviewsVBox);
                 }
-            } else if (selected == "Arrow") {
+            } else if (selected.equals("Default")) {
+                trackPreviewsVBox.getChildren().clear();
+                displayTracks(tracksList, trackPreviewsVBox);
+            } else if (selected.equals("Arrow")) {
                 arrowImage.setRotate(arrowImage.getRotate() + 180);
                 currentTracks = currentTracks.reversed();
                 trackPreviewsVBox.getChildren().clear();
                 displayTracks(currentTracks, trackPreviewsVBox);
-            } else if (selected == "Featured") {
-                trackPreviewsVBox.getChildren().clear();
-                displayTracks(tracksList, trackPreviewsVBox);
             }
         }
-    }
-
-    private void durationSelected() {
-        durationValue.setText("" + durationSlider.getValue());
     }
 
     private void displayTracks(List<Track> tracks, VBox tracksVBox) {

@@ -2,6 +2,7 @@ package org.example.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -25,6 +26,9 @@ public class ProfileController extends ScreenControl {
     @FXML
     private ScrollPane userPostsScrollPane, savedPostsScrollPane;
 
+    @FXML
+    private Label usernameLabel, postsNumberLabel, badgesNumberLabel;
+
     @Override
     public String getFxml() {
         return "/FXML/profile_page.fxml";
@@ -34,7 +38,8 @@ public class ProfileController extends ScreenControl {
 
     /**
      * This init method is just defining all the button click events for this page and
-     * creating an instance of ProfileService then calling getUserReviews
+     * creating an instance of ProfileService then calling getUserReviews. Then the method
+     * updates the users username label and no. of posts label.
      **/
     @Override
     public void init(Stage stage) {
@@ -45,13 +50,17 @@ public class ProfileController extends ScreenControl {
 
         ProfileService profileService = systemManager.getProfileService();
         reviewsList = profileService.getUserReviews();
+        usernameLabel.setText("@" + profileService.getUserName());
+        postsNumberLabel.setText("No. Posts: " + reviewsList.size());
     }
 
     /**
      * This method triggers when the user selects the logout button from their profile. This re-directs them to our
-     * signup/login page.
+     * signup/login page and updates that the user has signed out.
      **/
     public void onLogOutClicked() {
+        SystemManager.getInstance().updateSignedIn(false);
+        SystemManager.getNavigator().updateProfileButton();
         SystemManager.getNavigator().launchSignupLoginPage();
     }
 

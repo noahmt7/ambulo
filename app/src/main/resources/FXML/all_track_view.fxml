@@ -41,7 +41,7 @@
                               </ContextMenu>
                            </contextMenu>
                         </TextField>
-                        <SplitMenuButton fx:id="menu" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="500.0" prefWidth="500.0" styleClass="filter-button" text="Filter" textAlignment="CENTER" HBox.hgrow="SOMETIMES">
+                        <SplitMenuButton fx:id="sortingMenu" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="500.0" prefWidth="500.0" styleClass="filter-button" text="Filter" textAlignment="CENTER" HBox.hgrow="SOMETIMES">
                            <font>
                               <Font size="24.0" />
                            </font>
