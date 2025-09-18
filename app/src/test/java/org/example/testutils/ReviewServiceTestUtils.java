@@ -2,10 +2,12 @@ package org.example.testutils;
 
 import org.example.models.Review;
 
+import java.util.ArrayList;
+
 public class ReviewServiceTestUtils {
 
     public static Review defaultReview() {
-        String[] arr = new String[0];
+        ArrayList<ArrayList<String>> arr = new ArrayList<>();
         Review review = new Review(
                 7,
                 "testuser",
