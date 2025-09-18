@@ -3,6 +3,7 @@ package org.example.gui;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -13,7 +14,6 @@ import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * This class is used for defining the shared structure of all controller classes in our application
@@ -114,11 +114,17 @@ public abstract class ScreenControl {
         ScrollPane reviewCardTextpaneScrollPane = createReviewCardTextScrollPane();
         reviewCardTextpaneScrollPane.setContent(reviewCardTextpaneTextContainer);
 
+        FlowPane sightings = new FlowPane();
+        if (review.getTags().size() > 0) {
+            ArrayList<ArrayList<String>> tags = review.getTags();
+            sightings = addSighting(tags);
+        }
+
         if (hasMenu) {
             HBox reviewCardMenu = createReviewCardMenu(review);
-            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, reviewCardMenu);
+            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, reviewCardMenu);
         } else {
-            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane);
+            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings);
         }
 
         return reviewCardTextpane;
@@ -138,6 +144,32 @@ public abstract class ScreenControl {
         reviewCardTextpaneScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         reviewCardTextpaneScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         return reviewCardTextpaneScrollPane;
+    }
+
+    FlowPane addSighting(ArrayList<ArrayList<String>> tags) {
+        VBox container = new VBox();
+        VBox.setVgrow(container, Priority.ALWAYS);
+        FlowPane sightings = new FlowPane();
+        container.getChildren().add(sightings);
+        sightings.getStyleClass().add("review-card__sightings");
+        //HBox.setHgrow(sightings, Priority.ALWAYS);
+        //sightings.getStyleClass().add();
+        for (int i = 0; i < tags.size(); i += 1) {
+            String english = tags.get(i).get(0);
+            String maori = tags.get(i).get(1);
+            HBox tagBox = new HBox();
+            Label tagLabel = new Label();
+            if (maori != "") {
+                tagLabel = new Label(english + " | " + maori);
+            } else {
+                tagLabel = new Label(english);
+            }
+            tagBox.getChildren().add(tagLabel);
+            tagBox.getStyleClass().add("review-card__sighting");
+            tagLabel.getStyleClass().add("review-card__sightings_label");
+            sightings.getChildren().add(tagBox);
+        }
+        return sightings;
     }
 
     /**

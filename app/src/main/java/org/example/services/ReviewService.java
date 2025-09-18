@@ -239,7 +239,11 @@ public class ReviewService {
             ArrayList<String> sighting = new ArrayList<>();
             JSONObject sightingRow = sightings.getJSONObject(i);
             sighting.add(sightingRow.getString("vernacular"));
-            sighting.add(sightingRow.getString("te_reo_translation"));
+            if (!sightingRow.isNull("te_reo_translation")) {
+                sighting.add(sightingRow.getString("te_reo_translation"));
+            } else {
+                sighting.add("");
+            }
             tags.add(sighting);
         }
         return tags;
