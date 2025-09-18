@@ -15,6 +15,8 @@ import org.example.models.Review;
 
 import java.util.ArrayList;
 
+import static com.google.common.primitives.Ints.min;
+
 /**
  * This class is used for defining the shared structure of all controller classes in our application
  **/
@@ -114,10 +116,10 @@ public abstract class ScreenControl {
         ScrollPane reviewCardTextpaneScrollPane = createReviewCardTextScrollPane();
         reviewCardTextpaneScrollPane.setContent(reviewCardTextpaneTextContainer);
 
-        FlowPane sightings = new FlowPane();
+        VBox sightings = new VBox();
         if (review.getTags().size() > 0) {
             ArrayList<ArrayList<String>> tags = review.getTags();
-            sightings = addSighting(tags);
+            sightings = addSightings(tags);
         }
 
         if (hasMenu) {
@@ -146,29 +148,67 @@ public abstract class ScreenControl {
         return reviewCardTextpaneScrollPane;
     }
 
-    FlowPane addSighting(ArrayList<ArrayList<String>> tags) {
+    /**
+     * Helper function of  {@link #createReviewCardTextpane(Review, Boolean )}
+     * Adds sightings into a VBox to be added to the review. It adds a max of 3 tags -
+     * if the user has more, it also adds a "More..." tag.
+     * @param tags - all the tags a user selected
+     * @return a VBox containing all of the sighting tag objects
+     */
+    private VBox addSightings(ArrayList<ArrayList<String>> tags) {
         VBox container = new VBox();
         VBox.setVgrow(container, Priority.ALWAYS);
         FlowPane sightings = new FlowPane();
-        container.getChildren().add(sightings);
         sightings.getStyleClass().add("review-card__sightings");
-        //HBox.setHgrow(sightings, Priority.ALWAYS);
-        //sightings.getStyleClass().add();
-        for (int i = 0; i < tags.size(); i += 1) {
+
+        for (int i = 0; i < min(tags.size(), 3); i += 1) {
             String english = tags.get(i).get(0);
             String maori = tags.get(i).get(1);
-            HBox tagBox = new HBox();
-            Label tagLabel = new Label();
-            if (maori != "") {
-                tagLabel = new Label(english + " | " + maori);
-            } else {
-                tagLabel = new Label(english);
-            }
-            tagBox.getChildren().add(tagLabel);
-            tagBox.getStyleClass().add("review-card__sighting");
-            tagLabel.getStyleClass().add("review-card__sightings_label");
-            sightings.getChildren().add(tagBox);
+            sightings = individualSightingAdd(english, maori, sightings);
         }
+        if (tags.size() > 3) {
+            sightings = addExtraSighting(sightings);
+        }
+        container.getChildren().add(sightings);
+        return container;
+    }
+
+    /**
+     * A helper function of {@link #addSightings(ArrayList)} in charge of adding individual
+     * sightings to the FlowPane.
+     * @param english, the English name for a given sighting.
+     * @param maori, the Māori name for a given sighting.
+     * @param sightings, the overall FlowPane of sighting tags.
+     * @return sightings, the updated FlowPane containing the new sighting.
+     */
+    private FlowPane individualSightingAdd(String english, String maori, FlowPane sightings) {
+        HBox tagBox = new HBox();
+        Label tagLabel;
+        if (maori != "") {
+            tagLabel = new Label(english + " | " + maori);
+        } else {
+            tagLabel = new Label(english);
+        }
+        tagBox.getChildren().add(tagLabel);
+        tagBox.getStyleClass().add("review-card__sighting");
+        tagLabel.getStyleClass().add("review-card__sightings_label");
+        sightings.getChildren().add(tagBox);
+        return sightings;
+    }
+
+    /**
+     * A helper function of {@link #addSightings(ArrayList)} in charge of adding the extra "More..."
+     * tag if the user has over 3 tags chosen.
+     * @param sightings, the overall FlowPane of tagged sightings.
+     * @return sightings, the updated FlowPane containing sightings.
+     */
+    private FlowPane addExtraSighting(FlowPane sightings) {
+        HBox moreBox = new HBox();
+        Label moreLabel = new Label("More...");
+        moreBox.getStyleClass().add("review-card__sighting");
+        moreLabel.getStyleClass().add("review-card__sightings_label");
+        moreBox.getChildren().add(moreLabel);
+        sightings.getChildren().add(moreBox);
         return sightings;
     }
 
