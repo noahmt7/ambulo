@@ -37,6 +37,34 @@ public class ReviewService {
     }
 
 
+    public void setImage(Path imagePath) {this.selectedImage = imagePath;}
+
+    public Path getImagePath() {
+        return selectedImage;
+    }
+
+    public void addSighting(String sighting) {sightings.add(species.get(sighting));}
+
+    public void clearSightings() {sightings.clear();}
+
+    public HashMap<String, Integer> getSpecies() {return species;}
+
+    public void resetSelectedImage() {
+        this.selectedImage = null;
+    }
+
+    /**
+     * This method checks that the user input for hours and minutes field are numeric and within valid domains. The
+     * custom exception (called InvalidInputException) is used to get specific error messages depending on exactly what
+     * input the user had incorrect. Values for minutes and hours are then stored as class variables to prevent re-casting
+     * and checking by the processReview() method
+     *
+     * @param hours - The text entered into the hours field
+     * @param minutes - The text entered into the minutes field
+     *
+     * @return A string containing the error message which is sent back to the front end TrackPageController to be
+     * displayed to the user.
+     **/
     public String checkDuration(String hours, String minutes) {
         int hour;
         int minute;
@@ -78,6 +106,12 @@ public class ReviewService {
     }
 
 
+    /**
+     * Checks the validity of the users input for the comment section on writing a review. The user must input a message
+     * between length 4 and 200. Using the same custom exception, specific error messages are returned to the front end.
+     *
+     * @param comment - The string containing the comment the user inputted when making the review
+     **/
     public String checkComment(String comment) {
         try {
             if (comment.strip().length() < 4) {
@@ -94,6 +128,17 @@ public class ReviewService {
         }
     }
 
+    /**
+     * This method creates and populates a review model class with the users entered values so that it can be encapsulated
+     * into a single object. The imageURL is now also processed such that we get the full image name and the file
+     * extension. Both of these are passed into the writeReviewtoDatabase() and bucketPost() methods
+     *
+     * @param hours - The hours entered by the user
+     * @param minutes - The minutes entered by the user
+     * @param sliderStars - The number of stars given to the review by the user
+     * @param comment - The comment given by the user for this review
+     * @param trackId - The id of the track to which this review is linked
+     **/
     public void processReview(String hours, String minutes, double sliderStars, String comment, int trackId) {
         int duration = newReviewHours * 60 + newReviewMinutes;
         String username = SystemManager.getInstance().getUser().getUsername();
@@ -103,9 +148,8 @@ public class ReviewService {
         } else {
             imageURL = "defaultReview.jpg";
         }
-        String[] sightings = new String[]{};
         int stars = (int)sliderStars;
-        Review newReview = new Review(username, stars, imageURL, comment, duration, sightings);
+        Review newReview = new Review(username, stars, imageURL, comment, duration);
         String[] imageSplit = imageURL.split("\\.");
         String imageType = imageSplit[imageSplit.length - 1];
         imageType = "." + imageType;
@@ -119,6 +163,11 @@ public class ReviewService {
     }
 
 
+    /**
+     * This method is called when the user clicks the upload button. It opens the windows file explorer with a filter
+     * on only the supported image types. It then assigns the selectedImage (if not null) to the selectedImage class
+     * variable so that this can be used by the bucketPost() method call in processReview() method.
+     **/
     public void uploadImage() {
         FileChooser fc = new FileChooser();
 
@@ -144,6 +193,18 @@ public class ReviewService {
         }
     }
 
+    /**
+     * This method is used to call the Kotlin client with requests to insert the review and sighting data into the DB.
+     * Note that the sightings ArrayList is converted to an array so that Kotlin can handle the object.
+     *
+     * @param newReview - This contains the review object of the newly made user review
+     * @param imageType - This string contains the extension of the uploaded image. This is needed for the auto-generated
+     *                  image naming for custom images
+     * @param trackId - This trackId links the review to which track it was made on
+     *
+     * @return An integer containing the reviewId of this newly uploaded review. Needed for the bucket uploading and auto
+     * naming generation service
+     **/
     public int writeReviewtoDatabase(Review newReview, String imageType, int trackId) {
         String newReviewId = SupabaseAuthHelper.javainsertReviewDB(newReview, imageType, trackId);
         System.out.println(sightings);
@@ -152,6 +213,11 @@ public class ReviewService {
         return Integer.parseInt(newReviewId);
     }
 
+    /**
+     * This method gets all the species in the database and uses their vernacular (common) names and unpacks a JSON Array
+     * to populate a species hashMap. This hashmap is needed so that a user can select a species for a sighting on their
+     * review and the id of that species is uploaded into the DB (rather than just the name).
+     **/
     public void getInitialSpecies() {
         var result = SupabaseAuthHelper.javaQueryDB("get_vernacular_names");
         System.out.println(result);
@@ -166,17 +232,6 @@ public class ReviewService {
     }
 
 
-    public void setImage(Path imagePath) {this.selectedImage = imagePath;}
-
-    public Path getImagePath() {
-        return selectedImage;
-    }
-
-    public void addSighting(String sighting) {sightings.add(species.get(sighting));}
-
-    public void clearSightings() {sightings.clear();}
-
-    public HashMap<String, Integer> getSpecies() {return species;}
     /**
      * Method revives string of all reviews and converts it to a JSONArray then to JSONObjects,
      * and creates Review object for each review
@@ -249,13 +304,19 @@ public class ReviewService {
         }
     }
 
+    /**
+     * This method checks that the size of the selectedImage is less than 2MB (which is the cap for bucket images in our
+     * Supabase project)
+     *
+     * @return A boolean which is true if the image is valid (i.e. less than 2MB in size) and false otherwise
+     **/
     public boolean underUploadSize() {
         boolean result = true;
         try {
             long sizeInBytes = Files.size(selectedImage);
 
             // 2MB = 2 * 1024 * 1024 bytes
-            if (sizeInBytes > 2 * 1024 * 1024) {
+            if (sizeInBytes >= 2 * 1024 * 1024) {
                 System.out.println("File is larger than 2MB");
                 result = false;
             }
@@ -263,10 +324,6 @@ public class ReviewService {
             System.out.println(e.getMessage());
         }
         return result;
-    }
-
-    public void resetSelectedImage() {
-        this.selectedImage = null;
     }
 
 }

@@ -190,6 +190,10 @@ public class TrackPageController extends ScreenControl {
         }
     }
 
+    /**
+     * If the user selects the back button when making a review they are taken back to the individual page information
+     * view. The selected image is set to null but all other details are kept
+     **/
     @FXML
     public void onBackButtonClick() {
         writeReviewVbox.setVisible(false);
@@ -197,6 +201,10 @@ public class TrackPageController extends ScreenControl {
         reviewService.setImage(null);
     }
 
+    /**
+     * When the upload button is clicked, the user can upload an image. Afterwards, we check that an image was selected
+     * and the image is under 2MB in size. If either of these checks fail an error message is displayed to the user
+     **/
     @FXML
     public void onUploadButtonClick() {
         reviewService.uploadImage();
@@ -210,6 +218,10 @@ public class TrackPageController extends ScreenControl {
         }
     }
 
+    /**
+     * A user selects a species which they sighted from the speciesComboBox. This selected animal is added to a list of
+     * sightings and then removed from the list of available species so that you cannot sight a species more than once.
+     **/
     @FXML
     public void onAddSightingButtonClick() {
         String currSelected = speciesComboBox.getEditor().getText().trim();
@@ -223,6 +235,10 @@ public class TrackPageController extends ScreenControl {
         }
     }
 
+    /**
+     * If the user clicks the clear button then the list of sightings is cleared and the comboBox is populated with all
+     * available species to sight.
+     **/
     @FXML
     public void onClearSightingButtonClick() {
         speciesComboBox.getSelectionModel().clearSelection();

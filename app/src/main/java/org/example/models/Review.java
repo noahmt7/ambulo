@@ -37,14 +37,14 @@ public class Review {
     }
 
     // Second constructor to avoid conflicts
-    public Review(String username, int stars, String imageURL, String comment, int duration, String[] sightings) {
+    public Review(String username, int stars, String imageURL, String comment, int duration) {
         this.username = username;
         this.stars = stars;
 
         this.imageURL = imageURL;
         this.text = comment;
         this.duration = duration;
-        this.tags = sightings;
+//        this.tags = sightings;
     }
 
     /**
