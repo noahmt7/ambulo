@@ -90,8 +90,8 @@ public class LandingPageController extends ScreenControl {
         try {
             Desktop.getDesktop().browse(new URI(link));
         } catch (Exception e) {
-            System.out.println("Hyperlink Error");
-            e.printStackTrace();
+            System.out.println("Hyperlink Error\n" + e.getMessage());
+
         }
     }
 }
