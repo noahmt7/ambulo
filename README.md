@@ -54,13 +54,28 @@ Ambulō prides itself in being an inclusive and comfortable environment for all 
 
 - Gradle [Install](https://gradle.org/install/) 
 
+## How to Import:
+
+### With IntelliJ
+IntelliJ has built in support for Gradle, so this is simplest method to import Ambulō:
+
+1. Open IntelliJ and press the `Open` button at the top right
+2. Select this project and confirm to open
+3. In the bottom right, select `load` when asked to "load gradle scripts"
+
+If any issues with dependencies arise, select the Gradle icon in the sidebar, then the Refresh icon at the top. 
+
+### With Visual Studio Code
+Visual Studio Code has support for non-Android gradle projects through the official [Gradle for Java Extension](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-gradle)
+Refer to the documentation [found here](https://code.visualstudio.com/docs/java/java-build#_gradle) for more information. 
+
 ## How to Run:  
 
 ### From the Command Line:  
 
-1. Open a command line interface inside the project directory (seng202-25-team4/app)  
+1. Open a command line interface inside the project directory (seng202-25-team4/app)
 
-2. Enter the command ‘./gradlew run’ or ‘gradle run’ to run the application  
+2. Enter the command `./gradlew run` or `gradle run` to run the application  
 
 3. If the app window is not visible, it may need to be opened from the taskbar 
 
@@ -68,10 +83,10 @@ Ambulō prides itself in being an inclusive and comfortable environment for all 
 
 1. Open a command line interface inside the project directory (seng202-25-team4/app)   
 
-2. Enter the command ‘./gradlew jar’ or ‘gradle jar’ to build the JAR file  
+2. Enter the command `./gradlew jar` or `gradle jar` to build the JAR file  
 
-3. Enter the command ‘cd build/libs’ or navigate to the seng202-25-team4/app/build/libs directory 
+3. Enter the command `cd build/libs` or navigate to the seng202-25-team4/app/build/libs directory 
 
-4. Enter the command ‘java -jar app.jar’ to run the application  
+4. Enter the command `java -jar app.jar` to run the application  
 
  
