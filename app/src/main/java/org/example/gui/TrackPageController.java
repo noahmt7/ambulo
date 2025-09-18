@@ -1,19 +1,25 @@
 package org.example.gui;
 
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
+import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
+import netscape.javascript.JSObject;
 import org.example.SystemManager;
 import org.example.models.Review;
 import org.example.models.Track;
+import org.example.services.JavaScriptBridge;
 import org.example.services.ProfileService;
 import org.example.services.TrackService;
 import org.example.services.ReviewService;
 
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -53,6 +59,12 @@ public class TrackPageController extends ScreenControl {
     private Slider starsSlider;
 
     private Track currentTrack;
+
+    private WebEngine mapWebEngine;
+
+    private JSObject javaScriptConnector;
+
+    private JavaScriptBridge javaScriptBridge;
 
     private TrackService trackservice;
     List<Review> reviewsList = new ArrayList<>();
@@ -94,14 +106,27 @@ public class TrackPageController extends ScreenControl {
         reviewService.getInitialSpecies();
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
+
+        mapWebView.setContextMenuEnabled(false);
+
+
+
+        javaScriptBridge = new JavaScriptBridge((lat, lng) -> {
+            Platform.runLater(() -> {
+                javaScriptConnector.call("setTrackLocation", lat, lng);
+            });
+        });
     }
 
+    /**
+     * Updates the track information for the given track
+     * Displays the name, description, difficulty and duration
+     */
     private void updateTrackInfo() {
         trackNameLabel.setText(currentTrack.getName());
         descriptionLabel.setText(currentTrack.getDescription());
         difficultyLabel.setText("Difficulty: " + currentTrack.getDifficulty());
-        lengthLabel.setText("Duration: " + currentTrack.getDuration());
-//        mapWebView.getEngine().load(currentTrack.getMapURL());
+        lengthLabel.setText("Duration: " + currentTrack.getFormattedDuration());
     }
 
 
@@ -114,6 +139,7 @@ public class TrackPageController extends ScreenControl {
         displayReviews(reviewsList);
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
+        initMap();
     }
 
     @FXML
@@ -192,6 +218,29 @@ public class TrackPageController extends ScreenControl {
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
     }
+
+    /**
+     * Initialises the map for the given track
+     */
+    private void initMap() {
+        mapWebEngine = mapWebView.getEngine();
+        mapWebEngine.setJavaScriptEnabled(true);
+
+        URL mapHtmlUrl = getClass().getClassLoader().getResource("HTML/maps.html");
+        mapWebEngine.load(mapHtmlUrl.toExternalForm());
+
+        mapWebEngine.getLoadWorker().stateProperty().addListener(
+                (ov, oldState, newState) -> {
+                    if (newState == Worker.State.SUCCEEDED) {
+                        JSObject window = (JSObject) mapWebEngine.executeScript("window");
+                        window.setMember("javaScriptBridge", javaScriptBridge);
+                        javaScriptConnector = (JSObject) mapWebEngine.executeScript("jsConnector");
+                        javaScriptConnector.call("initMap", currentTrack.getLatitude(), currentTrack.getLongitude());
+                    }
+                }
+        );
+    }
+
 }
 
 
