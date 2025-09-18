@@ -52,7 +52,6 @@ public class AllTracksController extends ScreenControl {
     List<Track> currentTracks = new ArrayList<>();
     String currentSearch = " ";
 
-    // TODO: Match this Javadoc to what the init will make once the database is connected
     /**
      * Initialising the All Tracks page; creating a list of tracks to be displayed to the user and defining the events
      * for the buttons on this page.
@@ -224,6 +223,12 @@ public class AllTracksController extends ScreenControl {
         }
     }
 
+    /**
+     * Make the cards for each of the Tracks
+     * Alternates through the given colours for the background
+     * @param tracks list of tracks
+     * @param tracksVBox VBox to display track information
+     */
     private void displayTracks(List<Track> tracks, VBox tracksVBox) {
         currentTracks = new ArrayList<>();
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
@@ -259,7 +264,7 @@ public class AllTracksController extends ScreenControl {
 
     /**
      * Helper function of {@link #createTrackCard(Track, String)}
-     * Creates the Hbox that stores all the Content of the Review card
+     * Creates the HBox that stores all the Content of the Review card
      * @param track the Review the new Review card is of
      * @param color the background color of the content HBox
      * @return an HBox which will contain all the content of the Review Card
@@ -306,10 +311,7 @@ public class AllTracksController extends ScreenControl {
         description.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label difficulty = new Label("Difficulty: " + track.getDifficulty());
         difficulty.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
-        Label duration = new Label("Duration: " + (track.getDuration() / 60) + " Hrs");
-        if ((track.getDuration() / 60) == 0) {
-            duration = new Label("Duration: - Hrs");
-        }
+        Label duration = new Label("Duration: " + track.getFormattedDuration());
         duration.setStyle("-fx-fnt-size: 30px; -fx-font-weight: bold");
 
         VBox scrollableContainer = new VBox();
