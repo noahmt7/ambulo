@@ -213,6 +213,7 @@ public class ReviewService {
         return Integer.parseInt(newReviewId);
     }
 
+
     /**
      * This method gets all the species in the database and uses their vernacular (common) names and unpacks a JSON Array
      * to populate a species hashMap. This hashmap is needed so that a user can select a species for a sighting on their

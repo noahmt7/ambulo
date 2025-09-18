@@ -4,6 +4,11 @@ import org.example.models.Review;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 
@@ -50,9 +55,48 @@ public class ReviewServiceTest {
         // Valid
         String comment = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut " +
                 "labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris\n";
-        Assertions.assertEquals(comment.length(), 199);
+        Assertions.assertEquals(comment.length(), 191);
 
         Assertions.assertNull(reviewService.checkComment(comment));
-        Assertions.assertNull(reviewService.checkComment(comment + "Now it's over 200!"));
+        String correctErrorMessage = "Invalid comment: Comment must be less than 200 characters";
+        Assertions.assertEquals(correctErrorMessage, reviewService.checkComment(comment + "Now it's over 200!"));
+    }
+
+    @Test
+    public void testCommentLengthTooShort() {
+        String correctErrorMessage = "Please enter at least 4 non-whitespace characters for your comment";
+        Assertions.assertEquals(correctErrorMessage, reviewService.checkComment(""));
+        Assertions.assertEquals(correctErrorMessage, reviewService.checkComment("   ")); // 3 chars whitespace
+        Assertions.assertEquals(correctErrorMessage, reviewService.checkComment("         ")); // > 4 chars whitespace
+        Assertions.assertEquals(correctErrorMessage, reviewService.checkComment("  ad "));
+        Assertions.assertEquals(correctErrorMessage, reviewService.checkComment("the "));
+        Assertions.assertEquals(correctErrorMessage, reviewService.checkComment("   tab"));
+    }
+
+
+    @Test
+    public void testImageUploadSizeValidation() {
+        Path tongariro = null;
+        try {
+             tongariro = Path.of(
+                    getClass().getClassLoader().getResource("TestImages/tongarirocircuit.jpg").toURI()
+            );
+        } catch (URISyntaxException e) {
+            e.printStackTrace();
+        }
+        reviewService.setImage(tongariro); // Image is 0.92MB
+        Assertions.assertTrue(reviewService.underUploadSize());
+
+        reviewService.resetSelectedImage();
+        Path routeburn = null;
+        try {
+             routeburn = Path.of(
+                    getClass().getClassLoader().getResource("TestImages/Routeburntest.jpg").toURI()
+            );
+        } catch (URISyntaxException e) {
+            e.printStackTrace();
+        }
+        reviewService.setImage(routeburn);
+        Assertions.assertFalse(reviewService.underUploadSize()); // Image is 7.62MB
     }
 }
