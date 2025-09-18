@@ -15,7 +15,7 @@ import org.example.models.Review;
 
 import java.util.ArrayList;
 
-import static com.google.common.primitives.Ints.min;
+import static java.lang.Integer.min;
 
 /**
  * This class is used for defining the shared structure of all controller classes in our application
@@ -275,7 +275,7 @@ public abstract class ScreenControl {
      * @param review the review that was liked
      */
     private void onLikeButtonClicked(Review review, Button likeButton, Label numLikesLabel) {
-        SystemManager.getInstance().getReviewService().updateReviewLikeStatus(review);
+        SystemManager.getInstance().getReviewService().toggleLikeStatus(review);
         updateLikeButton(review, likeButton);
         review.setLikedByUser(!review.getLikedByUser());
         numLikesLabel.setText("" + review.getNumLikes());

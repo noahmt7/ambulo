@@ -1,13 +1,11 @@
 package org.example.services;
 
-import javafx.collections.ObservableList;
 import javafx.stage.FileChooser;
 import org.checkerframework.checker.units.qual.A;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
-import org.example.models.Track;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -15,7 +13,6 @@ import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 public class ReviewService {
 
@@ -154,6 +151,7 @@ public class ReviewService {
     public void clearSightings() {sightings.clear();}
 
     public HashMap<String, Integer> getSpecies() {return species;}
+
     /**
      * Method revives string of all reviews and converts it to a JSONArray then to JSONObjects,
      * and creates Review object for each review
@@ -198,16 +196,37 @@ public class ReviewService {
 
     /**
      * Method updates the like status of a review
-     * Calls the relevant query and increments/decrements the number of likes
+     * Calls {@link #updateDatabaseLikeStatus(Review)} and {@link #updateNumLikes(Review)} helper methods
      * @param review the relevant Review object
      */
-    public void updateReviewLikeStatus(Review review) {
+    public void toggleLikeStatus(Review review) {
+        updateDatabaseLikeStatus(review);
+        updateNumLikes(review);
+    }
+
+    /**
+     * Helper method of {@link #toggleLikeStatus(Review)}
+     * Calls relevant database function to update like count in database
+     * @param review the relevant review object
+     */
+    public void updateDatabaseLikeStatus(Review review) {
         String userId = systemManager.getInstance().getUser().getId();
         if (review.getLikedByUser()) {
             SupabaseAuthHelper.javaUnlikeReview(review.getId(), userId);
-            review.decrementNumLikes();
         } else {
             SupabaseAuthHelper.javaLikeReview(review.getId(), userId);
+        }
+    }
+
+    /**
+     * Helper method of {@link #toggleLikeStatus(Review)}
+     * Updates Review object attribute to reflect like/unlike
+     * @param review the relevant review object
+     */
+    public void updateNumLikes(Review review) {
+        if (review.getLikedByUser()) {
+            review.decrementNumLikes();
+        } else {
             review.incrementNumLikes();
         }
     }

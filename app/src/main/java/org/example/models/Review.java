@@ -100,6 +100,12 @@ public class Review {
     }
 
     /**
+     * Setter for numLikes variable
+     * @param numLikes the value numLikes should be set to
+     */
+    public void setNumLikes(int numLikes) {this.numLikes = numLikes;}
+
+    /**
      * Increments number of likes for Review object by 1
      */
     public void incrementNumLikes() {this.numLikes++;}
