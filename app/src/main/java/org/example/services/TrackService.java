@@ -90,14 +90,21 @@ public class TrackService {
 
     /**
      * Method to retrieve all reviews for a track stored in the database
+     * Then sort into reviews that should be visible
      * @param track
      * @return Arraylist of all tracks reviews
      */
     public ArrayList<Review> getTrackReviews(Track track) {
-
         int trackId = track.getId();
-        String result = SupabaseAuthHelper.javaGetTrackReviews(trackId);
+        String sessionUsersId = systemManager.getUser().getId();
+        String allReview = SupabaseAuthHelper.javaGetTrackReviews(trackId, sessionUsersId);
 
-        return reviewService.parseReviewsFromJson(result);
+        ArrayList<Review> visibleReviews = new ArrayList<>();
+        for (Review review : reviewService.parseReviewsFromJson(allReview)) {
+            if (!review.getHidden()) {
+                visibleReviews.add(review);
+            }
+        }
+        return visibleReviews;
     }
 }
