@@ -33,7 +33,7 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="103.0" prefWidth="388.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
                <children>
-                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="75.0" prefWidth="377.0" style="-fx-background-color: #D3D3D3;" text="     View Tracks">
+                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="75.0" prefWidth="377.0" style="-fx-background-color: #D3D3D3;" text="Mātakitaki Huarahi | View Tracks">
                      <graphic>
                         <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
                            <image>

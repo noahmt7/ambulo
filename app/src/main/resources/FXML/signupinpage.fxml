@@ -64,7 +64,7 @@
                                                       <Insets right="30.0" />
                                                    </HBox.margin>
                                                 </Button>
-                                                <Button fx:id="signupButton" mnemonicParsing="false" prefHeight="146.0" prefWidth="227.0" style="-fx-background-color: #009053; -fx-background-radius: 50; -fx-border-radius: 50; -fx-border-color: #000000;" text="Sign In" textAlignment="CENTER" textFill="WHITE">
+                                                <Button fx:id="signupButton" mnemonicParsing="false" prefHeight="146.0" prefWidth="227.0" style="-fx-background-color: #009053; -fx-background-radius: 50; -fx-border-radius: 50; -fx-border-color: #000000;" text="Sign Up" textAlignment="CENTER" textFill="WHITE">
                                                    <font>
                                                       <Font size="36.0" />
                                                    </font>

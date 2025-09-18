@@ -125,8 +125,8 @@ public class TrackPageController extends ScreenControl {
     private void updateTrackInfo() {
         trackNameLabel.setText(currentTrack.getName());
         descriptionLabel.setText(currentTrack.getDescription());
-        difficultyLabel.setText("Difficulty: " + currentTrack.getDifficulty());
-        lengthLabel.setText("Duration: " + currentTrack.getFormattedDuration());
+        difficultyLabel.setText("Uauatanga | Difficulty: " + currentTrack.getDifficulty());
+        lengthLabel.setText("Roanga | Duration: " + currentTrack.getFormattedDuration());
     }
 
 

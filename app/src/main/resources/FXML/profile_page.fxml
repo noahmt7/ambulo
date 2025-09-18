@@ -19,7 +19,7 @@
          <children>
             <VBox alignment="TOP_CENTER" prefHeight="977.0" prefWidth="560.0" spacing="10.0" style="-fx-background-color: #14251d; -fx-border-width: 0.5; -fx-border-color: #000000;" HBox.hgrow="ALWAYS">
                <children>
-                  <Label fx:id="usernameLabel" alignment="CENTER" prefHeight="63.0" prefWidth="156.0" text="Username" textFill="#b4db74" wrapText="true">
+                  <Label fx:id="usernameLabel" alignment="CENTER" prefHeight="63.0" text="Username" textFill="#b4db74" wrapText="true">
                      <VBox.margin>
                         <Insets top="25.0" />
                      </VBox.margin>
@@ -27,7 +27,7 @@
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <Label fx:id="postsNumberLabel" alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="No. Posts" textFill="#b4db74">
+                  <Label fx:id="postsNumberLabel" alignment="CENTER" text="No. Posts" textFill="#b4db74" wrapText="true">
                      <VBox.margin>
                         <Insets top="10.0" />
                      </VBox.margin>
@@ -35,7 +35,7 @@
                         <Font size="18.0" />
                      </font>
                   </Label>
-                  <Label fx:id="badgesNumberLabel" alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="No. Badges" textFill="#b4db74" visible="false">
+                  <Label fx:id="badgesNumberLabel" alignment="CENTER" prefHeight="17.0" text="No. Badges" textFill="#b4db74" visible="false" wrapText="true">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -49,6 +49,9 @@
                      </font>
                   </Button>
                </children>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
             </VBox>
             <VBox prefHeight="977.0" prefWidth="1715.0" style="-fx-border-width: 0.5;">
                <children>
@@ -56,7 +59,7 @@
                      <children>
                         <HBox alignment="TOP_CENTER" prefHeight="78.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;" VBox.vgrow="ALWAYS">
                            <children>
-                              <Label prefHeight="29.0" prefWidth="91.0" text="Badges">
+                              <Label prefHeight="29.0" text="Taonga | Badges">
                                  <HBox.margin>
                                     <Insets top="10.0" />
                                  </HBox.margin>
@@ -101,7 +104,7 @@
                   </VBox>
                   <TabPane tabClosingPolicy="UNAVAILABLE" tabMinHeight="40.0" tabMinWidth="200.0" VBox.vgrow="ALWAYS">
                      <tabs>
-                        <Tab style="-fx-background-color: #b4df71;" text="Your Posts">
+                        <Tab style="-fx-background-color: #b4df71;" text="Tukua | Posts">
                            <content>
                               <ScrollPane fx:id="userPostsScrollPane" fitToWidth="true" hbarPolicy="NEVER" pannable="true">
                                  <content>

@@ -12,11 +12,11 @@
    <top>
       <BorderPane prefHeight="107.0" style="-fx-background-color: #b4df71;" BorderPane.alignment="CENTER">
          <left>
-            <HBox prefHeight="82.0" prefWidth="459.0" BorderPane.alignment="CENTER">
+            <HBox prefHeight="82.0" prefWidth="550.0" BorderPane.alignment="CENTER">
                <children>
-                  <HBox alignment="CENTER" prefHeight="82.0" prefWidth="208.0" style="-fx-border-color: #000000; -fx-border-width: 0.5; -fx-background-color: #ffbf32;">
+                  <HBox alignment="CENTER" prefHeight="82.0" prefWidth="250.0" style="-fx-border-color: #000000; -fx-border-width: 0.5; -fx-background-color: #ffbf32;" HBox.hgrow="ALWAYS">
                      <children>
-                        <Button fx:id="homeButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="251.0" style="-fx-background-color: #ffbf32;" text="    Home">
+                        <Button fx:id="homeButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="300.0" style="-fx-background-color: #ffbf32;" text="Kāinga | Home">
                            <graphic>
                               <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -33,9 +33,9 @@
                         </Button>
                      </children>
                   </HBox>
-                  <HBox alignment="CENTER" prefHeight="82.0" prefWidth="250.0" style="-fx-border-color: #000000; -fx-border-width: 0.5; -fx-background-color: #fa8148;">
+                  <HBox alignment="CENTER" prefHeight="82.0" prefWidth="250.0" style="-fx-border-color: #000000; -fx-border-width: 0.5; -fx-background-color: #fa8148;" HBox.hgrow="ALWAYS">
                      <children>
-                        <Button fx:id="viewTracksButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="288.0" style="-fx-background-color: #fa8148;" text="  View Tracks">
+                        <Button fx:id="viewTracksButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="288.0" style="-fx-background-color: #fa8148;" text="Huarahi | Tracks">
                            <graphic>
                               <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -58,7 +58,7 @@
          <right>
             <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="82.0" prefWidth="297.0" style="-fx-border-color: #000000; -fx-border-width: 0.5; -fx-background-color: #009053;" BorderPane.alignment="CENTER">
                <children>
-                  <Button fx:id="signupLoginButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="347.0" style="-fx-background-color: #009053;" text="     Sign Up/ Log In">
+                  <Button fx:id="signupLoginButton" alignment="CENTER" mnemonicParsing="false" prefHeight="81.0" prefWidth="347.0" style="-fx-background-color: #009053;" text="     Sign Up | Log In">
                      <graphic>
                         <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>

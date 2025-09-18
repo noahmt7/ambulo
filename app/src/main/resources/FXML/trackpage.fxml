@@ -57,7 +57,7 @@
                                           <Font size="24.0" />
                                        </font>
                                     </Label>
-                                    <Label fx:id="difficultyLabel" prefHeight="38.0" prefWidth="285.0" text="Difficulty:" wrapText="true">
+                                    <Label fx:id="difficultyLabel" prefHeight="38.0" prefWidth="285.0" text="Uauatanga | Difficulty:" wrapText="true">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
@@ -92,7 +92,7 @@
                         </HBox>
                         <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
                            <children>
-                              <Button fx:id="postButton" mnemonicParsing="false" text="Make a Post">
+                              <Button fx:id="postButton" mnemonicParsing="false" text="Tukua | Post">
                                  <font>
                                     <Font size="40.0" />
                                  </font>
@@ -164,7 +164,7 @@
                      </font>
                   </Label>
                   <Slider fx:id="starsSlider" blockIncrement="1.0" layoutX="512.0" layoutY="204.0" majorTickUnit="1.0" max="5.0" minorTickCount="0" prefHeight="25.0" prefWidth="257.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" />
-                  <Label layoutX="422.0" layoutY="275.0" text="Duration:">
+                  <Label layoutX="422.0" layoutY="275.0" text="Roanga | Duration:">
                      <font>
                         <Font size="18.0" />
                      </font>
