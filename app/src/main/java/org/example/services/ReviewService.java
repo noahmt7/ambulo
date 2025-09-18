@@ -1,7 +1,6 @@
 package org.example.services;
 
 import javafx.stage.FileChooser;
-import org.checkerframework.checker.units.qual.A;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
@@ -236,7 +235,7 @@ public class ReviewService {
      * Calls the relevant query
      * @param review the relevant Review object
      */
-    public void updateReviewFlagStatus(Review review) {
+    public void toggleFlagStatus(Review review) {
         String userId = systemManager.getInstance().getUser().getId();
         if (review.getFlaggedByUser()) {
             SupabaseAuthHelper.javaUnflagReview(review.getId(), userId);

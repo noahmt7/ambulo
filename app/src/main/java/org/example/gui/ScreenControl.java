@@ -301,7 +301,7 @@ public abstract class ScreenControl {
      * @param review the review that was flagged
      */
     private void onFlagButtonClicked(Review review, Button flagButton) {
-        SystemManager.getInstance().getReviewService().updateReviewFlagStatus(review);
+        SystemManager.getInstance().getReviewService().toggleFlagStatus(review);
         updateFlagButton(review, flagButton);
         review.setFlaggedByUser(!review.getFlaggedByUser());
     }
