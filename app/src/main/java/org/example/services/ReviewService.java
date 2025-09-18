@@ -2,6 +2,7 @@ package org.example.services;
 
 import javafx.collections.ObservableList;
 import javafx.stage.FileChooser;
+import org.checkerframework.checker.units.qual.A;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
@@ -84,7 +85,7 @@ public class ReviewService {
         } else {
             imageURL = "defaultReview.jpg";
         }
-        String[] sightings = new String[]{};
+        ArrayList<ArrayList<String>> sightings = new ArrayList<>();
         int stars = (int)sliderStars;
         Review newReview = new Review(username, stars, imageURL, comment, duration, sightings);
         String[] imageSplit = imageURL.split("\\.");
@@ -167,9 +168,9 @@ public class ReviewService {
             JSONObject reviewRow = reviews.getJSONObject(i);
 
             int numLikes = getReviewLikes(reviewRow.getInt("id"));
-            String[] arr = new String[0];
+            int reviewId = reviewRow.getInt("id");
             Review review = new Review(
-                    reviewRow.getInt("id"),
+                    reviewId,
                     reviewRow.getString("username"),
                     reviewRow.getInt("stars"),
                     reviewRow.getString("image"),
@@ -179,7 +180,7 @@ public class ReviewService {
                     reviewRow.getBoolean("flagged"),
                     reviewRow.getBoolean("hidden"),
                     0,
-                    arr
+                    getReviewSightings(reviewId)
             );
             reviewsList.add(review);
         }
@@ -223,6 +224,25 @@ public class ReviewService {
         } else {
             SupabaseAuthHelper.javaFlagReview(review.getId(), userId);
         }
+    }
+
+    /**
+     * Method gets the sightings relevant to the review in the form of a ArrayList in a ArrayList
+     * @param reviewId the relevant review id
+     * @return ArrayList of all the sightings in the review
+     */
+    public ArrayList<ArrayList<String>> getReviewSightings(int reviewId) {
+        String result = SupabaseAuthHelper.javaGetReviewSightings(reviewId);
+        JSONArray sightings = new JSONArray(result);
+        ArrayList<ArrayList<String>> tags = new ArrayList<>();
+        for (int i = 0; i < sightings.length(); i++) {
+            ArrayList<String> sighting = new ArrayList<>();
+            JSONObject sightingRow = sightings.getJSONObject(i);
+            sighting.add(sightingRow.getString("vernacular"));
+            sighting.add(sightingRow.getString("te_reo_translation"));
+            tags.add(sighting);
+        }
+        return tags;
     }
 
 }

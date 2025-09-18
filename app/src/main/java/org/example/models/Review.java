@@ -1,5 +1,7 @@
 package org.example.models;
 
+import java.util.ArrayList;
+
 public class Review {
     // TODO: figure out how to store and display time posted/duration
     // TODO: Add timestamps
@@ -13,7 +15,7 @@ public class Review {
     private boolean flaggedByUser;
     private boolean isHidden;
     private int duration;
-    private String[] tags;
+    private ArrayList<ArrayList<String>> tags;
 
     /**
      * Constructor for Review
@@ -24,7 +26,7 @@ public class Review {
      * @param text the content of this Review
      * @param numLikes the number of Likes this review has recieved
      */
-    public Review(int id, String username, int stars, String imageURL, String text, int numLikes, boolean likedByUser, boolean flaggedByUser, boolean isHidden, int duration, String[] tags) {
+    public Review(int id, String username, int stars, String imageURL, String text, int numLikes, boolean likedByUser, boolean flaggedByUser, boolean isHidden, int duration, ArrayList<ArrayList<String>> tags) {
         this.id = id;
         this.username = username;
         this.stars = stars;
@@ -34,17 +36,18 @@ public class Review {
         this.likedByUser = likedByUser;
         this.flaggedByUser = flaggedByUser;
         this.isHidden = isHidden;
+        this.tags = tags;
     }
 
     // Second constructor to avoid conflicts
-    public Review(String username, int stars, String imageURL, String comment, int duration, String[] sightings) {
+    public Review(String username, int stars, String imageURL, String comment, int duration, ArrayList<ArrayList<String>> tags) {
         this.username = username;
         this.stars = stars;
 
         this.imageURL = imageURL;
         this.text = comment;
         this.duration = duration;
-        this.tags = sightings;
+        this.tags = tags;
     }
 
     /**
@@ -135,6 +138,12 @@ public class Review {
      * @return isHidden
      */
     public boolean getHidden() {return this.isHidden;}
+
+    /**
+     * Getter for tags variable
+     * @return tags
+     */
+    public ArrayList<ArrayList<String>> getTags() {return this.tags;}
 
     public int getDuration() {
         return duration;
