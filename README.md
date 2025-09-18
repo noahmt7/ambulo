@@ -1,14 +1,14 @@
-#Ambulō v1.0 has been Released!  
+# Ambulō v1.0 has been Released!  
 
-##What it is:  
+## What it is:  
 
 Ambulō is a community-focused tramping app that encourages exploration. See other Users Reviews on Tracks and Plan your Next adventure based on what you want to see – not just duration or difficulty.  
 
-##Community Focused: 
+## Community Focused: 
 
 Ambulō prides itself in being an inclusive and comfortable environment for all users. To this end, we have ensured our color palette passes [Adobe’s color-blind safe tool](https://color.adobe.com/create/color-accessibility), and that contrast levels between colors pass the WCAG 2.1 AA standards. Ambulō uses the [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) font, designed by the Braille Institute for people with low vision.  
 
-##What’s Included:  
+## What’s Included:  
 
 - Secure Account Creation: Allow users to connect 
 
@@ -32,7 +32,7 @@ Ambulō prides itself in being an inclusive and comfortable environment for all 
 
     -  Like reviews you identify with, and flag those who are inappropriate or inaccurate: with enough flags, the review will be hidden.  
 
-##What’s Next:  
+## What’s Next:  
 
 - Improving moderation by adding a moderation view and role 
 
@@ -46,7 +46,7 @@ Ambulō prides itself in being an inclusive and comfortable environment for all 
 
 - UI improvements 
 
-##System Requirements:  
+## System Requirements:  
 
 - Compatible with Windows, MacOS and Linux 
 
@@ -54,9 +54,9 @@ Ambulō prides itself in being an inclusive and comfortable environment for all 
 
 - Gradle [Install](https://gradle.org/install/) 
 
-##How to Run:  
+## How to Run:  
 
-###From the Command Line:  
+### From the Command Line:  
 
 1. Open a command line interface inside the project directory (seng202-25-team4/app)  
 
@@ -64,7 +64,7 @@ Ambulō prides itself in being an inclusive and comfortable environment for all 
 
 3. If the app window is not visible, it may need to be opened from the taskbar 
 
-###Build and Run a JAR:  
+### Build and Run a JAR:  
 
 1. Open a command line interface inside the project directory (seng202-25-team4/app)   
 
