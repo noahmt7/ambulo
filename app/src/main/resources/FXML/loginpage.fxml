@@ -4,165 +4,129 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LoginController">
-   <children>
-      <HBox prefHeight="104.0" prefWidth="1920.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 0.5;">
+<ScrollPane fitToHeight="true" fitToWidth="true" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LoginController">
+   <content>
+      <StackPane prefHeight="150.0" prefWidth="200.0">
          <children>
-            <HBox prefHeight="103.0" prefWidth="389.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
+            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="684.0" prefWidth="1280.0">
                <children>
-                  <Button fx:id="homeButton" alignment="CENTER" mnemonicParsing="false" prefHeight="102.0" prefWidth="342.0" style="-fx-background-color: #D3D3D3;" text="         Home">
-                     <graphic>
-                        <ImageView fitHeight="53.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../Images/icons8-home-50.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                     <padding>
-                        <Insets top="10.0" />
-                     </padding>
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Button>
-               </children>
-            </HBox>
-            <HBox alignment="CENTER" prefHeight="103.0" prefWidth="388.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
-               <children>
-                  <Button fx:id="viewTracksButton" alignment="CENTER" mnemonicParsing="false" prefHeight="75.0" prefWidth="377.0" style="-fx-background-color: #D3D3D3;" text="     View Tracks">
-                     <graphic>
-                        <ImageView fitHeight="65.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../Images/icons8-mountain-50.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                     <padding>
-                        <Insets top="10.0" />
-                     </padding>
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Button>
-               </children>
-            </HBox>
-            <HBox prefHeight="103.0" prefWidth="751.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;" />
-            <HBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="103.0" prefWidth="389.0" style="-fx-border-color: #000000; -fx-border-width: 0.5;">
-               <children>
-                  <Button fx:id="signupLoginButton" alignment="CENTER" mnemonicParsing="false" prefHeight="82.0" prefWidth="335.0" style="-fx-background-color: #D3D3D3;" text="     Sign Up/ Log In">
-                     <graphic>
-                        <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../Images/icons8-user-50.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                     <padding>
-                        <Insets top="10.0" />
-                     </padding>
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Button>
-               </children>
-            </HBox>
-         </children>
-      </HBox>
-      <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #D3D3D3; -fx-background-radius: 120;" VBox.vgrow="ALWAYS">
-         <VBox.margin>
-            <Insets bottom="75.0" left="75.0" right="75.0" top="75.0" />
-         </VBox.margin>
-         <children>
-            <VBox prefHeight="826.0" prefWidth="792.0" style="-fx-background-image: 2;">
-               <children>
-                  <ImageView fitHeight="839.0" fitWidth="713.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../Images/bird3.png" />
-                     </image>
-                  </ImageView>
-               </children>
-            </VBox>
-            <VBox prefHeight="826.0" prefWidth="1237.0">
-               <children>
-                  <VBox prefHeight="387.0" prefWidth="1066.0">
+                  <VBox alignment="CENTER" prefHeight="702.0" prefWidth="1280.0">
                      <children>
-                        <Label alignment="BOTTOM_CENTER" prefHeight="247.0" prefWidth="1057.0" text="Welcome to" textAlignment="CENTER">
-                           <font>
-                              <Font name="System Bold" size="96.0" />
-                           </font>
-                        </Label>
-                        <Label alignment="TOP_CENTER" prefHeight="273.0" prefWidth="1066.0" text="Ambulō">
-                           <font>
-                              <Font name="System Bold" size="96.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </VBox>
-                  <VBox alignment="TOP_CENTER" prefHeight="443.0" prefWidth="1057.0">
-                     <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
+                        <HBox prefHeight="630.0" prefWidth="1240.0" style="-fx-background-color: #b4df71; -fx-background-radius: 120;">
                            <children>
-                              <TextField fx:id="emailTextField" prefHeight="60.0" prefWidth="1060.0" promptText="Email:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
-                                 <font>
-                                    <Font size="36.0" />
-                                 </font>
-                                 <HBox.margin>
-                                    <Insets left="200.0" right="200.0" />
-                                 </HBox.margin>
-                              </TextField>
+                              <VBox prefHeight="826.0" prefWidth="792.0" style="-fx-background-image: 2;">
+                                 <children>
+                                    <ImageView fitHeight="630.0" fitWidth="541.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../Images/bird3.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="826.0" prefWidth="1237.0">
+                                 <children>
+                                    <VBox prefHeight="387.0" prefWidth="1066.0">
+                                       <children>
+                                          <Label alignment="BOTTOM_CENTER" prefHeight="247.0" prefWidth="1057.0" text="Welcome to" textAlignment="CENTER">
+                                             <font>
+                                                <Font name="System Bold" size="96.0" />
+                                             </font>
+                                          </Label>
+                                          <Label alignment="TOP_CENTER" prefHeight="212.0" prefWidth="666.0" text="Ambulō">
+                                             <font>
+                                                <Font name="System Bold" size="96.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <opaqueInsets>
+                                          <Insets />
+                                       </opaqueInsets>
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin>
+                                    </VBox>
+                                    <VBox alignment="TOP_CENTER" prefHeight="443.0" prefWidth="1057.0">
+                                       <children>
+                                          <HBox prefHeight="23.0" prefWidth="699.0">
+                                             <children>
+                                                <TextField fx:id="emailTextField" prefHeight="44.0" prefWidth="399.0" promptText="Email:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
+                                                   <font>
+                                                      <Font size="36.0" />
+                                                   </font>
+                                                   <HBox.margin>
+                                                      <Insets left="150.0" right="150.0" />
+                                                   </HBox.margin>
+                                                </TextField>
+                                             </children>
+                                          </HBox>
+                                          <HBox prefHeight="100.0" prefWidth="200.0">
+                                             <children>
+                                                <PasswordField fx:id="passwordPasswordField" prefHeight="60.0" prefWidth="1060.0" promptText="Password:" style="-fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: #000000;">
+                                                   <font>
+                                                      <Font size="36.0" />
+                                                   </font>
+                                                   <HBox.margin>
+                                                      <Insets left="150.0" right="150.0" />
+                                                   </HBox.margin>
+                                                </PasswordField>
+                                             </children>
+                                             <VBox.margin>
+                                                <Insets top="10.0" />
+                                             </VBox.margin>
+                                             <padding>
+                                                <Insets top="20.0" />
+                                             </padding>
+                                          </HBox>
+                                          <HBox alignment="CENTER" prefHeight="68.0" prefWidth="666.0">
+                                             <children>
+                                                <Label fx:id="logInErrorLabel" alignment="CENTER" textFill="RED">
+                                                   <font>
+                                                      <Font size="25.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                             <padding>
+                                                <Insets top="10.0" />
+                                             </padding>
+                                          </HBox>
+                                          <HBox alignment="CENTER" prefHeight="146.0" prefWidth="666.0">
+                                             <children>
+                                                <Button fx:id="loginButton" mnemonicParsing="false" prefHeight="48.0" prefWidth="215.0" style="-fx-background-color: #009053; -fx-background-radius: 50; -fx-border-radius: 50; -fx-border-color: #000000;" text="Log In" textAlignment="CENTER" textFill="WHITE">
+                                                   <font>
+                                                      <Font size="36.0" />
+                                                   </font>
+                                                   <HBox.margin>
+                                                      <Insets />
+                                                   </HBox.margin>
+                                                </Button>
+                                             </children>
+                                             <VBox.margin>
+                                                <Insets bottom="15.0" />
+                                             </VBox.margin>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
                            </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <VBox.margin>
-                              <Insets top="10.0" />
-                           </VBox.margin>
-                           <children>
-                              <PasswordField fx:id="passwordPasswordField" prefHeight="60.0" prefWidth="1060.0" promptText="Password:" style="-fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: #000000;">
-                                 <font>
-                                    <Font size="36.0" />
-                                 </font>
-                                 <HBox.margin>
-                                    <Insets left="200.0" right="200.0" />
-                                 </HBox.margin>
-                              </PasswordField>
-                           </children>
-                        </HBox>
-                        <HBox alignment="CENTER">
-                           <children>
-                              <Label fx:id="logInErrorLabel" textAlignment="CENTER" textFill="RED">
-                                 <font>
-                                    <Font size="25.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <Button fx:id="loginButton" alignment="CENTER" mnemonicParsing="false" prefHeight="124.0" prefWidth="1061.0" style="-fx-background-color: #6e6e6e; -fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: #000000;" text="Log In" textFill="WHITE">
-                                 <font>
-                                    <Font size="36.0" />
-                                 </font>
-                                 <HBox.margin>
-                                    <Insets left="300.0" right="300.0" />
-                                 </HBox.margin>
-                              </Button>
-                           </children>
-                           <VBox.margin>
-                              <Insets top="35.0" />
-                           </VBox.margin>
                         </HBox>
                      </children>
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
                   </VBox>
                </children>
             </VBox>
          </children>
-      </HBox>
-   </children>
-</VBox>
+      </StackPane>
+   </content>
+</ScrollPane>

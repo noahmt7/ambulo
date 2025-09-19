@@ -7,12 +7,9 @@ import org.example.SystemManager;
 
 
 public class SignupLoginController extends ScreenControl {
-    @FXML
-    private Button homeButton, viewTracksButton;
 
     @FXML
     private Button loginButton, signupButton;
-
 
     @Override
     public String getFxml() {
@@ -25,18 +22,14 @@ public class SignupLoginController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Initializing SignupLoginController");
+        System.out.println("Initializing SignUp/ LogIn Controller");
 
-        homeButton.setOnAction((e) -> onHomeClicked());
-        viewTracksButton.setOnAction((e) -> onViewTracksClicked());
-
-        loginButton.setOnAction((e) -> onLogInClicked());
-        signupButton.setOnAction((e) -> onSignUpClicked());
     }
 
     @Override
     public void onDisplay() {
-
+        loginButton.setOnAction((e) -> onLogInClicked());
+        signupButton.setOnAction((e) -> onSignUpClicked());
     }
 
     /**
@@ -57,24 +50,5 @@ public class SignupLoginController extends ScreenControl {
     public void onSignUpClicked() {
         SystemManager.getNavigator().launchSignupPage();
     }
-
-    /**
-     * This method triggers when the user selects the Home button from the nav bar. This re-directs them to our
-     * landing page.
-     **/
-    @FXML
-    public void onHomeClicked() {
-        SystemManager.getNavigator().launchLandingPage();
-    }
-
-    /**
-     * This method triggers when the user selects the view tracks button from the nav bar. This re-directs them to our
-     * All Tracks page.
-     **/
-    @FXML
-    public void onViewTracksClicked() {
-        SystemManager.getNavigator().launchAllTracksPage();
-    }
-
 
 }

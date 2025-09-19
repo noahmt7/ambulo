@@ -3,15 +3,19 @@ package org.example.gui;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import org.example.SystemManager;
+import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 
 import java.util.ArrayList;
-import java.util.List;
+
+import static java.lang.Integer.min;
 
 /**
  * This class is used for defining the shared structure of all controller classes in our application
@@ -75,7 +79,7 @@ public abstract class ScreenControl {
     protected HBox createReviewCardImage(Review review) {
         HBox reviewCardImage = new HBox();
         reviewCardImage.getStyleClass().add("review-card__content__image");
-        reviewCardImage.setStyle("-fx-background-image: url('" + review.getImageURL() + "');");
+        reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
         return reviewCardImage;
     }
 
@@ -112,11 +116,17 @@ public abstract class ScreenControl {
         ScrollPane reviewCardTextpaneScrollPane = createReviewCardTextScrollPane();
         reviewCardTextpaneScrollPane.setContent(reviewCardTextpaneTextContainer);
 
+        VBox sightings = new VBox();
+        if (review.getTags().size() > 0) {
+            ArrayList<ArrayList<String>> tags = review.getTags();
+            sightings = addSightings(tags);
+        }
+
         if (hasMenu) {
             HBox reviewCardMenu = createReviewCardMenu(review);
-            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, reviewCardMenu);
+            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, reviewCardMenu);
         } else {
-            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane);
+            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings);
         }
 
         return reviewCardTextpane;
@@ -139,6 +149,70 @@ public abstract class ScreenControl {
     }
 
     /**
+     * Helper function of  {@link #createReviewCardTextpane(Review, Boolean )}
+     * Adds sightings into a VBox to be added to the review. It adds a max of 3 tags -
+     * if the user has more, it also adds a "More..." tag.
+     * @param tags - all the tags a user selected
+     * @return a VBox containing all of the sighting tag objects
+     */
+    private VBox addSightings(ArrayList<ArrayList<String>> tags) {
+        VBox container = new VBox();
+        VBox.setVgrow(container, Priority.ALWAYS);
+        FlowPane sightings = new FlowPane();
+        sightings.getStyleClass().add("review-card__sightings");
+
+        for (int i = 0; i < min(tags.size(), 3); i += 1) {
+            String english = tags.get(i).get(0);
+            String maori = tags.get(i).get(1);
+            sightings = individualSightingAdd(english, maori, sightings);
+        }
+        if (tags.size() > 3) {
+            sightings = addExtraSighting(sightings);
+        }
+        container.getChildren().add(sightings);
+        return container;
+    }
+
+    /**
+     * A helper function of {@link #addSightings(ArrayList)} in charge of adding individual
+     * sightings to the FlowPane.
+     * @param english, the English name for a given sighting.
+     * @param maori, the Māori name for a given sighting.
+     * @param sightings, the overall FlowPane of sighting tags.
+     * @return sightings, the updated FlowPane containing the new sighting.
+     */
+    private FlowPane individualSightingAdd(String english, String maori, FlowPane sightings) {
+        HBox tagBox = new HBox();
+        Label tagLabel;
+        if (maori != "") {
+            tagLabel = new Label(english + " | " + maori);
+        } else {
+            tagLabel = new Label(english);
+        }
+        tagBox.getChildren().add(tagLabel);
+        tagBox.getStyleClass().add("review-card__sighting");
+        tagLabel.getStyleClass().add("review-card__sightings_label");
+        sightings.getChildren().add(tagBox);
+        return sightings;
+    }
+
+    /**
+     * A helper function of {@link #addSightings(ArrayList)} in charge of adding the extra "More..."
+     * tag if the user has over 3 tags chosen.
+     * @param sightings, the overall FlowPane of tagged sightings.
+     * @return sightings, the updated FlowPane containing sightings.
+     */
+    private FlowPane addExtraSighting(FlowPane sightings) {
+        HBox moreBox = new HBox();
+        Label moreLabel = new Label("More...");
+        moreBox.getStyleClass().add("review-card__sighting");
+        moreLabel.getStyleClass().add("review-card__sightings_label");
+        moreBox.getChildren().add(moreLabel);
+        sightings.getChildren().add(moreBox);
+        return sightings;
+    }
+
+    /**
      * Helper function of {@link #createReviewCardTextpane(Review, Boolean)}
      * If a menu is needed, create one
      * The consists of a Like button, A Label showing the number of likes, and a Flag Button
@@ -149,35 +223,102 @@ public abstract class ScreenControl {
         HBox.setHgrow(reviewCardMenu, Priority.ALWAYS);
         reviewCardMenu.getStyleClass().add("review-card__menu");
 
-        Button likeButton = new Button("");
-        likeButton.setOnMouseClicked(event -> {onLikeButtonClicked(review);});
-        likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
         Label numLikesLabel = new Label("" + review.getNumLikes());
-
-        Button flagButton = new Button("");
-        flagButton.setOnMouseClicked(event -> {onFlagButtonClicked(review);});
-        flagButton.getStyleClass().add("review-card__menu__flag-button--outlined");
+        Button likeButton = createLikeButton(review, numLikesLabel);
+        Button flagButton = createFlagButton(review);
 
         reviewCardMenu.getChildren().addAll(likeButton, numLikesLabel, flagButton);
         return reviewCardMenu;
     }
 
     /**
-     * Method that is called when a review's Flag button is clicked
-     * @param review the review that was flagged
+     * Helper function of {@link #createReviewCardMenu(Review)}
+     * Method creates like button and sets icon to reflect previous interactions
+     * Sets event if like button is clicked
+     * @param review the relevant Review object
+     * @param numLikesLabel the relevant label for displaying the reviews current amount of likes
+     * @return setup likeButton
      */
-    protected void onFlagButtonClicked(Review review) {
-        // implement this method properly
-        System.out.println("flagged review id: " + review.getId());
+    private Button createLikeButton(Review review, Label numLikesLabel) {
+        Button likeButton = new Button("");
+
+        likeButton.setOnMouseClicked(event -> {onLikeButtonClicked(review, likeButton, numLikesLabel);});
+        if (review.getLikedByUser()) {
+            likeButton.getStyleClass().add("review-card__menu__like-button--filled");
+        } else {
+            likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
+        }
+        return likeButton;
+    }
+
+    /**
+     * Helper function of {@link #createReviewCardMenu(Review)}
+     * Method creates flag button and sets icon to reflect previous interactions
+     * Sets event if flag button is clicked
+     * @param review the relevant Review object
+     * @return setup flagButton
+     */
+    private Button createFlagButton(Review review) {
+        Button flagButton = new Button("");
+        flagButton.setOnMouseClicked(event -> {onFlagButtonClicked(review, flagButton);});
+
+        if (review.getFlaggedByUser()) {
+            flagButton.getStyleClass().add("review-card__menu__flag-button--filled");
+        } else {
+            flagButton.getStyleClass().add("review-card__menu__flag-button--outlined");
+        }
+        return flagButton;
     }
 
     /**
      * Method that is called when a review's Like button is clicked
      * @param review the review that was liked
      */
-    protected void onLikeButtonClicked(Review review) {
-        // implement this method properly
-        System.out.println("liked review id: " + review.getId());
+    private void onLikeButtonClicked(Review review, Button likeButton, Label numLikesLabel) {
+        SystemManager.getInstance().getReviewService().toggleLikeStatus(review);
+        updateLikeButton(review, likeButton);
+        review.setLikedByUser(!review.getLikedByUser());
+        numLikesLabel.setText("" + review.getNumLikes());
+    }
+
+    /**
+     * Method sets what the like button icon should look like after it has been clicked
+     * @param review the review that was liked
+     * @param likeButton the like button that was clicked
+     */
+    private void updateLikeButton(Review review, Button likeButton) {
+        if (review.getLikedByUser()) {
+            likeButton.getStyleClass().remove("review-card__menu__like-button--filled");
+            likeButton.getStyleClass().add("review-card__menu__like-button--outlined");
+        } else {
+            likeButton.getStyleClass().remove("review-card__menu__like-button--outlined");
+            likeButton.getStyleClass().add("review-card__menu__like-button--filled");
+        }
+    }
+
+    /**
+     * Method that is called when a review's Flag button is clicked
+     * @param review the review that was flagged
+     */
+    private void onFlagButtonClicked(Review review, Button flagButton) {
+        SystemManager.getInstance().getReviewService().toggleFlagStatus(review);
+        updateFlagButton(review, flagButton);
+        review.setFlaggedByUser(!review.getFlaggedByUser());
+    }
+
+    /**
+     * Method sets what the flag button icon should look like after it has been clicked
+     * @param review the review that was flagged
+     * @param flagButton the flag button that was clicked
+     */
+    private void updateFlagButton(Review review, Button flagButton) {
+        if (review.getFlaggedByUser()) {
+            flagButton.getStyleClass().remove("review-card__menu__flag-button--filled");
+            flagButton.getStyleClass().add("review-card__menu__flag-button--outlined");
+        } else {
+            flagButton.getStyleClass().remove("review-card__menu__flag-button--outlined");
+            flagButton.getStyleClass().add("review-card__menu__flag-button--filled");
+        }
     }
 }
 

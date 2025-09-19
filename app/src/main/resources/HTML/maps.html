@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Maps</title>
+    <!--CSS imports for Leaflet-->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+    <meta name="viewport" content="initial-scale=1.0">
+    <meta charset="utf-8">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<!--JS imports for Leaflet-->
+<script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+<script>
+    // Declaring Variables
+    let map;
+    let marker;
+    var javaScriptBridge;
+
+    /*
+    Makes a connection for the JavaScript
+     */
+    let jsConnector = {
+        initMap: function (lat, lng) {
+            initMap(lat, lng);
+        },
+        setTrackLocation: function (lat, lng) {
+            setTrackLocation(lat, lng);
+        }
+    };
+
+    /*
+    Initialises the Leaflet Map.
+    Displays the map background, marker and centers map around coordinates
+     */
+    function initMap(lat, lng) {
+        let mapOptions = {
+            center: [lat,  lng],
+            zoom: 10
+        }
+
+        map = L.map('map', mapOptions);
+        L.tileLayer('https://tile.csse.canterbury.ac.nz/hot/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        marker = L.marker([lat, lng]).addTo(map);
+    }
+
+    /*
+    Updates the marker on the map
+    Sets the market to coordinates and sets view to show coordinate
+     */
+    function setTrackLocation(lat, lng) {
+        map.setView([lat, lng], 10);
+        marker.setLatLng([lat,  lng]);
+    }
+</script>
+</body>
+</html>

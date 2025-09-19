@@ -1,5 +1,7 @@
 package org.example.models;
 
+import java.util.ArrayList;
+
 public class Review {
     // TODO: figure out how to store and display time posted/duration
     // TODO: Add timestamps
@@ -9,6 +11,11 @@ public class Review {
     private String imageURL;
     private String text;
     private int numLikes;
+    private boolean likedByUser;
+    private boolean flaggedByUser;
+    private boolean isHidden;
+    private int duration;
+    private ArrayList<ArrayList<String>> tags;
 
     /**
      * Constructor for Review
@@ -19,15 +26,28 @@ public class Review {
      * @param text the content of this Review
      * @param numLikes the number of Likes this review has recieved
      */
-    public Review(int id, String username, int stars, String imageURL, String text, int numLikes) {
+    public Review(int id, String username, int stars, String imageURL, String text, int numLikes, boolean likedByUser, boolean flaggedByUser, boolean isHidden, int duration, ArrayList<ArrayList<String>> tags) {
         this.id = id;
         this.username = username;
         this.stars = stars;
-        // TODO: Change this to actually take the image param - when buckets are created
-        //TODO: Add wildlife tags
-        this.imageURL = "Images/weka_image.jpg";
+        this.imageURL = imageURL;
         this.text = text;
         this.numLikes = numLikes;
+        this.likedByUser = likedByUser;
+        this.flaggedByUser = flaggedByUser;
+        this.isHidden = isHidden;
+        this.tags = tags;
+    }
+
+    // Second constructor to avoid conflicts
+    public Review(String username, int stars, String imageURL, String comment, int duration, ArrayList<ArrayList<String>> tags) {
+        this.username = username;
+        this.stars = stars;
+
+        this.imageURL = imageURL;
+        this.text = comment;
+        this.duration = duration;
+        this.tags = tags;
     }
 
     /**
@@ -61,6 +81,7 @@ public class Review {
     public String getImageURL() {
         return imageURL;
     }
+    public void setImageURL(String imageURL) {this.imageURL = imageURL;}
 
     /**
      * Getter for Review content
@@ -76,6 +97,62 @@ public class Review {
      */
     public int getNumLikes() {
         return numLikes;
+    }
+
+    /**
+     * Setter for numLikes variable
+     * @param numLikes the value numLikes should be set to
+     */
+    public void setNumLikes(int numLikes) {this.numLikes = numLikes;}
+
+    /**
+     * Increments number of likes for Review object by 1
+     */
+    public void incrementNumLikes() {this.numLikes++;}
+
+    /**
+     * Decrements number of likes for Review object by 1
+     */
+    public void decrementNumLikes() {if (this.numLikes > 0) {this.numLikes--;}}
+
+    /**
+     * Getter for likedByUser variable
+     * @return likedByUser
+     */
+    public boolean getLikedByUser() {return this.likedByUser;}
+
+    /**
+     * Setter for likedByUser
+     * @param likedByUser the new boolean value getting set to this.likedByUser
+     */
+    public void setLikedByUser(boolean likedByUser) {this.likedByUser = likedByUser;}
+
+    /**
+     * Getter for flaggedByUser variable
+     * @return flaggedByUser
+     */
+    public boolean getFlaggedByUser() {return this.flaggedByUser;}
+
+    /**
+     * Setter for flaggedByUser
+     * @param flaggedByUser the new boolean value getting set to this.flaggedByUser
+     */
+    public void setFlaggedByUser(boolean flaggedByUser) {this.flaggedByUser = flaggedByUser;}
+
+    /**
+     * Getter for isHidden variable
+     * @return isHidden
+     */
+    public boolean getHidden() {return this.isHidden;}
+
+    /**
+     * Getter for tags variable
+     * @return tags
+     */
+    public ArrayList<ArrayList<String>> getTags() {return this.tags;}
+
+    public int getDuration() {
+        return duration;
     }
 }
 

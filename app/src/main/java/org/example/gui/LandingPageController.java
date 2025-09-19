@@ -1,20 +1,31 @@
 package org.example.gui;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import org.example.SystemManager;
 
+import java.awt.*;
+import java.net.URI;
+import java.net.URL;
 import java.util.HashMap;
 
 public class LandingPageController extends ScreenControl {
 
     @FXML
-    private Button homeButton, viewTracksButton, signUpLoginButton, prevReviewButton, nextReviewButton;
+    private Button prevReviewButton, nextReviewButton;
 
     @FXML
     private HBox review1Hbox, review2Hbox, review3Hbox, review4Hbox, review5Hbox;
+
+    @FXML
+    private Hyperlink teAraHyperlink, teKeteIpurangiHyperlink, kaHuruManuHyperlink;
+
+    @FXML
+    private Label landingPageErrorLabel;
 
     HashMap<Integer, HBox> hboxIndex = new  HashMap<>();
     int currentIndex = 0;
@@ -42,13 +53,10 @@ public class LandingPageController extends ScreenControl {
         prevReviewButton.setOnAction((e) -> prevReview());
         nextReviewButton.setOnAction((e) -> nextReview());
 
-        viewTracksButton.setOnAction((e) -> onViewTracksClick());
-        signUpLoginButton.setOnAction((e) -> onSignupLoginClick());
     }
 
     @Override
     public void onDisplay() {
-
     }
 
     /**
@@ -73,21 +81,4 @@ public class LandingPageController extends ScreenControl {
         hboxIndex.get(currentIndex).setVisible(true);
     }
 
-    /**
-     * This method triggers when the user selects the View Tracks button from the nav bar. This re-directs them to our
-     * all tracks page.
-     **/
-    @FXML
-    public void onViewTracksClick() {
-        SystemManager.getNavigator().launchAllTracksPage();
-    }
-
-    /**
-     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
-     * signup/login page.
-     **/
-    @FXML
-    public void onSignupLoginClick() {
-        SystemManager.getNavigator().launchSignupLoginPage();
-    }
 }

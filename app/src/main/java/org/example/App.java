@@ -7,10 +7,6 @@ import io.github.cdimascio.dotenv.Dotenv;
 import org.example.gui.FXAppEntry;
 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
-
     /**
      * Uses a method of the Application class (From which FXAppEntry has been extended) to launch the JavaFX application
      **/

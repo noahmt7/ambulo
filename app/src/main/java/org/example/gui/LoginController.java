@@ -9,13 +9,8 @@ import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.services.LoginService;
-import org.example.services.SignupService;
-import org.example.services.ValidationService;
 
 public class LoginController extends ScreenControl {
-
-    @FXML
-    private Button homeButton, viewTracksButton, signupLoginButton;
 
     @FXML
     private Button loginButton;
@@ -41,25 +36,26 @@ public class LoginController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        loginService = new LoginService(SystemManager.getInstance());
+        System.out.println("Initializing Login Controller");
 
-        homeButton.setOnAction((e) -> onHomeClicked());
-        viewTracksButton.setOnAction((e) -> onViewTracksClicked());
-        signupLoginButton.setOnAction((e) -> onSignupLoginClicked());
-        loginButton.setOnAction((e) -> onLogInClicked());
+        loginService = new LoginService(SystemManager.getInstance());
 
         logInErrorLabel.setText(""); // clear the error label
     }
 
+    /**
+     * This display method initialises the login button to be functional when clicked.
+     */
     @Override
     public void onDisplay() {
-
+        loginButton.setOnAction((e) -> onLogInClicked());
     }
 
     /**
      * This method triggers when the user clicks login. The users entered credentials are checked against the stored data
      * and if they are correct, the user is taken to their Profile. If the user did not enter the right sign in details
-     * they will not be signed in.
+     * they will not be signed in. If successful, the method also calls to change the navigation bar to update the
+     * profile page button.
      **/
     @FXML
     public void onLogInClicked() {
@@ -69,37 +65,11 @@ public class LoginController extends ScreenControl {
                     .javaLogInCall(emailTextField.getText(), passwordPasswordField.getText());
 
             // TODO: Get the User and Store it in a Model
+            SystemManager.updateSignedIn(true);
+            SystemManager.getNavigator().updateProfileButton();
             SystemManager.getNavigator().launchProfilePage();
-        }
-        catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) {
             logInErrorLabel.setText(e.getMessage());
         }
-    }
-
-    /**
-     * This method triggers when the user selects the Home button from the nav bar. This re-directs them to our
-     * home page.
-     **/
-    @FXML
-    public void onHomeClicked() {
-        SystemManager.getNavigator().launchLandingPage();
-    }
-
-    /**
-     * This method triggers when the user selects the View Tracks button from the nav bar. This re-directs them to our
-     * all tracks page.
-     **/
-    @FXML
-    public void onViewTracksClicked() {
-        SystemManager.getNavigator().launchAllTracksPage();
-    }
-
-    /**
-     * This method triggers when the user selects the Signup/Login button from the nav bar. This re-directs them to our
-     * signup/login page.
-     **/
-    @FXML
-    public void onSignupLoginClicked() {
-        SystemManager.getNavigator().launchSignupLoginPage();
     }
 }

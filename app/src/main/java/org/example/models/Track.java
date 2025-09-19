@@ -1,98 +1,127 @@
 package org.example.models;
 
 public class Track {
-    private String trackName;
-    private Double rating;
-    private String wildlife;
-    private String difficulty;
+    private int id;
+    private String name;
     private String description;
-    private String length;
+    private String difficulty;
+    private int duration;
+    private Double longitude;
+    private Double latitude;
     private String imageURL;
-    private String mapURL;
 
     /**
      * Constructor for Track
-     * @param trackName this Track's name
-     * @param rating this Track's rating
-     * @param wildlife this Track's Top 3 wildlife
-     * @param difficulty this Track's difficulty rating
-     * @param description this Track's description
-     * @param length this Track's length
-     * @param imageURL this Track's imageURL
-     * @param mapURL this Track's mapURL
+     * @param id The id for the track
+     * @param name The name of the track
+     * @param description The description for the track
+     * @param difficulty The difficulty of the track
+     * @param duration The duration of the track
+     * @param longitude The track's longitude coordinate
+     * @param latitude The track's latitude coordinate
+     * @param imageURL The image URL for the track image
      */
-    public Track(String trackName, Double rating, String wildlife, String difficulty, String description, String length, String imageURL, String mapURL) {
-        this.trackName = trackName;
-        this.rating = rating;
-        this.wildlife = wildlife;
-        this.difficulty = difficulty;
+    public Track(int id, String name, String description, String difficulty, int duration, Double longitude, Double latitude, String imageURL) {
+        this.id = id;
+        this.name = name;
         this.description = description;
-        this.length = length;
+        this.difficulty = difficulty;
+        this.duration = duration;
+        this.longitude = longitude;
+        this.latitude = latitude;
         this.imageURL = imageURL;
-        this.mapURL = mapURL;
     }
 
     /**
-     * Getter for Track name
-     * @return this Track's name
+     * Getter for Track ID
+     * @return track id
      */
-    public String getTrackName() {
-        return trackName;
+    public int getId() {
+        return id;
     }
 
     /**
-     * Getter for Track rating
-     * @return this Track's rating
+     * Getter for Track Name
+     * @return track name
      */
-    public Double getRating() {
-        return rating;
+    public String getName() {
+        return name;
     }
 
     /**
-     * Getter for Track top 3 wildlife
-     * @return this Track's top 3 wildlife
-     */
-    public String getWildlife() {
-        return wildlife;
-    }
-
-    /**
-     * Getter for Track difficulty
-     * @return this Track's difficulty
-     */
-    public String getDifficulty() {
-        return difficulty;
-    }
-
-    /**
-     * Getter for Track description
-     * @return this Track's description
+     * Getter for Track Description
+     * @return track description
      */
     public String getDescription() {
         return description;
     }
 
     /**
-     * Getter for Track length
-     * @return this Track's length
+     * Getter for Track Difficulty
+     * @return track difficulty
      */
-    public String getLength() {
-        return length;
+    public String getDifficulty() {
+        return difficulty;
     }
 
     /**
-     * Getter for Track image URL
-     * @return this Track's image URL
+     * Gettter for Track Duration
+     * @return track duration
+     */
+    public int getDuration() {
+        return duration;
+    }
+
+    /**
+     * Getter for the Longitude of the Track
+     * @return longitude for track
+     */
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    /**
+     * Getter for the Latitude of the Track
+     * @return latitude for track
+     */
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    /**
+     * Getter for Track Image
+     * @return track image URL
      */
     public String getImageURL() {
         return imageURL;
     }
 
     /**
-     * Getter for Track map URL
-     * @return this Track's map URL
+     * Formats the duration of the track
+     * @return the duration of the track in day/hour/minute format
      */
-    public String getMapURL() {
-        return mapURL;
+    public String getFormattedDuration() {
+        int days = duration / (24 * 60);
+        int remainingMinutes = duration % (24 * 60);
+        int hours = remainingMinutes / 60;
+        int minutes = remainingMinutes % 60;
+
+        String results = "";
+
+        if (days > 0) {
+            results += days + "d ";
+        }
+        if (hours > 0) {
+            results += hours + "h ";
+        }
+        if (minutes > 0) {
+            results += minutes + "m ";
+        }
+
+        if (results == "") {
+            results += "N/A";
+        }
+
+        return results;
     }
 }

@@ -14,7 +14,7 @@ import sys
 
 def main():
     reading = "DOC_Walking_Experiences_Cleaningv2.csv"
-    writing = "DOC_Walking_Experiences_CLEANEDv2.csv"
+    writing = "DOC_Walking_Experiences_CLEANEDv2_FINAL.csv"
     # The following two lines find the file paths of the two csv's above
     filepath_read = os.path.join(os.path.dirname(__file__), reading)
     filepath_write = os.path.join(os.path.dirname(__file__), writing)

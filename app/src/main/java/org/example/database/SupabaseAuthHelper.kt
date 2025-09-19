@@ -12,11 +12,12 @@ import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.result.PostgrestResult
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
-import org.example.database.SupabaseAuthHelper.isUsernameAvailable
+import org.example.models.Review
 import org.json.JSONObject
 import reactor.core.publisher.Mono
+import java.util.*
 
-// TODO: Rename to SupabaseClientHelper?
+
 object SupabaseAuthHelper {
 
     private val SUPABASE_URL = "https://tldnjgubwkqsprhsadeu.supabase.co"
@@ -24,7 +25,6 @@ object SupabaseAuthHelper {
 
     private val userEmail: String = ""
     private val userPassword: String = ""
-
 
     private val supabase = createSupabaseClient(
         supabaseUrl = SUPABASE_URL,
@@ -153,7 +153,7 @@ object SupabaseAuthHelper {
      * @param functionStr the name of the database function we are calling
      */
     @JvmStatic
-    suspend fun queryDB(functionStr: String) : Any {
+    suspend fun queryDB(functionStr: String) : String {
         val data: PostgrestResult = supabase.postgrest.rpc(functionStr)
         return data.data
     }
@@ -164,10 +164,59 @@ object SupabaseAuthHelper {
      * @param functionStr the name of the database function we are calling
      */
     @JvmStatic
-    fun javaQueryDB(functionStr: String): Mono<Any> {
+    fun javaQueryDB(functionStr: String): String {
+        return runBlocking {
+            queryDB(functionStr)
+        }
+    }
+
+    /**
+     * Given a database function name (defined in our Supabase project) and a track name we are searching for
+     * Calls the function with the client and return its result
+     *
+     * @param params the string we are searching for in the database
+     * @param functionStr the name of the database function we are calling
+     */
+    @JvmStatic
+    suspend fun queryDBTrackName(functionStr: String, name: String, selectedFilters: List<String>) : Any {
+        val jsonParams = mapToJson(name, selectedFilters);
+        val data: PostgrestResult = supabase.postgrest.rpc(functionStr, jsonParams)
+        return data.data
+    }
+
+    /**
+     * Allows[queryDBTrackName] to be called by a Java Class
+     *
+     * @param params the track name the user is searching for
+     * @param functionStr the name of the database function we are calling
+     */
+    @JvmStatic
+    fun javaQueryDBTrackName(functionStr: String, params: String, selectedFilters: List<String>): Mono<Any?> {
         return mono {
-            val data = queryDB(functionStr)
+            val data = queryDBTrackName(functionStr, params, selectedFilters)
             return@mono data
+        }
+    }
+
+    /**
+     * Converts a String map to a JSonObject
+     * Only entries with String are included (as the user input only supplies String data)
+     *
+     * @param name String that the user is searching for
+     * @param selectedFilters a list of string names of the user selected filers
+     * @return the JSON object containing String entries
+     */
+    fun mapToJson(name: String, selectedFilters: List<String>): JsonObject {
+        val filters = buildJsonArray {
+            selectedFilters.forEach {
+                add(it)
+            }
+        }
+        return buildJsonObject {
+            name.forEach {
+                put("search_term", name)
+                put("filters", filters)
+            }
         }
     }
 
@@ -180,18 +229,8 @@ object SupabaseAuthHelper {
     @JvmStatic
     fun getJwtToken(): String? = runBlocking {
         // Check for existing session
+
         var session = supabase.auth.currentSessionOrNull()
-
-        /*if (session == null) {
-            // Login with Email/Password provider
-            supabase.auth.signInWith(Email) {
-                this.email = userEmail
-                this.password = userPassword
-            }
-
-            // Refresh session after login
-            session = supabase.auth.currentSessionOrNull()
-        }*/
 
         return@runBlocking session?.accessToken
     }
@@ -238,7 +277,7 @@ object SupabaseAuthHelper {
      *
      * @param username the given username
      */
-    suspend fun isUsernameAvailable(username: String): Any {
+    suspend fun isUsernameTaken(username: String): Any {
         try {
             val result = supabase.postgrest.rpc(
                 function = "is_username_taken",
@@ -256,17 +295,430 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Allows [isUsernameAvailable] to be called by a Java Class
+     * Allows [isUsernameTaken] to be called by a Java Class
      *
      * @param username the given username
      */
     @JvmStatic
-    fun javaIsUsernameAvailable(username: String) : Any {
+    fun javaIsUsernameTaken(username: String) : Any {
         return runBlocking {
-            isUsernameAvailable(username)
+            isUsernameTaken(username)
         }
     }
 
+    /**
+     * Allows [getUserReviews] to be called by a Java Class
+     *
+     * @param userId the given user id
+     */
+    @JvmStatic
+    fun javaGetUserReviews(userId: String): String {
+        return runBlocking {
+            getUserReviews(userId)
+        }
+    }
+
+    /**
+     * Receives the current logged in users id
+     *
+     * @param userId the given user id
+     *
+     * @return the User's reviews they have created.
+     */
+    @JvmStatic
+    suspend fun getUserReviews(userId: String): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_user_reviews",
+                parameters = buildJsonObject {
+                    put("user_id", userId)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+        }
+    }
+
+    /**
+     * Allows [getReviewLikes] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaGetReviewLikes(reviewId: Int): Int {
+        return runBlocking {
+            getReviewLikes(reviewId)
+        }
+    }
+
+    /**
+     * Receives a review id
+     *
+     * @param reviewId the given review id
+     *
+     * @return the number of likes the review has.
+     */
+    @JvmStatic
+    suspend fun getReviewLikes(reviewId: Int) : Int {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_review_num_likes",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
+            return result.data.toInt()
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+        }
+    }
+
+    /**
+     * Inserts new sightings into the database. Iterating through a list of sightings that were made in a single review
+     *
+     * @param sightings - The list of sightings made in the review
+     * @param reviewId - The id of the review that was just inserted into the database. This id was returned by the
+     *                   insertReviewDB function and is important for linking a sighting to a specific review
+     ***/
+    suspend fun insertSigthingDB(sightings: Array<Int>, reviewId: Int) {
+        try {
+            for (s in sightings) {
+                val data = supabase.postgrest.rpc(
+                    function = "add_sighting",
+                    parameters = buildJsonObject {
+                        put("review", reviewId)
+                        put("species", s)
+                    }
+                )
+            }
+            println("Sightings successfully inserted")
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [insertSigthingDB] to be called by a Java class
+     *
+     * @param sightings - A list of the sightings to be uploaded
+     * @param reviewId - The id of the review which these sightings were made/reported
+     **/
+    @JvmStatic
+    fun javainsertSightingDB(sightings: Array<Int>, reviewId: Int) {
+        return runBlocking {
+            insertSigthingDB(sightings, reviewId)
+        }
+    }
+
+    /**
+     * This function inserts a new review into the database given that the user is currently signed in. There are also a
+     * couple of different flows depending on if the user is uploading a custom image or using the default review image.
+     * This decision affects the name of the database function which is being called and also the param for the inputImage
+     * which will the filetype for custom images (i.e. .jpg or .png) to allow for automatic naming when uploading to the
+     * buckets or it will just be 'defaultReview.jpg' if the default image is being used to avoid the default image being
+     * uploaded to the buckets multiple times
+     *
+     * @param inputData - The review that is being uploaded to the DB. Encapsulated in a model class to minimise number
+     *                    of parameters
+     * @param imageType - The type of image being uploaded (.png, .jpg, .jpeg or .webp)
+     * @param trackId - The id of the track which the review is being made on
+     *
+     * @return A string which contains the id of this review. This is needed for the bucket image naming process. If
+     * for any reason the review was not inserted successfully into Supabase, null is returned
+     **/
+    suspend fun insertReviewDB(inputData: Review, imageType:String, trackId: Int): String {
+        val user = supabase.auth.currentUserOrNull();
+        if (user != null) {
+            val userId = user.id;
+            try {
+                println("Image uploading to DB:" + inputData.imageURL)
+                var inputImage: String = imageType;
+                var functionName: String = "add_review_new"
+                if (inputData.imageURL == "defaultReview.jpg") {
+                    inputImage = inputData.imageURL;
+                    functionName = "add_review_default";
+                }
+                val data = supabase.postgrest.rpc(
+                    function = functionName,
+                    parameters = buildJsonObject {
+                        put("stars", inputData.stars)
+                        put("duration", inputData.duration)
+                        put("image", inputImage)
+                        put("comment", inputData.text)
+                        put("track", trackId)
+                        put("curr_user", userId)
+                    }
+                )
+                println("Review successfully inserted")
+                return data.data;
+            } catch (e: AuthRestException) {
+                throw java.lang.IllegalArgumentException(e.errorDescription)
+            } catch (e: PostgrestRestException) {
+                throw java.lang.IllegalArgumentException(e.message)
+            }
+        } else {
+            return "null";
+        }
+    }
+
+    /**
+     * Allows [insertReviewDB] to be called in Java classes
+     *
+     * @param inputData - The review object containing the details just entered by the user
+     * @param imageType - A string containing the file extension of the image being uploaded
+     * @param trackId - The ID of the track which the review is being made on
+     *
+     * @return A string which contains the reviewId of the newly inserted track
+     **/
+    @JvmStatic
+    fun javainsertReviewDB(inputData: Review, imageType:String, trackId: Int): String {
+        return runBlocking {
+           insertReviewDB(inputData, imageType, trackId);
+        }
+    }
+
+    /**
+     * A method used for the bucketPost() method in the SupabaseBuckets class which is used to direct the image being
+     * uploaded to the correct Supabase account.
+     *
+     * @return - A String which holds the supabase URL
+     **/
+    @JvmStatic
+    public fun getSupabaseURL(): String {
+        return SUPABASE_URL;
+    }
+
+    /**
+     * Allows [getTrackReviews] to be called by a Java Class
+     *
+     * @param trackId the given track id
+     */
+    @JvmStatic
+    fun javaGetTrackReviews(trackId: Int, userId: String): String {
+        return runBlocking {
+            getTrackReviews(trackId, userId)
+        }
+    }
+
+    /**
+     * Calls get_track_reviews database function to get all the reviews for a track
+     *
+     * @param trackId the given track id
+     * @param userId the given user id
+     *
+     * @return the tracks reviews
+     */
+    @JvmStatic
+    suspend fun getTrackReviews(trackId: Int, userId: String): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_track_reviews",
+                parameters = buildJsonObject {
+                    put("track_id", trackId)
+                    put("user_id", userId)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+
+    /**
+     * Allows [likeReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    fun javaLikeReview(reviewId: Int, userId: String) {
+        return runBlocking {
+            likeReview(reviewId, userId)
+        }
+    }
+
+    /**
+     * Calls like_review database function to like a review
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    suspend fun likeReview(reviewId: Int, userId: String) {
+        try {
+           supabase.postgrest.rpc(
+                function = "like_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                    put("user_id", userId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [unlikeReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    fun javaUnlikeReview(reviewId: Int, userId: String) {
+        return runBlocking {
+            unlikeReview(reviewId, userId)
+        }
+    }
+
+    /**
+     * Calls unlike_review database function to unlike a review
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    suspend fun unlikeReview(reviewId: Int, userId: String) {
+        try {
+            supabase.postgrest.rpc(
+                function = "unlike_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                    put("user_id", userId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [flagReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    fun javaFlagReview(reviewId: Int, userId: String) {
+        return runBlocking {
+            flagReview(reviewId, userId)
+        }
+    }
+
+    /**
+     * Calls the database function flag_review to flag a review
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    suspend fun flagReview(reviewId: Int, userId: String) {
+        try {
+            supabase.postgrest.rpc(
+                function = "flag_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                    put("user_id", userId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [unflagReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    fun javaUnflagReview(reviewId: Int, userId: String) {
+        return runBlocking {
+            unflagReview(reviewId, userId)
+        }
+    }
+
+    /**
+     * Calls the database function unflag_review to unflag a review
+     *
+     * @param reviewId the given review id
+     * @param userId the given user id
+     */
+    @JvmStatic
+    suspend fun unflagReview(reviewId: Int, userId: String) {
+        try {
+            supabase.postgrest.rpc(
+                function = "unflag_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                    put("user_id", userId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [getReviewSightings] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaGetReviewSightings(reviewId: Int): String {
+        return runBlocking {
+            getReviewSightings(reviewId)
+        }
+    }
+
+    /**
+     * Calls the database function get_review_sightings to get sightings for the relevant review
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    suspend fun getReviewSightings(reviewId: Int): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_review_sightings",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
+            return result.data;
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
 }
 
 

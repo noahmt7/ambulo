@@ -24,14 +24,34 @@
 }
 
 /* ------------------------------
+          GENERAL STYLES
+ ------------------------------ */
+.header {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+}
+
+/* ------------------------------
       JAVAFX BUILT IN CLASSES
  ------------------------------ */
 
 .label {
     -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 24px;
 }
 
-.button {
+#subheading, #subheading1, #subheading2, #subheading3 {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 36px;
+}
+
+#main_heading {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 120px;
+}
+
+.button, .button:hover, .button:pressed, .button:focused {
     -fx-font-family: "Atkinson Hyperlegible Bold";
     -fx-font-size: 24;
 }
@@ -110,6 +130,7 @@
     -fx-font-size: 40px;
 }
 
+
 /* ------------------------------
              NAVBAR
  ------------------------------ */
@@ -128,4 +149,11 @@
 
 .navbar__login-signup {
     -fx-background-color: #029155;
+}
+
+/* ------------------------------
+             TAB PANES
+ ------------------------------ */
+.tab-header-background {
+    -fx-background-color: #14251d;
 }
