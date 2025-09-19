@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<ScrollPane fitToHeight="true" fitToWidth="true" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.SignupController">
+<ScrollPane fitToHeight="true" fitToWidth="true" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.SignupController">
    <content>
       <StackPane prefHeight="150.0" prefWidth="200.0">
          <children>
@@ -25,7 +25,7 @@
                            <children>
                               <VBox prefHeight="826.0" prefWidth="792.0" style="-fx-background-image: 2;">
                                  <children>
-                                    <ImageView fitHeight="630.0" fitWidth="541.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="630.0" fitWidth="561.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@../Images/bird3.png" />
                                        </image>
@@ -34,16 +34,16 @@
                               </VBox>
                               <VBox prefHeight="826.0" prefWidth="1237.0">
                                  <children>
-                                    <VBox prefHeight="387.0" prefWidth="1066.0">
+                                    <VBox prefHeight="249.0" prefWidth="698.0">
                                        <children>
                                           <Label alignment="BOTTOM_CENTER" prefHeight="247.0" prefWidth="1057.0" text="Welcome to" textAlignment="CENTER">
                                              <font>
-                                                <Font name="System Bold" size="96.0" />
+                                                <Font name="System Bold" size="83.0" />
                                              </font>
                                           </Label>
-                                          <Label alignment="TOP_CENTER" prefHeight="212.0" prefWidth="666.0" text="Ambulō">
+                                          <Label alignment="TOP_CENTER" prefHeight="112.0" prefWidth="666.0" text="Ambulō">
                                              <font>
-                                                <Font name="System Bold" size="96.0" />
+                                                <Font name="System Bold" size="83.0" />
                                              </font>
                                           </Label>
                                        </children>
@@ -56,9 +56,9 @@
                                     </VBox>
                                     <VBox alignment="TOP_CENTER" prefHeight="443.0" prefWidth="1057.0">
                                        <children>
-                                          <HBox prefHeight="23.0" prefWidth="699.0">
+                                          <HBox prefHeight="16.0" prefWidth="701.0">
                                              <children>
-                                                <TextField fx:id="emailTextField" prefHeight="44.0" prefWidth="399.0" promptText="Email:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
+                                                <TextField fx:id="emailTextField" prefHeight="58.0" prefWidth="399.0" promptText="Email:" style="-fx-border-radius: 15; -fx-background-radius: 15; -fx-border-color: #000000;">
                                                    <font>
                                                       <Font size="36.0" />
                                                    </font>

@@ -304,7 +304,7 @@ public class AllTracksController extends ScreenControl {
         trackCardTextpane.getStyleClass().add("review-card__content__textpane");
 
         Label name = new Label(track.getName());
-        name.setStyle("-fx-font-size: 50px; -fx-font-weight: 1000px");
+        name.setStyle("-fx-font-size: 50px; -fx-font-weight: bold");
         name.setWrapText(true);
         Text description = new Text(track.getDescription());
         description.setWrappingWidth(600);

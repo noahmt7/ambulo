@@ -15,13 +15,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="1171.0" prefWidth="1920.0" stylesheets="@../styles.css" vbarPolicy="ALWAYS" vvalue="1.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="1171.0" prefWidth="1920.0" stylesheets="@../styles.css" vbarPolicy="ALWAYS" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
    <content>
       <VBox prefHeight="2048.0" prefWidth="1905.0">
          <children>
             <VBox prefHeight="512.0" prefWidth="1905.0">
                <children>
-                  <Label fx:id="main_heading" alignment="CENTER" prefHeight="523.0" prefWidth="1901.0" style="-fx-border-color: black; -fx-background-color: #009053;" text="Ambulō" textFill="#b4df71">
+                  <Label fx:id="main_heading" alignment="CENTER" prefHeight="523.0" prefWidth="1901.0" style="-fx-border-color: black; -fx-background-color: #009053;" text="Ambulō" textFill="#15251C">
                      <font>
                         <Font size="160.0" />
                      </font>
@@ -278,7 +278,7 @@
                                           <Insets left="10.0" right="10.0" />
                                        </padding>
                                     </Label>
-                                    <Hyperlink fx:id="teAraHyperlink" styleClass="label" text="Te Ara – the Encyclopedia of New Zealand">
+                                    <Hyperlink fx:id="teAraHyperlink" styleClass="label" text="Te Ara – the Encyclopedia of New Zealand - https://teara.govt.nz/">
                                        <padding>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </padding>
@@ -286,7 +286,7 @@
                                           <Font size="24.0" />
                                        </font>
                                     </Hyperlink>
-                                    <Hyperlink fx:id="teKeteIpurangiHyperlink" layoutX="10.0" layoutY="341.0" styleClass="label" text="Te Kete Ipurangi – the online knowledge basket">
+                                    <Hyperlink fx:id="teKeteIpurangiHyperlink" layoutX="10.0" layoutY="341.0" styleClass="label" text="Te Kete Ipurangi – the online knowledge basket - https://www.tki.org.nz/">
                                        <padding>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </padding>
@@ -294,7 +294,7 @@
                                           <Font size="24.0" />
                                        </font>
                                     </Hyperlink>
-                                    <Hyperlink fx:id="kaHuruManuHyperlink" layoutX="10.0" layoutY="342.0" styleClass="label" text="Kā Huru Manu - The Ngāi Tahu Cultural Mapping Project">
+                                    <Hyperlink fx:id="kaHuruManuHyperlink" layoutX="10.0" layoutY="342.0" styleClass="label" text="Kā Huru Manu - The Ngāi Tahu Cultural Mapping Project - https://kahurumanu.co.nz/">
                                        <padding>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </padding>

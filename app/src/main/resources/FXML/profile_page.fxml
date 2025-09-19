@@ -113,7 +113,7 @@
                               </ScrollPane>
                            </content>
                         </Tab>
-                        <Tab style="-fx-background-color: #009053;" text="Saved Tracks">
+                        <Tab disable="true" style="-fx-background-color: #009053;" text="Saved Tracks">
                            <content>
                               <ScrollPane fx:id="savedPostsScrollPane" fitToWidth="true" hbarPolicy="NEVER" pannable="true">
                                  <content>

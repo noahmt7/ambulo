@@ -10,6 +10,7 @@ import org.example.SystemManager;
 
 import java.awt.*;
 import java.net.URI;
+import java.net.URL;
 import java.util.HashMap;
 
 public class LandingPageController extends ScreenControl {
@@ -22,6 +23,9 @@ public class LandingPageController extends ScreenControl {
 
     @FXML
     private Hyperlink teAraHyperlink, teKeteIpurangiHyperlink, kaHuruManuHyperlink;
+
+    @FXML
+    private Label landingPageErrorLabel;
 
     HashMap<Integer, HBox> hboxIndex = new  HashMap<>();
     int currentIndex = 0;
@@ -48,11 +52,6 @@ public class LandingPageController extends ScreenControl {
 
         prevReviewButton.setOnAction((e) -> prevReview());
         nextReviewButton.setOnAction((e) -> nextReview());
-
-        teAraHyperlink.setOnAction((e) -> linkToWebpage("https://teara.govt.nz/"));
-        teKeteIpurangiHyperlink.setOnAction((e) -> linkToWebpage("https://www.tki.org.nz/"));
-        teKeteIpurangiHyperlink.setOnAction((e) -> linkToWebpage("https://www.tki.org.nz/"));
-        kaHuruManuHyperlink.setOnAction((e) -> linkToWebpage("https://kahurumanu.co.nz/"));
 
     }
 
@@ -82,16 +81,4 @@ public class LandingPageController extends ScreenControl {
         hboxIndex.get(currentIndex).setVisible(true);
     }
 
-    /**
-     * Given a URL String, Open in the User's Browser
-     * @param link a web URL
-     */
-    public void linkToWebpage(String link) {
-        try {
-            Desktop.getDesktop().browse(new URI(link));
-        } catch (Exception e) {
-            System.out.println("Hyperlink Error\n" + e.getMessage());
-
-        }
-    }
 }
