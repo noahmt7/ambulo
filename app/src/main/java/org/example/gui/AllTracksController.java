@@ -124,7 +124,10 @@ public class AllTracksController extends ScreenControl {
      * @param searchRequest
      */
     private void searchTracks(String searchRequest) {
-        tracksList = TrackService.getTracksWithName(searchRequest, selectedFilters);
+        if (!searchRequest.strip().isEmpty()) {
+            tracksList = TrackService.getTracksWithName(searchRequest, selectedFilters);
+        }
+
         trackPreviewsVBox.getChildren().clear();
         displayTracks(tracksList, trackPreviewsVBox);
         String selected = sortByComboBox.getSelectionModel().getSelectedItem();
