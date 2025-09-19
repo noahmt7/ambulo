@@ -65,7 +65,7 @@ public class ReviewServiceTest {
         Assertions.assertFalse(review.getHidden());
     }
 
-
+    @Test
     public void testCheckDurationInvalid() {
         // Invalid, walk of 0 length
         Assertions.assertEquals("Walk must take at least 1 minute", reviewService.checkDuration("", ""));
@@ -88,6 +88,7 @@ public class ReviewServiceTest {
         Assertions.assertEquals(correctErrorMessage, reviewService.checkComment(comment + "Now it's got to be over 800! In this case an error should be thrown!"));
     }
 
+    @Test
     public void testUpdateNumLikesIncrements() {
         Review review = ReviewServiceTestUtils.defaultReview();
         review.setNumLikes(0);
