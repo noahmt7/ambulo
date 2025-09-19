@@ -2,61 +2,286 @@
 
 skinparam classAttributeIconSize 0
 
+package database {
+    class SupabaseAuthHelper {
+        -val SUPABASE_URL
+        -val SUPABASE_ANON_KEY
+        +void javaSignUpCall(String, String, String)
+        +void javaLoginCall(String, String)
+        +void javaLogOutCall()
+        +String javaQueryDB()
+        +Any javaQueryDBTrackName(String, String, List<String>)
+        +JsonObject mapToJson(String, List<String>)
+        +String getJwtToken()
+        +Any javaGetCurrentUser()
+        +Any javaIsUsernameTaken()
+        +String javaGetUserReviews(String)
+        +Int javaGetReviewLikes(Int)
+        +void javainsertSightingDB(Array<Int>, Int)
+        +String javaInsertReviewDB(Review, String, Int)
+        +String getSupabaseURL()
+        +String javaGetTrackReviews(Int, String)
+        +void javaLikeReview(Int, String)
+        +void javaUnlikeReview(Int, String)
+        +void javaFlagReview(Int, String)
+        +void javaUnflagReview(Int, String)
+        +String javaGetReviewSightings(Int)
+    }
 
-class SupabaseAuthHelper
-class SupabaseBuckets
-
-class FXAppEntry {
-
+    class SupabaseBuckets {
+        {static} -HttpClient client
+        {static} +String bucketGet(String)
+        {static} +void bucketPost(Path, String, int)
+    }
 }
 
-class ScreenNavigator {
+package gui {
 
+    class FXAppEntry
+
+    class ScreenNavigator {
+        +void launchLandingPage()
+        +void launchAllTracksPage()
+        +void launchSignupLoginPage()
+        +void launchProfilePage()
+        +void launchLoginPage()
+        +void launchTrackPage()
+        +void launchSignupPage()
+        +void launchPage(ScreenControl)
+    }
+    note right of ScreenNavigator: ScreenNavigator loads all the controller classes
+
+    abstract class ScreenControl {
+        #Vbox createReview(Review, String, Boolean)
+        #HBox createReviewCardContent(Review, String)
+        #HBox createReviewCardImage(Review)
+        #VBox createReviewCardTextpane(Review, Boolean)
+        #ScrollPane createReviewCardTextScrollPane()
+        -VBox addSightings(ArrayList<ArrayList<String>>)
+        -FlowPane individualSightingAdd(String, String, FlowPane)
+        -FlowPane addExtraSighting(FlowPane)
+        #HBox createReviewCardMenu(Review)
+        -Button createLikeButton(Review, Label)
+        -Button createFlagButton(Review)
+        -void onLikeButtonClicked(Review, Button, Label)
+        -void updateLikeButton(Review, Button)
+        -void onFlagButtonClickec(Review, Button)
+        -void updateFlagButton(Review, Button)
+    }
+
+    class InvalidInputException << (E, red) Exception >>
+
+    class AllTracksController {
+        List<Track> tracksList
+        List<String> selectedFilters
+        List<Track> currentTracks
+        String currentSearch
+
+        -void updateFilters()
+        -void searchTracks(String)
+        -VBox createTrackPreview(Track)
+        -HBox createTrackPreviewContent(HBox, VBox, Track)
+        -HBox createTrackPreviewImage(Track)
+        #void onTrackPreviewClicked(Track)
+        -void sortingTracks(String)
+        -void displayTracks(List<Track>, VBox)
+        #VBox createTrackCard(Track, String)
+        #VBox createTrackCardContent(Track, Sting)
+        #HBox createTrackCardImage(Track)
+        #VBox createTrackCardTextPane(Track)
+        #ScrollPane createTrackCardTextScrollPane()
+    }
+
+    class LandingPageController {
+        HashMap<Integer, HBox> hboxIndex
+        int currentIndex
+
+        +void prevReview()
+        +void nextReview()
+    }
+
+    class LoginController {
+        +void onLogInClicked()
+    }
+
+    class ProfileController {
+        List<Review> reviewsList
+        +void onLogOutClicked()
+        -void displayReview(List<Review>, Vbox)
+    }
+
+    class SignupController {
+        +void onSignUpClicked()
+    }
+
+    class SignupLoginController {
+        +void onLogInClicked()
+        +void onSignUpClicked()
+    }
+
+    class TrackPageController {
+        -Track currentTracks
+        -WebEngine mapWebEngine
+        -JSObject javaScriptConnector
+        -JavaScriptBridge javaScriptBridge
+        List<Review> reviewsList
+
+        -void updateTrackInfo()
+        +void onPostButtonClick()
+        +void onContinueButtonClick()
+        +void onBackButtonClick()
+        +void onUploadButtonClick()
+        +void onAddSightingButtonClick()
+        +void onClearSightingButtonClick()
+        -void displayReviews(List<Review>)
+        -void initMap()
+    }
 }
 
-abstract class ScreenControl {
-    +String getFxmlFile()
-    +void init()
+package models {
+    class User {
+        -String id
+        -String email
+        -String username
+        -String createdAt
+        -String profileImageURL
+    }
+
+    class Track {
+        -int id
+        -String name
+        -String description
+        -String difficulty
+        -int duration
+        -Double longitude
+        -Double latitude
+        -String imageURL
+
+        +String getFormattedDuration()
+    }
+
+    class Review {
+        -int id
+        -String username
+        -int stars
+        -String imageURL
+        -String text
+        -int numLikes
+        -boolean likedByUser
+        -boolean flaggedByUser
+        -boolean isHidden
+        -int duration
+        -ArrayList<ArrayList<String>> tags
+    }
 }
 
-class AllTracksController
-class LandingPageController
-class LoginController
-class ProfileController
-class SignupController
-class SignupLoginController
-class TrackPageController
+package services {
+    class JavaScriptBridge {
+        {static} -Logger log
+        -TrackLocationInterface trackLocationInterface
+    }
 
+    class LoginService {
+        +void ValidateCredentials(String, String)
+        +void attemptLogin(String, String)
+        +void storeCurrentUser()
+    }
 
-class User {
+    class ProfileService {
+        +ArrayList<Review> getUserReviews()
+    }
 
+    class ReviewService {
+        -Path selectedImage
+        ArrayList<Integer> sightings
+        HashMap<String, Integer> species
+        int newReviewHours
+        int newReviewMinutes
+
+        +String checkDuration()
+        +String checkComment()
+        +void processReview()
+        +void uploadImage()
+        +int writeReviewtoDatabase(Review, String, int)
+        +void getInitialSpecies()
+        +ArrayList<Review> parseReviewsFromJson(String)
+        +void toggleLikeStatus(Review)
+        +void updateDatabaseLikeStatus(Review)
+        +void updateNumLikes(Review)
+        +void toggleFlagStatus(Review)
+        +boolean underUploadSize()
+        +ArrayList<ArrayList<String>> getReviewSightings(int)
+    }
+
+    class SignupService {
+        -Pattern pattern
+
+        +void validateCredentials(String, String, String)
+        +void validateUsername(String)
+        +void attemptSignup(String, String, String)
+        +void storeCurrentUser()
+    }
+
+    class TrackService {
+        +ArrayList<Track> getTracks()
+        +ArrayList<Track> getTracksWithName(String, List<String>)
+        +ArrayList<Review> getTrackReviews(Track)
+    }
 }
 
-class Track {
-
+class App {
+    {static} +void main(String[])
 }
 
-class Review {
-
+class SystemManager {
+    {static} -Boolean signedIn
+    {static} -Track selectedTrack
+    -User user
 }
 
-class JavaScriptBridge
-class LoginService
-class ProfileService
-class ReviewService
-class SignupService
-class TrackService
 
+ScreenControl <|.. AllTracksController
+ScreenControl <|.. LandingPageController
+ScreenControl <|.. LoginController
+ScreenControl <|.. ProfileController
+ScreenControl <|.. SignupController
+ScreenControl <|.. SignupLoginController
+ScreenControl <|.. TrackPageController
 
-class App
-class SystemManager
+LoginService "1" --> "1" SystemManager
+ProfileService "1" --> "1"  ReviewService
+TrackService "1" --> "1"  ReviewService
 
+LoginService "1" --> "1" SupabaseAuthHelper
+ProfileService "1" --> "1" SupabaseAuthHelper
+ReviewService "1" --> "1" SupabaseAuthHelper
+TrackService "1" --> "1" SupabaseAuthHelper
+ReviewService "1" --> "1" SupabaseBuckets
 
-FXAppEntry -- SystemManager
+ReviewService ..> InvalidInputException
 
-SystemManager *-- ScreenNavigator
+AllTracksController "1" --o "1" TrackService
+LoginController "1" --o "1" LoginService
+SignupController "1" --o "1" SignupService
+TrackPageController "1" --o "1" TrackService
+TrackPageController "1" --o "1" ReviewService
+TrackPageController "1" --o "1" JavaScriptBridge
 
+AllTracksController "1" --* "0..*" Track
+ProfileController "1" --* "0..*" Review
+TrackPageController "1" --* "1" Track
+TrackPageController "1" --* "0..*" Review
 
-note right of ScreenNavigator: ScreenNavigator loads all the controller classes
+SystemManager "1" --o "1" ReviewService
+SystemManager "1" --o "1" TrackService
+SystemManager "1" --o "1" ProfileService
+SystemManager "1" --* "1" Track
+SystemManager "1" --* "1" User
+SupabaseAuthHelper "1" --o "1" Review
+
+FXAppEntry "1" *-- "1" App
+ScreenNavigator "1" *-- "1" FXAppEntry
+SystemManager "1" *-- "1" ScreenNavigator
+
 
 @enduml

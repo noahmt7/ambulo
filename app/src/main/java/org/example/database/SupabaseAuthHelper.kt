@@ -17,7 +17,7 @@ import org.json.JSONObject
 import reactor.core.publisher.Mono
 import java.util.*
 
-// TODO: Rename to SupabaseClientHelper?
+
 object SupabaseAuthHelper {
 
     private val SUPABASE_URL = "https://tldnjgubwkqsprhsadeu.supabase.co"
