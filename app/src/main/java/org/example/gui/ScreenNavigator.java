@@ -75,7 +75,7 @@ public class ScreenNavigator extends ScreenControl {
      */
     public void updateProfileButton() {
         if (SystemManager.getSignedIn()) {
-            signupLoginButton.setText("Profile");
+            signupLoginButton.setText("Tō | Profile");
         } else {
             signupLoginButton.setText("Sign Up/ Log In");
         }

@@ -26,7 +26,7 @@
                         <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
                      </padding>
                      <children>
-                        <Label fx:id="trackNameLabel" text="[TRACK NAME]">
+                        <Label fx:id="trackNameLabel" styleClass="header" text="[TRACK NAME]">
                            <font>
                               <Font size="48.0" />
                            </font>
@@ -36,47 +36,22 @@
                               <WebView fx:id="mapWebView" minHeight="800.0" prefHeight="800.0" prefWidth="1493.0" />
                               <VBox prefHeight="736.0" prefWidth="941.0">
                                  <children>
-                                    <Label text="Native Wildlife">
-                                       <font>
-                                          <Font size="24.0" />
-                                       </font>
-                                    </Label>
-                                    <Label text="• Animal 1 (no. sightings)">
-                                       <font>
-                                          <Font size="24.0" />
-                                       </font>
-                                    </Label>
-                                    <Label text="• Animal 2 (no. sightings)">
-                                       <font>
-                                          <Font size="24.0" />
-                                       </font>
-                                    </Label>
-                                    <Label text="• Animal 3 (no. sightings)">
-                                       <font>
-                                          <Font size="24.0" />
-                                       </font>
-                                    </Label>
                                     <Label fx:id="difficultyLabel" prefHeight="38.0" prefWidth="285.0" text="Difficulty:" wrapText="true">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="30.0" />
                                        </font>
                                        <VBox.margin>
-                                          <Insets top="40.0" />
+                                          <Insets />
                                        </VBox.margin>
                                     </Label>
                                     <Label fx:id="lengthLabel" prefHeight="11.0" prefWidth="284.0" text="Length:" wrapText="true">
                                        <font>
-                                          <Font size="24.0" />
-                                       </font>
-                                    </Label>
-                                    <Label fx:id="ratingLabel" prefHeight="20.0" prefWidth="284.0" text="Rating:" wrapText="true">
-                                       <font>
-                                          <Font size="24.0" />
+                                          <Font size="30.0" />
                                        </font>
                                     </Label>
                                     <Label fx:id="descriptionLabel" alignment="TOP_LEFT" prefHeight="291.0" prefWidth="284.0" text="Description: " wrapText="true">
                                        <font>
-                                          <Font size="24.0" />
+                                          <Font size="30.0" />
                                        </font>
                                        <VBox.margin>
                                           <Insets top="40.0" />
@@ -91,7 +66,7 @@
                         </HBox>
                         <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
                            <children>
-                              <Button fx:id="postButton" mnemonicParsing="false" text="Make a Post">
+                              <Button fx:id="postButton" mnemonicParsing="false" text="Tukua | Post">
                                  <font>
                                     <Font size="40.0" />
                                  </font>
@@ -178,7 +153,7 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="80.0" prefWidth="1280.0">
                <children>
-                  <Label text="Duration:">
+                  <Label text="Roanga | Duration:">
                      <font>
                         <Font size="18.0" />
                      </font>
