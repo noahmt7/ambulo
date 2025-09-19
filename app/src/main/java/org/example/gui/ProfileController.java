@@ -1,9 +1,7 @@
 package org.example.gui;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
+import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -29,6 +27,12 @@ public class ProfileController extends ScreenControl {
     @FXML
     private Label usernameLabel, postsNumberLabel, badgesNumberLabel;
 
+    @FXML
+    private TabPane profileTabPane;
+
+    @FXML
+    private Tab savedTracksTab;
+
     @Override
     public String getFxml() {
         return "/FXML/profile_page.fxml";
@@ -52,6 +56,11 @@ public class ProfileController extends ScreenControl {
         reviewsList = profileService.getUserReviews();
         usernameLabel.setText("@" + profileService.getUserName());
         postsNumberLabel.setText("#Tukua | #Posts: " + reviewsList.size());
+
+//        To hide saved tracks tab for now
+        profileTabPane.getTabs().remove(savedTracksTab);
+//        To make visible later
+//        profileTabPane.getTabs().add(savedTracksTab);
     }
 
     /**
