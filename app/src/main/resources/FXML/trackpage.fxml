@@ -9,14 +9,13 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.web.WebView?>
 
-<StackPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
+<StackPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
    <children>
       <VBox fx:id="individualTrackPageVbox" stylesheets="@../styles.css" visible="false">
          <children>
@@ -124,55 +123,152 @@
             </ScrollPane>
          </children>
       </VBox>
-      <VBox fx:id="writeReviewVbox" prefHeight="200.0" prefWidth="100.0">
+      <VBox fx:id="writeReviewVbox" alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0">
          <children>
-            <Pane prefHeight="802.0" prefWidth="1280.0">
+            <HBox alignment="CENTER" prefHeight="105.0" prefWidth="1280.0">
                <children>
-                  <Label layoutX="453.0" layoutY="209.0" text="Stars:">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="559.0" layoutY="87.0" text="Your Review">
+                  <Label text="Your Review">
                      <font>
                         <Font size="30.0" />
                      </font>
                   </Label>
-                  <Slider fx:id="starsSlider" blockIncrement="1.0" layoutX="512.0" layoutY="204.0" majorTickUnit="1.0" max="5.0" minorTickCount="0" prefHeight="25.0" prefWidth="257.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" />
-                  <Label layoutX="422.0" layoutY="275.0" text="Roanga | Duration:">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Label>
-                  <TextField fx:id="hoursTextField" layoutX="512.0" layoutY="276.0" prefHeight="26.0" prefWidth="72.0" />
-                  <TextField fx:id="minutesTextField" layoutX="641.0" layoutY="276.0" prefHeight="26.0" prefWidth="72.0" />
-                  <Label layoutX="593.0" layoutY="280.0" text="Hours" />
-                  <Label layoutX="726.0" layoutY="281.0" text="Minutes" />
-                  <Label layoutX="441.0" layoutY="327.0" text="Image:">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Label>
-                  <Button fx:id="uploadButton" layoutX="512.0" layoutY="328.0" mnemonicParsing="false" text="Upload" />
-                  <Label layoutX="414.0" layoutY="448.0" text="Comments:">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Label>
-                  <TextArea fx:id="commentTextArea" layoutX="513.0" layoutY="445.0" prefHeight="137.0" prefWidth="290.0" />
-                  <ComboBox fx:id="speciesComboBox" editable="true" layoutX="513.0" layoutY="383.0" prefHeight="25.0" prefWidth="153.0" promptText="Species" visibleRowCount="5" />
-                  <Label layoutX="424.0" layoutY="382.0" text="Sightings:">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Label>
-                  <Button fx:id="continueButton" layoutX="713.0" layoutY="652.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="90.0" text="Continue" />
-                  <Button fx:id="backButton" layoutX="414.0" layoutY="652.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="90.0" text="Back" />
-                  <Label fx:id="imageNameLabel" layoutX="593.0" layoutY="332.0" text="Image not selected. Default will be used!" />
-                  <Button fx:id="addSightingButton" layoutX="688.0" layoutY="383.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="43.0" text="Add" />
-                  <Button fx:id="clearSightingButton" layoutX="748.0" layoutY="383.0" mnemonicParsing="false" text="Clear" />
                </children>
-            </Pane>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="76.0" prefWidth="1280.0">
+               <children>
+                  <Label text="Stars:">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+                  <Slider fx:id="starsSlider" blockIncrement="1.0" majorTickUnit="1.0" max="5.0" minorTickCount="0" prefHeight="25.0" prefWidth="257.0" showTickLabels="true" showTickMarks="true" snapToTicks="true">
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Slider>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="80.0" prefWidth="1280.0">
+               <children>
+                  <Label text="Roanga | Duration:">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+                  <TextField fx:id="hoursTextField" prefHeight="26.0" prefWidth="72.0">
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </TextField>
+                  <Label text="Hours">
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+                  <TextField fx:id="minutesTextField" prefHeight="26.0" prefWidth="72.0">
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </TextField>
+                  <Label text="Minutes">
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="70.0" prefWidth="1280.0">
+               <children>
+                  <Label text="Image:">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+                  <Button fx:id="uploadButton" mnemonicParsing="false" text="Upload" />
+                  <Label fx:id="imageNameLabel" text="Image not selected. Default will be used!">
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="93.0" prefWidth="1280.0">
+               <children>
+                  <Label text="Sightings:">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                     <opaqueInsets>
+                        <Insets left="10.0" right="10.0" />
+                     </opaqueInsets>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+                  <ComboBox fx:id="speciesComboBox" editable="true" prefHeight="25.0" prefWidth="153.0" promptText="Species" visibleRowCount="5">
+                     <opaqueInsets>
+                        <Insets left="10.0" right="10.0" />
+                     </opaqueInsets>
+                     <HBox.margin>
+                        <Insets left="10.0" right="10.0" />
+                     </HBox.margin>
+                  </ComboBox>
+                  <Button fx:id="addSightingButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="43.0" text="Add">
+                     <HBox.margin>
+                        <Insets left="10.0" right="10.0" />
+                     </HBox.margin>
+                  </Button>
+                  <Button fx:id="clearSightingButton" mnemonicParsing="false" text="Clear">
+                     <opaqueInsets>
+                        <Insets left="10.0" right="10.0" />
+                     </opaqueInsets>
+                     <HBox.margin>
+                        <Insets left="10.0" right="10.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="147.0" prefWidth="1280.0">
+               <children>
+                  <Label text="Comments:">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+                  <TextArea fx:id="commentTextArea" prefHeight="137.0" prefWidth="290.0" />
+               </children>
+            </HBox>
+            <HBox prefHeight="71.0" prefWidth="1280.0">
+               <children>
+                  <Label fx:id="inputErrorsLabel" textFill="RED" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="77.0" prefWidth="1280.0">
+               <children>
+                  <Button fx:id="backButton" mnemonicParsing="false" prefHeight="33.0" prefWidth="90.0" text="Back">
+                     <HBox.margin>
+                        <Insets left="100.0" right="100.0" />
+                     </HBox.margin>
+                  </Button>
+                  <Button fx:id="continueButton" mnemonicParsing="false" prefHeight="33.0" prefWidth="90.0" text="Continue">
+                     <HBox.margin>
+                        <Insets left="100.0" right="100.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
          </children>
       </VBox>
    </children>

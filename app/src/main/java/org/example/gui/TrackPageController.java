@@ -26,7 +26,7 @@ import java.util.List;
 public class TrackPageController extends ScreenControl {
 
     @FXML
-    private Label trackNameLabel;
+    private Label trackNameLabel, inputErrorsLabel;
 
     @FXML
     private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton;
@@ -128,8 +128,14 @@ public class TrackPageController extends ScreenControl {
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
         initMap();
+        inputErrorsLabel.setText("");
     }
 
+    /**
+     * The post button can only be clicked when the user is logged in. If this condition is met then user is taken to
+     * the write review GUI (which is still on the same individual track page as it uses a stack pane) and the
+     * sightings comboBox is populated with all the possible sighting species.
+     **/
     @FXML
     public void onPostButtonClick() {
         if (SystemManager.getInstance().getUser() != null) {
@@ -143,21 +149,39 @@ public class TrackPageController extends ScreenControl {
     }
 
 
+    /**
+     * When the user clicks the continue button, they are submitting their review. There is lots of data input validation
+     * being done here and then the processReview() method is called to write the review to the DB and upload the image
+     * (if a custom image was used). The individual track page is then reloaded so that the new review appears. If any
+     * of the validation fails then an error message appears as a red label
+     **/
     @FXML
     public void onContinueButtonClick() {
         String hours = hoursTextField.getText();
         String minutes = minutesTextField.getText();
         String comment = commentTextArea.getText();
-        if (reviewService.checkDuration(hours, minutes) && reviewService.checkComment(comment)) {
+        String errorMessageDuration = reviewService.checkDuration(hours, minutes);
+        String errorMessageComment = reviewService.checkComment(comment);
+        if (errorMessageDuration == null && errorMessageComment == null) {
             System.out.println("Uploading Review!");
-            reviewService.processReview(hours, minutes, starsSlider.getValue(), comment, currentTrack.getId());
+            reviewService.processReview(starsSlider.getValue(), comment, currentTrack.getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
+            SystemManager.getNavigator().launchTrackPage();
         } else {
+            if (errorMessageDuration != null) {
+                inputErrorsLabel.setText(errorMessageDuration);
+            } else {
+                inputErrorsLabel.setText(errorMessageComment);
+            }
             reviewService.setImage(null);
         }
     }
 
+    /**
+     * If the user selects the back button when making a review they are taken back to the individual page information
+     * view. The selected image is set to null but all other details are kept
+     **/
     @FXML
     public void onBackButtonClick() {
         writeReviewVbox.setVisible(false);
@@ -165,12 +189,27 @@ public class TrackPageController extends ScreenControl {
         reviewService.setImage(null);
     }
 
+    /**
+     * When the upload button is clicked, the user can upload an image. Afterwards, we check that an image was selected
+     * and the image is under 2MB in size. If either of these checks fail an error message is displayed to the user
+     **/
     @FXML
     public void onUploadButtonClick() {
         reviewService.uploadImage();
-        imageNameLabel.setText(reviewService.getImagePath().toString());
+        if (reviewService.getImagePath() != null) {
+            if (reviewService.underUploadSize()) {
+                imageNameLabel.setText(reviewService.getImagePath().toString());
+            } else {
+                reviewService.resetSelectedImage();
+                inputErrorsLabel.setText("Please upload a valid image less than 2MB. If not changed, default image will be used.");
+            }
+        }
     }
 
+    /**
+     * A user selects a species which they sighted from the speciesComboBox. This selected animal is added to a list of
+     * sightings and then removed from the list of available species so that you cannot sight a species more than once.
+     **/
     @FXML
     public void onAddSightingButtonClick() {
         String currSelected = speciesComboBox.getEditor().getText().trim();
@@ -184,6 +223,10 @@ public class TrackPageController extends ScreenControl {
         }
     }
 
+    /**
+     * If the user clicks the clear button then the list of sightings is cleared and the comboBox is populated with all
+     * available species to sight.
+     **/
     @FXML
     public void onClearSightingButtonClick() {
         speciesComboBox.getSelectionModel().clearSelection();

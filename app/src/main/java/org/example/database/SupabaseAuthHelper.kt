@@ -202,7 +202,8 @@ object SupabaseAuthHelper {
      * Converts a String map to a JSonObject
      * Only entries with String are included (as the user input only supplies String data)
      *
-     * @param params the map of strings being turned into a JsonObject
+     * @param name String that the user is searching for
+     * @param selectedFilters a list of string names of the user selected filers
      * @return the JSON object containing String entries
      */
     fun mapToJson(name: String, selectedFilters: List<String>): JsonObject {
@@ -379,7 +380,13 @@ object SupabaseAuthHelper {
         }
     }
 
-
+    /**
+     * Inserts new sightings into the database. Iterating through a list of sightings that were made in a single review
+     *
+     * @param sightings - The list of sightings made in the review
+     * @param reviewId - The id of the review that was just inserted into the database. This id was returned by the
+     *                   insertReviewDB function and is important for linking a sighting to a specific review
+     ***/
     suspend fun insertSigthingDB(sightings: Array<Int>, reviewId: Int) {
         try {
             for (s in sightings) {
@@ -399,6 +406,12 @@ object SupabaseAuthHelper {
         }
     }
 
+    /**
+     * Allows [insertSigthingDB] to be called by a Java class
+     *
+     * @param sightings - A list of the sightings to be uploaded
+     * @param reviewId - The id of the review which these sightings were made/reported
+     **/
     @JvmStatic
     fun javainsertSightingDB(sightings: Array<Int>, reviewId: Int) {
         return runBlocking {
@@ -406,19 +419,40 @@ object SupabaseAuthHelper {
         }
     }
 
-
+    /**
+     * This function inserts a new review into the database given that the user is currently signed in. There are also a
+     * couple of different flows depending on if the user is uploading a custom image or using the default review image.
+     * This decision affects the name of the database function which is being called and also the param for the inputImage
+     * which will the filetype for custom images (i.e. .jpg or .png) to allow for automatic naming when uploading to the
+     * buckets or it will just be 'defaultReview.jpg' if the default image is being used to avoid the default image being
+     * uploaded to the buckets multiple times
+     *
+     * @param inputData - The review that is being uploaded to the DB. Encapsulated in a model class to minimise number
+     *                    of parameters
+     * @param imageType - The type of image being uploaded (.png, .jpg, .jpeg or .webp)
+     * @param trackId - The id of the track which the review is being made on
+     *
+     * @return A string which contains the id of this review. This is needed for the bucket image naming process. If
+     * for any reason the review was not inserted successfully into Supabase, null is returned
+     **/
     suspend fun insertReviewDB(inputData: Review, imageType:String, trackId: Int): String {
         val user = supabase.auth.currentUserOrNull();
         if (user != null) {
             val userId = user.id;
             try {
-                println(inputData.imageURL)
+                println("Image uploading to DB:" + inputData.imageURL)
+                var inputImage: String = imageType;
+                var functionName: String = "add_review_new"
+                if (inputData.imageURL == "defaultReview.jpg") {
+                    inputImage = inputData.imageURL;
+                    functionName = "add_review_default";
+                }
                 val data = supabase.postgrest.rpc(
-                    function = "add_review_new",
+                    function = functionName,
                     parameters = buildJsonObject {
                         put("stars", inputData.stars)
                         put("duration", inputData.duration)
-                        put("image", imageType)
+                        put("image", inputImage)
                         put("comment", inputData.text)
                         put("track", trackId)
                         put("curr_user", userId)
@@ -436,6 +470,15 @@ object SupabaseAuthHelper {
         }
     }
 
+    /**
+     * Allows [insertReviewDB] to be called in Java classes
+     *
+     * @param inputData - The review object containing the details just entered by the user
+     * @param imageType - A string containing the file extension of the image being uploaded
+     * @param trackId - The ID of the track which the review is being made on
+     *
+     * @return A string which contains the reviewId of the newly inserted track
+     **/
     @JvmStatic
     fun javainsertReviewDB(inputData: Review, imageType:String, trackId: Int): String {
         return runBlocking {
@@ -443,6 +486,12 @@ object SupabaseAuthHelper {
         }
     }
 
+    /**
+     * A method used for the bucketPost() method in the SupabaseBuckets class which is used to direct the image being
+     * uploaded to the correct Supabase account.
+     *
+     * @return - A String which holds the supabase URL
+     **/
     @JvmStatic
     public fun getSupabaseURL(): String {
         return SUPABASE_URL;
