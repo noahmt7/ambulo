@@ -164,7 +164,7 @@ public class TrackPageController extends ScreenControl {
         String errorMessageComment = reviewService.checkComment(comment);
         if (errorMessageDuration == null && errorMessageComment == null) {
             System.out.println("Uploading Review!");
-            reviewService.processReview(hours, minutes, starsSlider.getValue(), comment, currentTrack.getId());
+            reviewService.processReview(starsSlider.getValue(), comment, currentTrack.getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
             SystemManager.getNavigator().launchTrackPage();

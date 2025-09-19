@@ -84,9 +84,9 @@ public class ReviewService {
                 throw new InvalidInputException("Hours and minutes must be integers");
             }
 
-            if (hour < 0 || minute < 0 || hour > 1000 || minute > 59) {
+            if (hour < 0 || minute < 0 || hour > 140 || minute > 59) {
                 System.out.println("Invalid hours or minutes");
-                throw new InvalidInputException("Hours must be between 0 and 1000. Minutes between 0 and 59");
+                throw new InvalidInputException("Hours must be between 0 and 140. Minutes between 0 and 59");
             }
 
             if (hour == 0 && minute == 0) {
@@ -130,13 +130,11 @@ public class ReviewService {
      * into a single object. The imageURL is now also processed such that we get the full image name and the file
      * extension. Both of these are passed into the writeReviewtoDatabase() and bucketPost() methods
      *
-     * @param hours - The hours entered by the user
-     * @param minutes - The minutes entered by the user
      * @param sliderStars - The number of stars given to the review by the user
      * @param comment - The comment given by the user for this review
      * @param trackId - The id of the track to which this review is linked
      **/
-    public void processReview(String hours, String minutes, double sliderStars, String comment, int trackId) {
+    public void processReview(double sliderStars, String comment, int trackId) {
         int duration = newReviewHours * 60 + newReviewMinutes;
         String username = SystemManager.getInstance().getUser().getUsername();
         String imageURL;

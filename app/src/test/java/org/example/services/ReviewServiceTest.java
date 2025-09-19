@@ -39,7 +39,7 @@ public class ReviewServiceTest {
     @Test
     public void testCheckDurationOutOfRange() {
         // Invalid, out of domain inputs
-        String correctErrorMessage = "Hours must be between 0 and 1000. Minutes between 0 and 59";
+        String correctErrorMessage = "Hours must be between 0 and 140. Minutes between 0 and 59";
         Assertions.assertEquals(correctErrorMessage, reviewService.checkDuration("-1", ""));
         Assertions.assertEquals(correctErrorMessage, reviewService.checkDuration("100000", "-25"));
         Assertions.assertEquals(correctErrorMessage, reviewService.checkDuration("10", "87"));
