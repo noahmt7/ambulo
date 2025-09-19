@@ -58,6 +58,7 @@ public class SignupController extends ScreenControl {
     public void onSignUpClicked() {
         try {
             signupService.attemptSignup(emailTextField.getText(), passwordPasswordField.getText(), usernameTextField.getText());
+            SystemManager.updateSignedIn(true);
             SystemManager.getNavigator().updateProfileButton();
             SystemManager.getNavigator().launchProfilePage();
         } catch (IllegalArgumentException e) {
