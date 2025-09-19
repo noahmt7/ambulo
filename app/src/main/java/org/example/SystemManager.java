@@ -16,7 +16,6 @@ public class SystemManager {
     private final ReviewService reviewService;
     private final TrackService trackService;
     private final ProfileService profileService;
-    Map<String, String> usersMap;
     private static Boolean signedIn;
 
     private static Track selectedTrack;
@@ -30,7 +29,6 @@ public class SystemManager {
         this.reviewService = new ReviewService(this);
         this.trackService = new TrackService(this);
         this.profileService = new ProfileService(this);
-        usersMap = new HashMap<>(); //TODO: delete this
         signedIn = false;
     }
 
@@ -40,7 +38,6 @@ public class SystemManager {
         this.reviewService = new ReviewService(this);
         this.trackService = new TrackService(this);
         this.profileService = new ProfileService(this);
-        usersMap = new HashMap<>();
         signedIn = false;
         navigator.launchLandingPage();
     }
@@ -76,8 +73,6 @@ public class SystemManager {
     public void setUser(User user) {
         this.user = user;
     }
-
-    public Map<String, String> getUsersMap() { return usersMap; }
 
     /**
      * A method that returns whether the end user is logged in or not

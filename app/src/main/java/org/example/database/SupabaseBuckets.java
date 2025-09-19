@@ -53,8 +53,7 @@ public class SupabaseBuckets {
                     .uri(URI.create(url + "/storage/v1/object/UserImages/" + imageName))
                     .header("Authorization", "Bearer " + jwt)
                     .header("Content-Type", contentType)
-                    .PUT(HttpRequest.BodyPublishers.ofByteArray(fileBytes)) //TODO: Document how this part works! (and then
-                    // document the rest of this class and the Kotlin class
+                    .PUT(HttpRequest.BodyPublishers.ofByteArray(fileBytes))
                     .build();
 
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
