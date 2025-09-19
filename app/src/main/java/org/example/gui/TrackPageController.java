@@ -232,6 +232,7 @@ public class TrackPageController extends ScreenControl {
         speciesComboBox.getSelectionModel().clearSelection();
         speciesComboBox.getEditor().clear();
         speciesComboBox.setItems(FXCollections.observableArrayList(reviewService.getSpecies().keySet()));
+        reviewService.clearSightings();
     }
 
     /**
