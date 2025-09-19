@@ -2,36 +2,33 @@
 
 skinparam classAttributeIconSize 0
 
-class ScreenNavigator {
 
-}
+class SupabaseAuthHelper
+class SupabaseBuckets
 
 class FXAppEntry {
 
 }
 
-class SystemManager {
+class ScreenNavigator {
 
 }
 
-abstract class ScreenController {
+abstract class ScreenControl {
     +String getFxmlFile()
     +void init()
 }
 
+class AllTracksController
 class LandingPageController
-class LoginSignupPageController
-class ViewTracksPageController
-class IndividualTrackPageController
-class ProfilePageController
+class LoginController
+class ProfileController
+class SignupController
+class SignupLoginController
+class TrackPageController
 
-class LandingPageService
-class LoginSignupPageService
-class ViewTracksPageService
-class IndividualTrackPageService
-class ProfilePageService
 
-class UserProfile {
+class User {
 
 }
 
@@ -39,39 +36,25 @@ class Track {
 
 }
 
-class Sighting {
-
-}
-
-class Badge {
-
-}
-
 class Review {
 
 }
 
+class JavaScriptBridge
+class LoginService
+class ProfileService
+class ReviewService
+class SignupService
+class TrackService
 
-LandingPageController -- LandingPageService
-LoginSignupPageController -- LoginSignupPageService
-ViewTracksPageController -- ViewTracksPageService
-IndividualTrackPageController -- IndividualTrackPageService
-ProfilePageController -- ProfilePageService
 
-ScreenController <|--- LandingPageController
-ScreenController <|--- LoginSignupPageController
-ScreenController <|--- ViewTracksPageController
-ScreenController <|--- IndividualTrackPageController
-ScreenController <|--- ProfilePageController
+class App
+class SystemManager
+
 
 FXAppEntry -- SystemManager
 
 SystemManager *-- ScreenNavigator
-
-Review ..> UserProfile
-Review --> Track
-UserProfile *-- Badge
-Track *-- Sighting
 
 
 note right of ScreenNavigator: ScreenNavigator loads all the controller classes
