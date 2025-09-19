@@ -24,6 +24,15 @@
 }
 
 /* ------------------------------
+          GENERAL STYLES
+ ------------------------------ */
+.header {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+}
+
+/* ------------------------------
       JAVAFX BUILT IN CLASSES
  ------------------------------ */
 

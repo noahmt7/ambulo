@@ -32,7 +32,7 @@ public class TrackPageController extends ScreenControl {
     private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton;
 
     @FXML
-    private Label descriptionLabel, difficultyLabel, lengthLabel, ratingLabel, imageNameLabel;
+    private Label descriptionLabel, difficultyLabel, lengthLabel, imageNameLabel;
 
     @FXML
     private WebView mapWebView;
@@ -84,24 +84,12 @@ public class TrackPageController extends ScreenControl {
         System.out.println("Track Page!");
         trackservice = new TrackService(SystemManager.getInstance());
         reviewsList = trackservice.getTrackReviews(SystemManager.getSelectedTrack());
-        postButton.setOnAction(e -> {
-            onPostButtonClick();
-        });
-        continueButton.setOnAction(e -> {
-            onContinueButtonClick();
-        });
-        backButton.setOnAction(e -> {
-            onBackButtonClick();
-        });
-        uploadButton.setOnAction(e -> {
-            onUploadButtonClick();
-        });
-        addSightingButton.setOnAction(e -> {
-            onAddSightingButtonClick();
-        });
-        clearSightingButton.setOnAction(e -> {
-            onClearSightingButtonClick();
-        });
+        postButton.setOnAction(e -> onPostButtonClick());
+        continueButton.setOnAction(e -> onContinueButtonClick());
+        backButton.setOnAction(e -> onBackButtonClick());
+        uploadButton.setOnAction(e -> onUploadButtonClick());
+        addSightingButton.setOnAction(e -> onAddSightingButtonClick());
+        clearSightingButton.setOnAction(e -> onClearSightingButtonClick());
         reviewService = new ReviewService(SystemManager.getInstance());
         reviewService.getInitialSpecies();
         individualTrackPageVbox.setVisible(true);
@@ -126,6 +114,7 @@ public class TrackPageController extends ScreenControl {
         trackNameLabel.setText(currentTrack.getName());
         descriptionLabel.setText(currentTrack.getDescription());
         difficultyLabel.setText("Difficulty: " + currentTrack.getDifficulty());
+        lengthLabel.setText("Duration: " + (currentTrack.getDuration() / 60) + " Hrs");
         lengthLabel.setText("Duration: " + currentTrack.getFormattedDuration());
     }
 
