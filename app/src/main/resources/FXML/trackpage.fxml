@@ -16,7 +16,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.web.WebView?>
 
-<StackPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
+<StackPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
    <children>
       <VBox fx:id="individualTrackPageVbox" stylesheets="@../styles.css" visible="false">
          <children>
@@ -67,7 +67,7 @@
                         </HBox>
                         <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
                            <children>
-                              <Button fx:id="postButton" mnemonicParsing="false" text="Make a Post">
+                              <Button fx:id="postButton" mnemonicParsing="false" text="Tukua | Post">
                                  <font>
                                     <Font size="40.0" />
                                  </font>
@@ -139,7 +139,7 @@
                      </font>
                   </Label>
                   <Slider fx:id="starsSlider" blockIncrement="1.0" layoutX="512.0" layoutY="204.0" majorTickUnit="1.0" max="5.0" minorTickCount="0" prefHeight="25.0" prefWidth="257.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" />
-                  <Label layoutX="422.0" layoutY="275.0" text="Duration:">
+                  <Label layoutX="422.0" layoutY="275.0" text="Roanga | Duration:">
                      <font>
                         <Font size="18.0" />
                      </font>

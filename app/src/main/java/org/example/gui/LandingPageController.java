@@ -3,10 +3,13 @@ package org.example.gui;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import org.example.SystemManager;
 
+import java.awt.*;
+import java.net.URI;
 import java.util.HashMap;
 
 public class LandingPageController extends ScreenControl {
@@ -16,6 +19,9 @@ public class LandingPageController extends ScreenControl {
 
     @FXML
     private HBox review1Hbox, review2Hbox, review3Hbox, review4Hbox, review5Hbox;
+
+    @FXML
+    private Hyperlink teAraHyperlink, teKeteIpurangiHyperlink, kaHuruManuHyperlink;
 
     HashMap<Integer, HBox> hboxIndex = new  HashMap<>();
     int currentIndex = 0;
@@ -43,6 +49,11 @@ public class LandingPageController extends ScreenControl {
         prevReviewButton.setOnAction((e) -> prevReview());
         nextReviewButton.setOnAction((e) -> nextReview());
 
+        teAraHyperlink.setOnAction((e) -> linkToWebpage("https://teara.govt.nz/"));
+        teKeteIpurangiHyperlink.setOnAction((e) -> linkToWebpage("https://www.tki.org.nz/"));
+        teKeteIpurangiHyperlink.setOnAction((e) -> linkToWebpage("https://www.tki.org.nz/"));
+        kaHuruManuHyperlink.setOnAction((e) -> linkToWebpage("https://kahurumanu.co.nz/"));
+
     }
 
     @Override
@@ -69,5 +80,18 @@ public class LandingPageController extends ScreenControl {
         hboxIndex.get(currentIndex).setVisible(false);
         currentIndex = (currentIndex + 1) % 5;
         hboxIndex.get(currentIndex).setVisible(true);
+    }
+
+    /**
+     * Given a URL String, Open in the User's Browser
+     * @param link a web URL
+     */
+    public void linkToWebpage(String link) {
+        try {
+            Desktop.getDesktop().browse(new URI(link));
+        } catch (Exception e) {
+            System.out.println("Hyperlink Error\n" + e.getMessage());
+
+        }
     }
 }

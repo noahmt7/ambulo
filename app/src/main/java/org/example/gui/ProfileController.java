@@ -51,7 +51,7 @@ public class ProfileController extends ScreenControl {
         ProfileService profileService = systemManager.getProfileService();
         reviewsList = profileService.getUserReviews();
         usernameLabel.setText("@" + profileService.getUserName());
-        postsNumberLabel.setText("No. Posts: " + reviewsList.size());
+        postsNumberLabel.setText("#Tukua | #Posts: " + reviewsList.size());
     }
 
     /**
