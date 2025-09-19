@@ -16,19 +16,6 @@ public class JavaScriptBridge {
         trackLocationInterface = trackLocationLambda;
     }
 
-    public JavaScriptBridge() {
-        trackLocationInterface = (double lat, double lng) -> {};
-    }
-
-    /**
-     * Sets the location coordiantes for the track map
-     * @param lat the latitude for the track
-     * @param lng the longitude for the track
-     */
-    public void setTrackLocation(double lat, double lng) {
-        trackLocationInterface.setLocation(lat, lng);
-    }
-
     /**
      * Interface for the track's location
      */
