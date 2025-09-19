@@ -635,6 +635,41 @@ object SupabaseAuthHelper {
             throw java.lang.IllegalArgumentException(e.message)
         }
     }
+
+    /**
+     * Allows [getReviewSightings] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaGetReviewSightings(reviewId: Int): String {
+        return runBlocking {
+            getReviewSightings(reviewId)
+        }
+    }
+
+    /**
+     * Calls the database function get_review_sightings to get sightings for the relevant review
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    suspend fun getReviewSightings(reviewId: Int): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_review_sightings",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
+            return result.data;
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
 }
 
 

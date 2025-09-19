@@ -1,12 +1,10 @@
 package org.example.services;
 
-import javafx.collections.ObservableList;
 import javafx.stage.FileChooser;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
-import org.example.models.Track;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -14,7 +12,6 @@ import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 public class ReviewService {
 
@@ -84,7 +81,7 @@ public class ReviewService {
         } else {
             imageURL = "defaultReview.jpg";
         }
-        String[] sightings = new String[]{};
+        ArrayList<ArrayList<String>> sightings = new ArrayList<>();
         int stars = (int)sliderStars;
         Review newReview = new Review(username, stars, imageURL, comment, duration, sightings);
         String[] imageSplit = imageURL.split("\\.");
@@ -153,6 +150,7 @@ public class ReviewService {
     public void clearSightings() {sightings.clear();}
 
     public HashMap<String, Integer> getSpecies() {return species;}
+
     /**
      * Method revives string of all reviews and converts it to a JSONArray then to JSONObjects,
      * and creates Review object for each review
@@ -167,9 +165,9 @@ public class ReviewService {
             JSONObject reviewRow = reviews.getJSONObject(i);
 
             int numLikes = getReviewLikes(reviewRow.getInt("id"));
-            String[] arr = new String[0];
+            int reviewId = reviewRow.getInt("id");
             Review review = new Review(
-                    reviewRow.getInt("id"),
+                    reviewId,
                     reviewRow.getString("username"),
                     reviewRow.getInt("stars"),
                     reviewRow.getString("image"),
@@ -179,7 +177,7 @@ public class ReviewService {
                     reviewRow.getBoolean("flagged"),
                     reviewRow.getBoolean("hidden"),
                     0,
-                    arr
+                    getReviewSightings(reviewId)
             );
             reviewsList.add(review);
         }
@@ -197,16 +195,37 @@ public class ReviewService {
 
     /**
      * Method updates the like status of a review
-     * Calls the relevant query and increments/decrements the number of likes
+     * Calls {@link #updateDatabaseLikeStatus(Review)} and {@link #updateNumLikes(Review)} helper methods
      * @param review the relevant Review object
      */
-    public void updateReviewLikeStatus(Review review) {
+    public void toggleLikeStatus(Review review) {
+        updateDatabaseLikeStatus(review);
+        updateNumLikes(review);
+    }
+
+    /**
+     * Helper method of {@link #toggleLikeStatus(Review)}
+     * Calls relevant database function to update like count in database
+     * @param review the relevant review object
+     */
+    public void updateDatabaseLikeStatus(Review review) {
         String userId = systemManager.getInstance().getUser().getId();
         if (review.getLikedByUser()) {
             SupabaseAuthHelper.javaUnlikeReview(review.getId(), userId);
-            review.decrementNumLikes();
         } else {
             SupabaseAuthHelper.javaLikeReview(review.getId(), userId);
+        }
+    }
+
+    /**
+     * Helper method of {@link #toggleLikeStatus(Review)}
+     * Updates Review object attribute to reflect like/unlike
+     * @param review the relevant review object
+     */
+    public void updateNumLikes(Review review) {
+        if (review.getLikedByUser()) {
+            review.decrementNumLikes();
+        } else {
             review.incrementNumLikes();
         }
     }
@@ -216,13 +235,36 @@ public class ReviewService {
      * Calls the relevant query
      * @param review the relevant Review object
      */
-    public void updateReviewFlagStatus(Review review) {
+    public void toggleFlagStatus(Review review) {
         String userId = systemManager.getInstance().getUser().getId();
         if (review.getFlaggedByUser()) {
             SupabaseAuthHelper.javaUnflagReview(review.getId(), userId);
         } else {
             SupabaseAuthHelper.javaFlagReview(review.getId(), userId);
         }
+    }
+
+    /**
+     * Method gets the sightings relevant to the review in the form of a ArrayList in a ArrayList
+     * @param reviewId the relevant review id
+     * @return ArrayList of all the sightings in the review
+     */
+    public ArrayList<ArrayList<String>> getReviewSightings(int reviewId) {
+        String result = SupabaseAuthHelper.javaGetReviewSightings(reviewId);
+        JSONArray sightings = new JSONArray(result);
+        ArrayList<ArrayList<String>> tags = new ArrayList<>();
+        for (int i = 0; i < sightings.length(); i++) {
+            ArrayList<String> sighting = new ArrayList<>();
+            JSONObject sightingRow = sightings.getJSONObject(i);
+            sighting.add(sightingRow.getString("vernacular"));
+            if (!sightingRow.isNull("te_reo_translation")) {
+                sighting.add(sightingRow.getString("te_reo_translation"));
+            } else {
+                sighting.add("");
+            }
+            tags.add(sighting);
+        }
+        return tags;
     }
 
 }

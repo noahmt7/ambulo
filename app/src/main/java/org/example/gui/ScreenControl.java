@@ -3,6 +3,7 @@ package org.example.gui;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -13,7 +14,8 @@ import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 
 import java.util.ArrayList;
-import java.util.List;
+
+import static java.lang.Integer.min;
 
 /**
  * This class is used for defining the shared structure of all controller classes in our application
@@ -114,11 +116,17 @@ public abstract class ScreenControl {
         ScrollPane reviewCardTextpaneScrollPane = createReviewCardTextScrollPane();
         reviewCardTextpaneScrollPane.setContent(reviewCardTextpaneTextContainer);
 
+        VBox sightings = new VBox();
+        if (review.getTags().size() > 0) {
+            ArrayList<ArrayList<String>> tags = review.getTags();
+            sightings = addSightings(tags);
+        }
+
         if (hasMenu) {
             HBox reviewCardMenu = createReviewCardMenu(review);
-            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, reviewCardMenu);
+            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, reviewCardMenu);
         } else {
-            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane);
+            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings);
         }
 
         return reviewCardTextpane;
@@ -138,6 +146,70 @@ public abstract class ScreenControl {
         reviewCardTextpaneScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         reviewCardTextpaneScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         return reviewCardTextpaneScrollPane;
+    }
+
+    /**
+     * Helper function of  {@link #createReviewCardTextpane(Review, Boolean )}
+     * Adds sightings into a VBox to be added to the review. It adds a max of 3 tags -
+     * if the user has more, it also adds a "More..." tag.
+     * @param tags - all the tags a user selected
+     * @return a VBox containing all of the sighting tag objects
+     */
+    private VBox addSightings(ArrayList<ArrayList<String>> tags) {
+        VBox container = new VBox();
+        VBox.setVgrow(container, Priority.ALWAYS);
+        FlowPane sightings = new FlowPane();
+        sightings.getStyleClass().add("review-card__sightings");
+
+        for (int i = 0; i < min(tags.size(), 3); i += 1) {
+            String english = tags.get(i).get(0);
+            String maori = tags.get(i).get(1);
+            sightings = individualSightingAdd(english, maori, sightings);
+        }
+        if (tags.size() > 3) {
+            sightings = addExtraSighting(sightings);
+        }
+        container.getChildren().add(sightings);
+        return container;
+    }
+
+    /**
+     * A helper function of {@link #addSightings(ArrayList)} in charge of adding individual
+     * sightings to the FlowPane.
+     * @param english, the English name for a given sighting.
+     * @param maori, the Māori name for a given sighting.
+     * @param sightings, the overall FlowPane of sighting tags.
+     * @return sightings, the updated FlowPane containing the new sighting.
+     */
+    private FlowPane individualSightingAdd(String english, String maori, FlowPane sightings) {
+        HBox tagBox = new HBox();
+        Label tagLabel;
+        if (maori != "") {
+            tagLabel = new Label(english + " | " + maori);
+        } else {
+            tagLabel = new Label(english);
+        }
+        tagBox.getChildren().add(tagLabel);
+        tagBox.getStyleClass().add("review-card__sighting");
+        tagLabel.getStyleClass().add("review-card__sightings_label");
+        sightings.getChildren().add(tagBox);
+        return sightings;
+    }
+
+    /**
+     * A helper function of {@link #addSightings(ArrayList)} in charge of adding the extra "More..."
+     * tag if the user has over 3 tags chosen.
+     * @param sightings, the overall FlowPane of tagged sightings.
+     * @return sightings, the updated FlowPane containing sightings.
+     */
+    private FlowPane addExtraSighting(FlowPane sightings) {
+        HBox moreBox = new HBox();
+        Label moreLabel = new Label("More...");
+        moreBox.getStyleClass().add("review-card__sighting");
+        moreLabel.getStyleClass().add("review-card__sightings_label");
+        moreBox.getChildren().add(moreLabel);
+        sightings.getChildren().add(moreBox);
+        return sightings;
     }
 
     /**
@@ -203,7 +275,7 @@ public abstract class ScreenControl {
      * @param review the review that was liked
      */
     private void onLikeButtonClicked(Review review, Button likeButton, Label numLikesLabel) {
-        SystemManager.getInstance().getReviewService().updateReviewLikeStatus(review);
+        SystemManager.getInstance().getReviewService().toggleLikeStatus(review);
         updateLikeButton(review, likeButton);
         review.setLikedByUser(!review.getLikedByUser());
         numLikesLabel.setText("" + review.getNumLikes());
@@ -229,7 +301,7 @@ public abstract class ScreenControl {
      * @param review the review that was flagged
      */
     private void onFlagButtonClicked(Review review, Button flagButton) {
-        SystemManager.getInstance().getReviewService().updateReviewFlagStatus(review);
+        SystemManager.getInstance().getReviewService().toggleFlagStatus(review);
         updateFlagButton(review, flagButton);
         review.setFlaggedByUser(!review.getFlaggedByUser());
     }
