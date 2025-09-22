@@ -143,9 +143,14 @@ public class ReviewService {
         } else {
             imageURL = "defaultReview.jpg";
         }
-        ArrayList<ArrayList<String>> sightings = new ArrayList<>();
         int stars = (int)sliderStars;
-        Review newReview = new Review(username, stars, imageURL, comment, duration, sightings);
+        Review newReview = new Review.Builder()
+                .duration(duration)
+                .text(comment)
+                .username(username)
+                .imageURL(imageURL)
+                .stars(stars)
+                .build();
         String[] imageSplit = imageURL.split("\\.");
         String imageType = imageSplit[imageSplit.length - 1];
         imageType = "." + imageType;
