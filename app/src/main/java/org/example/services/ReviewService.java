@@ -6,6 +6,7 @@ import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
 import org.example.gui.InvalidInputException;
 import org.example.models.Review;
+import org.example.models.Sighting;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -249,19 +250,18 @@ public class ReviewService {
 
             int numLikes = getReviewLikes(reviewRow.getInt("id"));
             int reviewId = reviewRow.getInt("id");
-            Review review = new Review(
-                    reviewId,
-                    reviewRow.getString("username"),
-                    reviewRow.getInt("stars"),
-                    reviewRow.getString("image"),
-                    reviewRow.getString("text"),
-                    numLikes,
-                    reviewRow.getBoolean("liked"),
-                    reviewRow.getBoolean("flagged"),
-                    reviewRow.getBoolean("hidden"),
-                    0,
-                    getReviewSightings(reviewId)
-            );
+            Review review = new Review.Builder()
+                    .id(reviewId)
+                    .username(reviewRow.getString("username"))
+                    .stars(reviewRow.getInt("stars"))
+                    .imageURL(reviewRow.getString("image"))
+                    .text(reviewRow.getString("text"))
+                    .numLikes(numLikes)
+                    .likedByUser(reviewRow.getBoolean("liked"))
+                    .flaggedByUser(reviewRow.getBoolean("flagged"))
+                    .isHidden(reviewRow.getBoolean("hidden"))
+                    .tags(getReviewSightings(reviewId))
+                    .build();
             reviewsList.add(review);
         }
         return reviewsList;
@@ -354,18 +354,18 @@ public class ReviewService {
      * @param reviewId the relevant review id
      * @return ArrayList of all the sightings in the review
      */
-    public ArrayList<ArrayList<String>> getReviewSightings(int reviewId) {
+    public ArrayList<Sighting> getReviewSightings(int reviewId) {
         String result = SupabaseAuthHelper.javaGetReviewSightings(reviewId);
         JSONArray sightings = new JSONArray(result);
-        ArrayList<ArrayList<String>> tags = new ArrayList<>();
+        ArrayList<Sighting> tags = new ArrayList<>();
         for (int i = 0; i < sightings.length(); i++) {
-            ArrayList<String> sighting = new ArrayList<>();
+            Sighting sighting = new Sighting(0, null, null);
             JSONObject sightingRow = sightings.getJSONObject(i);
-            sighting.add(sightingRow.getString("vernacular"));
+            sighting.setVernacularName(sightingRow.getString("vernacular"));
             if (!sightingRow.isNull("te_reo_translation")) {
-                sighting.add(sightingRow.getString("te_reo_translation"));
+                sighting.setTeReoTranslation(sightingRow.getString("te_reo_translation"));
             } else {
-                sighting.add("");
+                sighting.setTeReoTranslation("");
             }
             tags.add(sighting);
         }

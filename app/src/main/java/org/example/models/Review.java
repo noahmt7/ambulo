@@ -43,7 +43,6 @@ public class Review {
         this.text = text;
         this.duration = duration;
         this.numLikes = numLikes;
-        this.numFlags = numFlags;
         this.likedByUser = likedByUser;
         this.flaggedByUser = flaggedByUser;
         this.isHidden = isHidden;
@@ -58,7 +57,6 @@ public class Review {
         private String imageURL = null;
         private String text = null;
         private int numLikes = 0;
-        private int numFlags = 0;
         private boolean likedByUser = false;
         private boolean flaggedByUser = false;
         private boolean isHidden = false;
@@ -71,7 +69,6 @@ public class Review {
         public Builder imageURL(String imageURL) {this.imageURL = imageURL; return this;}
         public Builder text(String text) {this.text = text; return this;}
         public Builder numLikes(int numLikes) {this.numLikes = numLikes; return this;}
-        public Builder numFlags(int numFlags) {this.numFlags = numFlags; return this;}
         public Builder likedByUser(boolean likedByUser) {this.likedByUser = likedByUser; return this;}
         public Builder flaggedByUser(boolean flaggedByUser) {this.flaggedByUser = flaggedByUser; return this;}
         public Builder isHidden(boolean isHidden) {this.isHidden = isHidden; return this;}

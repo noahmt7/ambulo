@@ -6,7 +6,7 @@ public class Sighting {
     private String vernacularName;
     private String teReoTranslation;
 
-    Sighting(int id, String vernacularName, String scientificName, String teReoTranslation) {
+    public Sighting(int id, String vernacularName, String teReoTranslation) {
         this.id = id;
         this.vernacularName = vernacularName;
         this.teReoTranslation = teReoTranslation;
