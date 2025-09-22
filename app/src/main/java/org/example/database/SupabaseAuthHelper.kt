@@ -43,7 +43,6 @@ object SupabaseAuthHelper {
     @JvmStatic
     @Throws (java.lang.IllegalArgumentException::class)
     suspend fun signUp(userEmail: String, userPassword: String) {
-        // TODO: Error checking and exception handling
         try {
             supabase.auth.signUpWith(Email) {
                 this.email = userEmail
