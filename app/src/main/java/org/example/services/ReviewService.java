@@ -7,6 +7,7 @@ import org.example.database.SupabaseBuckets;
 import org.example.gui.InvalidInputException;
 import org.example.models.Review;
 import org.example.models.Sighting;
+import org.example.models.Track;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -23,6 +24,7 @@ public class ReviewService {
     private Path selectedImage;
     ArrayList<Integer> sightings = new ArrayList<>();
     HashMap<String, Integer> species = new HashMap<>();
+    ArrayList<Review> trackReviews = new ArrayList<>();
     int newReviewHours;
     int newReviewMinutes;
 
@@ -50,6 +52,8 @@ public class ReviewService {
     public void resetSelectedImage() {
         this.selectedImage = null;
     }
+
+    public ArrayList<Review> getDisplayReviews() {return trackReviews;}
 
     /**
      * This method checks that the user input for hours and minutes field are numeric and within valid domains. The
@@ -370,6 +374,26 @@ public class ReviewService {
             tags.add(sighting);
         }
         return tags;
+    }
+
+    /**
+     * Method to retrieve all reviews for a track stored in the database
+     * Then sort into reviews that should be visible
+     * @param track
+     * @return Arraylist of all tracks reviews
+     */
+    public void getTrackReviews(Track track) {
+        int trackId = track.getId();
+        String sessionUsersId = systemManager.getUser().getId();
+        String allReview = SupabaseAuthHelper.javaGetTrackReviews(trackId, sessionUsersId);
+
+        ArrayList<Review> visibleReviews = new ArrayList<>();
+        for (Review review : parseReviewsFromJson(allReview)) {
+            if (!review.getHidden()) {
+                visibleReviews.add(review);
+            }
+        }
+        trackReviews = visibleReviews;
     }
 
 }

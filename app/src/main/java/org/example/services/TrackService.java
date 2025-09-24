@@ -14,7 +14,8 @@ import java.util.Map;
 
 public class TrackService {
     private final SystemManager systemManager;
-    private final ReviewService reviewService;
+
+    private ArrayList<Track> returnedTracks;
 
     /**
      * Constructor for TrackService
@@ -22,8 +23,13 @@ public class TrackService {
      */
     public TrackService(SystemManager systemManager) {
         this.systemManager = systemManager;
-        this.reviewService = systemManager.getReviewService();
     }
+
+    public ArrayList<Track> getReturnedTracks() {
+        return returnedTracks;
+    }
+
+    public void setReturnedTracks(ArrayList<Track> newTracks) {this.returnedTracks = newTracks;}
 
     /**
      * This method uses the SupabaseAuthHelper class to query the "get_tracks" function in the database. Then the
@@ -32,7 +38,7 @@ public class TrackService {
      *
      * @return tracksList, an array of Track objects
      */
-    public ArrayList<Track> getTracks() {
+    public void getAllTracks() {
         ArrayList<Track> tracksList = new ArrayList<>();
         String result = SupabaseAuthHelper.javaQueryDB("get_tracks");
         JSONArray tracks = new JSONArray(result);
@@ -51,7 +57,7 @@ public class TrackService {
             );
             tracksList.add(track);
         }
-        return tracksList;
+        returnedTracks = tracksList;
     }
 
     /**
@@ -62,7 +68,7 @@ public class TrackService {
      * @param name track name we are searching the database for
      * @return tracksList, an array of Track objects that contain this name (in either the track name or description)
      */
-    public static ArrayList<Track> getTracksWithName(String name, List<String> selectedFilters) {
+    public void getTracksWithName(String name, List<String> selectedFilters) {
         ArrayList<Track> tracksList = new ArrayList<>();
         Map<String, Object> params = new HashMap<>();
         params.put("search_term", name);
@@ -85,26 +91,6 @@ public class TrackService {
                 tracksList.add(track);
             }
         }
-        return tracksList;
-    }
-
-    /**
-     * Method to retrieve all reviews for a track stored in the database
-     * Then sort into reviews that should be visible
-     * @param track
-     * @return Arraylist of all tracks reviews
-     */
-    public ArrayList<Review> getTrackReviews(Track track) {
-        int trackId = track.getId();
-        String sessionUsersId = systemManager.getUser().getId();
-        String allReview = SupabaseAuthHelper.javaGetTrackReviews(trackId, sessionUsersId);
-
-        ArrayList<Review> visibleReviews = new ArrayList<>();
-        for (Review review : reviewService.parseReviewsFromJson(allReview)) {
-            if (!review.getHidden()) {
-                visibleReviews.add(review);
-            }
-        }
-        return visibleReviews;
+        returnedTracks = tracksList;
     }
 }

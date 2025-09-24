@@ -15,9 +15,6 @@ import org.example.SystemManager;
 import org.example.models.Review;
 import org.example.models.Track;
 import org.example.services.JavaScriptBridge;
-import org.example.services.ProfileService;
-import org.example.services.TrackService;
-import org.example.services.ReviewService;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -66,10 +63,7 @@ public class TrackPageController extends ScreenControl {
 
     private JavaScriptBridge javaScriptBridge;
 
-    private TrackService trackservice;
-    List<Review> reviewsList = new ArrayList<>();
-
-    private ReviewService reviewService;
+    private SystemManager sm = SystemManager.getInstance();
 
     @Override
     public String getFxml() {
@@ -82,16 +76,13 @@ public class TrackPageController extends ScreenControl {
     @Override
     public void init(Stage stage) {
         System.out.println("Track Page!");
-        trackservice = new TrackService(SystemManager.getInstance());
-        reviewsList = trackservice.getTrackReviews(SystemManager.getSelectedTrack());
         postButton.setOnAction(e -> onPostButtonClick());
         continueButton.setOnAction(e -> onContinueButtonClick());
         backButton.setOnAction(e -> onBackButtonClick());
         uploadButton.setOnAction(e -> onUploadButtonClick());
         addSightingButton.setOnAction(e -> onAddSightingButtonClick());
         clearSightingButton.setOnAction(e -> onClearSightingButtonClick());
-        reviewService = new ReviewService(SystemManager.getInstance());
-        reviewService.getInitialSpecies();
+        sm.getReviewService().getInitialSpecies();
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
 
@@ -121,10 +112,11 @@ public class TrackPageController extends ScreenControl {
     @Override
     public void onDisplay() {
         VBox.setVgrow(trackPageContentVBox, Priority.ALWAYS);
+        sm.getReviewService().getTrackReviews(SystemManager.getSelectedTrack());
         currentTrack = SystemManager.getSelectedTrack();
         updateTrackInfo();
         allReviewsVBox.getChildren().clear();
-        displayReviews(reviewsList);
+        displayReviews(sm.getReviewService().getDisplayReviews());
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
         initMap();
@@ -141,7 +133,7 @@ public class TrackPageController extends ScreenControl {
         if (SystemManager.getInstance().getUser() != null) {
             individualTrackPageVbox.setVisible(false);
             writeReviewVbox.setVisible(true);
-            speciesComboBox.setItems(FXCollections.observableArrayList(reviewService.getSpecies().keySet()));
+            speciesComboBox.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
             System.out.println("Post button pressed! Setting buttons to enabled.");
         } else {
             System.out.println("You are not logged in");
@@ -160,11 +152,11 @@ public class TrackPageController extends ScreenControl {
         String hours = hoursTextField.getText();
         String minutes = minutesTextField.getText();
         String comment = commentTextArea.getText();
-        String errorMessageDuration = reviewService.checkDuration(hours, minutes);
-        String errorMessageComment = reviewService.checkComment(comment);
+        String errorMessageDuration = sm.getReviewService().checkDuration(hours, minutes);
+        String errorMessageComment = sm.getReviewService().checkComment(comment);
         if (errorMessageDuration == null && errorMessageComment == null) {
             System.out.println("Uploading Review!");
-            reviewService.processReview(starsSlider.getValue(), comment, currentTrack.getId());
+            sm.getReviewService().processReview(starsSlider.getValue(), comment, currentTrack.getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
             SystemManager.getNavigator().launchTrackPage();
@@ -174,7 +166,7 @@ public class TrackPageController extends ScreenControl {
             } else {
                 inputErrorsLabel.setText(errorMessageComment);
             }
-            reviewService.setImage(null);
+            sm.getReviewService().setImage(null);
         }
     }
 
@@ -186,7 +178,7 @@ public class TrackPageController extends ScreenControl {
     public void onBackButtonClick() {
         writeReviewVbox.setVisible(false);
         individualTrackPageVbox.setVisible(true);
-        reviewService.setImage(null);
+        sm.getReviewService().setImage(null);
     }
 
     /**
@@ -195,12 +187,12 @@ public class TrackPageController extends ScreenControl {
      **/
     @FXML
     public void onUploadButtonClick() {
-        reviewService.uploadImage();
-        if (reviewService.getImagePath() != null) {
-            if (reviewService.underUploadSize()) {
-                imageNameLabel.setText(reviewService.getImagePath().toString());
+        sm.getReviewService().uploadImage();
+        if (sm.getReviewService().getImagePath() != null) {
+            if (sm.getReviewService().underUploadSize()) {
+                imageNameLabel.setText(sm.getReviewService().getImagePath().toString());
             } else {
-                reviewService.resetSelectedImage();
+                sm.getReviewService().resetSelectedImage();
                 inputErrorsLabel.setText("Please upload a valid image less than 2MB. If not changed, default image will be used.");
             }
         }
@@ -216,7 +208,7 @@ public class TrackPageController extends ScreenControl {
         if (currSelected.isEmpty()) {
             System.out.println("Add sighting button pressed! But no species selected.");
         } else {
-            reviewService.addSighting(currSelected);
+            sm.getReviewService().addSighting(currSelected);
             speciesComboBox.getSelectionModel().clearSelection();
             speciesComboBox.getEditor().clear();
             speciesComboBox.getItems().remove(currSelected);
@@ -231,8 +223,8 @@ public class TrackPageController extends ScreenControl {
     public void onClearSightingButtonClick() {
         speciesComboBox.getSelectionModel().clearSelection();
         speciesComboBox.getEditor().clear();
-        speciesComboBox.setItems(FXCollections.observableArrayList(reviewService.getSpecies().keySet()));
-        reviewService.clearSightings();
+        speciesComboBox.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
+        sm.getReviewService().clearSightings();
     }
 
     /**

@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
+import org.example.models.Sighting;
 
 import java.util.ArrayList;
 
@@ -118,7 +119,7 @@ public abstract class ScreenControl {
 
         VBox sightings = new VBox();
         if (review.getTags().size() > 0) {
-            ArrayList<ArrayList<String>> tags = review.getTags();
+            ArrayList<Sighting> tags = review.getTags();
             sightings = addSightings(tags);
         }
 
@@ -155,15 +156,15 @@ public abstract class ScreenControl {
      * @param tags - all the tags a user selected
      * @return a VBox containing all of the sighting tag objects
      */
-    private VBox addSightings(ArrayList<ArrayList<String>> tags) {
+    private VBox addSightings(ArrayList<Sighting> tags) {
         VBox container = new VBox();
         VBox.setVgrow(container, Priority.ALWAYS);
         FlowPane sightings = new FlowPane();
         sightings.getStyleClass().add("review-card__sightings");
 
         for (int i = 0; i < min(tags.size(), 3); i += 1) {
-            String english = tags.get(i).get(0);
-            String maori = tags.get(i).get(1);
+            String english = tags.get(i).getVernacularName();
+            String maori = tags.get(i).getTeReoTranslation();
             sightings = individualSightingAdd(english, maori, sightings);
         }
         if (tags.size() > 3) {

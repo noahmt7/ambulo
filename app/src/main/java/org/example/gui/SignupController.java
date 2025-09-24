@@ -27,8 +27,7 @@ public class SignupController extends ScreenControl {
     @FXML
     private Label signUpErrorLabel;
 
-
-    private SignupService signupService;
+    private SystemManager sm;
 
     @Override
     public String getFxml() {
@@ -40,8 +39,6 @@ public class SignupController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-
-        signupService = new SignupService(SystemManager.getInstance());
         signUpErrorLabel.setText(""); // clear error label
     }
 
@@ -57,7 +54,7 @@ public class SignupController extends ScreenControl {
     @FXML
     public void onSignUpClicked() {
         try {
-            signupService.attemptSignup(emailTextField.getText(), passwordPasswordField.getText(), usernameTextField.getText());
+            sm.getSignupService().attemptSignup(emailTextField.getText(), passwordPasswordField.getText(), usernameTextField.getText());
             SystemManager.updateSignedIn(true);
             SystemManager.getNavigator().updateProfileButton();
             SystemManager.getNavigator().launchProfilePage();
