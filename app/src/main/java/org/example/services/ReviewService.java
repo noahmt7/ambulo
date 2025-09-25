@@ -4,7 +4,7 @@ import javafx.stage.FileChooser;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
-import org.example.gui.InvalidInputException;
+import org.example.exceptions.InvalidInputException;
 import org.example.models.Review;
 import org.example.models.Sighting;
 import org.example.models.Track;

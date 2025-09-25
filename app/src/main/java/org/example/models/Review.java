@@ -36,17 +36,17 @@ public class Review {
      */
     public Review(Builder builder) {
         // This constructor is for fetching already existing reviews from the database
-        this.id = id;
-        this.username = username;
-        this.stars = stars;
-        this.imageURL = imageURL;
-        this.text = text;
-        this.duration = duration;
-        this.numLikes = numLikes;
-        this.likedByUser = likedByUser;
-        this.flaggedByUser = flaggedByUser;
-        this.isHidden = isHidden;
-        this.tags = tags;
+        this.id = builder.id;
+        this.username = builder.username;
+        this.stars = builder.stars;
+        this.imageURL = builder.imageURL;
+        this.text = builder.text;
+        this.duration = builder.duration;
+        this.numLikes = builder.numLikes;
+        this.likedByUser = builder.likedByUser;
+        this.flaggedByUser = builder.flaggedByUser;
+        this.isHidden = builder.isHidden;
+        this.tags = builder.tags;
     }
 
 
@@ -74,7 +74,6 @@ public class Review {
         public Builder isHidden(boolean isHidden) {this.isHidden = isHidden; return this;}
         public Builder duration(int duration) {this.duration = duration; return this;}
         public Builder tags(ArrayList<Sighting> tags) {this.tags = tags; return this;}
-
         public Review build() {return new Review(this);}
     }
 

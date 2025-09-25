@@ -710,6 +710,7 @@ object SupabaseAuthHelper {
                     put("review_id", reviewId)
                 }
             )
+            print("RESULT: " + result.data)
             return result.data;
 
         } catch (e: AuthRestException) {

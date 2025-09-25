@@ -8,7 +8,6 @@ import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.models.Review;
 import org.example.services.ProfileService;
-import org.example.services.ReviewService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,7 +37,7 @@ public class ProfileController extends ScreenControl {
         return "/FXML/profile_page.fxml";
     }
 
-    List<Review> reviewsList = new ArrayList<>();
+     SystemManager sm = SystemManager.getInstance();
 
     /**
      * This init method is just defining all the button click events for this page and
@@ -53,9 +52,9 @@ public class ProfileController extends ScreenControl {
         SystemManager systemManager = SystemManager.getInstance();
 
         ProfileService profileService = systemManager.getProfileService();
-        reviewsList = profileService.getUserReviews();
+        sm.getProfileService().storeUserReviews();
         usernameLabel.setText("@" + profileService.getUserName());
-        postsNumberLabel.setText("#Tukua | #Posts: " + reviewsList.size());
+        postsNumberLabel.setText("#Tukua | #Posts: " + sm.getProfileService().getUserReviews().size());
 
 //        To hide saved tracks tab for now
         profileTabPane.getTabs().remove(savedTracksTab);
@@ -87,7 +86,7 @@ public class ProfileController extends ScreenControl {
         VBox.setVgrow(savedPostsVBox, Priority.ALWAYS);
 
         // display reviews
-        displayReviews(reviewsList, userPostsVBox);
+        displayReviews(sm.getProfileService().getUserReviews(), userPostsVBox);
 
     }
 

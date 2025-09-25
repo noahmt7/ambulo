@@ -8,19 +8,9 @@ public class ReviewServiceTestUtils {
 
     public static Review defaultReview() {
         ArrayList<ArrayList<String>> arr = new ArrayList<>();
-        Review review = new Review(
-                7,
-                "testuser",
-                3,
-                "testimage.jpg",
-                "Some descriptive text",
-                0,
-                false,
-                false,
-                false,
-                0,
-                arr
-        );
+        Review review = new Review.Builder()
+                .numLikes(0)
+                .build();
         return review;
     }
 }
