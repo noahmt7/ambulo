@@ -93,4 +93,33 @@ public class TrackService {
         }
         returnedTracks = tracksList;
     }
+
+    /**
+     * Formats the duration of the track
+     * @return the duration of the track in day/hour/minute format
+     */
+    public String getFormattedDuration(Track track) {
+        int days = track.getDuration() / (24 * 60);
+        int remainingMinutes = track.getDuration() % (24 * 60);
+        int hours = remainingMinutes / 60;
+        int minutes = remainingMinutes % 60;
+
+        String results = "";
+
+        if (days > 0) {
+            results += days + "d ";
+        }
+        if (hours > 0) {
+            results += hours + "h ";
+        }
+        if (minutes > 0) {
+            results += minutes + "m ";
+        }
+
+        if (results == "") {
+            results += "N/A";
+        }
+
+        return results;
+    }
 }

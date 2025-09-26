@@ -307,7 +307,7 @@ public class AllTracksController extends ScreenControl {
         description.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label difficulty = new Label("Uauatanga | Difficulty: " + track.getDifficulty());
         difficulty.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
-        Label duration = new Label("Roanga | Duration: " + track.getFormattedDuration());
+        Label duration = new Label("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(track));
         duration.setStyle("-fx-fnt-size: 30px; -fx-font-weight: bold");
 
         VBox scrollableContainer = new VBox();
