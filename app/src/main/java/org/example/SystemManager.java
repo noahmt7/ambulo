@@ -3,6 +3,7 @@ import javafx.scene.layout.BorderPane;
 import org.example.gui.ScreenNavigator;
 import org.example.models.Track;
 import org.example.models.User;
+import org.example.services.LandingService;
 import org.example.services.ProfileService;
 import org.example.services.ReviewService;
 import org.example.services.TrackService;
@@ -16,6 +17,7 @@ public class SystemManager {
     private final ReviewService reviewService;
     private final TrackService trackService;
     private final ProfileService profileService;
+    private final LandingService landingService;
     private static Boolean signedIn;
 
     private static Track selectedTrack;
@@ -29,6 +31,7 @@ public class SystemManager {
         this.reviewService = new ReviewService(this);
         this.trackService = new TrackService(this);
         this.profileService = new ProfileService(this);
+        this.landingService = new LandingService(this);
         signedIn = false;
     }
 
@@ -38,6 +41,7 @@ public class SystemManager {
         this.reviewService = new ReviewService(this);
         this.trackService = new TrackService(this);
         this.profileService = new ProfileService(this);
+        this.landingService = new LandingService(this);
         signedIn = false;
         navigator.launchLandingPage();
     }
@@ -57,6 +61,7 @@ public class SystemManager {
     public ReviewService getReviewService() {return this.reviewService;}
     public TrackService getTrackService() {return this.trackService;}
     public ProfileService getProfileService() {return this.profileService;}
+    public LandingService getLandingService() {return this.landingService;}
 
     /**
      * Method that returns the current user

@@ -7,10 +7,12 @@ import javafx.scene.control.Hyperlink;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import org.example.SystemManager;
+import org.example.models.Review;
 
 import java.awt.*;
 import java.net.URI;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class LandingPageController extends ScreenControl {
@@ -27,7 +29,7 @@ public class LandingPageController extends ScreenControl {
     @FXML
     private Label landingPageErrorLabel;
 
-    HashMap<Integer, HBox> hboxIndex = new  HashMap<>();
+    HashMap<Integer, HBox> hboxIndex = new HashMap<>();
     int currentIndex = 0;
 
     @Override
@@ -42,6 +44,13 @@ public class LandingPageController extends ScreenControl {
     @Override
     public void init(Stage stage) {
         System.out.println("Initializing LandingPageController");
+        ArrayList<Review> reviews =  SystemManager.getInstance().getLandingService().getFeaturedReviews();
+
+        for (int i = 0; i < reviews.size(); i++) {
+            Review review = reviews.get(i);
+//            review1Hbox.getChildren().setAll();
+            hboxIndex.put(i, review1Hbox);
+        }
         hboxIndex.put(0, review1Hbox);
         hboxIndex.put(1, review2Hbox);
         hboxIndex.put(2, review3Hbox);
