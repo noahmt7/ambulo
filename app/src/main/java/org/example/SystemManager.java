@@ -1,13 +1,9 @@
 package org.example;
-import javafx.scene.layout.BorderPane;
+
 import org.example.gui.ScreenNavigator;
 import org.example.models.Track;
 import org.example.models.User;
 import org.example.services.*;
-
-import java.util.HashMap;
-import java.util.Map;
-
 
 public class SystemManager {
     private static ScreenNavigator navigator;

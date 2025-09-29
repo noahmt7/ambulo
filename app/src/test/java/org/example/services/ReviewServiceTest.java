@@ -1,6 +1,5 @@
 package org.example.services;
 
-import org.example.SystemManager;
 import org.example.models.Review;
 import org.example.testutils.ReviewServiceTestUtils;
 import org.junit.jupiter.api.Assertions;
@@ -8,10 +7,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.net.URISyntaxException;
-import java.nio.file.Files;
 import java.nio.file.Path;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 

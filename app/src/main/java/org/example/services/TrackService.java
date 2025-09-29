@@ -2,18 +2,15 @@ package org.example.services;
 
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
-import org.example.models.Review;
 import org.example.models.Track;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class TrackService {
-    private final SystemManager systemManager;
+    private final SystemManager sm;
 
     private ArrayList<Track> returnedTracks;
 
@@ -21,7 +18,7 @@ public class TrackService {
      * Constructor for TrackService
      */
     public TrackService() {
-        this.systemManager = SystemManager.getInstance();
+        this.sm = SystemManager.getInstance();
     }
 
     public ArrayList<Track> getReturnedTracks() {
@@ -34,12 +31,26 @@ public class TrackService {
      * This method uses the SupabaseAuthHelper class to query the "get_tracks" function in the database. Then the
      * function sets up a JSON array of this result  and iterates through this. Each track in the JSON array gets set
      * up to be a Track object and then the function then returns an array of these tracks.
-     *
-     * @return tracksList, an array of Track objects
      */
     public void getAllTracks() {
-        ArrayList<Track> tracksList = new ArrayList<>();
         String result = SupabaseAuthHelper.javaQueryDB("get_tracks");
+        parseTracksFromJson(result);
+    }
+
+    /**
+     * This method uses the SupabaseAuthHelper class to query the "get_tracks_with_name" function in the database.
+     * Then the function sets up a JSON array of this result  and iterates through this. Each track in the JSON array
+     * gets set up to be a Track object and then the function then returns an array of these tracks.
+     *
+     * @param name track name we are searching the database for
+     */
+    public void getTracksWithName(String name, List<String> selectedFilters) {
+        String result = SupabaseAuthHelper.javaQueryDBTrackName("get_tracks_with_name", name, selectedFilters).block();
+        parseTracksFromJson(result);
+    }
+
+    public void parseTracksFromJson(String result) {
+        ArrayList<Track> tracksList = new ArrayList<>();
         JSONArray tracks = new JSONArray(result);
 
         for (int i = 0; i < tracks.length(); i++) {
@@ -55,40 +66,6 @@ public class TrackService {
                     trackRow.getString("image")
             );
             tracksList.add(track);
-        }
-        returnedTracks = tracksList;
-    }
-
-    /**
-     * This method uses the SupabaseAuthHelper class to query the "get_tracks_with_name" function in the database.
-     * Then the function sets up a JSON array of this result  and iterates through this. Each track in the JSON array
-     * gets set up to be a Track object and then the function then returns an array of these tracks.
-     *
-     * @param name track name we are searching the database for
-     * @return tracksList, an array of Track objects that contain this name (in either the track name or description)
-     */
-    public void getTracksWithName(String name, List<String> selectedFilters) {
-        ArrayList<Track> tracksList = new ArrayList<>();
-        Map<String, Object> params = new HashMap<>();
-        params.put("search_term", name);
-        String result = (String) SupabaseAuthHelper.javaQueryDBTrackName("get_tracks_with_name", name, selectedFilters).block();
-        if (result != null) {
-            JSONArray tracks = new JSONArray(result);
-
-            for (int i = 0; i < tracks.length(); i++) {
-                JSONObject trackRow = tracks.getJSONObject(i);
-                Track track = new Track(
-                        trackRow.getInt("id"),
-                        trackRow.getString("name"),
-                        trackRow.getString("description"),
-                        trackRow.getString("difficulty"),
-                        trackRow.getInt("duration"),
-                        trackRow.getDouble("longitude"),
-                        trackRow.getDouble("latitude"),
-                        trackRow.getString("image")
-                );
-                tracksList.add(track);
-            }
         }
         returnedTracks = tracksList;
     }
@@ -115,7 +92,7 @@ public class TrackService {
             results += minutes + "m ";
         }
 
-        if (results == "") {
+        if (results.isEmpty()) {
             results += "N/A";
         }
 
