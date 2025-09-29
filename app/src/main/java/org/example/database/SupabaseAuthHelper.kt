@@ -19,8 +19,8 @@ import java.util.*
 
 object SupabaseAuthHelper {
 
-    private val SUPABASE_URL = "https://tldnjgubwkqsprhsadeu.supabase.co"
-    private val SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsZG5qZ3Vid2txc3ByaHNhZGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTUwNzY0NzYsImV4cCI6MjA3MDY1MjQ3Nn0.d3jjRaT9RLuv14t6PO-tE4KihdLCNKF_JN817_mzO48"
+    private const val SUPABASE_URL = "https://tldnjgubwkqsprhsadeu.supabase.co"
+    private const val SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsZG5qZ3Vid2txc3ByaHNhZGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTUwNzY0NzYsImV4cCI6MjA3MDY1MjQ3Nn0.d3jjRaT9RLuv14t6PO-tE4KihdLCNKF_JN817_mzO48"
 
     private val supabase = createSupabaseClient(
         supabaseUrl = SUPABASE_URL,
@@ -127,7 +127,7 @@ object SupabaseAuthHelper {
     /**
      * Logs out user and removes the active session
      */
-    suspend fun logOut() {
+    private suspend fun logOut() {
         supabase.auth.signOut()
     }
 
@@ -169,12 +169,13 @@ object SupabaseAuthHelper {
      * Given a database function name (defined in our Supabase project) and a track name we are searching for
      * Calls the function with the client and return its result
      *
-     * @param params the string we are searching for in the database
      * @param functionStr the name of the database function we are calling
+     * @param name The search input
+     * @param selectedFilters The filters which the user has selected from the all tracks page
      */
     @JvmStatic
     suspend fun queryDBTrackName(functionStr: String, name: String, selectedFilters: List<String>) : String {
-        val jsonParams = mapToJson(name, selectedFilters);
+        val jsonParams = mapToJson(name, selectedFilters)
         val data: PostgrestResult = supabase.postgrest.rpc(functionStr, jsonParams)
         return data.data
     }
@@ -201,7 +202,7 @@ object SupabaseAuthHelper {
      * @param selectedFilters a list of string names of the user selected filers
      * @return the JSON object containing String entries
      */
-    fun mapToJson(name: String, selectedFilters: List<String>): JsonObject {
+    private fun mapToJson(name: String, selectedFilters: List<String>): JsonObject {
         val filters = buildJsonArray {
             selectedFilters.forEach {
                 add(it)
@@ -224,8 +225,7 @@ object SupabaseAuthHelper {
     @JvmStatic
     fun getJwtToken(): String? = runBlocking {
         // Check for existing session
-
-        var session = supabase.auth.currentSessionOrNull()
+        val session = supabase.auth.currentSessionOrNull()
 
         return@runBlocking session?.accessToken
     }
@@ -239,7 +239,7 @@ object SupabaseAuthHelper {
         val session = supabase.auth.currentSessionOrNull()
         if (session != null) {
             try {
-                val userId = session.user?.id;
+                val userId = session.user?.id
                 val result = supabase.postgrest.rpc(
                     function = "select_user_with_id",
                     parameters = buildJsonObject {
@@ -272,7 +272,7 @@ object SupabaseAuthHelper {
      *
      * @param username the given username
      */
-    suspend fun isUsernameTaken(username: String): String {
+    private suspend fun isUsernameTaken(username: String): String {
         try {
             val result = supabase.postgrest.rpc(
                 function = "is_username_taken",
@@ -382,10 +382,10 @@ object SupabaseAuthHelper {
      * @param reviewId - The id of the review that was just inserted into the database. This id was returned by the
      *                   insertReviewDB function and is important for linking a sighting to a specific review
      ***/
-    suspend fun insertSigthingDB(sightings: Array<Int>, reviewId: Int) {
+    private suspend fun insertSigthingDB(sightings: Array<Int>, reviewId: Int) {
         try {
             for (s in sightings) {
-                val data = supabase.postgrest.rpc(
+                supabase.postgrest.rpc(
                     function = "add_sighting",
                     parameters = buildJsonObject {
                         put("review", reviewId)
@@ -430,17 +430,17 @@ object SupabaseAuthHelper {
      * @return A string which contains the id of this review. This is needed for the bucket image naming process. If
      * for any reason the review was not inserted successfully into Supabase, null is returned
      **/
-    suspend fun insertReviewDB(inputData: Review, imageType:String, trackId: Int): String {
-        val user = supabase.auth.currentUserOrNull();
+    private suspend fun insertReviewDB(inputData: Review, imageType:String, trackId: Int): String {
+        val user = supabase.auth.currentUserOrNull()
         if (user != null) {
-            val userId = user.id;
+            val userId = user.id
             try {
                 println("Image uploading to DB:" + inputData.imageURL)
-                var inputImage: String = imageType;
-                var functionName: String = "add_review_new"
+                var inputImage: String = imageType
+                var functionName = "add_review_new"
                 if (inputData.imageURL == "defaultReview.jpg") {
-                    inputImage = inputData.imageURL;
-                    functionName = "add_review_default";
+                    inputImage = inputData.imageURL
+                    functionName = "add_review_default"
                 }
                 val data = supabase.postgrest.rpc(
                     function = functionName,
@@ -454,14 +454,14 @@ object SupabaseAuthHelper {
                     }
                 )
                 println("Review successfully inserted")
-                return data.data;
+                return data.data
             } catch (e: AuthRestException) {
                 throw java.lang.IllegalArgumentException(e.errorDescription)
             } catch (e: PostgrestRestException) {
                 throw java.lang.IllegalArgumentException(e.message)
             }
         } else {
-            return "null";
+            return "null"
         }
     }
 
@@ -477,7 +477,7 @@ object SupabaseAuthHelper {
     @JvmStatic
     fun javainsertReviewDB(inputData: Review, imageType:String, trackId: Int): String {
         return runBlocking {
-           insertReviewDB(inputData, imageType, trackId);
+           insertReviewDB(inputData, imageType, trackId)
         }
     }
 
@@ -488,8 +488,8 @@ object SupabaseAuthHelper {
      * @return - A String which holds the supabase URL
      **/
     @JvmStatic
-    public fun getSupabaseURL(): String {
-        return SUPABASE_URL;
+     fun getSupabaseURL(): String {
+        return SUPABASE_URL
     }
 
     /**
@@ -707,7 +707,7 @@ object SupabaseAuthHelper {
                 }
             )
             print("RESULT: " + result.data)
-            return result.data;
+            return result.data
 
         } catch (e: AuthRestException) {
             throw java.lang.IllegalArgumentException(e.errorDescription)

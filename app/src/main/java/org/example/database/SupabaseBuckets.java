@@ -1,10 +1,5 @@
 package org.example.database;
 
-import io.github.cdimascio.dotenv.Dotenv;
-import javafx.scene.image.Image;
-import org.json.HTTP;
-
-import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -15,7 +10,7 @@ import java.nio.file.Path;
 
 public class SupabaseBuckets {
 
-    private static HttpClient client = HttpClient.newHttpClient();
+    private static final HttpClient client = HttpClient.newHttpClient();
 
     public static String bucketGet(String imageName) {
 

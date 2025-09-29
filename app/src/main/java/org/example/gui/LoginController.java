@@ -8,7 +8,6 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
-import org.example.services.LoginService;
 
 public class LoginController extends ScreenControl {
 

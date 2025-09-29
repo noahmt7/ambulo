@@ -63,7 +63,7 @@ public class TrackPageController extends ScreenControl {
 
     private JavaScriptBridge javaScriptBridge;
 
-    private SystemManager sm = SystemManager.getInstance();
+    private final SystemManager sm = SystemManager.getInstance();
 
     @Override
     public String getFxml() {

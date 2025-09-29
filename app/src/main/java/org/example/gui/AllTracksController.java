@@ -10,7 +10,6 @@ import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
 import org.example.SystemManager;
 import org.example.models.Track;
-import org.example.services.TrackService;
 import javafx.scene.input.KeyCode;
 import javafx.scene.image.ImageView;
 
@@ -76,9 +75,7 @@ public class AllTracksController extends ScreenControl {
                 searchTracks(searchBarAllTracks.getText());
             }
         });
-        arrowButton.setOnAction((e) -> {
-            sortingTracks("Arrow");
-        });
+        arrowButton.setOnAction((e) -> sortingTracks("Arrow"));
         easyFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         mediumFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         hardFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
@@ -114,7 +111,7 @@ public class AllTracksController extends ScreenControl {
     /**
      * This method searches calls to the database for tracks containing what the user is searching for. Then using these
      * returned tracks, it displays the tracks in the search page.
-     * @param searchRequest
+     * @param searchRequest The string containing the search input which the user has made
      */
     private void searchTracks(String searchRequest) {
         sm.getTrackService().getTracksWithName(searchRequest, selectedFilters);
@@ -158,8 +155,7 @@ public class AllTracksController extends ScreenControl {
      */
     private HBox createTrackPreviewContent(HBox trackPreviewImage, VBox trackPreviewText, Track track) {
         HBox trackPreviewContent = new HBox();
-        trackPreviewContent.setOnMouseClicked(event -> {
-            onTrackPreviewClicked(track);});
+        trackPreviewContent.setOnMouseClicked(event -> onTrackPreviewClicked(track));
         trackPreviewContent.getStyleClass().add("review-preview__content");
         trackPreviewContent.getChildren().addAll(trackPreviewImage, trackPreviewText);
         return trackPreviewContent;
@@ -197,23 +193,27 @@ public class AllTracksController extends ScreenControl {
      */
     private void sortingTracks(String selected) {
         if (selected != null) {
-            if (selected.equals("Duration")) {
-                sm.getTrackService().getReturnedTracks().sort(Comparator.comparing(Track::getDuration));
-                trackPreviewsVBox.getChildren().clear();
-                if (arrowImage.getRotate() != 90) {
-                    sm.getTrackService().getReturnedTracks().reversed();
-                    displayTracks(trackPreviewsVBox);
-                } else {
+            switch (selected) {
+                case "Duration" -> {
+                    sm.getTrackService().getReturnedTracks().sort(Comparator.comparing(Track::getDuration));
+                    trackPreviewsVBox.getChildren().clear();
+                    if (arrowImage.getRotate() != 90) {
+                        sm.getTrackService().getReturnedTracks().reversed();
+                        displayTracks(trackPreviewsVBox);
+                    } else {
+                        displayTracks(trackPreviewsVBox);
+                    }
+                }
+                case "Default" -> {
+                    trackPreviewsVBox.getChildren().clear();
                     displayTracks(trackPreviewsVBox);
                 }
-            } else if (selected.equals("Default")) {
-                trackPreviewsVBox.getChildren().clear();
-                displayTracks(trackPreviewsVBox);
-            } else if (selected.equals("Arrow")) {
-                arrowImage.setRotate(arrowImage.getRotate() + 180);
-                sm.getTrackService().setReturnedTracks((ArrayList<Track>) sm.getTrackService().getReturnedTracks().reversed());
-                trackPreviewsVBox.getChildren().clear();
-                displayTracks(trackPreviewsVBox);
+                case "Arrow" -> {
+                    arrowImage.setRotate(arrowImage.getRotate() + 180);
+                    sm.getTrackService().setReturnedTracks((ArrayList<Track>) sm.getTrackService().getReturnedTracks().reversed());
+                    trackPreviewsVBox.getChildren().clear();
+                    displayTracks(trackPreviewsVBox);
+                }
             }
         }
     }
