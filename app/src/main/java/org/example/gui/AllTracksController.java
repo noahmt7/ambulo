@@ -1,6 +1,7 @@
 package org.example.gui;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
@@ -235,6 +236,18 @@ public class AllTracksController extends ScreenControl {
      */
     private void displayTracks(List<Track> tracks, VBox tracksVBox) {
         currentTracks = new ArrayList<>();
+        tracksVBox.getChildren().clear();
+
+        if (tracks.isEmpty()) {
+            Label noResultsLabel = new Label("No Tracks Found");
+            noResultsLabel.setStyle("-fx-font-size: 50; -fx-padding: 70");
+            noResultsLabel.setMaxWidth(Double.MAX_VALUE);
+            noResultsLabel.setAlignment(Pos.CENTER);
+            tracksVBox.getChildren().add(noResultsLabel);
+            return;
+        }
+
+
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
         int maxResults = Math.min(tracks.size(), 25);
