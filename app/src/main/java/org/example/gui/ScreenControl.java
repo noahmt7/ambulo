@@ -1,13 +1,11 @@
 package org.example.gui;
 
+import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import org.example.SystemManager;
@@ -45,7 +43,7 @@ public abstract class ScreenControl {
      * @param hasMenu weather this Review Card needs a menu or not
      * @return the created Review Card object
      */
-    protected VBox createReviewCard(Review review, String color, Boolean hasMenu) {
+    protected VBox createReviewCard(Review review, String color, Boolean hasMenu, ScreenControl controller) {
         VBox reviewCard = new VBox();
         reviewCard.getStyleClass().add("review-card");
         VBox.setVgrow(reviewCard, Priority.ALWAYS);
@@ -53,7 +51,8 @@ public abstract class ScreenControl {
         addReviewButton.getStyleClass().add("review-button");
         addReviewButton.setOnAction(event -> {
             VBox newReviewPopUp = createExtendedReview(review, color, hasMenu);
-            TrackPageController track = (TrackPageController) ScreenNavigator.getController();
+            newReviewPopUp.idProperty().set("extendedReview");
+            TrackPageController track = (TrackPageController) controller;
             track.reviewClicked(newReviewPopUp);
         });
         HBox reviewCardImage = createReviewCardImage(review);
@@ -69,7 +68,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createReviewCard(Review, String, Boolean)}
+     * Helper function of {@link #createReviewCard(Review, String, Boolean, ScreenControl)}
      * Creates the Hbox that stores all the Content of the Review card
      * @param review the Review the new Review card is of
      * @param color the background color of the content HBox
@@ -84,7 +83,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createReviewCard(Review, String, Boolean)}
+     * Helper function of {@link #createReviewCard(Review, String, Boolean, ScreenControl)}
      * Creates the image of the Review Card
      * @param review the Review the new Review card is of
      * @return an HBox with the correct background imag
@@ -97,7 +96,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createReviewCard(Review, String, Boolean)}
+     * Helper function of {@link #createReviewCard(Review, String, Boolean, ScreenControl)}
      * Creates the Review Card "textpane" a VBox which stores the text components of the review Card
      * @param review the Review the new Review card is of
      * @return a VBox with all the text content of the Review Card
@@ -339,24 +338,29 @@ public abstract class ScreenControl {
     }
 
     public VBox createExtendedReview(Review review, String colour, boolean hasMenu) {
-        System.out.println("hereeee");
         VBox reviewCard = new VBox();
-        reviewCard.getStyleClass().add("extended-review-card");
+        reviewCard.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
+        reviewCard.setStyle("-fx-background-color: rgba(255, 255, 255, 0.7);");
         ScrollPane reviewScrollPane = new ScrollPane();
+        VBox.setVgrow(reviewScrollPane, Priority.ALWAYS);
+        VBox.setMargin(reviewScrollPane, new Insets(50, 50, 50, 50));
+
+        reviewScrollPane.getStyleClass().add("extended-review-card__scroll");
         reviewCard.getChildren().add(reviewScrollPane);
+        reviewScrollPane.setFitToHeight(true);
+        reviewScrollPane.setFitToWidth(true);
+
         VBox overallReviewVbox = new VBox();
         overallReviewVbox.setStyle("-fx-background-color: "+ colour +";");
         reviewScrollPane.setContent(overallReviewVbox);
+        VBox.setVgrow(overallReviewVbox, Priority.ALWAYS);
+        HBox.setHgrow(overallReviewVbox, Priority.ALWAYS);
         HBox reviewHBox = new HBox();
         HBox menu = createReviewCardMenu(review);
         overallReviewVbox.getChildren().addAll(reviewHBox, menu);
         VBox reviewImageBox = new VBox();
-        VBox reviewContentBox = extendedTextVbox(review);
-        Button xbutton = new Button("X");
-        xbutton.setOnAction(e -> {exitReview(reviewCard);});
-        reviewHBox.getChildren().addAll(reviewImageBox, reviewContentBox, xbutton);
         HBox reviewCardImage = new HBox();
-        reviewCardImage.getStyleClass().add("review-card__content__image");
+        reviewCardImage.getStyleClass().add("extended-review-card__content__image");
         reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
         reviewImageBox.getChildren().add(reviewCardImage);
         VBox sightings = new VBox();
@@ -365,17 +369,18 @@ public abstract class ScreenControl {
             sightings = addSightings(tags, true);
         }
         reviewImageBox.getChildren().add(sightings);
-
-        //HBox reviewCardImage = createReviewCardImage(review);
-        //VBox reviewCardTextpane = createReviewCardTextpane(review, hasMenu);
-        //HBox reviewCardContent = createReviewCardContent(review);
-        //reviewCardContent.getChildren().addAll(reviewCardImage, reviewCardTextpane);
-        //reviewCard.getChildren().add(reviewCardContent);
+        VBox reviewContentBox = extendedTextVbox(review);
+        reviewContentBox.getStyleClass().add("extended-review-card__text-content");
+        Button xbutton = new Button("X");
+        xbutton.setOnAction(e -> {exitReview(reviewCard);});
+        Region space = new Region();
+        HBox.setHgrow(space, Priority.ALWAYS);
+        reviewHBox.getChildren().addAll(reviewImageBox, reviewContentBox, space, xbutton);
         return reviewCard;
     }
 
     private void exitReview(VBox ReviewCard) {
-        TrackPageController track = new TrackPageController();
+        TrackPageController track = (TrackPageController) ScreenNavigator.getController();
         track.reviewClosed(ReviewCard);
     }
 

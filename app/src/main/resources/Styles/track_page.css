@@ -164,8 +164,17 @@
  ------------------------------ */
 
 .extended-review-card {
-    -fx-padding: 30;
-    -fx-pref-height: 600;
-    -fx-pref-width: 800;
-    -fx-spacing: 10;
+    -fx-background-color: rgba(255, 255, 255, 0.7);
+}
+
+.extended-review-card__content__image {
+    -fx-pref-height: 200;
+    -fx-pref-width: 300;
+    -fx-background-color: grey;
+    -fx-background-position: center;
+    -fx-background-size: cover;
+}
+
+.extended-review-card__text-content {
+    -fx-margin: 20 0 0 20;
 }

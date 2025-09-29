@@ -101,7 +101,7 @@ public class ProfileController extends ScreenControl {
         List<String> reviewCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
         for (Review review : reviews) {
-            VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), false);
+            VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), false, this);
             reviewsVBox.getChildren().add(newReview);
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
