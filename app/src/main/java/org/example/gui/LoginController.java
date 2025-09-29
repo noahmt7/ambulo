@@ -29,7 +29,7 @@ public class LoginController extends ScreenControl {
         return "/FXML/loginpage.fxml";
     }
 
-    private SystemManager sm = SystemManager.getInstance();
+    private final SystemManager sm = SystemManager.getInstance();
 
     /**
      * This init method is just defining the button events for this login page

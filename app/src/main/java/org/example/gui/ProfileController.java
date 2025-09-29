@@ -37,7 +37,7 @@ public class ProfileController extends ScreenControl {
         return "/FXML/profile_page.fxml";
     }
 
-     SystemManager sm = SystemManager.getInstance();
+    private final SystemManager sm = SystemManager.getInstance();
 
     /**
      * This init method is just defining all the button click events for this page and
@@ -66,8 +66,9 @@ public class ProfileController extends ScreenControl {
      * This method triggers when the user selects the logout button from their profile. This re-directs them to our
      * signup/login page and updates that the user has signed out.
      **/
-    public void onLogOutClicked() {
-        SystemManager.getInstance().updateSignedIn(false);
+    private void onLogOutClicked() {
+        sm.updateSignedIn(false);
+        sm.getProfileService().logOutUser();
         SystemManager.getNavigator().updateProfileButton();
         SystemManager.getNavigator().launchSignupLoginPage();
     }

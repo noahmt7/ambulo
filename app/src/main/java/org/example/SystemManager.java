@@ -27,22 +27,22 @@ public class SystemManager {
      */
     public SystemManager() {
         managerInstance = this;
-        this.reviewService = new ReviewService(this);
-        this.trackService = new TrackService(this);
-        this.profileService = new ProfileService(this);
-        this.loginService = new LoginService(this);
-        this.signupService = new SignupService(this);
+        this.reviewService = new ReviewService();
+        this.trackService = new TrackService();
+        this.profileService = new ProfileService();
+        this.loginService = new LoginService();
+        this.signupService = new SignupService();
         signedIn = false;
     }
 
     public SystemManager(ScreenNavigator navigator) {
         this.navigator = navigator;
         managerInstance = this;
-        this.reviewService = new ReviewService(this);
-        this.trackService = new TrackService(this);
-        this.profileService = new ProfileService(this);
-        this.loginService = new LoginService(this);
-        this.signupService = new SignupService(this);
+        this.reviewService = new ReviewService();
+        this.trackService = new TrackService();
+        this.profileService = new ProfileService();
+        this.loginService = new LoginService();
+        this.signupService = new SignupService();
         signedIn = false;
         navigator.launchLandingPage();
     }
@@ -96,5 +96,4 @@ public class SystemManager {
     public static void updateSignedIn(Boolean value) {
         signedIn = value;
     }
-
 }

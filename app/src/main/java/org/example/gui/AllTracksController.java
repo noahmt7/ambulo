@@ -37,15 +37,11 @@ public class AllTracksController extends ScreenControl {
     @FXML
     private ComboBox<String> sortByComboBox;
     @FXML
-    private Label durationLabel, durationValue;
-    @FXML
-    private Slider durationSlider;
-    @FXML
     private ImageView arrowImage;
     @FXML
     private Button arrowButton;
 
-    private SystemManager sm = SystemManager.getInstance();
+    private final SystemManager sm = SystemManager.getInstance();
 
     List<String> selectedFilters = new ArrayList<>();
     String currentSearch = " ";
@@ -187,7 +183,7 @@ public class AllTracksController extends ScreenControl {
      * individual track page.
      * @param track Used to set the SystemManager selected track variable which keeps tabs on which track the user is looking at
      **/
-    protected void onTrackPreviewClicked(Track track) {
+    private void onTrackPreviewClicked(Track track) {
         SystemManager.setSelectedTrack(track);
         SystemManager.getNavigator().launchTrackPage();
     }
@@ -246,7 +242,7 @@ public class AllTracksController extends ScreenControl {
      * @param color the background color of the text component
      * @return the created Review Card object
      */
-    protected VBox createTrackCard(Track track, String color) {
+    private VBox createTrackCard(Track track, String color) {
         VBox trackCard = new VBox();
         trackCard.getStyleClass().add("review-card");
         trackCard.setOnMouseClicked(event -> onTrackPreviewClicked(track));
@@ -265,7 +261,7 @@ public class AllTracksController extends ScreenControl {
      * @param color the background color of the content HBox
      * @return an HBox which will contain all the content of the Review Card
      */
-    protected HBox createTrackCardContent(Track track, String color) {
+    private HBox createTrackCardContent(Track track, String color) {
         HBox trackCardContent = new HBox();
         trackCardContent.getStyleClass().add("review-card__content");
         trackCardContent.setStyle("-fx-background-color: " + color + ";");
@@ -279,7 +275,7 @@ public class AllTracksController extends ScreenControl {
      * @param track the Track the new Track card is of
      * @return an HBox with the correct background imag
      */
-    protected HBox createTrackCardImage(Track track) {
+    private HBox createTrackCardImage(Track track) {
         HBox trackCardImage = new HBox();
         trackCardImage.getStyleClass().add("review-card__content__image");
         trackCardImage.setStyle("-fx-background-image: url('" + track.getImageURL() + "');");
@@ -292,7 +288,7 @@ public class AllTracksController extends ScreenControl {
      * @param track the Track the new Track card is of
      * @return a VBox with all the text content of the Track Card
      */
-    protected VBox createTrackCardTextpane(Track track) {
+    private VBox createTrackCardTextpane(Track track) {
         // main VBox
         VBox trackCardTextpane = new VBox();
         HBox.setHgrow(trackCardTextpane, Priority.ALWAYS);
@@ -328,7 +324,7 @@ public class AllTracksController extends ScreenControl {
      * Creates a Scroll Pane where the Main Body of the Track Text is Stored
      * @return a ScrollPane to put the main track text in
      */
-    protected ScrollPane createTrackCardTextScrollPane() {
+    private ScrollPane createTrackCardTextScrollPane() {
         ScrollPane trackCardTextpaneScrollPane = new ScrollPane();
         trackCardTextpaneScrollPane.setFitToHeight(false);
         trackCardTextpaneScrollPane.setFitToWidth(true);

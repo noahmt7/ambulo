@@ -16,9 +16,8 @@ public class ProfileService {
 
     /**
      * Constructor creates new ReviewService with the given SystemManager
-     * @param systemManager is used by this service
      */
-    public ProfileService(SystemManager systemManager) {
+    public ProfileService() {
         this.sm = SystemManager.getInstance();
     }
 
@@ -35,7 +34,6 @@ public class ProfileService {
     }
 
     public ArrayList<Review> getUserReviews() {
-//        System.out.println(userReviews);
         return this.userReviews;
     }
 
@@ -45,5 +43,9 @@ public class ProfileService {
      */
     public String getUserName() {
         return sm.getUser().getUsername();
+    }
+
+    public void logOutUser() {
+        SupabaseAuthHelper.javaLogOutCall();
     }
 }

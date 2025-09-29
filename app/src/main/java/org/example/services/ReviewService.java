@@ -22,18 +22,17 @@ public class ReviewService {
 
     private final SystemManager systemManager;
     private Path selectedImage;
-    ArrayList<Integer> sightings = new ArrayList<>();
-    HashMap<String, Integer> species = new HashMap<>();
-    ArrayList<Review> trackReviews = new ArrayList<>();
+    private final ArrayList<Integer> sightings = new ArrayList<>();
+    private final HashMap<String, Integer> species = new HashMap<>();
+    private ArrayList<Review> trackReviews = new ArrayList<>();
     int newReviewHours;
     int newReviewMinutes;
 
     /**
      * Constructor for ReviewService
-     * @param systemManager Ambulo's SystemManager
      */
-    public ReviewService(SystemManager systemManager) {
-        this.systemManager = systemManager;
+    public ReviewService() {
+        this.systemManager = SystemManager.getInstance();
     }
 
 
@@ -296,7 +295,7 @@ public class ReviewService {
      * @param review the relevant review object
      */
     public void updateDatabaseLikeStatus(Review review) {
-        String userId = systemManager.getInstance().getUser().getId();
+        String userId = systemManager.getUser().getId();
         if (review.getLikedByUser()) {
             SupabaseAuthHelper.javaUnlikeReview(review.getId(), userId);
         } else {
@@ -323,7 +322,7 @@ public class ReviewService {
      * @param review the relevant Review object
      */
     public void toggleFlagStatus(Review review) {
-        String userId = systemManager.getInstance().getUser().getId();
+        String userId = systemManager.getUser().getId();
         if (review.getFlaggedByUser()) {
             SupabaseAuthHelper.javaUnflagReview(review.getId(), userId);
         } else {
@@ -358,7 +357,7 @@ public class ReviewService {
      * @param reviewId the relevant review id
      * @return ArrayList of all the sightings in the review
      */
-    public ArrayList<Sighting> getReviewSightings(int reviewId) {
+    private ArrayList<Sighting> getReviewSightings(int reviewId) {
         String result = SupabaseAuthHelper.javaGetReviewSightings(reviewId);
         JSONArray sightings = new JSONArray(result);
         ArrayList<Sighting> tags = new ArrayList<>();

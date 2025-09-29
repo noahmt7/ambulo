@@ -11,7 +11,7 @@ public class LoginServiceTest {
 
     @BeforeAll
     public static void setUp() {
-        loginService = new LoginService(new SystemManager());
+        loginService = new LoginService();
     }
 
     @Test

@@ -27,7 +27,7 @@ public class SignupController extends ScreenControl {
     @FXML
     private Label signUpErrorLabel;
 
-    private SystemManager sm;
+    private final SystemManager sm = SystemManager.getInstance();
 
     @Override
     public String getFxml() {

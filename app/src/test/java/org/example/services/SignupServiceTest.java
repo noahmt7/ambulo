@@ -10,7 +10,7 @@ public class SignupServiceTest {
 
     @BeforeAll
     public static void setUp() {
-        signupService = new SignupService(new SystemManager());
+        signupService = new SignupService();
     }
 
     @Test

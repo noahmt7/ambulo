@@ -19,7 +19,7 @@ public class ReviewServiceTest {
     private static ReviewService reviewService;
 
     @BeforeAll
-    public static void setUp() {reviewService = new ReviewService(new SystemManager());}
+    public static void setUp() {reviewService = new ReviewService();}
 
     @Test
     public void testCheckDurationEmptyFields() {

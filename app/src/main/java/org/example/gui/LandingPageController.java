@@ -27,8 +27,8 @@ public class LandingPageController extends ScreenControl {
     @FXML
     private Label landingPageErrorLabel;
 
-    HashMap<Integer, HBox> hboxIndex = new  HashMap<>();
-    int currentIndex = 0;
+    private HashMap<Integer, HBox> hboxIndex = new  HashMap<>();
+    private int currentIndex = 0;
 
     @Override
     public String getFxml() {

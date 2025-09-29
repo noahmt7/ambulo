@@ -13,7 +13,6 @@ import io.github.jan.supabase.postgrest.result.PostgrestResult
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
 import org.example.models.Review
-import org.json.JSONObject
 import reactor.core.publisher.Mono
 import java.util.*
 
@@ -22,9 +21,6 @@ object SupabaseAuthHelper {
 
     private val SUPABASE_URL = "https://tldnjgubwkqsprhsadeu.supabase.co"
     private val SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsZG5qZ3Vid2txc3ByaHNhZGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTUwNzY0NzYsImV4cCI6MjA3MDY1MjQ3Nn0.d3jjRaT9RLuv14t6PO-tE4KihdLCNKF_JN817_mzO48"
-
-    private val userEmail: String = ""
-    private val userPassword: String = ""
 
     private val supabase = createSupabaseClient(
         supabaseUrl = SUPABASE_URL,
@@ -96,11 +92,11 @@ object SupabaseAuthHelper {
      * @param username the given display name
      */
     private suspend fun setUsername(username: String) {
-        val user = supabase.auth.currentUserOrNull();
+        val user = supabase.auth.currentUserOrNull()
         if (user != null) {
-            val userId = user.id;
+            val userId = user.id
             try {
-                val data = supabase.postgrest.rpc(
+                supabase.postgrest.rpc(
                     function = "setusername",
                     parameters = buildJsonObject {
                         put("inputid", userId)
@@ -132,7 +128,7 @@ object SupabaseAuthHelper {
      * Logs out user and removes the active session
      */
     suspend fun logOut() {
-        supabase.auth.signOut();
+        supabase.auth.signOut()
     }
 
     /**
@@ -177,7 +173,7 @@ object SupabaseAuthHelper {
      * @param functionStr the name of the database function we are calling
      */
     @JvmStatic
-    suspend fun queryDBTrackName(functionStr: String, name: String, selectedFilters: List<String>) : Any {
+    suspend fun queryDBTrackName(functionStr: String, name: String, selectedFilters: List<String>) : String {
         val jsonParams = mapToJson(name, selectedFilters);
         val data: PostgrestResult = supabase.postgrest.rpc(functionStr, jsonParams)
         return data.data
@@ -190,7 +186,7 @@ object SupabaseAuthHelper {
      * @param functionStr the name of the database function we are calling
      */
     @JvmStatic
-    fun javaQueryDBTrackName(functionStr: String, params: String, selectedFilters: List<String>): Mono<Any?> {
+    fun javaQueryDBTrackName(functionStr: String, params: String, selectedFilters: List<String>): Mono<String?> {
         return mono {
             val data = queryDBTrackName(functionStr, params, selectedFilters)
             return@mono data
@@ -239,7 +235,7 @@ object SupabaseAuthHelper {
      *
      * @return the User's information.
      */
-    suspend fun getCurrentUser() : Any {
+    suspend fun getCurrentUser() : String {
         val session = supabase.auth.currentSessionOrNull()
         if (session != null) {
             try {
@@ -258,14 +254,14 @@ object SupabaseAuthHelper {
                 throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
             }
         }
-        return -1 // if some other error occurred or no current user
+        return "None" // if some other error occurred or no current user
     }
 
     /**
      * Allows [getCurrentUser] to be called by a Java Class
      */
     @JvmStatic
-    fun javaGetCurrentUser() : Any {
+    fun javaGetCurrentUser() : String {
         return runBlocking {
             getCurrentUser()
         }
@@ -276,7 +272,7 @@ object SupabaseAuthHelper {
      *
      * @param username the given username
      */
-    suspend fun isUsernameTaken(username: String): Any {
+    suspend fun isUsernameTaken(username: String): String {
         try {
             val result = supabase.postgrest.rpc(
                 function = "is_username_taken",
@@ -299,7 +295,7 @@ object SupabaseAuthHelper {
      * @param username the given username
      */
     @JvmStatic
-    fun javaIsUsernameTaken(username: String) : Any {
+    fun javaIsUsernameTaken(username: String) : String {
         return runBlocking {
             isUsernameTaken(username)
         }

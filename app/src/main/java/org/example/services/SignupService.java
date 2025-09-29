@@ -23,10 +23,9 @@ public class SignupService {
 
     /**
      * Constructor for SignupService
-     * @param systemManager Ambulo's SystemManager
      */
-    public SignupService(SystemManager systemManager) {
-        this.systemManager = systemManager;
+    public SignupService() {
+        this.systemManager = SystemManager.getInstance();
     }
 
     /**

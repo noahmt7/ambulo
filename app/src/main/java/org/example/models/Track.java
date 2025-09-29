@@ -6,8 +6,8 @@ public class Track {
     private String description;
     private String difficulty;
     private int duration;
-    private Double longitude;
-    private Double latitude;
+    private double longitude;
+    private double latitude;
     private String imageURL;
 
     /**

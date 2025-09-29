@@ -19,10 +19,9 @@ public class TrackService {
 
     /**
      * Constructor for TrackService
-     * @param systemManager Ambulo's SystemManager
      */
-    public TrackService(SystemManager systemManager) {
-        this.systemManager = systemManager;
+    public TrackService() {
+        this.systemManager = SystemManager.getInstance();
     }
 
     public ArrayList<Track> getReturnedTracks() {
