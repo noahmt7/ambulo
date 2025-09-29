@@ -1,0 +1,71 @@
+/* ------------------------------
+              FONTS
+ ------------------------------ */
+
+@font-face {
+    font-family: Atkinson Hyperlegible;
+    src: url("Fonts/AtkinsonHyperlegible-Regular.ttf");
+}
+
+@font-face {
+    font-family: Atkinson Hyperlegible Bold;
+    src: url("Fonts/AtkinsonHyperlegible-Bold.ttf");
+}
+
+/* ------------------------------
+      JAVAFX BUILT IN CLASSES
+ ------------------------------ */
+
+.label {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 40px;
+    -fx-padding:  0px 30px;
+}
+
+.button {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 30px;
+}
+
+.combo-box {
+    -fx-pref-height: 50px;
+    -fx-pref-width: 500px;
+}
+
+.slider {
+    -fx-pref-width: 400px;
+}
+
+.slider > .axis:bottom {
+    -fx-tick-label-font: "Atkinson Hyperlegible";
+    -fx-tick-label-font-size: 24px;
+}
+
+.text-field--duration {
+    -fx-pref-height: 50px;
+}
+
+.text-field--comment {
+    -fx-pref-height: 200px;
+    -fx-pref-width: 600px;
+}
+
+/* ------------------------------
+          REVIEW MENU
+ ------------------------------ */
+.review-menu__title {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 50;
+    -fx-font-weight: bold;
+}
+
+.review-menu__title {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 50;
+    -fx-font-weight: bold;
+}
+
+
+
+
+
