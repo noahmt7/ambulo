@@ -49,7 +49,7 @@ public class LoginService {
      * {@link SystemManager#setUser(User)}
      */
     private void storeCurrentUser() {
-        JSONArray result = (JSONArray) new JSONTokener(String.valueOf(SupabaseAuthHelper.javaGetCurrentUser())).nextValue();
+        JSONArray result = (JSONArray) new JSONTokener(SupabaseAuthHelper.javaGetCurrentUser()).nextValue();
         //TODO: Add error checking if this doesn't work?
         JSONObject userJson = (JSONObject) result.get(0);
         User user = new User(userJson);

@@ -3,7 +3,6 @@
  */
 package org.example;
 
-import io.github.cdimascio.dotenv.Dotenv;
 import org.example.gui.FXAppEntry;
 
 public class App {

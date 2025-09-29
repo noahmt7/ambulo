@@ -23,7 +23,6 @@ public class ProfileService {
 
     /**
      * Method to retrieve all reviews made by a user stored in the database
-     * @return Arraylist of all users reviews
      */
     public void storeUserReviews() {
         String sessionUsersId = sm.getUser().getId();

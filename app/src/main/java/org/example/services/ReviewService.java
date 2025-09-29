@@ -378,8 +378,7 @@ public class ReviewService {
     /**
      * Method to retrieve all reviews for a track stored in the database
      * Then sort into reviews that should be visible
-     * @param track
-     * @return Arraylist of all tracks reviews
+     * @param track the relevant track
      */
     public void getTrackReviews(Track track) {
         int trackId = track.getId();
