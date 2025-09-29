@@ -15,7 +15,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.web.WebView?>
 
-<StackPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
+<StackPane fx:id="trackStackPane" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
    <children>
       <VBox fx:id="individualTrackPageVbox" stylesheets="@../styles.css" visible="false">
          <children>
@@ -66,7 +66,7 @@
                         </HBox>
                         <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
                            <children>
-                              <Button fx:id="postButton" mnemonicParsing="false" text="Tukua | Post" style="-fx-background-color: #FA8148;">
+                              <Button fx:id="postButton" mnemonicParsing="false" style="-fx-background-color: #FA8148;" text="Tukua | Post">
                                  <font>
                                     <Font size="40.0" />
                                  </font>

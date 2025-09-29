@@ -320,5 +320,25 @@ public abstract class ScreenControl {
             flagButton.getStyleClass().add("review-card__menu__flag-button--filled");
         }
     }
+
+    private VBox createExtendedReview(Review review, String colour, boolean hasMenu) {
+        VBox reviewCard = new VBox();
+        reviewCard.getStyleClass().add("extended-review-card");
+        ScrollPane reviewScrollPane = new ScrollPane();
+        reviewCard.getChildren().add(reviewScrollPane);
+        VBox overallReviewVbox = new VBox();
+        reviewScrollPane.getChildrenUnmodifiable().setAll(overallReviewVbox);
+        HBox reviewHBox = new HBox();
+        overallReviewVbox.getChildren().addAll(reviewHBox);
+        VBox reviewImageBox = new VBox();
+        VBox reviewContentBox = new VBox();
+        reviewHBox.getChildren().addAll(reviewImageBox, reviewContentBox);
+        HBox reviewCardImage = createReviewCardImage(review);
+        VBox reviewCardTextpane = createReviewCardTextpane(review, hasMenu);
+        //HBox reviewCardContent = createReviewCardContent(review);
+        //reviewCardContent.getChildren().addAll(reviewCardImage, reviewCardTextpane);
+        //reviewCard.getChildren().add(reviewCardContent);
+        return reviewCard;
+    }
 }
 

@@ -246,9 +246,16 @@ public class TrackPageController extends ScreenControl {
         int colorIndex = 0;
         for (Review review : reviews) {
             VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), true);
-            allReviewsVBox.getChildren().add(newReview);
+            Button addReviewButton = new Button();
+            addReviewButton.setGraphic(newReview);
+            addReviewButton.setOnAction(event -> {reviewClicked(review, reviewCardColors.get(colorIndex));});
+            allReviewsVBox.getChildren().add(addReviewButton);
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
+    }
+
+    private void reviewClicked(Review review, String colour) {
+        VBox extendedReview = createExtendedReview(review, colour, true);
     }
 
     /**
