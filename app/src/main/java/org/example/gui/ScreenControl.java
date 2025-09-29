@@ -363,6 +363,7 @@ public abstract class ScreenControl {
         reviewCardImage.getStyleClass().add("extended-review-card__content__image");
         reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
         reviewImageBox.getChildren().add(reviewCardImage);
+        HBox.setMargin(reviewImageBox, new Insets(20, 0, 0, 20));
         VBox sightings = new VBox();
         if (review.getTags().size() > 0) {
             ArrayList<ArrayList<String>> tags = review.getTags();
@@ -370,7 +371,7 @@ public abstract class ScreenControl {
         }
         reviewImageBox.getChildren().add(sightings);
         VBox reviewContentBox = extendedTextVbox(review);
-        reviewContentBox.getStyleClass().add("extended-review-card__text-content");
+        HBox.setMargin(reviewContentBox, new Insets(20, 0, 0, 20));
         Button xbutton = new Button("X");
         xbutton.setOnAction(e -> {exitReview(reviewCard);});
         Region space = new Region();

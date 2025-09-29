@@ -93,7 +93,7 @@ public class ProfileController extends ScreenControl {
 
     /**
      * Iterates through every Review in the given list
-     * Calls {@link #createReviewCard(Review, String, Boolean)} and adds the new Review Card to the given VBox
+     * Calls {@link #createReviewCard(Review, String, Boolean, ScreenControl)} and adds the new Review Card to the given VBox
      *
      * @param reviews a list of Review Objects Associated with this track
      */
