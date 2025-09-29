@@ -53,7 +53,7 @@
                <children>
                   <BorderPane prefHeight="200.0" prefWidth="200.0">
                      <center>
-                        <StackPane prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                        <StackPane fx:id="carouselStackPane" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                            <children>
                               <HBox fx:id="review1Hbox" prefHeight="512.0" prefWidth="1898.0" visible="false">
                                  <children>

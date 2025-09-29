@@ -10,10 +10,12 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
+import org.example.services.LandingService;
 
 import java.awt.*;
 import java.net.URI;
@@ -25,10 +27,10 @@ import java.util.List;
 public class LandingPageController extends ScreenControl {
 
     @FXML
-    private Button prevReviewButton, nextReviewButton;
+    public StackPane carouselStackPane;
 
     @FXML
-    private HBox review1Hbox, review2Hbox, review3Hbox, review4Hbox, review5Hbox;
+    private Button prevReviewButton, nextReviewButton;
 
     @FXML
     private Hyperlink teAraHyperlink, teKeteIpurangiHyperlink, kaHuruManuHyperlink;
@@ -48,41 +50,62 @@ public class LandingPageController extends ScreenControl {
     }
 
     /**
-     * Initialises the hboxIndex Hashmap so that each number is assigned to a review Hbox component. Then only sets
-     * one Hbox to visible (so that you can only see a single review at a time) and finally defines the button events.
+     * Initialise method
+     * Calls {@link #loadReviews()}, {@link #setEventHandlers()}. {@link #showFirstReview()}
      **/
     @Override
     public void init(Stage stage) {
         System.out.println("Initializing LandingPageController");
 
-        hBoxes = new ArrayList<>(List.of(
-                review1Hbox, review2Hbox, review3Hbox, review4Hbox, review5Hbox
-        ));
+        loadReviews();
+        setEventHandlers();
+        showFirstReview();
+    }
 
+    /**
+     * Method calls {@link #setReviews()}
+     * Gets the number of featured reviews from {@link LandingService#getNumFeaturedReviews()}
+     */
+    public void loadReviews() {
         setReviews();
-
-        review1Hbox.setVisible(true);
-
-        prevReviewButton.setOnAction((e) -> prevReview());
-        nextReviewButton.setOnAction((e) -> nextReview());
-
         numberOfReviews = SystemManager.getInstance().getLandingService().getNumFeaturedReviews();
     }
 
+    /**
+     * Method set label and image of each review HBox to correct review information
+     * Calls {@link LandingService#getNumFeaturedReviews()} to get featured reviews
+     */
     public void setReviews() {
+        ObservableList<Node> hBoxes = carouselStackPane.getChildren();
         ArrayList<Review> reviews =  SystemManager.getInstance().getLandingService().getFeaturedReviews();
 
         for (int i = 0; i < reviews.size(); i++) {
             Review review = reviews.get(i);
 
-            ObservableList<Node> labelImage = hBoxes.get(i).getChildren();
-            Label label = (Label) labelImage.get(0);
-            ImageView imageView = (ImageView) labelImage.get(1);
+            if (hBoxes.get(i) instanceof HBox hbox && ((HBox) hBoxes.get(i)).getChildren().size() == 2) {
+                if (hbox.getChildren().get(0) instanceof Label label && hbox.getChildren().get(1) instanceof ImageView imageView) {
+                    label.setText(review.getText());
+                    imageView.setImage(new Image(SupabaseBuckets.bucketGet(review.getImageURL())));
+                }
+                hboxIndex.put(i, hbox);
+            }
+        }
+    }
 
-            label.setText(review.getText());
-            imageView.setImage(new Image(SupabaseBuckets.bucketGet(review.getImageURL())));
+    /**
+     * Sets on action events for the next and previous review buttons
+     */
+    public void setEventHandlers() {
+        prevReviewButton.setOnAction((e) -> prevReview());
+        nextReviewButton.setOnAction((e) -> nextReview());
+    }
 
-            hboxIndex.put(i, hBoxes.get(i));
+    /**
+     * Sets the first review HBox as visible
+     */
+    public void showFirstReview() {
+        if(!hboxIndex.isEmpty()) {
+            carouselStackPane.getChildren().getFirst().setVisible(true);
         }
     }
 
