@@ -2,6 +2,7 @@ package org.example.services;
 
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
+import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 import org.example.models.Track;
 import org.json.JSONArray;
@@ -106,5 +107,9 @@ public class TrackService {
             }
         }
         return visibleReviews;
+    }
+
+    public static String getTrackImageUrl(String imageName) {
+        return SupabaseBuckets.bucketGet(imageName);
     }
 }
