@@ -18,6 +18,7 @@ public class ScreenNavigator extends ScreenControl {
     private Button homeButton, viewTracksButton, signupLoginButton;
 
     private static Stage currentStage;
+    public static ScreenControl controller;
 
     @Override
     public String getFxml() {
@@ -137,6 +138,10 @@ public class ScreenNavigator extends ScreenControl {
         launchPage(controller);
     }
 
+    public static ScreenControl getController() {
+        return controller;
+    }
+
     /**
      * This method launches a page of the application into the main pane of the navigation page. It uses JavaFX to
      * load the FXML file. Then it pipes in the pre-constructed (and non-injected) controller to the controllerFactory.
@@ -152,6 +157,7 @@ public class ScreenNavigator extends ScreenControl {
             mainPane.setCenter(mainRoot);
             controller.init(currentStage);
             controller.onDisplay();
+            this.controller = controller;
         } catch (IOException e) {
             e.printStackTrace();
         }

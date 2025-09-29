@@ -6,6 +6,7 @@ import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
@@ -57,6 +58,9 @@ public class TrackPageController extends ScreenControl {
 
     @FXML
     private Slider starsSlider;
+
+    @FXML
+    private StackPane trackStackPane;
 
     private Track currentTrack;
 
@@ -246,16 +250,23 @@ public class TrackPageController extends ScreenControl {
         int colorIndex = 0;
         for (Review review : reviews) {
             VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), true);
-            Button addReviewButton = new Button();
-            addReviewButton.setGraphic(newReview);
-            addReviewButton.setOnAction(event -> {reviewClicked(review, reviewCardColors.get(colorIndex));});
-            allReviewsVBox.getChildren().add(addReviewButton);
+//            Button addReviewButton = new Button();
+//            addReviewButton.getStyleClass().add("review-button");
+//            addReviewButton.setHGrow
+//            addReviewButton.setGraphic(newReview);
+//            int finalColorIndex = colorIndex;
+//            addReviewButton.setOnAction(event -> {reviewClicked(review, reviewCardColors.get(finalColorIndex));});
+            allReviewsVBox.getChildren().add(newReview);
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
     }
 
-    private void reviewClicked(Review review, String colour) {
-        VBox extendedReview = createExtendedReview(review, colour, true);
+    public void reviewClicked(VBox extendedReview) {
+        trackStackPane.getChildren().add(extendedReview);
+    }
+
+    void reviewClosed(VBox extendedReview) {
+        trackStackPane.getChildren().remove(extendedReview);
     }
 
     /**

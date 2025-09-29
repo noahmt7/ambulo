@@ -3,6 +3,7 @@ package org.example.gui;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -47,11 +48,23 @@ public abstract class ScreenControl {
     protected VBox createReviewCard(Review review, String color, Boolean hasMenu) {
         VBox reviewCard = new VBox();
         reviewCard.getStyleClass().add("review-card");
+        VBox.setVgrow(reviewCard, Priority.ALWAYS);
+        Button addReviewButton = new Button();
+        addReviewButton.getStyleClass().add("review-button");
+        addReviewButton.setOnAction(event -> {
+            VBox newReviewPopUp = createExtendedReview(review, color, hasMenu);
+            TrackPageController track = (TrackPageController) ScreenNavigator.getController();
+            track.reviewClicked(newReviewPopUp);
+        });
         HBox reviewCardImage = createReviewCardImage(review);
         VBox reviewCardTextpane = createReviewCardTextpane(review, hasMenu);
         HBox reviewCardContent = createReviewCardContent(review, color);
         reviewCardContent.getChildren().addAll(reviewCardImage, reviewCardTextpane);
-        reviewCard.getChildren().add(reviewCardContent);
+        addReviewButton.setGraphic(reviewCardContent);
+        addReviewButton.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(addReviewButton, Priority.ALWAYS);
+        VBox.setVgrow(addReviewButton, Priority.ALWAYS);
+        reviewCard.getChildren().add(addReviewButton);
         return reviewCard;
     }
 
@@ -119,7 +132,8 @@ public abstract class ScreenControl {
         VBox sightings = new VBox();
         if (review.getTags().size() > 0) {
             ArrayList<ArrayList<String>> tags = review.getTags();
-            sightings = addSightings(tags);
+            boolean extended = false;
+            sightings = addSightings(tags, extended);
         }
 
         if (hasMenu) {
@@ -155,18 +169,21 @@ public abstract class ScreenControl {
      * @param tags - all the tags a user selected
      * @return a VBox containing all of the sighting tag objects
      */
-    private VBox addSightings(ArrayList<ArrayList<String>> tags) {
+    private VBox addSightings(ArrayList<ArrayList<String>> tags, boolean extended) {
         VBox container = new VBox();
         VBox.setVgrow(container, Priority.ALWAYS);
         FlowPane sightings = new FlowPane();
         sightings.getStyleClass().add("review-card__sightings");
-
-        for (int i = 0; i < min(tags.size(), 3); i += 1) {
+        int max = tags.size();
+        if (extended == false) {
+            max = 3;
+        }
+        for (int i = 0; i < min(tags.size(), max); i += 1) {
             String english = tags.get(i).get(0);
             String maori = tags.get(i).get(1);
             sightings = individualSightingAdd(english, maori, sightings);
         }
-        if (tags.size() > 3) {
+        if (tags.size() > 3 && extended == false) {
             sightings = addExtraSighting(sightings);
         }
         container.getChildren().add(sightings);
@@ -174,7 +191,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * A helper function of {@link #addSightings(ArrayList)} in charge of adding individual
+     * A helper function of {@link #addSightings(ArrayList, boolean)} in charge of adding individual
      * sightings to the FlowPane.
      * @param english, the English name for a given sighting.
      * @param maori, the Māori name for a given sighting.
@@ -197,7 +214,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * A helper function of {@link #addSightings(ArrayList)} in charge of adding the extra "More..."
+     * A helper function of {@link #addSightings(ArrayList, boolean)} in charge of adding the extra "More..."
      * tag if the user has over 3 tags chosen.
      * @param sightings, the overall FlowPane of tagged sightings.
      * @return sightings, the updated FlowPane containing sightings.
@@ -321,24 +338,67 @@ public abstract class ScreenControl {
         }
     }
 
-    private VBox createExtendedReview(Review review, String colour, boolean hasMenu) {
+    public VBox createExtendedReview(Review review, String colour, boolean hasMenu) {
+        System.out.println("hereeee");
         VBox reviewCard = new VBox();
         reviewCard.getStyleClass().add("extended-review-card");
         ScrollPane reviewScrollPane = new ScrollPane();
         reviewCard.getChildren().add(reviewScrollPane);
         VBox overallReviewVbox = new VBox();
-        reviewScrollPane.getChildrenUnmodifiable().setAll(overallReviewVbox);
+        overallReviewVbox.setStyle("-fx-background-color: "+ colour +";");
+        reviewScrollPane.setContent(overallReviewVbox);
         HBox reviewHBox = new HBox();
-        overallReviewVbox.getChildren().addAll(reviewHBox);
+        HBox menu = createReviewCardMenu(review);
+        overallReviewVbox.getChildren().addAll(reviewHBox, menu);
         VBox reviewImageBox = new VBox();
-        VBox reviewContentBox = new VBox();
-        reviewHBox.getChildren().addAll(reviewImageBox, reviewContentBox);
-        HBox reviewCardImage = createReviewCardImage(review);
-        VBox reviewCardTextpane = createReviewCardTextpane(review, hasMenu);
+        VBox reviewContentBox = extendedTextVbox(review);
+        Button xbutton = new Button("X");
+        xbutton.setOnAction(e -> {exitReview(reviewCard);});
+        reviewHBox.getChildren().addAll(reviewImageBox, reviewContentBox, xbutton);
+        HBox reviewCardImage = new HBox();
+        reviewCardImage.getStyleClass().add("review-card__content__image");
+        reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
+        reviewImageBox.getChildren().add(reviewCardImage);
+        VBox sightings = new VBox();
+        if (review.getTags().size() > 0) {
+            ArrayList<ArrayList<String>> tags = review.getTags();
+            sightings = addSightings(tags, true);
+        }
+        reviewImageBox.getChildren().add(sightings);
+
+        //HBox reviewCardImage = createReviewCardImage(review);
+        //VBox reviewCardTextpane = createReviewCardTextpane(review, hasMenu);
         //HBox reviewCardContent = createReviewCardContent(review);
         //reviewCardContent.getChildren().addAll(reviewCardImage, reviewCardTextpane);
         //reviewCard.getChildren().add(reviewCardContent);
         return reviewCard;
+    }
+
+    private void exitReview(VBox ReviewCard) {
+        TrackPageController track = new TrackPageController();
+        track.reviewClosed(ReviewCard);
+    }
+
+    private VBox extendedTextVbox(Review review) {
+        VBox reviewTextSection = new VBox();
+        Label username = new Label("@" + review.getUsername());
+        int MAX_STARS = 5;
+        String stars = "★".repeat(review.getStars()) + "☆".repeat(MAX_STARS - review.getStars());
+        Label rating = new Label(stars);
+        // Main Review Content
+        Text reviewCardTextpaneText = new Text(review.getText());
+        reviewCardTextpaneText.setWrappingWidth(500);
+
+        // Vbox which holds the main Text
+        VBox reviewCardTextpaneTextContainer = new VBox();
+        VBox.setVgrow(reviewCardTextpaneTextContainer, Priority.ALWAYS);
+        reviewCardTextpaneTextContainer.getStyleClass().add("review-card__content__textpane__text");
+        reviewCardTextpaneTextContainer.getChildren().add(reviewCardTextpaneText);
+
+        reviewTextSection.getChildren().add(username);
+        reviewTextSection.getChildren().add(rating);
+        reviewTextSection.getChildren().add(reviewCardTextpaneTextContainer);
+        return reviewTextSection;
     }
 }
 

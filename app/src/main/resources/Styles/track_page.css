@@ -16,6 +16,12 @@
           REVIEW CARD
  ------------------------------ */
 
+.review-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-height: 400;
+}
+
 .review-card {
     -fx-padding: 30;
     -fx-pref-height: 400;
@@ -151,4 +157,15 @@
 .review-card__sightings_label {
     -fx-text-fill: white;
     -fx-font-size: 20px;
+}
+
+/* ------------------------------
+      EXTENDED REVIEW CARD
+ ------------------------------ */
+
+.extended-review-card {
+    -fx-padding: 30;
+    -fx-pref-height: 600;
+    -fx-pref-width: 800;
+    -fx-spacing: 10;
 }
