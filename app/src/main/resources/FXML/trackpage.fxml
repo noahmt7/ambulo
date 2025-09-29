@@ -66,7 +66,7 @@
                         </HBox>
                         <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
                            <children>
-                              <Button fx:id="postButton" mnemonicParsing="false" text="Tukua | Post" style="-fx-background-color: #FA8148;">
+                              <Button fx:id="postButton" mnemonicParsing="false" style="-fx-background-color: #FA8148;" text="Tukua | Post">
                                  <font>
                                     <Font size="40.0" />
                                  </font>
@@ -123,153 +123,188 @@
             </ScrollPane>
          </children>
       </VBox>
-      <VBox fx:id="writeReviewVbox" alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0">
+      <HBox alignment="CENTER" stylesheets="@../Styles/review_menu.css" StackPane.alignment="CENTER">
          <children>
-            <HBox alignment="CENTER" prefHeight="105.0" prefWidth="1280.0">
+            <VBox fx:id="writeReviewVbox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Label text="Your Review">
-                     <font>
-                        <Font size="30.0" />
-                     </font>
-                  </Label>
+                  <HBox alignment="CENTER" prefHeight="105.0" prefWidth="1280.0">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button fx:id="backButton" mnemonicParsing="false" styleClass="button--back" text="Back" />
+                           </children>
+                           <HBox.margin>
+                              <Insets left="100.0" />
+                           </HBox.margin>
+                        </HBox>
+                        <HBox HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="review-menu__title" text="Your Review">
+                                 <font>
+                                    <Font size="30.0" />
+                                 </font>
+                                 <opaqueInsets>
+                                    <Insets />
+                                 </opaqueInsets>
+                              </Label>
+                           </children>
+                           <padding>
+                              <Insets right="100.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <HBox alignment="CENTER">
+                           <children>
+                              <Label text="Stars:">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                                 <padding>
+                                    <Insets left="10.0" right="10.0" />
+                                 </padding>
+                              </Label>
+                              <Slider fx:id="starsSlider" blockIncrement="1.0" majorTickUnit="1.0" max="5.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" HBox.hgrow="ALWAYS">
+                                 <padding>
+                                    <Insets left="10.0" right="10.0" />
+                                 </padding>
+                              </Slider>
+                           </children>
+                           <HBox.margin>
+                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                           </HBox.margin>
+                        </HBox>
+                        <HBox alignment="CENTER">
+                           <children>
+                              <Label text="Roanga | Duration:">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                                 <padding>
+                                    <Insets left="10.0" right="10.0" />
+                                 </padding>
+                              </Label>
+                              <TextField fx:id="hoursTextField" styleClass="text-field--duration">
+                                 <padding>
+                                    <Insets left="10.0" right="10.0" />
+                                 </padding>
+                              </TextField>
+                              <Label text="Hours">
+                                 <padding>
+                                    <Insets left="10.0" right="10.0" />
+                                 </padding>
+                              </Label>
+                              <TextField fx:id="minutesTextField" styleClass="text-field--duration">
+                                 <padding>
+                                    <Insets left="10.0" right="10.0" />
+                                 </padding>
+                              </TextField>
+                              <Label text="Minutes">
+                                 <padding>
+                                    <Insets left="10.0" right="10.0" />
+                                 </padding>
+                              </Label>
+                           </children>
+                           <HBox.margin>
+                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                           </HBox.margin>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="70.0" prefWidth="1280.0">
+                     <children>
+                        <Label text="Image:">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding>
+                        </Label>
+                        <Button fx:id="uploadButton" mnemonicParsing="false" text="Upload" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="imageNameLabel" text="Image not selected. Default will be used!">
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding>
+                        </Label>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="93.0" prefWidth="1280.0">
+                     <children>
+                        <Label text="Sightings:">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                           <opaqueInsets>
+                              <Insets left="10.0" right="10.0" />
+                           </opaqueInsets>
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding>
+                        </Label>
+                        <ComboBox fx:id="speciesComboBox" editable="true" prefHeight="25.0" prefWidth="153.0" promptText="Species" visibleRowCount="5">
+                           <opaqueInsets>
+                              <Insets left="10.0" right="10.0" />
+                           </opaqueInsets>
+                           <HBox.margin>
+                              <Insets left="10.0" right="10.0" />
+                           </HBox.margin>
+                        </ComboBox>
+                        <Button fx:id="addSightingButton" mnemonicParsing="false" text="Add" HBox.hgrow="ALWAYS">
+                           <HBox.margin>
+                              <Insets left="10.0" right="10.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button fx:id="clearSightingButton" mnemonicParsing="false" text="Clear" HBox.hgrow="ALWAYS">
+                           <opaqueInsets>
+                              <Insets left="10.0" right="10.0" />
+                           </opaqueInsets>
+                           <HBox.margin>
+                              <Insets left="10.0" right="10.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="147.0" prefWidth="1280.0">
+                     <children>
+                        <Label text="Comments:" HBox.hgrow="SOMETIMES">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding>
+                           <HBox.margin>
+                              <Insets left="20.0" />
+                           </HBox.margin>
+                        </Label>
+                        <TextArea fx:id="commentTextArea" styleClass="text-field--comment" HBox.hgrow="NEVER">
+                           <HBox.margin>
+                              <Insets />
+                           </HBox.margin>
+                        </TextArea>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_RIGHT" prefHeight="77.0" prefWidth="1280.0">
+                     <children>
+                        <Button fx:id="continueButton" mnemonicParsing="false" prefHeight="33.0" text="Continue" HBox.hgrow="ALWAYS">
+                           <HBox.margin>
+                              <Insets left="100.0" right="100.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
                </children>
-            </HBox>
-            <HBox alignment="CENTER" prefHeight="76.0" prefWidth="1280.0">
-               <children>
-                  <Label text="Stars:">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding>
-                  </Label>
-                  <Slider fx:id="starsSlider" blockIncrement="1.0" majorTickUnit="1.0" max="5.0" minorTickCount="0" prefHeight="25.0" prefWidth="257.0" showTickLabels="true" showTickMarks="true" snapToTicks="true">
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding>
-                  </Slider>
-               </children>
-            </HBox>
-            <HBox alignment="CENTER" prefHeight="80.0" prefWidth="1280.0">
-               <children>
-                  <Label text="Roanga | Duration:">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding>
-                  </Label>
-                  <TextField fx:id="hoursTextField" prefHeight="26.0" prefWidth="72.0">
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding>
-                  </TextField>
-                  <Label text="Hours">
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding>
-                  </Label>
-                  <TextField fx:id="minutesTextField" prefHeight="26.0" prefWidth="72.0">
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding>
-                  </TextField>
-                  <Label text="Minutes">
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding>
-                  </Label>
-               </children>
-            </HBox>
-            <HBox alignment="CENTER" prefHeight="70.0" prefWidth="1280.0">
-               <children>
-                  <Label text="Image:">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding>
-                  </Label>
-                  <Button fx:id="uploadButton" mnemonicParsing="false" text="Upload" />
-                  <Label fx:id="imageNameLabel" text="Image not selected. Default will be used!">
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding>
-                  </Label>
-               </children>
-            </HBox>
-            <HBox alignment="CENTER" prefHeight="93.0" prefWidth="1280.0">
-               <children>
-                  <Label text="Sightings:">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                     <opaqueInsets>
-                        <Insets left="10.0" right="10.0" />
-                     </opaqueInsets>
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding>
-                  </Label>
-                  <ComboBox fx:id="speciesComboBox" editable="true" prefHeight="25.0" prefWidth="153.0" promptText="Species" visibleRowCount="5">
-                     <opaqueInsets>
-                        <Insets left="10.0" right="10.0" />
-                     </opaqueInsets>
-                     <HBox.margin>
-                        <Insets left="10.0" right="10.0" />
-                     </HBox.margin>
-                  </ComboBox>
-                  <Button fx:id="addSightingButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="43.0" text="Add">
-                     <HBox.margin>
-                        <Insets left="10.0" right="10.0" />
-                     </HBox.margin>
-                  </Button>
-                  <Button fx:id="clearSightingButton" mnemonicParsing="false" text="Clear">
-                     <opaqueInsets>
-                        <Insets left="10.0" right="10.0" />
-                     </opaqueInsets>
-                     <HBox.margin>
-                        <Insets left="10.0" right="10.0" />
-                     </HBox.margin>
-                  </Button>
-               </children>
-            </HBox>
-            <HBox alignment="CENTER" prefHeight="147.0" prefWidth="1280.0">
-               <children>
-                  <Label text="Comments:">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding>
-                  </Label>
-                  <TextArea fx:id="commentTextArea" prefHeight="137.0" prefWidth="290.0" />
-               </children>
-            </HBox>
-            <HBox prefHeight="71.0" prefWidth="1280.0">
-               <children>
-                  <Label fx:id="inputErrorsLabel" textFill="RED" />
-               </children>
-            </HBox>
-            <HBox alignment="CENTER" prefHeight="77.0" prefWidth="1280.0">
-               <children>
-                  <Button fx:id="backButton" mnemonicParsing="false" prefHeight="33.0" prefWidth="90.0" text="Back">
-                     <HBox.margin>
-                        <Insets left="100.0" right="100.0" />
-                     </HBox.margin>
-                  </Button>
-                  <Button fx:id="continueButton" mnemonicParsing="false" prefHeight="33.0" prefWidth="90.0" text="Continue">
-                     <HBox.margin>
-                        <Insets left="100.0" right="100.0" />
-                     </HBox.margin>
-                  </Button>
-               </children>
-            </HBox>
+            </VBox>
          </children>
-      </VBox>
+      </HBox>
    </children>
 </StackPane>
