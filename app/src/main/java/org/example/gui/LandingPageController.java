@@ -11,6 +11,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.database.SupabaseBuckets;
@@ -30,6 +31,9 @@ public class LandingPageController extends ScreenControl {
     public StackPane carouselStackPane;
 
     @FXML
+    public VBox review1Hbox;
+
+    @FXML
     private Button prevReviewButton, nextReviewButton;
 
     @FXML
@@ -39,7 +43,6 @@ public class LandingPageController extends ScreenControl {
     private Label landingPageErrorLabel;
 
     HashMap<Integer, HBox> hboxIndex = new HashMap<>();
-    ArrayList<HBox> hBoxes = new ArrayList<>();
 
     int currentIndex = 0;
     int numberOfReviews;
@@ -76,19 +79,14 @@ public class LandingPageController extends ScreenControl {
      * Calls {@link LandingService#getNumFeaturedReviews()} to get featured reviews
      */
     public void setReviews() {
-        ObservableList<Node> hBoxes = carouselStackPane.getChildren();
         ArrayList<Review> reviews =  SystemManager.getInstance().getLandingService().getFeaturedReviews();
 
-        for (int i = 0; i < reviews.size(); i++) {
-            Review review = reviews.get(i);
-
-            if (hBoxes.get(i) instanceof HBox hbox && ((HBox) hBoxes.get(i)).getChildren().size() == 2) {
-                if (hbox.getChildren().get(0) instanceof Label label && hbox.getChildren().get(1) instanceof ImageView imageView) {
-                    label.setText(review.getText());
-                    imageView.setImage(new Image(SupabaseBuckets.bucketGet(review.getImageURL())));
-                }
-                hboxIndex.put(i, hbox);
-            }
+        ObservableList<Node> vBoxes = carouselStackPane.getChildren();
+        for (int i = 0; i < vBoxes.size(); i++) {
+            VBox vBox = (VBox) vBoxes.get(i);
+            vBox.getChildren().clear();
+            VBox newReview = createReviewCard(reviews.get(i), "#FEC133", false);
+            vBox.getChildren().add(newReview);
         }
     }
 
@@ -104,9 +102,7 @@ public class LandingPageController extends ScreenControl {
      * Sets the first review HBox as visible
      */
     public void showFirstReview() {
-        if(!hboxIndex.isEmpty()) {
-            carouselStackPane.getChildren().getFirst().setVisible(true);
-        }
+        carouselStackPane.getChildren().getFirst().setVisible(true);
     }
 
     @Override
@@ -119,9 +115,9 @@ public class LandingPageController extends ScreenControl {
      **/
     @FXML
     public void prevReview() {
-        hboxIndex.get(currentIndex).setVisible(false);
+        carouselStackPane.getChildren().get(currentIndex).setVisible(false);
         currentIndex = (currentIndex + (numberOfReviews-1)) % numberOfReviews;
-        hboxIndex.get(currentIndex).setVisible(true);
+        carouselStackPane.getChildren().get(currentIndex).setVisible(true);
     }
 
     /**
@@ -130,9 +126,9 @@ public class LandingPageController extends ScreenControl {
      **/
     @FXML
     public void nextReview() {
-        hboxIndex.get(currentIndex).setVisible(false);
+        carouselStackPane.getChildren().get(currentIndex).setVisible(false);
         currentIndex = (currentIndex + 1) % numberOfReviews;
-        hboxIndex.get(currentIndex).setVisible(true);
+        carouselStackPane.getChildren().get(currentIndex).setVisible(true);
     }
 
 }
