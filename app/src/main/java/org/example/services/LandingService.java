@@ -23,7 +23,7 @@ public class LandingService {
     }
 
     public ArrayList<Review> getFeaturedReviews() {
-        String result = SupabaseAuthHelper.javaQueryDB("test_get_featured_reviews");
+        String result = SupabaseAuthHelper.javaQueryDB("get_featured_reviews");
         ArrayList<Review> reviewsList = new ArrayList<>();
         JSONArray reviews = new JSONArray(result);
         for (int i = 0; i < reviews.length(); i++) {
