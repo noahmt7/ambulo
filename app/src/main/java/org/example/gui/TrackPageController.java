@@ -90,11 +90,7 @@ public class TrackPageController extends ScreenControl {
 
 
 
-        javaScriptBridge = new JavaScriptBridge((lat, lng) -> {
-            Platform.runLater(() -> {
-                javaScriptConnector.call("setTrackLocation", lat, lng);
-            });
-        });
+        javaScriptBridge = new JavaScriptBridge((lat, lng) -> Platform.runLater(() -> javaScriptConnector.call("setTrackLocation", lat, lng)));
     }
 
     /**

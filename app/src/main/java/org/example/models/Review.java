@@ -9,7 +9,6 @@ public class Review {
     private String imageURL;
     private String text;
     private int numLikes;
-    private int numFlags;
     private boolean likedByUser;
     private boolean flaggedByUser;
     private boolean isHidden;
