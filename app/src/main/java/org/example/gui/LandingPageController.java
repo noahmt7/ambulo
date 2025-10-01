@@ -76,7 +76,7 @@ public class LandingPageController extends ScreenControl {
         for (int i = 0; i < vBoxes.size(); i++) {
             VBox vBox = (VBox) vBoxes.get(i);
             vBox.getChildren().clear();
-            VBox newReview = createReviewCard(reviews.get(i), "#FEC133", false);
+            VBox newReview = createReviewCard(reviews.get(i), "#FEC133", true);
             vBox.getChildren().add(newReview);
         }
     }
