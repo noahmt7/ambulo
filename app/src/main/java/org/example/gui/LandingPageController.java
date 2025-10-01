@@ -1,29 +1,20 @@
 package org.example.gui;
 
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.example.SystemManager;
-import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 import org.example.services.LandingService;
-
-import java.awt.*;
-import java.net.URI;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 public class LandingPageController extends ScreenControl {
 
@@ -42,10 +33,10 @@ public class LandingPageController extends ScreenControl {
     @FXML
     private Label landingPageErrorLabel;
 
-    HashMap<Integer, HBox> hboxIndex = new HashMap<>();
+    private HashMap<Integer, HBox> hboxIndex = new HashMap<>();
 
-    int currentIndex = 0;
-    int numberOfReviews;
+    private int numberOfReviews;
+    private int currentIndex = 0;
 
     @Override
     public String getFxml() {
