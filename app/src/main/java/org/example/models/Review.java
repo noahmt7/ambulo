@@ -3,8 +3,6 @@ package org.example.models;
 import java.util.ArrayList;
 
 public class Review {
-    // TODO: figure out how to store and display time posted/duration
-    // TODO: Add timestamps
     private int id;
     private String username;
     private int stars;
@@ -15,39 +13,67 @@ public class Review {
     private boolean flaggedByUser;
     private boolean isHidden;
     private int duration;
-    private ArrayList<ArrayList<String>> tags;
+    private ArrayList<Sighting> tags;
+
 
     /**
-     * Constructor for Review
-     * @param id this Review's ID
-     * @param username the username of this Review's author
-     * @param stars the number of stars (rating) of the Track this Review is about
-     * @param imageURL the image URL for this Review
-     * @param text the content of this Review
-     * @param numLikes the number of Likes this review has recieved
+     * Constructor for encapsulating Review objects fetched from the database which may have non-default values for
+     * properties such as numLikes, numFlags etc.
+     * Explanation of the parameters are as follows:
+     * - id the id which the Review is associated with in the Database
+     * - username the username of this Review's author
+     * - stars the number of stars (rating) of the Track this Review is about
+     * - imageURL the image URL for this Review
+     * - text the content of this Review
+     * - duration the duration of the walk that is being reviewed
+     * - numLikes the number of likes this review has
+     * - numFlags the number of flags this review has
+     * - likedByUser true if the user has liked this post. False otherwise
+     * - flaggedByUser true if the user has flagged this post. False otherwise
+     * - isHidden true if the review is hidden due to high number of flags. False otherwise
+     * - tags An ArrayList of Sightings which are attached to this review
      */
-    public Review(int id, String username, int stars, String imageURL, String text, int numLikes, boolean likedByUser, boolean flaggedByUser, boolean isHidden, int duration, ArrayList<ArrayList<String>> tags) {
-        this.id = id;
-        this.username = username;
-        this.stars = stars;
-        this.imageURL = imageURL;
-        this.text = text;
-        this.numLikes = numLikes;
-        this.likedByUser = likedByUser;
-        this.flaggedByUser = flaggedByUser;
-        this.isHidden = isHidden;
-        this.tags = tags;
+    public Review(Builder builder) {
+        // This constructor is for fetching already existing reviews from the database
+        this.id = builder.id;
+        this.username = builder.username;
+        this.stars = builder.stars;
+        this.imageURL = builder.imageURL;
+        this.text = builder.text;
+        this.duration = builder.duration;
+        this.numLikes = builder.numLikes;
+        this.likedByUser = builder.likedByUser;
+        this.flaggedByUser = builder.flaggedByUser;
+        this.isHidden = builder.isHidden;
+        this.tags = builder.tags;
     }
 
-    // Second constructor to avoid conflicts
-    public Review(String username, int stars, String imageURL, String comment, int duration, ArrayList<ArrayList<String>> tags) {
-        this.username = username;
-        this.stars = stars;
 
-        this.imageURL = imageURL;
-        this.text = comment;
-        this.duration = duration;
-        this.tags = tags;
+    public static class Builder {
+        private int id = 1;
+        private String username = null;
+        private int stars = 0;
+        private String imageURL = null;
+        private String text = null;
+        private int numLikes = 0;
+        private boolean likedByUser = false;
+        private boolean flaggedByUser = false;
+        private boolean isHidden = false;
+        private int duration = 1;
+        private ArrayList<Sighting> tags = new ArrayList<>();
+
+        public Builder id(int id) {this.id = id; return this;}
+        public Builder username(String username) {this.username = username; return this;}
+        public Builder stars(int stars) {this.stars = stars; return this;}
+        public Builder imageURL(String imageURL) {this.imageURL = imageURL; return this;}
+        public Builder text(String text) {this.text = text; return this;}
+        public Builder numLikes(int numLikes) {this.numLikes = numLikes; return this;}
+        public Builder likedByUser(boolean likedByUser) {this.likedByUser = likedByUser; return this;}
+        public Builder flaggedByUser(boolean flaggedByUser) {this.flaggedByUser = flaggedByUser; return this;}
+        public Builder isHidden(boolean isHidden) {this.isHidden = isHidden; return this;}
+        public Builder duration(int duration) {this.duration = duration; return this;}
+        public Builder tags(ArrayList<Sighting> tags) {this.tags = tags; return this;}
+        public Review build() {return new Review(this);}
     }
 
     /**
@@ -149,7 +175,7 @@ public class Review {
      * Getter for tags variable
      * @return tags
      */
-    public ArrayList<ArrayList<String>> getTags() {return this.tags;}
+    public ArrayList<Sighting> getTags() {return this.tags;}
 
     public int getDuration() {
         return duration;

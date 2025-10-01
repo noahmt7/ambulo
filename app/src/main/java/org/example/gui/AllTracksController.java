@@ -10,7 +10,6 @@ import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
 import org.example.SystemManager;
 import org.example.models.Track;
-import org.example.services.TrackService;
 import javafx.scene.input.KeyCode;
 import javafx.scene.image.ImageView;
 
@@ -37,19 +36,13 @@ public class AllTracksController extends ScreenControl {
     @FXML
     private ComboBox<String> sortByComboBox;
     @FXML
-    private Label durationLabel, durationValue;
-    @FXML
-    private Slider durationSlider;
-    @FXML
     private ImageView arrowImage;
     @FXML
     private Button arrowButton;
 
-    private TrackService trackService;
+    private final SystemManager sm = SystemManager.getInstance();
 
-    List<Track> tracksList = new ArrayList<>();
     List<String> selectedFilters = new ArrayList<>();
-    List<Track> currentTracks = new ArrayList<>();
     String currentSearch = " ";
 
     /**
@@ -58,8 +51,7 @@ public class AllTracksController extends ScreenControl {
      **/
     public void init(Stage stage) {
         System.out.println("Initializing AllTracksController");
-        trackService = new TrackService(SystemManager.getInstance());
-        tracksList = trackService.getTracks();
+        sm.getTrackService().getAllTracks();
     }
 
     /**
@@ -76,16 +68,14 @@ public class AllTracksController extends ScreenControl {
         });
         trackPreviewsVBox.getChildren().clear();
         VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
-        displayTracks(tracksList, trackPreviewsVBox);
+        displayTracks(trackPreviewsVBox);
         searchBarAllTracks.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
                 currentSearch = searchBarAllTracks.getText();
                 searchTracks(searchBarAllTracks.getText());
             }
         });
-        arrowButton.setOnAction((e) -> {
-            sortingTracks("Arrow");
-        });
+        arrowButton.setOnAction((e) -> sortingTracks("Arrow"));
         easyFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         mediumFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         hardFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
@@ -121,15 +111,13 @@ public class AllTracksController extends ScreenControl {
     /**
      * This method searches calls to the database for tracks containing what the user is searching for. Then using these
      * returned tracks, it displays the tracks in the search page.
-     * @param searchRequest
+     * @param searchRequest The string containing the search input which the user has made
      */
     private void searchTracks(String searchRequest) {
-        if (!searchRequest.strip().isEmpty()) {
-            tracksList = TrackService.getTracksWithName(searchRequest, selectedFilters);
-        }
+        sm.getTrackService().getTracksWithName(searchRequest, selectedFilters);
 
         trackPreviewsVBox.getChildren().clear();
-        displayTracks(tracksList, trackPreviewsVBox);
+        displayTracks(trackPreviewsVBox);
         String selected = sortByComboBox.getSelectionModel().getSelectedItem();
         sortingTracks(selected);
     }
@@ -167,8 +155,7 @@ public class AllTracksController extends ScreenControl {
      */
     private HBox createTrackPreviewContent(HBox trackPreviewImage, VBox trackPreviewText, Track track) {
         HBox trackPreviewContent = new HBox();
-        trackPreviewContent.setOnMouseClicked(event -> {
-            onTrackPreviewClicked(track);});
+        trackPreviewContent.setOnMouseClicked(event -> onTrackPreviewClicked(track));
         trackPreviewContent.getStyleClass().add("review-preview__content");
         trackPreviewContent.getChildren().addAll(trackPreviewImage, trackPreviewText);
         return trackPreviewContent;
@@ -192,7 +179,7 @@ public class AllTracksController extends ScreenControl {
      * individual track page.
      * @param track Used to set the SystemManager selected track variable which keeps tabs on which track the user is looking at
      **/
-    protected void onTrackPreviewClicked(Track track) {
+    private void onTrackPreviewClicked(Track track) {
         SystemManager.setSelectedTrack(track);
         SystemManager.getNavigator().launchTrackPage();
     }
@@ -206,22 +193,27 @@ public class AllTracksController extends ScreenControl {
      */
     private void sortingTracks(String selected) {
         if (selected != null) {
-            if (selected.equals("Duration")) {
-                currentTracks.sort(Comparator.comparing(Track::getDuration));
-                trackPreviewsVBox.getChildren().clear();
-                if (arrowImage.getRotate() != 90) {
-                    displayTracks(currentTracks.reversed(), trackPreviewsVBox);
-                } else {
-                    displayTracks(currentTracks, trackPreviewsVBox);
+            switch (selected) {
+                case "Duration" -> {
+                    sm.getTrackService().getReturnedTracks().sort(Comparator.comparing(Track::getDuration));
+                    trackPreviewsVBox.getChildren().clear();
+                    if (arrowImage.getRotate() != 90) {
+                        sm.getTrackService().getReturnedTracks().reversed();
+                        displayTracks(trackPreviewsVBox);
+                    } else {
+                        displayTracks(trackPreviewsVBox);
+                    }
                 }
-            } else if (selected.equals("Default")) {
-                trackPreviewsVBox.getChildren().clear();
-                displayTracks(tracksList, trackPreviewsVBox);
-            } else if (selected.equals("Arrow")) {
-                arrowImage.setRotate(arrowImage.getRotate() + 180);
-                currentTracks = currentTracks.reversed();
-                trackPreviewsVBox.getChildren().clear();
-                displayTracks(currentTracks, trackPreviewsVBox);
+                case "Default" -> {
+                    trackPreviewsVBox.getChildren().clear();
+                    displayTracks(trackPreviewsVBox);
+                }
+                case "Arrow" -> {
+                    arrowImage.setRotate(arrowImage.getRotate() + 180);
+                    sm.getTrackService().setReturnedTracks((ArrayList<Track>) sm.getTrackService().getReturnedTracks().reversed());
+                    trackPreviewsVBox.getChildren().clear();
+                    displayTracks(trackPreviewsVBox);
+                }
             }
         }
     }
@@ -229,21 +221,18 @@ public class AllTracksController extends ScreenControl {
     /**
      * Make the cards for each of the Tracks
      * Alternates through the given colours for the background
-     * @param tracks list of tracks
      * @param tracksVBox VBox to display track information
      */
-    private void displayTracks(List<Track> tracks, VBox tracksVBox) {
-        currentTracks = new ArrayList<>();
+    private void displayTracks(VBox tracksVBox) {
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
-        int maxResults = Math.min(tracks.size(), 25);
+        int maxResults = Math.min(sm.getTrackService().getReturnedTracks().size(), 25);
 
         for (int i = 0; i < maxResults; i++) {
-            Track track = tracks.get(i);
+            Track track = sm.getTrackService().getReturnedTracks().get(i);
             VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
             tracksVBox.getChildren().add(newTrack);
             colorIndex = (colorIndex + 1) % trackCardColors.size();
-            currentTracks.add(track);
         }
     }
 
@@ -253,7 +242,7 @@ public class AllTracksController extends ScreenControl {
      * @param color the background color of the text component
      * @return the created Review Card object
      */
-    protected VBox createTrackCard(Track track, String color) {
+    private VBox createTrackCard(Track track, String color) {
         VBox trackCard = new VBox();
         trackCard.getStyleClass().add("review-card");
         trackCard.setOnMouseClicked(event -> onTrackPreviewClicked(track));
@@ -272,7 +261,7 @@ public class AllTracksController extends ScreenControl {
      * @param color the background color of the content HBox
      * @return an HBox which will contain all the content of the Review Card
      */
-    protected HBox createTrackCardContent(Track track, String color) {
+    private HBox createTrackCardContent(Track track, String color) {
         HBox trackCardContent = new HBox();
         trackCardContent.getStyleClass().add("review-card__content");
         trackCardContent.setStyle("-fx-background-color: " + color + ";");
@@ -286,7 +275,7 @@ public class AllTracksController extends ScreenControl {
      * @param track the Track the new Track card is of
      * @return an HBox with the correct background imag
      */
-    protected HBox createTrackCardImage(Track track) {
+    private HBox createTrackCardImage(Track track) {
         HBox trackCardImage = new HBox();
         trackCardImage.getStyleClass().add("review-card__content__image");
         trackCardImage.setStyle("-fx-background-image: url('" + track.getImageURL() + "');");
@@ -299,7 +288,7 @@ public class AllTracksController extends ScreenControl {
      * @param track the Track the new Track card is of
      * @return a VBox with all the text content of the Track Card
      */
-    protected VBox createTrackCardTextpane(Track track) {
+    private VBox createTrackCardTextpane(Track track) {
         // main VBox
         VBox trackCardTextpane = new VBox();
         HBox.setHgrow(trackCardTextpane, Priority.ALWAYS);
@@ -314,7 +303,7 @@ public class AllTracksController extends ScreenControl {
         description.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label difficulty = new Label("Uauatanga | Difficulty: " + track.getDifficulty());
         difficulty.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
-        Label duration = new Label("Roanga | Duration: " + track.getFormattedDuration());
+        Label duration = new Label("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(track));
         duration.setStyle("-fx-fnt-size: 30px; -fx-font-weight: bold");
 
         VBox scrollableContainer = new VBox();
@@ -335,7 +324,7 @@ public class AllTracksController extends ScreenControl {
      * Creates a Scroll Pane where the Main Body of the Track Text is Stored
      * @return a ScrollPane to put the main track text in
      */
-    protected ScrollPane createTrackCardTextScrollPane() {
+    private ScrollPane createTrackCardTextScrollPane() {
         ScrollPane trackCardTextpaneScrollPane = new ScrollPane();
         trackCardTextpaneScrollPane.setFitToHeight(false);
         trackCardTextpaneScrollPane.setFitToWidth(true);

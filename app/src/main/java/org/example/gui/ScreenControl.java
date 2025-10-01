@@ -12,6 +12,7 @@ import org.apache.logging.log4j.core.pattern.VariablesNotEmptyReplacementConvert
 import org.example.SystemManager;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
+import org.example.models.Sighting;
 
 import java.util.ArrayList;
 
@@ -75,7 +76,7 @@ public abstract class ScreenControl {
      * @param color the background color of the content HBox
      * @return an HBox which will contain all the content of the Review Card
      */
-    protected HBox createReviewCardContent(Review review, String color) {
+    private HBox createReviewCardContent(Review review, String color) {
         HBox reviewCardContent = new HBox();
         reviewCardContent.getStyleClass().add("review-card__content");
         reviewCardContent.setStyle("-fx-background-color: " + color + ";");
@@ -89,7 +90,7 @@ public abstract class ScreenControl {
      * @param review the Review the new Review card is of
      * @return an HBox with the correct background imag
      */
-    protected HBox createReviewCardImage(Review review) {
+    private HBox createReviewCardImage(Review review) {
         HBox reviewCardImage = new HBox();
         reviewCardImage.getStyleClass().add("review-card__content__image");
         reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
@@ -102,7 +103,7 @@ public abstract class ScreenControl {
      * @param review the Review the new Review card is of
      * @return a VBox with all the text content of the Review Card
      */
-    protected VBox createReviewCardTextpane(Review review, Boolean hasMenu) {
+    private VBox createReviewCardTextpane(Review review, Boolean hasMenu) {
         // main VBox
         VBox reviewCardTextpane = new VBox();
         HBox.setHgrow(reviewCardTextpane, Priority.ALWAYS);
@@ -151,7 +152,7 @@ public abstract class ScreenControl {
      * Creates a Scroll Pane where the Main Body of the Review Text is Stored
      * @return a ScrollPane to put the main review text in
      */
-    protected ScrollPane createReviewCardTextScrollPane() {
+    private ScrollPane createReviewCardTextScrollPane() {
         ScrollPane reviewCardTextpaneScrollPane = new ScrollPane();
         reviewCardTextpaneScrollPane.setFitToHeight(false);
         reviewCardTextpaneScrollPane.setFitToWidth(true);
@@ -179,8 +180,8 @@ public abstract class ScreenControl {
             max = 3;
         }
         for (int i = 0; i < min(tags.size(), max); i += 1) {
-            String english = tags.get(i).get(0);
-            String maori = tags.get(i).get(1);
+            String english = tags.get(i).getVernacularName();
+            String maori = tags.get(i).getTeReoTranslation();
             sightings = individualSightingAdd(english, maori, sightings);
         }
         if (tags.size() > 3 && extended == false) {
@@ -235,7 +236,7 @@ public abstract class ScreenControl {
      * The consists of a Like button, A Label showing the number of likes, and a Flag Button
      * @param review the Review the new Review card is of
      */
-    protected HBox createReviewCardMenu(Review review) {
+    private HBox createReviewCardMenu(Review review) {
         HBox reviewCardMenu = new HBox();
         HBox.setHgrow(reviewCardMenu, Priority.ALWAYS);
         reviewCardMenu.getStyleClass().add("review-card__menu");

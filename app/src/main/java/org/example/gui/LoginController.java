@@ -8,7 +8,6 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
-import org.example.services.LoginService;
 
 public class LoginController extends ScreenControl {
 
@@ -29,7 +28,7 @@ public class LoginController extends ScreenControl {
         return "/FXML/loginpage.fxml";
     }
 
-    private LoginService loginService;
+    private final SystemManager sm = SystemManager.getInstance();
 
     /**
      * This init method is just defining the button events for this login page
@@ -37,8 +36,6 @@ public class LoginController extends ScreenControl {
     @Override
     public void init(Stage stage) {
         System.out.println("Initializing Login Controller");
-
-        loginService = new LoginService(SystemManager.getInstance());
 
         logInErrorLabel.setText(""); // clear the error label
     }
@@ -60,7 +57,7 @@ public class LoginController extends ScreenControl {
     @FXML
     public void onLogInClicked() {
         try {
-            loginService.attemptLogin(emailTextField.getText(), passwordPasswordField.getText());
+            sm.getLoginService().attemptLogin(emailTextField.getText(), passwordPasswordField.getText());
             SupabaseAuthHelper
                     .javaLogInCall(emailTextField.getText(), passwordPasswordField.getText());
 

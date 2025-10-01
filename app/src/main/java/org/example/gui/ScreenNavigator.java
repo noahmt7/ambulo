@@ -51,7 +51,7 @@ public class ScreenNavigator extends ScreenControl {
      * This method checks whether the user is signed in or not. If they are signed in, they are directed
      * to launch their profile page otherwise they are redirected to the sign-in page.
      */
-    public void signupProfileCheck() {
+    private void signupProfileCheck() {
         if (SystemManager.getSignedIn()) {
             launchProfilePage();
         } else {
@@ -63,7 +63,7 @@ public class ScreenNavigator extends ScreenControl {
      * This method checks whether the user is signed in or not. If they are signed in, they are directed
      * to launch the all tracks page otherwise they are redirected to the sign-in page.
      */
-    public void allTracksCheck() {
+    private void allTracksCheck() {
         if (SystemManager.getSignedIn()) {
             launchAllTracksPage();
         } else {
@@ -74,7 +74,7 @@ public class ScreenNavigator extends ScreenControl {
      * Method that updates what text the signup/ profile button is displayed as based on whether
      * the user is logged-in or not.
      */
-    public void updateProfileButton() {
+    protected void updateProfileButton() {
         if (SystemManager.getSignedIn()) {
             signupLoginButton.setText("Tō | Profile");
         } else {
@@ -149,7 +149,7 @@ public class ScreenNavigator extends ScreenControl {
      * controllers initialising methods.
      * @param controller A pre-constructed controller which the FXML loader is being forced to use
      **/
-    public void launchPage(ScreenControl controller) {
+    private void launchPage(ScreenControl controller) {
         try {
             FXMLLoader load = new FXMLLoader(getClass().getResource(controller.getFxml()));
             load.setControllerFactory(param -> controller);

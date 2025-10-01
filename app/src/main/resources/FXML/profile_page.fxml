@@ -75,12 +75,19 @@
                                  <HBox.margin>
                                     <Insets right="50.0" />
                                  </HBox.margin>
+                                 <children>
+                                    <ImageView fitHeight="169.0" fitWidth="133.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../../../../../../../Downloads/Untitled%20design%208.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
                               </VBox>
                               <VBox alignment="TOP_CENTER" prefHeight="204.0" prefWidth="196.0" style="-fx-background-color: #D3D3D3; -fx-border-color: #000000; -fx-border-width: 2;">
                                  <children>
-                                    <ImageView fitHeight="179.0" fitWidth="181.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="179.0" fitWidth="181.0" pickOnBounds="true" preserveRatio="true" style="-fx-rotate: 270;">
                                        <image>
-                                          <Image url="@../Images/bird_badge_example.png" />
+                                          <Image url="@../../../../../../../../../Downloads/Untitled%20design%20(4).png" />
                                        </image>
                                     </ImageView>
                                     <Label text="Welcome to Ambulō!">
@@ -94,6 +101,13 @@
                                  <HBox.margin>
                                     <Insets left="50.0" />
                                  </HBox.margin>
+                                 <children>
+                                    <ImageView fitHeight="170.0" fitWidth="140.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../../../../../../../Downloads/Untitled%20design%207.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
                               </VBox>
                            </children>
                         </HBox>
