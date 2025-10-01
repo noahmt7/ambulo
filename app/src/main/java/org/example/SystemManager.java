@@ -34,7 +34,7 @@ public class SystemManager {
         this.profileService = new ProfileService();
         this.loginService = new LoginService();
         this.signupService = new SignupService();
-        this.landingService = new LandingService(this);
+        this.landingService = new LandingService();
         signedIn = false;
     }
 
@@ -44,7 +44,7 @@ public class SystemManager {
         this.reviewService = new ReviewService();
         this.trackService = new TrackService();
         this.profileService = new ProfileService();
-        this.landingService = new LandingService(this);
+        this.landingService = new LandingService();
         this.loginService = new LoginService();
         this.signupService = new SignupService();
         signedIn = false;
