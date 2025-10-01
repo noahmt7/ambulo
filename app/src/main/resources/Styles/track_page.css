@@ -175,6 +175,25 @@
     -fx-background-size: cover;
 }
 
-.extended-review-card__text-content {
-    -fx-margin: 20 0 0 20;
+.extended-review-card__label {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #15251C;
+    -fx-padding: 10;
+}
+
+.extended-review-card__text {
+    -fx-padding: 10;
+}
+
+.extended-review-card__content__exit-button {
+    -fx-background-color: #333333;
+    -fx-text-fill: white;
+    -fx-padding: 8 16 8 16;
+    -fx-font-size: 25px;
+}
+
+.extended-review-card__overall-card-vbox {
+    -fx-background-color: rgba(255, 255, 255, 0.7);
 }

@@ -8,6 +8,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import org.apache.logging.log4j.core.pattern.VariablesNotEmptyReplacementConverter;
 import org.example.SystemManager;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
@@ -50,7 +51,7 @@ public abstract class ScreenControl {
         Button addReviewButton = new Button();
         addReviewButton.getStyleClass().add("review-button");
         addReviewButton.setOnAction(event -> {
-            VBox newReviewPopUp = createExtendedReview(review, color, hasMenu);
+            VBox newReviewPopUp = createExtendedReview(review, color);
             newReviewPopUp.idProperty().set("extendedReview");
             TrackPageController track = (TrackPageController) controller;
             track.reviewClicked(newReviewPopUp);
@@ -337,46 +338,30 @@ public abstract class ScreenControl {
         }
     }
 
-    public VBox createExtendedReview(Review review, String colour, boolean hasMenu) {
+    public VBox createExtendedReview(Review review, String colour) {
         VBox reviewCard = new VBox();
         reviewCard.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
-        reviewCard.setStyle("-fx-background-color: rgba(255, 255, 255, 0.7);");
-        ScrollPane reviewScrollPane = new ScrollPane();
-        VBox.setVgrow(reviewScrollPane, Priority.ALWAYS);
-        VBox.setMargin(reviewScrollPane, new Insets(50, 50, 50, 50));
-
-        reviewScrollPane.getStyleClass().add("extended-review-card__scroll");
+        reviewCard.getStyleClass().add("extended-review-card__overall-card-vbox");
+        ScrollPane reviewScrollPane = createExtReviewScrollPane();
         reviewCard.getChildren().add(reviewScrollPane);
-        reviewScrollPane.setFitToHeight(true);
-        reviewScrollPane.setFitToWidth(true);
 
-        VBox overallReviewVbox = new VBox();
-        overallReviewVbox.setStyle("-fx-background-color: "+ colour +";");
+        VBox overallReviewVbox = createExtReviewOverallVBox(colour);
         reviewScrollPane.setContent(overallReviewVbox);
-        VBox.setVgrow(overallReviewVbox, Priority.ALWAYS);
-        HBox.setHgrow(overallReviewVbox, Priority.ALWAYS);
+
         HBox reviewHBox = new HBox();
         HBox menu = createReviewCardMenu(review);
+        VBox.setMargin(menu, new Insets(20, 20, 20, 20));
         overallReviewVbox.getChildren().addAll(reviewHBox, menu);
-        VBox reviewImageBox = new VBox();
-        HBox reviewCardImage = new HBox();
-        reviewCardImage.getStyleClass().add("extended-review-card__content__image");
-        reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
-        reviewImageBox.getChildren().add(reviewCardImage);
-        HBox.setMargin(reviewImageBox, new Insets(20, 0, 0, 20));
-        VBox sightings = new VBox();
-        if (review.getTags().size() > 0) {
-            ArrayList<ArrayList<String>> tags = review.getTags();
-            sightings = addSightings(tags, true);
-        }
+        VBox reviewImageBox = createExtReviewCardImageBox(review);
+        VBox sightings = createExtReviewSightings(review);
         reviewImageBox.getChildren().add(sightings);
+
         VBox reviewContentBox = extendedTextVbox(review);
-        HBox.setMargin(reviewContentBox, new Insets(20, 0, 0, 20));
-        Button xbutton = new Button("X");
-        xbutton.setOnAction(e -> {exitReview(reviewCard);});
+        HBox.setMargin(reviewContentBox, new Insets(20, 20, 0, 20));
+        Button exitButton = createExtReviewExitButton(reviewCard);
         Region space = new Region();
         HBox.setHgrow(space, Priority.ALWAYS);
-        reviewHBox.getChildren().addAll(reviewImageBox, reviewContentBox, space, xbutton);
+        reviewHBox.getChildren().addAll(reviewImageBox, reviewContentBox, space, exitButton);
         return reviewCard;
     }
 
@@ -388,16 +373,19 @@ public abstract class ScreenControl {
     private VBox extendedTextVbox(Review review) {
         VBox reviewTextSection = new VBox();
         Label username = new Label("@" + review.getUsername());
+        username.getStyleClass().add("extended-review-card__label");
         int MAX_STARS = 5;
         String stars = "★".repeat(review.getStars()) + "☆".repeat(MAX_STARS - review.getStars());
         Label rating = new Label(stars);
+        rating.getStyleClass().add("extended-review-card__label");
         // Main Review Content
         Text reviewCardTextpaneText = new Text(review.getText());
-        reviewCardTextpaneText.setWrappingWidth(500);
+        reviewCardTextpaneText.setWrappingWidth(700);
 
         // Vbox which holds the main Text
         VBox reviewCardTextpaneTextContainer = new VBox();
         VBox.setVgrow(reviewCardTextpaneTextContainer, Priority.ALWAYS);
+        reviewCardTextpaneTextContainer.getStyleClass().add("extended-review-card__text");
         reviewCardTextpaneTextContainer.getStyleClass().add("review-card__content__textpane__text");
         reviewCardTextpaneTextContainer.getChildren().add(reviewCardTextpaneText);
 
@@ -405,6 +393,52 @@ public abstract class ScreenControl {
         reviewTextSection.getChildren().add(rating);
         reviewTextSection.getChildren().add(reviewCardTextpaneTextContainer);
         return reviewTextSection;
+    }
+
+    private ScrollPane createExtReviewScrollPane() {
+        ScrollPane newScrollPane = new ScrollPane();
+        VBox.setVgrow(newScrollPane, Priority.ALWAYS);
+        VBox.setMargin(newScrollPane, new Insets(50, 50, 50, 50));
+
+        newScrollPane.getStyleClass().add("extended-review-card__scroll");
+        newScrollPane.setFitToHeight(true);
+        newScrollPane.setFitToWidth(true);
+        return newScrollPane;
+    }
+
+    private VBox createExtReviewOverallVBox(String colour) {
+        VBox newOverallVBox = new VBox();
+        newOverallVBox.setStyle("-fx-background-color: "+ colour +";");
+        VBox.setVgrow(newOverallVBox, Priority.ALWAYS);
+        HBox.setHgrow(newOverallVBox, Priority.ALWAYS);
+        return newOverallVBox;
+    }
+
+    private VBox createExtReviewCardImageBox(Review review) {
+        VBox reviewImageBox = new VBox();
+        HBox reviewCardImage = new HBox();
+        reviewCardImage.getStyleClass().add("extended-review-card__content__image");
+        reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
+        reviewImageBox.getChildren().add(reviewCardImage);
+        HBox.setMargin(reviewImageBox, new Insets(20, 0, 0, 20));
+        return reviewImageBox;
+    }
+
+    private VBox createExtReviewSightings(Review review) {
+        VBox sightings = new VBox();
+        if (review.getTags().size() > 0) {
+            ArrayList<ArrayList<String>> tags = review.getTags();
+            sightings = addSightings(tags, true);
+        }
+        return sightings;
+    }
+
+    private Button createExtReviewExitButton(VBox reviewCard) {
+        Button exitButton = new Button("X");
+        exitButton.setOnAction(e -> {exitReview(reviewCard);});
+        exitButton.getStyleClass().add("extended-review-card__content__exit-button");
+        HBox.setMargin(exitButton, new Insets(20, 20, 0, 0));
+        return exitButton;
     }
 }
 
