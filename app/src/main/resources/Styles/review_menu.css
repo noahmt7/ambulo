@@ -18,45 +18,67 @@
 
 .label {
     -fx-font-family: "Atkinson Hyperlegible";
-    -fx-font-size: 40px;
+    -fx-font-size: 24px;
     -fx-padding:  0px 30px;
+    -fx-text-fill: black;
 }
 
-.button {
+.button{
     -fx-font-family: "Atkinson Hyperlegible";
-    -fx-font-size: 30px;
+    -fx-font-size: 24px;
+    -fx-text-fill: black;
 }
 
 .combo-box {
-    -fx-pref-height: 50px;
-    -fx-pref-width: 500px;
+    -fx-pref-height: 25px;
+    -fx-pref-width: 300px;
+}
+
+.combo-box > .text-field {
+    -fx-font-family: 'Atkinson Hyperlegible';
+    -fx-font-size: 24px;
 }
 
 .slider {
-    -fx-pref-width: 400px;
+    -fx-pref-width: 300px;
 }
 
 .slider > .axis:bottom {
     -fx-tick-label-font: "Atkinson Hyperlegible";
-    -fx-tick-label-font-size: 24px;
+    -fx-tick-label-font-size: 20px;
+    -fx-tick-label-fill: black;
 }
 
-.text-field--duration {
-    -fx-pref-height: 50px;
+.text-area {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 20px;
 }
 
-.text-field--comment {
-    -fx-pref-height: 200px;
-    -fx-pref-width: 600px;
+.text-field {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 20px;
 }
 
 /* ------------------------------
           REVIEW MENU
  ------------------------------ */
-.review-menu__title {
-    -fx-font-family: "Atkinson Hyperlegible";
-    -fx-font-size: 50;
-    -fx-font-weight: bold;
+.review-menu {
+    -fx-background-color: #FA8148;
+    -fx-background-radius: 100px;
+    -fx-pref-width: 1500px;
+    -fx-pref-height: 800px;
+    -fx-padding: 20px
+}
+
+.review-menu__top {
+    -fx-pref-width: 1500px;
+    -fx-pref-height: 100px;
+    -fx-padding: 20px
+}
+
+.review-menu__body {
+    -fx-background-color: white;
+    -fx-background-radius: 100px;
 }
 
 .review-menu__title {
@@ -65,6 +87,21 @@
     -fx-font-weight: bold;
 }
 
+.review-menu__title {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 50;
+    -fx-font-weight: bold;
+}
+
+.duration-text-field {
+    -fx-pref-height: 50px;
+    -fx-pref-width: 100px;
+}
+
+.comment-area {
+    -fx-pref-height: 200px;
+    -fx-pref-width: 1200px;
+}
 
 
 

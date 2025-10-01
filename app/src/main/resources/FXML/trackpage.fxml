@@ -17,11 +17,11 @@
 
 <StackPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
    <children>
-      <VBox fx:id="individualTrackPageVbox" stylesheets="@../styles.css" visible="false">
+      <VBox fx:id="individualTrackPageVbox" stylesheets="@../styles.css">
          <children>
             <ScrollPane fitToWidth="true" pannable="true" VBox.vgrow="ALWAYS">
                <content>
-                  <VBox fx:id="trackPageContentVBox" prefHeight="2214.0" spacing="10.0">
+                  <VBox fx:id="trackPageContentVBox" prefHeight="2214.0" spacing="10.0" visible="false">
                      <padding>
                         <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
                      </padding>
@@ -123,9 +123,9 @@
             </ScrollPane>
          </children>
       </VBox>
-      <HBox alignment="CENTER" stylesheets="@../Styles/review_menu.css" StackPane.alignment="CENTER">
+      <HBox alignment="CENTER" fillHeight="false" maxHeight="-Infinity" maxWidth="-Infinity" styleClass="review-menu" stylesheets="@../Styles/review_menu.css" StackPane.alignment="CENTER">
          <children>
-            <VBox fx:id="writeReviewVbox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+            <VBox fx:id="writeReviewVbox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="30.0" HBox.hgrow="ALWAYS">
                <children>
                   <HBox alignment="CENTER" prefHeight="105.0" prefWidth="1280.0">
                      <children>
@@ -186,7 +186,7 @@
                                     <Insets left="10.0" right="10.0" />
                                  </padding>
                               </Label>
-                              <TextField fx:id="hoursTextField" styleClass="text-field--duration">
+                              <TextField fx:id="hoursTextField" styleClass="duration-text-field">
                                  <padding>
                                     <Insets left="10.0" right="10.0" />
                                  </padding>
@@ -196,7 +196,7 @@
                                     <Insets left="10.0" right="10.0" />
                                  </padding>
                               </Label>
-                              <TextField fx:id="minutesTextField" styleClass="text-field--duration">
+                              <TextField fx:id="minutesTextField" styleClass="duration-text-field">
                                  <padding>
                                     <Insets left="10.0" right="10.0" />
                                  </padding>
@@ -273,7 +273,7 @@
                         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                      </VBox.margin>
                   </HBox>
-                  <HBox alignment="CENTER" prefHeight="147.0" prefWidth="1280.0">
+                  <HBox alignment="CENTER" prefHeight="147.0" prefWidth="1280.0" styleClass="comment-area">
                      <children>
                         <Label text="Comments:" HBox.hgrow="SOMETIMES">
                            <font>
@@ -286,12 +286,15 @@
                               <Insets left="20.0" />
                            </HBox.margin>
                         </Label>
-                        <TextArea fx:id="commentTextArea" styleClass="text-field--comment" HBox.hgrow="NEVER">
+                        <TextArea fx:id="commentTextArea" minHeight="-Infinity" HBox.hgrow="ALWAYS">
                            <HBox.margin>
                               <Insets />
                            </HBox.margin>
                         </TextArea>
                      </children>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
                   </HBox>
                   <HBox alignment="CENTER_RIGHT" prefHeight="77.0" prefWidth="1280.0">
                      <children>
