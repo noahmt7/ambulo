@@ -13,10 +13,9 @@ public class LoginService {
 
     /**
      * Constructor for SignupService
-     * @param systemManager Ambulo's SystemManager
      */
-    public LoginService(SystemManager systemManager) {
-        this.systemManager = systemManager;
+    public LoginService() {
+        this.systemManager = SystemManager.getInstance();
 
     }
 
@@ -49,8 +48,8 @@ public class LoginService {
      * Converts result JSON into User Object and stores it in the System manager by calling
      * {@link SystemManager#setUser(User)}
      */
-    public void storeCurrentUser() {
-        JSONArray result = (JSONArray) new JSONTokener(String.valueOf(SupabaseAuthHelper.javaGetCurrentUser())).nextValue();
+    private void storeCurrentUser() {
+        JSONArray result = (JSONArray) new JSONTokener(SupabaseAuthHelper.javaGetCurrentUser()).nextValue();
         //TODO: Add error checking if this doesn't work?
         JSONObject userJson = (JSONObject) result.get(0);
         User user = new User(userJson);

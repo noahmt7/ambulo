@@ -1,0 +1,154 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam groupInheritance 5
+
+package database {
+    class SupabaseAuthHelper <<Kotlin>> {
+
+    }
+
+    class SupabaseBuckets {
+
+    }
+}
+
+package gui {
+
+    abstract class ScreenControl {
+
+    }
+
+    class AllTracksController {
+
+    }
+
+    class LandingPageController {
+
+    }
+
+    class LoginController {
+
+    }
+
+    class ProfileController {
+
+    }
+
+    class SignupController {
+
+    }
+
+    class SignupLoginController {
+
+    }
+
+    class TrackPageController {
+
+    }
+}
+
+package models {
+    class User {
+
+    }
+
+    class Track {
+
+    }
+
+    class Review {
+
+    }
+}
+
+package services {
+    class JavaScriptBridge {
+
+    }
+
+    class LoginService {
+
+    }
+
+    class ProfileService {
+
+    }
+
+    class ReviewService {
+
+    }
+
+    class TrackService {
+
+    }
+
+    class SignupService {
+
+    }
+
+}
+
+package exceptions {
+    class InvalidInputException << (E, red) Exception >>
+}
+
+
+class ScreenNavigator {
+
+}
+
+class FXAppEntry
+
+class SystemManager {
+
+}
+
+class App {
+
+}
+
+
+ScreenControl <|.. AllTracksController
+ScreenControl <|.. LandingPageController
+ScreenControl <|.. LoginController
+ScreenControl <|.. ProfileController
+ScreenControl <|.. SignupController
+ScreenControl <|.. SignupLoginController
+ScreenControl <|.. TrackPageController
+
+AllTracksController "1" --o "1" SystemManager
+LandingPageController "1" --o "1" SystemManager
+LoginController "1" --o "1" SystemManager
+ProfileController "1" --o "1" SystemManager
+SignupController "1" --o "1" SystemManager
+SignupLoginController "1" --o "1" SystemManager
+TrackPageController "1" --o "1" SystemManager
+
+LoginService "1" --> "1" SupabaseAuthHelper
+ProfileService "1" --> "1" SupabaseAuthHelper
+ReviewService "1" --> "1" SupabaseAuthHelper
+TrackService "1" --> "1" SupabaseAuthHelper
+ReviewService "1" --> "1" SupabaseBuckets
+
+ReviewService ..> InvalidInputException
+
+TrackPageController "1" --o "1" JavaScriptBridge
+
+SystemManager "1" -d--* "1" ReviewService
+SystemManager "1" -d--* "1" TrackService
+SystemManager "1" -d--* "1" ProfileService
+SystemManager "1" -d--* "1" LoginService
+SystemManager "1" -d--* "1" SignupService
+
+SystemManager "1" --* "1" Track
+SystemManager "1" --* "1" User
+
+SupabaseAuthHelper "1" --> "1" Review
+
+FXAppEntry "1" *-- "1" App
+ScreenNavigator "1" *-- "1" FXAppEntry
+SystemManager "1" *-l- "1" ScreenNavigator
+
+
+@enduml
