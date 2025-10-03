@@ -52,10 +52,20 @@ public abstract class ScreenControl {
         Button addReviewButton = new Button();
         addReviewButton.getStyleClass().add("review-button");
         addReviewButton.setOnAction(event -> {
-            VBox newReviewPopUp = createExtendedReview(review, color);
-            newReviewPopUp.idProperty().set("extendedReview");
-            TrackPageController track = (TrackPageController) controller;
-            track.reviewClicked(newReviewPopUp);
+            if (controller instanceof TrackPageController track) {
+                VBox newReviewPopUp = createExtendedReview(review, color);
+                newReviewPopUp.idProperty().set("extendedReview");
+                track.reviewClicked(newReviewPopUp);
+            } else {
+                SystemManager sm = SystemManager.getInstance();
+                if (sm.getSignedIn()) {
+                    int trackId = review.getTrackId();
+                    sm.getTrackService().setCurrentTrack(trackId);
+                    sm.getNavigator().launchTrackPage();
+                } else {
+                    sm.getNavigator().launchSignupLoginPage();
+                }
+            }
         });
         HBox reviewCardImage = createReviewCardImage(review);
         VBox reviewCardTextpane = createReviewCardTextpane(review, hasMenu);

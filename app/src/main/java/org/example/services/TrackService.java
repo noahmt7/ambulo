@@ -98,4 +98,15 @@ public class TrackService {
 
         return results;
     }
+
+    public void setCurrentTrack(int trackId) {
+        Track currentTrack = getTrackWithID(trackId);
+        sm.setSelectedTrack(currentTrack);
+    }
+
+    public Track getTrackWithID(int trackId) {
+        String result = SupabaseAuthHelper.javaQueryDBTrackID("get_tracks_with_id", trackId).block();
+        parseTracksFromJson(result);
+        return returnedTracks.get(0);
+    }
 }

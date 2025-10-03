@@ -10,6 +10,7 @@ import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.result.PostgrestResult
+import io.github.jan.supabase.postgrest.rpc
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
 import org.example.models.Review
@@ -192,6 +193,25 @@ object SupabaseAuthHelper {
             val data = queryDBTrackName(functionStr, params, selectedFilters)
             return@mono data
         }
+    }
+
+    @JvmStatic
+    fun javaQueryDBTrackID(functionStr: String, trackId: Int): Mono<String> {
+        return mono {
+            val data = QueryDBTrackID(functionStr, trackId)
+            return@mono data
+        }
+    }
+
+    @JvmStatic
+    suspend fun QueryDBTrackID(functionStr: String, trackId: Int) : String {
+        val result = supabase.postgrest.rpc(
+            function = functionStr,
+            parameters = buildJsonObject {
+                put("track_id", trackId)
+            }
+        )
+        return result.data
     }
 
     /**
