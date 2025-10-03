@@ -67,7 +67,7 @@ public class ProfileController extends ScreenControl {
      * signup/login page and updates that the user has signed out.
      **/
     private void onLogOutClicked() {
-        sm.updateSignedIn(false);
+        SystemManager.updateSignedIn(false);
         sm.getProfileService().logOutUser();
         SystemManager.getNavigator().updateProfileButton();
         SystemManager.getNavigator().launchSignupLoginPage();

@@ -4,17 +4,16 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import org.apache.logging.log4j.core.pattern.VariablesNotEmptyReplacementConverter;
 import org.example.SystemManager;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 import org.example.models.Sighting;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 import static java.lang.Integer.min;
 
@@ -49,27 +48,10 @@ public abstract class ScreenControl {
         VBox reviewCard = new VBox();
         reviewCard.getStyleClass().add("review-card");
         VBox.setVgrow(reviewCard, Priority.ALWAYS);
-        Button addReviewButton = new Button();
-        addReviewButton.getStyleClass().add("review-button");
-        addReviewButton.setOnAction(event -> {
-            if (controller instanceof TrackPageController track) {
-                VBox newReviewPopUp = createExtendedReview(review, color);
-                newReviewPopUp.idProperty().set("extendedReview");
-                track.reviewClicked(newReviewPopUp);
-            } else {
-                SystemManager sm = SystemManager.getInstance();
-                if (sm.getSignedIn()) {
-                    int trackId = review.getTrackId();
-                    sm.getTrackService().setCurrentTrack(trackId);
-                    sm.getNavigator().launchTrackPage();
-                } else {
-                    sm.getNavigator().launchSignupLoginPage();
-                }
-            }
-        });
+        Button addReviewButton = createReviewButton(controller, review, color);
         HBox reviewCardImage = createReviewCardImage(review);
         VBox reviewCardTextpane = createReviewCardTextpane(review, hasMenu);
-        HBox reviewCardContent = createReviewCardContent(review, color);
+        HBox reviewCardContent = createReviewCardContent(color);
         reviewCardContent.getChildren().addAll(reviewCardImage, reviewCardTextpane);
         addReviewButton.setGraphic(reviewCardContent);
         addReviewButton.setMaxWidth(Double.MAX_VALUE);
@@ -81,12 +63,41 @@ public abstract class ScreenControl {
 
     /**
      * Helper function of {@link #createReviewCard(Review, String, Boolean, ScreenControl)}
+     * Adds a button behind each review so that they are able to be clicked onto
+     * @param controller the controller in which the review card is displayed
+     * @param review the Review being displayed in the review card
+     * @param color the background color of review
+     * @return the button behind the review card
+     */
+    private Button createReviewButton(ScreenControl controller, Review review, String color) {
+        Button addReviewButton = new Button();
+        addReviewButton.getStyleClass().add("review-button");
+        addReviewButton.setOnAction(event -> {
+            if (controller instanceof TrackPageController track) {
+                VBox newReviewPopUp = createExtendedReview(review, color);
+                newReviewPopUp.idProperty().set("extendedReview");
+                track.reviewClicked(newReviewPopUp);
+            } else {
+                SystemManager sm = SystemManager.getInstance();
+                if (SystemManager.getSignedIn()) {
+                    int trackId = review.getTrackId();
+                    sm.getTrackService().setCurrentTrack(trackId);
+                    SystemManager.getNavigator().launchTrackPage();
+                } else {
+                    SystemManager.getNavigator().launchSignupLoginPage();
+                }
+            }
+        });
+        return addReviewButton;
+    }
+
+    /**
+     * Helper function of {@link #createReviewCard(Review, String, Boolean, ScreenControl)}
      * Creates the Hbox that stores all the Content of the Review card
-     * @param review the Review the new Review card is of
      * @param color the background color of the content HBox
      * @return an HBox which will contain all the content of the Review Card
      */
-    private HBox createReviewCardContent(Review review, String color) {
+    private HBox createReviewCardContent(String color) {
         HBox reviewCardContent = new HBox();
         reviewCardContent.getStyleClass().add("review-card__content");
         reviewCardContent.setStyle("-fx-background-color: " + color + ";");
@@ -141,7 +152,7 @@ public abstract class ScreenControl {
         reviewCardTextpaneScrollPane.setContent(reviewCardTextpaneTextContainer);
 
         VBox sightings = new VBox();
-        if (review.getTags().size() > 0) {
+        if (!review.getTags().isEmpty()) {
             ArrayList<Sighting> tags = review.getTags();
             boolean extended = false;
             sightings = addSightings(tags, extended);
@@ -158,7 +169,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createReviewCardTextpane(Review, Boolean )}
+     * Helper function of {@link #createReviewCardTextpane(Review, Boolean)}
      * Creates a Scroll Pane where the Main Body of the Review Text is Stored
      * @return a ScrollPane to put the main review text in
      */
@@ -174,7 +185,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of  {@link #createReviewCardTextpane(Review, Boolean )}
+     * Helper function of  {@link #createReviewCardTextpane(Review, Boolean)}
      * Adds sightings into a VBox to be added to the review. It adds a max of 3 tags -
      * if the user has more, it also adds a "More..." tag.
      * @param tags - all the tags a user selected
@@ -186,7 +197,7 @@ public abstract class ScreenControl {
         FlowPane sightings = new FlowPane();
         sightings.getStyleClass().add("review-card__sightings");
         int max = tags.size();
-        if (extended == false) {
+        if (!extended) {
             max = 3;
         }
         for (int i = 0; i < min(tags.size(), max); i += 1) {
@@ -194,7 +205,7 @@ public abstract class ScreenControl {
             String maori = tags.get(i).getTeReoTranslation();
             sightings = individualSightingAdd(english, maori, sightings);
         }
-        if (tags.size() > 3 && extended == false) {
+        if (tags.size() > 3 && !extended) {
             sightings = addExtraSighting(sightings);
         }
         container.getChildren().add(sightings);
@@ -212,7 +223,7 @@ public abstract class ScreenControl {
     private FlowPane individualSightingAdd(String english, String maori, FlowPane sightings) {
         HBox tagBox = new HBox();
         Label tagLabel;
-        if (maori != "") {
+        if (!Objects.equals(maori, "")) {
             tagLabel = new Label(english + " | " + maori);
         } else {
             tagLabel = new Label(english);
@@ -349,6 +360,12 @@ public abstract class ScreenControl {
         }
     }
 
+    /**
+     * Function which creates an extended review VBox to be displayed on the track page.
+     * @param review the current review being extended
+     * @param colour the background colour of the review card
+     * @return A VBox of the extended review
+     */
     public VBox createExtendedReview(Review review, String colour) {
         VBox reviewCard = new VBox();
         reviewCard.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
@@ -376,11 +393,11 @@ public abstract class ScreenControl {
         return reviewCard;
     }
 
-    private void exitReview(VBox ReviewCard) {
-        TrackPageController track = (TrackPageController) ScreenNavigator.getController();
-        track.reviewClosed(ReviewCard);
-    }
-
+    /**
+     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Creates the extended text VBox and populates it with relevant information and entire review text
+     * @param review The review currently being displayed
+     */
     private VBox extendedTextVbox(Review review) {
         VBox reviewTextSection = new VBox();
         Label username = new Label("@" + review.getUsername());
@@ -406,6 +423,10 @@ public abstract class ScreenControl {
         return reviewTextSection;
     }
 
+    /**
+     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Creates a ScrollPane for the extended review and returns this
+     */
     private ScrollPane createExtReviewScrollPane() {
         ScrollPane newScrollPane = new ScrollPane();
         VBox.setVgrow(newScrollPane, Priority.ALWAYS);
@@ -417,6 +438,11 @@ public abstract class ScreenControl {
         return newScrollPane;
     }
 
+    /**
+     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Creates the overall extended review VBox and sets the colour to match the original review card colour
+     * @param colour The background colour for the review
+     */
     private VBox createExtReviewOverallVBox(String colour) {
         VBox newOverallVBox = new VBox();
         newOverallVBox.setStyle("-fx-background-color: "+ colour +";");
@@ -425,6 +451,11 @@ public abstract class ScreenControl {
         return newOverallVBox;
     }
 
+    /**
+     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Creates the review image box and returns a VBox including this image
+     * @param review The review currently being displayed
+     */
     private VBox createExtReviewCardImageBox(Review review) {
         VBox reviewImageBox = new VBox();
         HBox reviewCardImage = new HBox();
@@ -435,21 +466,39 @@ public abstract class ScreenControl {
         return reviewImageBox;
     }
 
+    /**
+     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Creates the sightings for the current review and returns a VBox with these sightings incuded
+     * @param review The review currently being displayed
+     */
     private VBox createExtReviewSightings(Review review) {
         VBox sightings = new VBox();
-        if (review.getTags().size() > 0) {
+        if (!review.getTags().isEmpty()) {
             ArrayList<Sighting> tags = review.getTags();
             sightings = addSightings(tags, true);
         }
         return sightings;
     }
 
-    private Button createExtReviewExitButton(VBox reviewCard) {
+    /**
+     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Creates the exit button displayed in the top right corner of the extended review
+     */
+    private Button createExtReviewExitButton(VBox review) {
         Button exitButton = new Button("X");
-        exitButton.setOnAction(e -> {exitReview(reviewCard);});
+        exitButton.setOnAction(e -> {exitReview(review);});
         exitButton.getStyleClass().add("extended-review-card__content__exit-button");
         HBox.setMargin(exitButton, new Insets(20, 20, 0, 0));
         return exitButton;
+    }
+
+    /**
+     * Helper function of {@link #createExtReviewExitButton(VBox))}
+     * Calls the TrackPageController function which removes the extended review from being displayed
+     */
+    private void exitReview(VBox review) {
+        TrackPageController track = (TrackPageController) ScreenNavigator.getController();
+        track.reviewClosed(review);
     }
 }
 

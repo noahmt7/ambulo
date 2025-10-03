@@ -250,14 +250,23 @@ public class TrackPageController extends ScreenControl {
         }
     }
 
+    /**
+     * Method that adds the extended review to the StackPane when a review is clicked
+     * @param extendedReview the VBox of the extended review pane
+     */
     public void reviewClicked(VBox extendedReview) {
         trackStackPane.getChildren().add(extendedReview);
         trackStackPane.setAlignment(extendedReview, Pos.CENTER);
-        System.out.println(trackStackPane.getChildren());
     }
 
+    /**
+     * Method that removes the extended review from the StackPane when it is exited out of
+     * @param extendedReview the VBox pane of the extended review
+     */
     void reviewClosed(VBox extendedReview) {
         trackStackPane.getChildren().remove(extendedReview);
+        allReviewsVBox.getChildren().clear();
+        displayReviews(sm.getReviewService().getDisplayReviews());
     }
 
     /**
