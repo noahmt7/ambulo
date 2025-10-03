@@ -132,7 +132,7 @@ public abstract class ScreenControl {
 
         VBox sightings = new VBox();
         if (review.getTags().size() > 0) {
-            ArrayList<ArrayList<String>> tags = review.getTags();
+            ArrayList<Sighting> tags = review.getTags();
             boolean extended = false;
             sightings = addSightings(tags, extended);
         }
@@ -170,7 +170,7 @@ public abstract class ScreenControl {
      * @param tags - all the tags a user selected
      * @return a VBox containing all of the sighting tag objects
      */
-    private VBox addSightings(ArrayList<ArrayList<String>> tags, boolean extended) {
+    private VBox addSightings(ArrayList<Sighting> tags, boolean extended) {
         VBox container = new VBox();
         VBox.setVgrow(container, Priority.ALWAYS);
         FlowPane sightings = new FlowPane();
@@ -428,7 +428,7 @@ public abstract class ScreenControl {
     private VBox createExtReviewSightings(Review review) {
         VBox sightings = new VBox();
         if (review.getTags().size() > 0) {
-            ArrayList<ArrayList<String>> tags = review.getTags();
+            ArrayList<Sighting> tags = review.getTags();
             sightings = addSightings(tags, true);
         }
         return sightings;
