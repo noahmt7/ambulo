@@ -170,7 +170,7 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackPreviewImage(Track track) {
         HBox allTracksContainerImage = new HBox();
         allTracksContainerImage.getStyleClass().add("review-preview__content__image");
-        allTracksContainerImage.setStyle("-fx-background-image: url('" + track.getImageURL() + "');");
+        allTracksContainerImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
         return allTracksContainerImage;
     }
 
@@ -278,7 +278,7 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackCardImage(Track track) {
         HBox trackCardImage = new HBox();
         trackCardImage.getStyleClass().add("review-card__content__image");
-        trackCardImage.setStyle("-fx-background-image: url('" + track.getImageURL() + "');");
+        trackCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
         return trackCardImage;
     }
 

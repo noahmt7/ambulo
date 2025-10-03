@@ -80,7 +80,12 @@ public abstract class ScreenControl {
     private HBox createReviewCardImage(Review review) {
         HBox reviewCardImage = new HBox();
         reviewCardImage.getStyleClass().add("review-card__content__image");
-        reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
+        String reviewImageURL = review.getImageURL();
+        if (reviewImageURL.equals("defaultReview.jpg")) {
+            reviewCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+        } else {
+            reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
+        }
         return reviewCardImage;
     }
 
