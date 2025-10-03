@@ -26,7 +26,8 @@ public class TrackPageController extends ScreenControl {
     private Label trackNameLabel, inputErrorsLabel;
 
     @FXML
-    private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton;
+    private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton,
+    refreshButton;
 
     @FXML
     private Label descriptionLabel, difficultyLabel, lengthLabel, imageNameLabel;
@@ -82,6 +83,7 @@ public class TrackPageController extends ScreenControl {
         uploadButton.setOnAction(e -> onUploadButtonClick());
         addSightingButton.setOnAction(e -> onAddSightingButtonClick());
         clearSightingButton.setOnAction(e -> onClearSightingButtonClick());
+        refreshButton.setOnAction(e -> onRefreshButtonClick());
         sm.getReviewService().getInitialSpecies();
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
@@ -221,6 +223,16 @@ public class TrackPageController extends ScreenControl {
         speciesComboBox.getEditor().clear();
         speciesComboBox.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
         sm.getReviewService().clearSightings();
+    }
+
+    /**
+     * This just provides the user an easy alternative to leaving and going back onto the same page to reload the reviews!
+     **/
+    @FXML
+    public void onRefreshButtonClick() {
+        sm.getReviewService().getTrackReviews(SystemManager.getSelectedTrack());
+        allReviewsVBox.getChildren().clear();
+        displayReviews(sm.getReviewService().getDisplayReviews());
     }
 
     /**
