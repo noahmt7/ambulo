@@ -3,6 +3,8 @@ package org.example.gui;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -14,6 +16,7 @@ import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 import org.example.models.Sighting;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 
 import static java.lang.Integer.min;
@@ -78,15 +81,21 @@ public abstract class ScreenControl {
      * @return an HBox with the correct background imag
      */
     private HBox createReviewCardImage(Review review) {
-        HBox reviewCardImage = new HBox();
-        reviewCardImage.getStyleClass().add("review-card__content__image");
+        HBox reviewCardImageHbox = new HBox();
+        ImageView reviewCardImage = new ImageView();
+        reviewCardImage.setPreserveRatio(true);
+        reviewCardImageHbox.getChildren().add(reviewCardImage);
+
+        reviewCardImageHbox.getStyleClass().add("review-card__content__image");
         String reviewImageURL = review.getImageURL();
         if (reviewImageURL.equals("defaultReview.jpg")) {
-            reviewCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+            reviewCardImageHbox.setStyle("-fx-background-image: url('/Images/default.jpg');");
         } else {
-            reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
+            Image reviewImageObject = new Image(SupabaseBuckets.bucketGet(review.getImageURL()));
+            reviewCardImage.setImage(reviewImageObject);
+//            reviewCardImageHbox.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
         }
-        return reviewCardImage;
+        return reviewCardImageHbox;
     }
 
     /**
