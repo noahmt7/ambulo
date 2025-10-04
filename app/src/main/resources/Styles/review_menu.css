@@ -23,10 +23,13 @@
     -fx-text-fill: black;
 }
 
-.button{
+.button {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 24px;
     -fx-text-fill: black;
+    -fx-background-radius: 50px;
+    -fx-pref-width: 130px;
+    -fx-background-color: #B5DE70;
 }
 
 .combo-box {
@@ -44,14 +47,15 @@
 }
 
 .slider > .axis:bottom {
-    -fx-tick-label-font: "Atkinson Hyperlegible";
-    -fx-tick-label-font-size: 20px;
+    -fx-tick-label-font-family: "Atkinson Hyperlegible";
+    -fx-tick-label-font-size: 25px;
     -fx-tick-label-fill: black;
 }
 
 .text-area {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 20px;
+    -fx-pref-height: 200px;
 }
 
 .text-field {
@@ -63,28 +67,39 @@
           REVIEW MENU
  ------------------------------ */
 .review-menu {
-    -fx-background-color: #FA8148;
-    -fx-background-radius: 100px;
+    /*-fx-border-radius: 100px;*/
+    /*-fx-border-color: black;*/
+    /*-fx-border-width: 10px;*/
     -fx-pref-width: 1500px;
-    -fx-pref-height: 800px;
-    -fx-padding: 20px
+    -fx-pref-height: 750px;
 }
 
 .review-menu__top {
+    -fx-background-radius: 100px 100px 0px 0px;
+    -fx-background-color: #B5DE70;
+
+    -fx-border-radius: 100px 100px 0px 0px;
+    -fx-border-color: #15251C;
+    -fx-border-width: 7px;
+
     -fx-pref-width: 1500px;
     -fx-pref-height: 100px;
-    -fx-padding: 20px
+    -fx-padding: 20px;
+
 }
 
 .review-menu__body {
-    -fx-background-color: white;
-    -fx-background-radius: 100px;
+    -fx-border-color: #15251C;
+    -fx-border-width: 0px 7px 7px;
+    -fx-border-radius: 0px 0px 100px 100px;
+    -fx-padding: 20px;
 }
 
 .review-menu__title {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 50;
     -fx-font-weight: bold;
+    -fx-text-fill: black;
 }
 
 .review-menu__title {
@@ -99,10 +114,16 @@
 }
 
 .comment-area {
-    -fx-pref-height: 200px;
     -fx-pref-width: 1200px;
 }
 
+
+.button--back_and_continue {
+    -fx-background-color: #15251C;
+    -fx-text-fill: white;
+    -fx-pref-width: 150px;
+    -fx-pref-height: 60px;
+}
 
 
 
