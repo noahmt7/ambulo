@@ -32,6 +32,11 @@
     -fx-background-color: #B5DE70;
 }
 
+.button:hover {
+    -fx-background-color: #15251C;
+    -fx-text-fill: white;
+}
+
 .combo-box {
     -fx-pref-height: 25px;
     -fx-pref-width: 300px;
@@ -132,6 +137,10 @@
     -fx-text-fill: white;
     -fx-pref-width: 150px;
     -fx-pref-height: 60px;
+}
+
+.button--back_and_continue:hover {
+    -fx-background-color: #2A4335;
 }
 
 .label--error {
