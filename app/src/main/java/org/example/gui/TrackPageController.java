@@ -143,6 +143,8 @@ public class TrackPageController extends ScreenControl {
             writeReviewVbox.setVisible(true);
             speciesComboBox.setItems(FXCollections.observableArrayList(reviewService.getSpecies().keySet()));
             System.out.println("Post button pressed! Setting buttons to enabled.");
+            System.out.println("Selected Image:" + reviewService.getImagePath());
+
         } else {
             System.out.println("You are not logged in");
         }
@@ -174,7 +176,6 @@ public class TrackPageController extends ScreenControl {
             } else {
                 inputErrorsLabel.setText(errorMessageComment);
             }
-            reviewService.setImage(null);
         }
     }
 
@@ -186,7 +187,7 @@ public class TrackPageController extends ScreenControl {
     public void onBackButtonClick() {
         writeReviewVbox.setVisible(false);
         individualTrackPageVbox.setVisible(true);
-        reviewService.setImage(null);
+        //reviewService.setImage(null);
     }
 
     /**

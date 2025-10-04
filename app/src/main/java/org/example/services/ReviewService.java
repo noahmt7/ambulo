@@ -156,6 +156,9 @@ public class ReviewService {
         } else {
             System.out.println("Default image used");
         }
+
+        // reset the selected image
+        this.resetSelectedImage();
     }
 
 
@@ -217,7 +220,7 @@ public class ReviewService {
      **/
     public void getInitialSpecies() {
         var result = SupabaseAuthHelper.javaQueryDB("get_vernacular_names");
-        System.out.println(result);
+        //System.out.println(result);
         JSONArray speciesNames = new JSONArray(result);
 
         for (int i = 0; i < speciesNames.length(); i++) {
@@ -225,7 +228,7 @@ public class ReviewService {
 
             species.put(speciesName.getString("vernacular"), speciesName.getInt("species_id"));
         }
-        System.out.println("returning all vernacular names and id's");
+        //System.out.println("returning all vernacular names and id's");
     }
 
 

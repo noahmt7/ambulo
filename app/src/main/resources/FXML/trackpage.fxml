@@ -21,7 +21,7 @@
          <children>
             <ScrollPane fitToWidth="true" pannable="true" VBox.vgrow="ALWAYS">
                <content>
-                  <VBox fx:id="trackPageContentVBox" prefHeight="2214.0" spacing="10.0" visible="false">
+                  <VBox fx:id="trackPageContentVBox" prefHeight="2214.0" spacing="10.0">
                      <padding>
                         <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
                      </padding>
@@ -296,7 +296,7 @@
                               </HBox>
                               <HBox alignment="CENTER_RIGHT" prefHeight="135.0" prefWidth="1440.0" VBox.vgrow="ALWAYS">
                                  <children>
-                                    <Label fx:id="inputErrorsLabel" text="errpr">
+                                    <Label fx:id="inputErrorsLabel" styleClass="label--error" textFill="RED">
                                        <font>
                                           <Font size="18.0" />
                                        </font>

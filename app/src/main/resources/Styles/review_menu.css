@@ -4,12 +4,12 @@
 
 @font-face {
     font-family: Atkinson Hyperlegible;
-    src: url("Fonts/AtkinsonHyperlegible-Regular.ttf");
+    src: url("../Fonts/AtkinsonHyperlegible-Regular.ttf");
 }
 
 @font-face {
     font-family: Atkinson Hyperlegible Bold;
-    src: url("Fonts/AtkinsonHyperlegible-Bold.ttf");
+    src: url("../Fonts/AtkinsonHyperlegible-Bold.ttf");
 }
 
 /* ------------------------------
@@ -42,13 +42,22 @@
     -fx-font-size: 24px;
 }
 
+.combo-box > .arrow-button {
+    -fx-background-color: #B5DE70;
+}
+
+.combo-box > .arrow-button > .arrow {
+    -fx-background-color: black;
+}
+
+
 .slider {
     -fx-pref-width: 300px;
 }
 
 .slider > .axis:bottom {
     -fx-tick-label-font-family: "Atkinson Hyperlegible";
-    -fx-tick-label-font-size: 25px;
+    -fx-tick-label-font-size: 24px;
     -fx-tick-label-fill: black;
 }
 
@@ -125,5 +134,8 @@
     -fx-pref-height: 60px;
 }
 
+.label--error {
+    -fx-text-fill: red;
+}
 
 
