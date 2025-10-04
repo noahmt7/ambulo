@@ -15,7 +15,6 @@ import org.example.SystemManager;
 import org.example.models.Review;
 import org.example.models.Track;
 import org.example.services.JavaScriptBridge;
-import org.example.services.ProfileService;
 import org.example.services.TrackService;
 import org.example.services.ReviewService;
 
@@ -81,7 +80,6 @@ public class TrackPageController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Track Page!");
         trackservice = new TrackService(SystemManager.getInstance());
         reviewsList = trackservice.getTrackReviews(SystemManager.getSelectedTrack());
         postButton.setOnAction(e -> onPostButtonClick());
@@ -97,13 +95,7 @@ public class TrackPageController extends ScreenControl {
 
         mapWebView.setContextMenuEnabled(false);
 
-
-
-        javaScriptBridge = new JavaScriptBridge((lat, lng) -> {
-            Platform.runLater(() -> {
-                javaScriptConnector.call("setTrackLocation", lat, lng);
-            });
-        });
+        javaScriptBridge = new JavaScriptBridge((lat, lng) -> Platform.runLater(() -> javaScriptConnector.call("setTrackLocation", lat, lng)));
     }
 
     /**
@@ -142,11 +134,7 @@ public class TrackPageController extends ScreenControl {
             individualTrackPageVbox.setVisible(false);
             writeReviewVbox.setVisible(true);
             speciesComboBox.setItems(FXCollections.observableArrayList(reviewService.getSpecies().keySet()));
-            System.out.println("Post button pressed! Setting buttons to enabled.");
-            System.out.println("Selected Image:" + reviewService.getImagePath());
 
-        } else {
-            System.out.println("You are not logged in");
         }
     }
 
@@ -165,7 +153,6 @@ public class TrackPageController extends ScreenControl {
         String errorMessageDuration = reviewService.checkDuration(hours, minutes);
         String errorMessageComment = reviewService.checkComment(comment);
         if (errorMessageDuration == null && errorMessageComment == null) {
-            System.out.println("Uploading Review!");
             reviewService.processReview(starsSlider.getValue(), comment, currentTrack.getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
@@ -181,13 +168,12 @@ public class TrackPageController extends ScreenControl {
 
     /**
      * If the user selects the back button when making a review they are taken back to the individual page information
-     * view. The selected image is set to null but all other details are kept
+     * view. All details are kept
      **/
     @FXML
     public void onBackButtonClick() {
         writeReviewVbox.setVisible(false);
         individualTrackPageVbox.setVisible(true);
-        //reviewService.setImage(null);
     }
 
     /**
@@ -214,9 +200,7 @@ public class TrackPageController extends ScreenControl {
     @FXML
     public void onAddSightingButtonClick() {
         String currSelected = speciesComboBox.getEditor().getText().trim();
-        if (currSelected.isEmpty()) {
-            System.out.println("Add sighting button pressed! But no species selected.");
-        } else {
+        if (!currSelected.isEmpty()) {
             reviewService.addSighting(currSelected);
             speciesComboBox.getSelectionModel().clearSelection();
             speciesComboBox.getEditor().clear();
