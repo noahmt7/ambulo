@@ -93,10 +93,10 @@
                      <content>
                         <VBox fx:id="trackPreviewsVBox">
                            <children>
-                              <VBox styleClass="track-preview" VBox.vgrow="ALWAYS">
+                              <VBox fx:id="trackPreviewsInnerVBox" styleClass="track-preview" VBox.vgrow="ALWAYS">
                                  <children>
                                     <Pagination prefHeight="200.0" prefWidth="200.0" />
-                                    <HBox prefHeight="100.0" prefWidth="200.0" styleClass="track-preview__content">
+                                    <HBox fx:id="trackPreviewsHBox" prefHeight="100.0" prefWidth="200.0" styleClass="track-preview__content">
                                        <children>
                                           <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: grey;" styleClass="track-preview__content__image" />
                                           <VBox prefHeight="200.0" prefWidth="100.0" styleClass="track-preview__content__text" HBox.hgrow="ALWAYS">

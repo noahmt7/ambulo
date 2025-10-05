@@ -20,6 +20,9 @@ import java.util.Objects;
 
 public class AllTracksController extends ScreenControl {
 
+    public VBox trackPreviewsInnerVBox;
+    public HBox trackPreviewsHBox;
+
     public String getFxml() {
         return "/FXML/all_track_view.fxml";
     }
@@ -66,7 +69,8 @@ public class AllTracksController extends ScreenControl {
             String selected = sortByComboBox.getSelectionModel().getSelectedItem();
             sortingTracks(selected);
         });
-        trackPreviewsVBox.getChildren().clear();
+        trackPreviewsInnerVBox.getChildren().removeAll(trackPreviewsHBox);
+
         VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
         displayTracks(trackPreviewsVBox);
         searchBarAllTracks.setOnKeyPressed(event -> {
