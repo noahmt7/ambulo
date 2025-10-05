@@ -7,6 +7,7 @@
 <?import javafx.scene.control.ContextMenu?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Pagination?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.SplitMenuButton?>
 <?import javafx.scene.control.TextField?>
@@ -18,7 +19,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane stylesheets="@../Styles/track_page.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
+<AnchorPane stylesheets="@../Styles/track_page.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
    <children>
       <VBox nodeOrientation="LEFT_TO_RIGHT" stylesheets="@../styles.css" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
          <children>
@@ -94,6 +95,7 @@
                            <children>
                               <VBox styleClass="track-preview" VBox.vgrow="ALWAYS">
                                  <children>
+                                    <Pagination prefHeight="200.0" prefWidth="200.0" />
                                     <HBox prefHeight="100.0" prefWidth="200.0" styleClass="track-preview__content">
                                        <children>
                                           <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: grey;" styleClass="track-preview__content__image" />
