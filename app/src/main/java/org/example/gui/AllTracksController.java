@@ -224,6 +224,12 @@ public class AllTracksController extends ScreenControl {
      * @param tracksVBox VBox to display track information
      */
     private void displayTracks(VBox tracksVBox) {
+        tracksVBox.getChildren().clear();
+        if (sm.getTrackService().getReturnedTracks().size() == 0) {
+            Label noTracksLabel = new Label("No Tracks Found.");
+            noTracksLabel.setStyle("-fx-alignment: Pos.CENTER;");
+            tracksVBox.getChildren().setAll(noTracksLabel);
+        }
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
         int maxResults = Math.min(sm.getTrackService().getReturnedTracks().size(), 25);
