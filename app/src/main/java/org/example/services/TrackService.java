@@ -9,33 +9,50 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class TrackService {
-    private final SystemManager systemManager;
-    private final ReviewService reviewService;
+    private final SystemManager sm;
+
+    private ArrayList<Track> returnedTracks;
 
     /**
      * Constructor for TrackService
-     * @param systemManager Ambulo's SystemManager
      */
-    public TrackService(SystemManager systemManager) {
-        this.systemManager = systemManager;
-        this.reviewService = systemManager.getReviewService();
+    public TrackService() {
+        this.sm = SystemManager.getInstance();
     }
+
+    public ArrayList<Track> getReturnedTracks() {
+        return returnedTracks;
+    }
+
+    public void setReturnedTracks(ArrayList<Track> newTracks) {this.returnedTracks = newTracks;}
 
     /**
      * This method uses the SupabaseAuthHelper class to query the "get_tracks" function in the database. Then the
      * function sets up a JSON array of this result  and iterates through this. Each track in the JSON array gets set
      * up to be a Track object and then the function then returns an array of these tracks.
-     *
-     * @return tracksList, an array of Track objects
      */
-    public ArrayList<Track> getTracks() {
-        ArrayList<Track> tracksList = new ArrayList<>();
+    public void getAllTracks() {
         String result = SupabaseAuthHelper.javaQueryDB("get_tracks");
+        parseTracksFromJson(result);
+    }
+
+    /**
+     * This method uses the SupabaseAuthHelper class to query the "get_tracks_with_name" function in the database.
+     * Then the function sets up a JSON array of this result  and iterates through this. Each track in the JSON array
+     * gets set up to be a Track object and then the function then returns an array of these tracks.
+     *
+     * @param name track name we are searching the database for
+     */
+    public void getTracksWithName(String name, List<String> selectedFilters) {
+        String result = SupabaseAuthHelper.javaQueryDBTrackName("get_tracks_with_name", name, selectedFilters).block();
+        parseTracksFromJson(result);
+    }
+
+    public void parseTracksFromJson(String result) {
+        ArrayList<Track> tracksList = new ArrayList<>();
         JSONArray tracks = new JSONArray(result);
 
         for (int i = 0; i < tracks.length(); i++) {
@@ -52,61 +69,36 @@ public class TrackService {
             );
             tracksList.add(track);
         }
-        return tracksList;
+        returnedTracks = tracksList;
     }
 
     /**
-     * This method uses the SupabaseAuthHelper class to query the "get_tracks_with_name" function in the database.
-     * Then the function sets up a JSON array of this result  and iterates through this. Each track in the JSON array
-     * gets set up to be a Track object and then the function then returns an array of these tracks.
-     *
-     * @param name track name we are searching the database for
-     * @return tracksList, an array of Track objects that contain this name (in either the track name or description)
+     * Formats the duration of the track
+     * @return the duration of the track in day/hour/minute format
      */
-    public static ArrayList<Track> getTracksWithName(String name, List<String> selectedFilters) {
-        ArrayList<Track> tracksList = new ArrayList<>();
-        Map<String, Object> params = new HashMap<>();
-        params.put("search_term", name);
-        String result = (String) SupabaseAuthHelper.javaQueryDBTrackName("get_tracks_with_name", name, selectedFilters).block();
-        if (result != null) {
-            JSONArray tracks = new JSONArray(result);
+    public String getFormattedDuration(Track track) {
+        int days = track.getDuration() / (24 * 60);
+        int remainingMinutes = track.getDuration() % (24 * 60);
+        int hours = remainingMinutes / 60;
+        int minutes = remainingMinutes % 60;
 
-            for (int i = 0; i < tracks.length(); i++) {
-                JSONObject trackRow = tracks.getJSONObject(i);
-                Track track = new Track(
-                        trackRow.getInt("id"),
-                        trackRow.getString("name"),
-                        trackRow.getString("description"),
-                        trackRow.getString("difficulty"),
-                        trackRow.getInt("duration"),
-                        trackRow.getDouble("longitude"),
-                        trackRow.getDouble("latitude"),
-                        trackRow.getString("image")
-                );
-                tracksList.add(track);
-            }
+        String results = "";
+
+        if (days > 0) {
+            results += days + "d ";
         }
-        return tracksList;
-    }
-
-    /**
-     * Method to retrieve all reviews for a track stored in the database
-     * Then sort into reviews that should be visible
-     * @param track
-     * @return Arraylist of all tracks reviews
-     */
-    public ArrayList<Review> getTrackReviews(Track track) {
-        int trackId = track.getId();
-        String sessionUsersId = systemManager.getUser().getId();
-        String allReview = SupabaseAuthHelper.javaGetTrackReviews(trackId, sessionUsersId);
-
-        ArrayList<Review> visibleReviews = new ArrayList<>();
-        for (Review review : reviewService.parseReviewsFromJson(allReview)) {
-            if (!review.getHidden()) {
-                visibleReviews.add(review);
-            }
+        if (hours > 0) {
+            results += hours + "h ";
         }
-        return visibleReviews;
+        if (minutes > 0) {
+            results += minutes + "m ";
+        }
+
+        if (results.isEmpty()) {
+            results += "N/A";
+        }
+
+        return results;
     }
 
     public static String getTrackImageUrl(String imageName) {

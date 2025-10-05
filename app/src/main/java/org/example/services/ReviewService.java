@@ -4,8 +4,10 @@ import javafx.stage.FileChooser;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
-import org.example.gui.InvalidInputException;
+import org.example.exceptions.InvalidInputException;
 import org.example.models.Review;
+import org.example.models.Sighting;
+import org.example.models.Track;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -20,17 +22,17 @@ public class ReviewService {
 
     private final SystemManager systemManager;
     private Path selectedImage;
-    ArrayList<Integer> sightings = new ArrayList<>();
-    HashMap<String, Integer> species = new HashMap<>();
+    private final ArrayList<Integer> sightings = new ArrayList<>();
+    private final HashMap<String, Integer> species = new HashMap<>();
+    private ArrayList<Review> trackReviews = new ArrayList<>();
     int newReviewHours;
     int newReviewMinutes;
 
     /**
      * Constructor for ReviewService
-     * @param systemManager Ambulo's SystemManager
      */
-    public ReviewService(SystemManager systemManager) {
-        this.systemManager = systemManager;
+    public ReviewService() {
+        this.systemManager = SystemManager.getInstance();
     }
 
 
@@ -49,6 +51,8 @@ public class ReviewService {
     public void resetSelectedImage() {
         this.selectedImage = null;
     }
+
+    public ArrayList<Review> getDisplayReviews() {return trackReviews;}
 
     /**
      * This method checks that the user input for hours and minutes field are numeric and within valid domains. The
@@ -143,9 +147,14 @@ public class ReviewService {
         } else {
             imageURL = "defaultReview.jpg";
         }
-        ArrayList<ArrayList<String>> sightings = new ArrayList<>();
         int stars = (int)sliderStars;
-        Review newReview = new Review(username, stars, imageURL, comment, duration, sightings);
+        Review newReview = new Review.Builder()
+                .duration(duration)
+                .text(comment)
+                .username(username)
+                .imageURL(imageURL)
+                .stars(stars)
+                .build();
         String[] imageSplit = imageURL.split("\\.");
         String imageType = imageSplit[imageSplit.length - 1];
         imageType = "." + imageType;
@@ -244,19 +253,18 @@ public class ReviewService {
 
             int numLikes = getReviewLikes(reviewRow.getInt("id"));
             int reviewId = reviewRow.getInt("id");
-            Review review = new Review(
-                    reviewId,
-                    reviewRow.getString("username"),
-                    reviewRow.getInt("stars"),
-                    reviewRow.getString("image"),
-                    reviewRow.getString("text"),
-                    numLikes,
-                    reviewRow.getBoolean("liked"),
-                    reviewRow.getBoolean("flagged"),
-                    reviewRow.getBoolean("hidden"),
-                    0,
-                    getReviewSightings(reviewId)
-            );
+            Review review = new Review.Builder()
+                    .id(reviewId)
+                    .username(reviewRow.getString("username"))
+                    .stars(reviewRow.getInt("stars"))
+                    .imageURL(reviewRow.getString("image"))
+                    .text(reviewRow.getString("text"))
+                    .numLikes(numLikes)
+                    .likedByUser(reviewRow.getBoolean("liked"))
+                    .flaggedByUser(reviewRow.getBoolean("flagged"))
+                    .isHidden(reviewRow.getBoolean("hidden"))
+                    .tags(getReviewSightings(reviewId))
+                    .build();
             reviewsList.add(review);
         }
         return reviewsList;
@@ -287,7 +295,7 @@ public class ReviewService {
      * @param review the relevant review object
      */
     public void updateDatabaseLikeStatus(Review review) {
-        String userId = systemManager.getInstance().getUser().getId();
+        String userId = systemManager.getUser().getId();
         if (review.getLikedByUser()) {
             SupabaseAuthHelper.javaUnlikeReview(review.getId(), userId);
         } else {
@@ -314,7 +322,7 @@ public class ReviewService {
      * @param review the relevant Review object
      */
     public void toggleFlagStatus(Review review) {
-        String userId = systemManager.getInstance().getUser().getId();
+        String userId = systemManager.getUser().getId();
         if (review.getFlaggedByUser()) {
             SupabaseAuthHelper.javaUnflagReview(review.getId(), userId);
         } else {
@@ -349,22 +357,41 @@ public class ReviewService {
      * @param reviewId the relevant review id
      * @return ArrayList of all the sightings in the review
      */
-    public ArrayList<ArrayList<String>> getReviewSightings(int reviewId) {
+    public ArrayList<Sighting> getReviewSightings(int reviewId) {
         String result = SupabaseAuthHelper.javaGetReviewSightings(reviewId);
         JSONArray sightings = new JSONArray(result);
-        ArrayList<ArrayList<String>> tags = new ArrayList<>();
+        ArrayList<Sighting> tags = new ArrayList<>();
         for (int i = 0; i < sightings.length(); i++) {
-            ArrayList<String> sighting = new ArrayList<>();
+            Sighting sighting = new Sighting(0, null, null);
             JSONObject sightingRow = sightings.getJSONObject(i);
-            sighting.add(sightingRow.getString("vernacular"));
+            sighting.setVernacularName(sightingRow.getString("vernacular"));
             if (!sightingRow.isNull("te_reo_translation")) {
-                sighting.add(sightingRow.getString("te_reo_translation"));
+                sighting.setTeReoTranslation(sightingRow.getString("te_reo_translation"));
             } else {
-                sighting.add("");
+                sighting.setTeReoTranslation("");
             }
             tags.add(sighting);
         }
         return tags;
+    }
+
+    /**
+     * Method to retrieve all reviews for a track stored in the database
+     * Then sort into reviews that should be visible
+     * @param track the relevant track
+     */
+    public void getTrackReviews(Track track) {
+        int trackId = track.getId();
+        String sessionUsersId = systemManager.getUser().getId();
+        String allReview = SupabaseAuthHelper.javaGetTrackReviews(trackId, sessionUsersId);
+
+        ArrayList<Review> visibleReviews = new ArrayList<>();
+        for (Review review : parseReviewsFromJson(allReview)) {
+            if (!review.getHidden()) {
+                visibleReviews.add(review);
+            }
+        }
+        trackReviews = visibleReviews;
     }
 
 }
