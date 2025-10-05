@@ -48,15 +48,10 @@ public abstract class ScreenControl {
         VBox reviewCard = new VBox();
         reviewCard.getStyleClass().add("review-card");
         VBox.setVgrow(reviewCard, Priority.ALWAYS);
-        //Button addReviewButton = createReviewButton(controller, review, color);
         HBox reviewCardImage = createReviewCardImage(review);
         VBox reviewCardTextpane = createReviewCardTextpane(review, hasMenu, controller, color);
         HBox reviewCardContent = createReviewCardContent(color);
         reviewCardContent.getChildren().addAll(reviewCardImage, reviewCardTextpane);
-        //addReviewButton.setGraphic(reviewCardContent);
-        //addReviewButton.setMaxWidth(Double.MAX_VALUE);
-        //HBox.setHgrow(addReviewButton, Priority.ALWAYS);
-        //VBox.setVgrow(addReviewButton, Priority.ALWAYS);
         reviewCard.getChildren().add(reviewCardContent);
         return reviewCard;
     }
@@ -192,10 +187,10 @@ public abstract class ScreenControl {
 
     /**
      * Helper function of  {@link #createReviewCardTextpane(Review, Boolean, ScreenControl, String)}
-     * Adds sightings into a VBox to be added to the review. It adds a max of 3 tags -
+     * Adds sightings into a VBox to be added to the review. It adds a max of 2 tags -
      * if the user has more, it also adds a "More..." tag.
      * @param tags - all the tags a user selected
-     * @return a VBox containing all of the sighting tag objects
+     * @return a VBox containing all the sighting tag objects
      */
     private VBox addSightings(ArrayList<Sighting> tags, boolean extended) {
         VBox container = new VBox();
