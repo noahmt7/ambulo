@@ -80,8 +80,8 @@ public class AllTracksController extends ScreenControl {
         displayTracks(trackPreviewsVBox);
         searchBarAllTracks.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
-                currentSearch = searchBarAllTracks.getText();
-                searchTracks(searchBarAllTracks.getText());
+                currentSearch = searchBarAllTracks.getText().strip();
+                searchTracks(searchBarAllTracks.getText().strip());
             }
         });
         arrowButton.setOnAction((e) -> sortingTracks("Arrow"));
@@ -320,13 +320,24 @@ public class AllTracksController extends ScreenControl {
         Label duration = new Label("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(track));
         duration.setStyle("-fx-fnt-size: 30px; -fx-font-weight: bold");
 
+        Label matches = new Label("");
+        if (searchBySpeciesRadioButton.isSelected() && !(searchBarAllTracks.getText().isBlank())) {
+            matches.setText("Matches: " + track.getMatches());
+        }
+
         VBox scrollableContainer = new VBox();
-        scrollableContainer.getChildren().addAll(difficulty, duration, description);
+        if (matches.getText().isBlank()) {
+            scrollableContainer.getChildren().addAll(difficulty, duration, description);
+        } else {
+            scrollableContainer.getChildren().addAll(difficulty, duration, matches, description);
+        }
         scrollableContainer.getStyleClass().add("review-card__content__textpane__text");
 
         ScrollPane contentScrollPane = createTrackCardTextScrollPane();
         contentScrollPane.setContent(scrollableContainer);
         contentScrollPane.setMaxHeight(250);
+
+
 
         trackCardTextpane.getChildren().addAll(name, contentScrollPane);
 

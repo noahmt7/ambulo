@@ -67,6 +67,12 @@ public class TrackService {
 
         for (int i = 0; i < tracks.length(); i++) {
             JSONObject trackRow = tracks.getJSONObject(i);
+
+            int matches = 0;
+            if (trackRow.has("num_matches")) {
+                matches = trackRow.getInt("num_matches");
+            }
+
             Track track = new Track(
                     trackRow.getInt("id"),
                     trackRow.getString("name"),
@@ -75,7 +81,8 @@ public class TrackService {
                     trackRow.getInt("duration"),
                     trackRow.getDouble("longitude"),
                     trackRow.getDouble("latitude"),
-                    trackRow.getString("image")
+                    trackRow.getString("image"),
+                    matches
             );
             tracksList.add(track);
         }

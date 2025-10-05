@@ -25,9 +25,9 @@
          <children>
             <VBox VBox.vgrow="ALWAYS">
                <children>
-                  <VBox alignment="CENTER" prefHeight="200.0" spacing="10.0">
+                  <VBox alignment="CENTER" maxHeight="-Infinity" prefHeight="200.0" spacing="10.0" VBox.vgrow="NEVER">
                      <children>
-                        <HBox minHeight="-Infinity" prefHeight="75.0" prefWidth="200.0">
+                        <HBox minHeight="-Infinity" prefHeight="75.0" prefWidth="200.0" VBox.vgrow="NEVER">
                            <children>
                               <TextField fx:id="searchBarAllTracks" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="95.0" prefWidth="1320.0" promptText="Kimiha | Search: " HBox.hgrow="ALWAYS">
                                  <font>
@@ -54,7 +54,7 @@
                               </SplitMenuButton>
                            </children>
                         </HBox>
-                        <HBox alignment="CENTER_LEFT" minWidth="-Infinity" prefWidth="200.0" spacing="30.0">
+                        <HBox alignment="CENTER_LEFT" minWidth="-Infinity" prefWidth="200.0" spacing="30.0" VBox.vgrow="NEVER">
                            <children>
                               <Label text="Search by:" />
                               <RadioButton fx:id="searchByKeywordRadioButton" mnemonicParsing="false" text="Keyword" />
@@ -62,14 +62,11 @@
                            </children>
                         </HBox>
                      </children>
-                     <padding>
-                        <Insets left="50.0" right="50.0" />
-                     </padding>
                      <VBox.margin>
-                        <Insets bottom="25.0" top="55.0" />
+                        <Insets bottom="55.0" left="55.0" right="55.0" top="55.0" />
                      </VBox.margin>
                   </VBox>
-                  <BorderPane prefHeight="108.0" prefWidth="1378.0" style="-fx-background-color: #14251d;">
+                  <BorderPane prefHeight="108.0" prefWidth="1378.0" style="-fx-background-color: #14251d;" VBox.vgrow="NEVER">
                      <left>
                         <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="1284.0" BorderPane.alignment="CENTER">
                            <children>
