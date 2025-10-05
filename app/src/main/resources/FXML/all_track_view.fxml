@@ -95,18 +95,7 @@
                            <children>
                               <VBox fx:id="trackPreviewsInnerVBox" styleClass="track-preview" VBox.vgrow="ALWAYS">
                                  <children>
-                                    <Pagination prefHeight="200.0" prefWidth="200.0" />
-                                    <HBox fx:id="trackPreviewsHBox" prefHeight="100.0" prefWidth="200.0" styleClass="track-preview__content">
-                                       <children>
-                                          <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: grey;" styleClass="track-preview__content__image" />
-                                          <VBox prefHeight="200.0" prefWidth="100.0" styleClass="track-preview__content__text" HBox.hgrow="ALWAYS">
-                                             <children>
-                                                <Label text="test bold" />
-                                                <Label text="test regular" />
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </HBox>
+                                    <Pagination fx:id="allTracksPagination" prefHeight="200.0" prefWidth="200.0" />
                                  </children>
                               </VBox>
                            </children>
