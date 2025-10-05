@@ -17,9 +17,21 @@
  ------------------------------ */
 
 .review-button {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
-    -fx-pref-height: 400;
+    -fx-background-color: white;
+    -fx-padding: 7;
+    -fx-text-fill: #333333;
+    -fx-border-color: #333333;
+    -fx-border-width: 3;
+    -fx-font-size: 20;
+}
+
+.review-button:hover {
+    -fx-background-color: #333333;
+    -fx-padding: 7;
+    -fx-text-fill: white;
+    -fx-border-color: #333333;
+    -fx-border-width: 3;
+    -fx-font-size: 20;
 }
 
 .review-card {
@@ -92,7 +104,6 @@
  ------------------------------ */
 
 .review-card__menu {
-    -fx-alignment: CENTER_RIGHT;
     -fx-spacing: 20px;
 }
 

@@ -48,16 +48,16 @@ public abstract class ScreenControl {
         VBox reviewCard = new VBox();
         reviewCard.getStyleClass().add("review-card");
         VBox.setVgrow(reviewCard, Priority.ALWAYS);
-        Button addReviewButton = createReviewButton(controller, review, color);
+        //Button addReviewButton = createReviewButton(controller, review, color);
         HBox reviewCardImage = createReviewCardImage(review);
-        VBox reviewCardTextpane = createReviewCardTextpane(review, hasMenu);
+        VBox reviewCardTextpane = createReviewCardTextpane(review, hasMenu, controller, color);
         HBox reviewCardContent = createReviewCardContent(color);
         reviewCardContent.getChildren().addAll(reviewCardImage, reviewCardTextpane);
-        addReviewButton.setGraphic(reviewCardContent);
-        addReviewButton.setMaxWidth(Double.MAX_VALUE);
-        HBox.setHgrow(addReviewButton, Priority.ALWAYS);
-        VBox.setVgrow(addReviewButton, Priority.ALWAYS);
-        reviewCard.getChildren().add(addReviewButton);
+        //addReviewButton.setGraphic(reviewCardContent);
+        //addReviewButton.setMaxWidth(Double.MAX_VALUE);
+        //HBox.setHgrow(addReviewButton, Priority.ALWAYS);
+        //VBox.setVgrow(addReviewButton, Priority.ALWAYS);
+        reviewCard.getChildren().add(reviewCardContent);
         return reviewCard;
     }
 
@@ -71,10 +71,15 @@ public abstract class ScreenControl {
      */
     private Button createReviewButton(ScreenControl controller, Review review, String color) {
         Button addReviewButton = new Button();
+        if (controller instanceof ProfileController) {
+            addReviewButton.setText("Track");
+        } else {
+            addReviewButton.setText("More...");
+        }
         addReviewButton.getStyleClass().add("review-button");
         addReviewButton.setOnAction(event -> {
             if (controller instanceof TrackPageController track) {
-                VBox newReviewPopUp = createExtendedReview(review, color);
+                VBox newReviewPopUp = createExtendedReview(review, color, controller);
                 newReviewPopUp.idProperty().set("extendedReview");
                 track.reviewClicked(newReviewPopUp);
             } else {
@@ -124,7 +129,7 @@ public abstract class ScreenControl {
      * @param review the Review the new Review card is of
      * @return a VBox with all the text content of the Review Card
      */
-    private VBox createReviewCardTextpane(Review review, Boolean hasMenu) {
+    private VBox createReviewCardTextpane(Review review, Boolean hasMenu, ScreenControl controller, String color) {
         // main VBox
         VBox reviewCardTextpane = new VBox();
         HBox.setHgrow(reviewCardTextpane, Priority.ALWAYS);
@@ -159,17 +164,18 @@ public abstract class ScreenControl {
         }
 
         if (hasMenu) {
-            HBox reviewCardMenu = createReviewCardMenu(review);
+            HBox reviewCardMenu = createReviewCardMenu(review, controller, color, false);
             reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, reviewCardMenu);
         } else {
-            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings);
+            Button trackLinkButton = createReviewButton(controller, review, color);
+            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, trackLinkButton);
         }
 
         return reviewCardTextpane;
     }
 
     /**
-     * Helper function of {@link #createReviewCardTextpane(Review, Boolean)}
+     * Helper function of {@link #createReviewCardTextpane(Review, Boolean, ScreenControl, String)}
      * Creates a Scroll Pane where the Main Body of the Review Text is Stored
      * @return a ScrollPane to put the main review text in
      */
@@ -185,7 +191,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of  {@link #createReviewCardTextpane(Review, Boolean)}
+     * Helper function of  {@link #createReviewCardTextpane(Review, Boolean, ScreenControl, String)}
      * Adds sightings into a VBox to be added to the review. It adds a max of 3 tags -
      * if the user has more, it also adds a "More..." tag.
      * @param tags - all the tags a user selected
@@ -198,7 +204,7 @@ public abstract class ScreenControl {
         sightings.getStyleClass().add("review-card__sightings");
         int max = tags.size();
         if (!extended) {
-            max = 3;
+            max = 2;
         }
         for (int i = 0; i < min(tags.size(), max); i += 1) {
             String english = tags.get(i).getVernacularName();
@@ -243,7 +249,7 @@ public abstract class ScreenControl {
      */
     private FlowPane addExtraSighting(FlowPane sightings) {
         HBox moreBox = new HBox();
-        Label moreLabel = new Label("More...");
+        Label moreLabel = new Label("...");
         moreBox.getStyleClass().add("review-card__sighting");
         moreLabel.getStyleClass().add("review-card__sightings_label");
         moreBox.getChildren().add(moreLabel);
@@ -252,26 +258,33 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createReviewCardTextpane(Review, Boolean)}
+     * Helper function of {@link #createReviewCardTextpane(Review, Boolean, ScreenControl, String)}
      * If a menu is needed, create one
      * The consists of a Like button, A Label showing the number of likes, and a Flag Button
      * @param review the Review the new Review card is of
      */
-    private HBox createReviewCardMenu(Review review) {
+    private HBox createReviewCardMenu(Review review, ScreenControl controller, String color, Boolean extended) {
         HBox reviewCardMenu = new HBox();
         HBox.setHgrow(reviewCardMenu, Priority.ALWAYS);
         reviewCardMenu.getStyleClass().add("review-card__menu");
 
+        Region space = new Region();
+        HBox.setHgrow(space, Priority.ALWAYS);
         Label numLikesLabel = new Label("" + review.getNumLikes());
         Button likeButton = createLikeButton(review, numLikesLabel);
         Button flagButton = createFlagButton(review);
 
-        reviewCardMenu.getChildren().addAll(likeButton, numLikesLabel, flagButton);
+        if (!extended) {
+            Button extendedReviewButton = createReviewButton(controller, review, color);
+            reviewCardMenu.getChildren().addAll(extendedReviewButton, space, likeButton, numLikesLabel, flagButton);
+        } else {
+            reviewCardMenu.getChildren().addAll(space, likeButton, numLikesLabel, flagButton);
+        }
         return reviewCardMenu;
     }
 
     /**
-     * Helper function of {@link #createReviewCardMenu(Review)}
+     * Helper function of {@link #createReviewCardMenu(Review, ScreenControl, String, Boolean)}
      * Method creates like button and sets icon to reflect previous interactions
      * Sets event if like button is clicked
      * @param review the relevant Review object
@@ -291,7 +304,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createReviewCardMenu(Review)}
+     * Helper function of {@link #createReviewCardMenu(Review, ScreenControl, String, Boolean)}
      * Method creates flag button and sets icon to reflect previous interactions
      * Sets event if flag button is clicked
      * @param review the relevant Review object
@@ -366,7 +379,7 @@ public abstract class ScreenControl {
      * @param colour the background colour of the review card
      * @return A VBox of the extended review
      */
-    public VBox createExtendedReview(Review review, String colour) {
+    public VBox createExtendedReview(Review review, String colour, ScreenControl controller) {
         VBox reviewCard = new VBox();
         reviewCard.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
         reviewCard.getStyleClass().add("extended-review-card__overall-card-vbox");
@@ -377,7 +390,7 @@ public abstract class ScreenControl {
         reviewScrollPane.setContent(overallReviewVbox);
 
         HBox reviewHBox = new HBox();
-        HBox menu = createReviewCardMenu(review);
+        HBox menu = createReviewCardMenu(review, controller, colour, true);
         VBox.setMargin(menu, new Insets(20, 20, 20, 20));
         overallReviewVbox.getChildren().addAll(reviewHBox, menu);
         VBox reviewImageBox = createExtReviewCardImageBox(review);
@@ -394,7 +407,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Helper function of {@link #createExtendedReview(Review, String, ScreenControl))}
      * Creates the extended text VBox and populates it with relevant information and entire review text
      * @param review The review currently being displayed
      */
@@ -424,7 +437,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Helper function of {@link #createExtendedReview(Review, String, ScreenControl))}
      * Creates a ScrollPane for the extended review and returns this
      */
     private ScrollPane createExtReviewScrollPane() {
@@ -439,7 +452,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Helper function of {@link #createExtendedReview(Review, String, ScreenControl))}
      * Creates the overall extended review VBox and sets the colour to match the original review card colour
      * @param colour The background colour for the review
      */
@@ -452,7 +465,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Helper function of {@link #createExtendedReview(Review, String, ScreenControl))}
      * Creates the review image box and returns a VBox including this image
      * @param review The review currently being displayed
      */
@@ -467,7 +480,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Helper function of {@link #createExtendedReview(Review, String, ScreenControl))}
      * Creates the sightings for the current review and returns a VBox with these sightings incuded
      * @param review The review currently being displayed
      */
@@ -481,7 +494,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createExtendedReview(Review, String))}
+     * Helper function of {@link #createExtendedReview(Review, String, ScreenControl))}
      * Creates the exit button displayed in the top right corner of the extended review
      */
     private Button createExtReviewExitButton(VBox review) {
