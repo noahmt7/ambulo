@@ -1,0 +1,49 @@
+/* Navigation Pane */
+#navBarPane {
+    -fx-background-color: #b4df71;
+}
+
+/* Home Button */
+#homeButtonHBox {
+    -fx-background-color: #b4df71;
+    -fx-border-color: #000000;
+    -fx-border-width: 0.5;
+}
+
+#homeButtonHBox:hover {
+    -fx-background-color: #ffbf32;
+}
+
+#homeButton {
+    -fx-background-color: transparent;
+}
+
+/* Tracks Button */
+#viewTracksButtonHBox {
+    -fx-background-color: #b4df71;
+    -fx-border-color: #000000;
+    -fx-border-width: 0.5;
+}
+
+#viewTracksButtonHBox:hover {
+    -fx-background-color: #fa8148;
+}
+
+#viewTracksButton {
+    -fx-background-color: transparent;
+}
+
+/* Signup Login Button */
+#signupLoginButtonHBox {
+    -fx-background-color: #b4df71;
+    -fx-border-color: #000000;
+    -fx-border-width: 0.5;
+}
+
+#signupLoginButtonHBox:hover {
+    -fx-background-color: #009053;
+}
+
+#signupLoginButton {
+    -fx-background-color: transparent;
+}
