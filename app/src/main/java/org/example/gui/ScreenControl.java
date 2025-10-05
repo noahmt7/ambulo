@@ -1,5 +1,7 @@
 package org.example.gui;
 
+import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -87,14 +89,15 @@ public abstract class ScreenControl {
         reviewCardImageHbox.getChildren().add(reviewCardImage);
 
         reviewCardImageHbox.getStyleClass().add("review-card__content__image");
+        // Wrap the ImageView in a Group so rotation won't break layout
+        Group imageGroup = new Group(reviewCardImage);
+        reviewCardImageHbox.getChildren().add(imageGroup);
+
         String reviewImageURL = review.getImageURL();
-        if (reviewImageURL.equals("defaultReview.jpg")) {
-            reviewCardImageHbox.setStyle("-fx-background-image: url('/Images/default.jpg');");
-        } else {
-            Image reviewImageObject = new Image(SupabaseBuckets.bucketGet(review.getImageURL()));
-            reviewCardImage.setImage(reviewImageObject);
-//            reviewCardImageHbox.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
-        }
+
+
+        SupabaseBuckets.correctImageRotation(reviewImageURL, reviewCardImage);
+
         return reviewCardImageHbox;
     }
 
