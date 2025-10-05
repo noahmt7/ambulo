@@ -1,6 +1,7 @@
 package org.example.gui;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
@@ -309,16 +310,14 @@ public class AllTracksController extends ScreenControl {
         VBox.setVgrow(trackCardTextpane, Priority.ALWAYS);
         trackCardTextpane.getStyleClass().add("review-card__content__textpane");
 
-        Label name = new Label(track.getName());
-        name.setStyle("-fx-font-size: 50px; -fx-font-weight: bold");
-        name.setWrapText(true);
+        Text name = new Text(track.getName());
+        name.setWrappingWidth(600);
         Text description = new Text(track.getDescription());
         description.setWrappingWidth(600);
-        description.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
+        description.getStyleClass().add("track-description");
         Label difficulty = new Label("Uauatanga | Difficulty: " + track.getDifficulty());
-        difficulty.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label duration = new Label("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(track));
-        duration.setStyle("-fx-fnt-size: 30px; -fx-font-weight: bold");
+        duration.setPadding(new Insets(0, 0, 10, 0));
 
         Label matches = new Label("");
         if (searchBySpeciesRadioButton.isSelected() && !(searchBarAllTracks.getText().isBlank())) {
