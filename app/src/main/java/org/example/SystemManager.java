@@ -51,9 +51,9 @@ public class SystemManager {
         return navigator;
     }
 
-    public static Track getSelectedTrack() { return selectedTrack; }
-
-    public static void setSelectedTrack(Track newSelectedTrack) { selectedTrack = newSelectedTrack; }
+//    public static Track getSelectedTrack() { return selectedTrack; }
+//
+//    public static void setSelectedTrack(Track newSelectedTrack) { selectedTrack = newSelectedTrack; }
 
     public ReviewService getReviewService() {return this.reviewService;}
     public TrackService getTrackService() {return this.trackService;}

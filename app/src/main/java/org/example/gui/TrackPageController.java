@@ -55,7 +55,7 @@ public class TrackPageController extends ScreenControl {
     @FXML
     private Slider starsSlider;
 
-    private Track currentTrack;
+//    private Track currentTrack;
 
     private WebEngine mapWebEngine;
 
@@ -98,18 +98,17 @@ public class TrackPageController extends ScreenControl {
      * Displays the name, description, difficulty and duration
      */
     private void updateTrackInfo() {
-        trackNameLabel.setText(currentTrack.getName());
-        descriptionLabel.setText(currentTrack.getDescription());
-        difficultyLabel.setText("Uauatanga | Difficulty: " + currentTrack.getDifficulty());
-        lengthLabel.setText("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(currentTrack));
+        trackNameLabel.setText(sm.getTrackService().getCurrentTrack().getName());
+        descriptionLabel.setText(sm.getTrackService().getCurrentTrack().getDescription());
+        difficultyLabel.setText("Uauatanga | Difficulty: " + sm.getTrackService().getCurrentTrack().getDifficulty());
+        lengthLabel.setText("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(sm.getTrackService().getCurrentTrack()));
     }
 
 
     @Override
     public void onDisplay() {
         VBox.setVgrow(trackPageContentVBox, Priority.ALWAYS);
-        sm.getReviewService().getTrackReviews(SystemManager.getSelectedTrack());
-        currentTrack = SystemManager.getSelectedTrack();
+        sm.getReviewService().getTrackReviews(sm.getTrackService().getCurrentTrack());
         updateTrackInfo();
         allReviewsVBox.getChildren().clear();
         displayReviews(sm.getReviewService().getDisplayReviews());
@@ -152,7 +151,7 @@ public class TrackPageController extends ScreenControl {
         String errorMessageComment = sm.getReviewService().checkComment(comment);
         if (errorMessageDuration == null && errorMessageComment == null) {
             System.out.println("Uploading Review!");
-            sm.getReviewService().processReview(starsSlider.getValue(), comment, currentTrack.getId());
+            sm.getReviewService().processReview(starsSlider.getValue(), comment, sm.getTrackService().getCurrentTrack().getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
             SystemManager.getNavigator().launchTrackPage();
@@ -255,7 +254,7 @@ public class TrackPageController extends ScreenControl {
                         JSObject window = (JSObject) mapWebEngine.executeScript("window");
                         window.setMember("javaScriptBridge", javaScriptBridge);
                         javaScriptConnector = (JSObject) mapWebEngine.executeScript("jsConnector");
-                        javaScriptConnector.call("initMap", currentTrack.getLatitude(), currentTrack.getLongitude());
+                        javaScriptConnector.call("initMap", sm.getTrackService().getCurrentTrack().getLatitude(), sm.getTrackService().getCurrentTrack().getLongitude());
                     }
                 }
         );

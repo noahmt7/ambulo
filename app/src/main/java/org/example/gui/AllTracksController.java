@@ -180,7 +180,7 @@ public class AllTracksController extends ScreenControl {
      * @param track Used to set the SystemManager selected track variable which keeps tabs on which track the user is looking at
      **/
     private void onTrackPreviewClicked(Track track) {
-        SystemManager.setSelectedTrack(track);
+        sm.getTrackService().setCurrentTrack(track);
         SystemManager.getNavigator().launchTrackPage();
     }
 
