@@ -39,6 +39,8 @@ public class AllTracksController extends ScreenControl {
     private ImageView arrowImage;
     @FXML
     private Button arrowButton;
+    @FXML
+    private RadioButton searchByKeywordRadioButton, searchBySpeciesRadioButton;
 
     private final SystemManager sm = SystemManager.getInstance();
 
@@ -52,6 +54,13 @@ public class AllTracksController extends ScreenControl {
     public void init(Stage stage) {
         System.out.println("Initializing AllTracksController");
         sm.getTrackService().getAllTracks();
+
+        // create a toggle group and add search radio buttons
+        ToggleGroup searchToggleGroup = new ToggleGroup();
+        searchByKeywordRadioButton.setToggleGroup(searchToggleGroup);
+        searchBySpeciesRadioButton.setToggleGroup(searchToggleGroup);
+        // set keyword search as the default
+        searchByKeywordRadioButton.setSelected(true);
     }
 
     /**
@@ -114,7 +123,11 @@ public class AllTracksController extends ScreenControl {
      * @param searchRequest The string containing the search input which the user has made
      */
     private void searchTracks(String searchRequest) {
-        sm.getTrackService().getTracksWithName(searchRequest, selectedFilters);
+       if (searchByKeywordRadioButton.isSelected()) {
+           sm.getTrackService().getTracksWithName(searchRequest, selectedFilters);
+       } else if (searchBySpeciesRadioButton.isSelected()) {
+           sm.getTrackService().getTracksWithSpecies(searchRequest, selectedFilters);
+       }
 
         trackPreviewsVBox.getChildren().clear();
         displayTracks(trackPreviewsVBox);
@@ -210,7 +223,8 @@ public class AllTracksController extends ScreenControl {
                 }
                 case "Arrow" -> {
                     arrowImage.setRotate(arrowImage.getRotate() + 180);
-                    sm.getTrackService().setReturnedTracks((ArrayList<Track>) sm.getTrackService().getReturnedTracks().reversed());
+                    ArrayList<Track> reversedTracks = new ArrayList<>(sm.getTrackService().getReturnedTracks().reversed());
+                    sm.getTrackService().setReturnedTracks(reversedTracks);
                     trackPreviewsVBox.getChildren().clear();
                     displayTracks(trackPreviewsVBox);
                 }

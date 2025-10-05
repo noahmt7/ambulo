@@ -45,7 +45,19 @@ public class TrackService {
      * @param name track name we are searching the database for
      */
     public void getTracksWithName(String name, List<String> selectedFilters) {
-        String result = SupabaseAuthHelper.javaQueryDBTrackName("get_tracks_with_name", name, selectedFilters).block();
+        String result = SupabaseAuthHelper.javaSearchTracks("get_tracks_with_name", name, selectedFilters).block();
+        parseTracksFromJson(result);
+    }
+
+    /**
+     * This method uses the SupabaseAuthHelper class to query the "search_by_species" function in the database.
+     * Then the function sets up a JSON array of this result  and iterates through this. Each track in the JSON array
+     * gets set up to be a Track object and then the function then returns an array of these tracks.
+     *
+     * @param species track name we are searching the database for
+     */
+    public void getTracksWithSpecies(String species, List<String> selectedFilters) {
+        String result = SupabaseAuthHelper.javaSearchTracks("search_by_species", species, selectedFilters).block();
         parseTracksFromJson(result);
     }
 
