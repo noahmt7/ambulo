@@ -155,6 +155,7 @@ public abstract class ScreenControl {
         // Scroll Pane which stores the reviewCardTextpaneTextContainer
         ScrollPane reviewCardTextpaneScrollPane = createReviewCardTextScrollPane();
         reviewCardTextpaneScrollPane.setContent(reviewCardTextpaneTextContainer);
+        reviewCardTextpaneScrollPane.setMaxWidth(600);
 
         VBox sightings = new VBox();
         if (!review.getTags().isEmpty()) {
