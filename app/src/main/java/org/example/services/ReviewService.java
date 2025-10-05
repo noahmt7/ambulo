@@ -357,7 +357,7 @@ public class ReviewService {
      * @param reviewId the relevant review id
      * @return ArrayList of all the sightings in the review
      */
-    private ArrayList<Sighting> getReviewSightings(int reviewId) {
+    public ArrayList<Sighting> getReviewSightings(int reviewId) {
         String result = SupabaseAuthHelper.javaGetReviewSightings(reviewId);
         JSONArray sightings = new JSONArray(result);
         ArrayList<Sighting> tags = new ArrayList<>();

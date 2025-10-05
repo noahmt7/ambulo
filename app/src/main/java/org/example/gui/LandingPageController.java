@@ -1,21 +1,31 @@
 package org.example.gui;
 
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
+import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
-import java.awt.*;
+import org.example.SystemManager;
+import org.example.models.Review;
+import org.example.services.LandingService;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class LandingPageController extends ScreenControl {
 
     @FXML
-    private Button prevReviewButton, nextReviewButton;
+    public StackPane carouselStackPane;
 
     @FXML
-    private HBox review1Hbox, review2Hbox, review3Hbox, review4Hbox, review5Hbox;
+    public VBox review1Hbox;
+
+    @FXML
+    private Button prevReviewButton, nextReviewButton;
 
     @FXML
     private Hyperlink teAraHyperlink, teKeteIpurangiHyperlink, kaHuruManuHyperlink;
@@ -23,7 +33,9 @@ public class LandingPageController extends ScreenControl {
     @FXML
     private Label landingPageErrorLabel;
 
-    private final HashMap<Integer, HBox> hboxIndex = new  HashMap<>();
+    private HashMap<Integer, HBox> hboxIndex = new HashMap<>();
+
+    private int numberOfReviews;
     private int currentIndex = 0;
 
     @Override
@@ -32,23 +44,56 @@ public class LandingPageController extends ScreenControl {
     }
 
     /**
-     * Initialises the hboxIndex Hashmap so that each number is assigned to a review Hbox component. Then only sets
-     * one Hbox to visible (so that you can only see a single review at a time) and finally defines the button events.
+     * Initialise method
+     * Calls {@link #loadReviews()}, {@link #setEventHandlers()}. {@link #showFirstReview()}
      **/
     @Override
     public void init(Stage stage) {
         System.out.println("Initializing LandingPageController");
-        hboxIndex.put(0, review1Hbox);
-        hboxIndex.put(1, review2Hbox);
-        hboxIndex.put(2, review3Hbox);
-        hboxIndex.put(3, review4Hbox);
-        hboxIndex.put(4, review5Hbox);
 
-        review1Hbox.setVisible(true);
+        loadReviews();
+        setEventHandlers();
+        showFirstReview();
+    }
 
+    /**
+     * Method calls {@link #setReviews()}
+     * Gets the number of featured reviews from {@link LandingService#getNumFeaturedReviews()}
+     */
+    public void loadReviews() {
+        setReviews();
+        numberOfReviews = SystemManager.getInstance().getLandingService().getNumFeaturedReviews();
+    }
+
+    /**
+     * Method set label and image of each review HBox to correct review information
+     * Calls {@link LandingService#getNumFeaturedReviews()} to get featured reviews
+     */
+    public void setReviews() {
+        ArrayList<Review> reviews =  SystemManager.getInstance().getLandingService().getFeaturedReviews();
+
+        ObservableList<Node> vBoxes = carouselStackPane.getChildren();
+        for (int i = 0; i < vBoxes.size(); i++) {
+            VBox vBox = (VBox) vBoxes.get(i);
+            vBox.getChildren().clear();
+            VBox newReview = createReviewCard(reviews.get(i), "#FEC133", true);
+            vBox.getChildren().add(newReview);
+        }
+    }
+
+    /**
+     * Sets on action events for the next and previous review buttons
+     */
+    public void setEventHandlers() {
         prevReviewButton.setOnAction((e) -> prevReview());
         nextReviewButton.setOnAction((e) -> nextReview());
+    }
 
+    /**
+     * Sets the first review HBox as visible
+     */
+    public void showFirstReview() {
+        carouselStackPane.getChildren().getFirst().setVisible(true);
     }
 
     @Override
@@ -61,9 +106,9 @@ public class LandingPageController extends ScreenControl {
      **/
     @FXML
     public void prevReview() {
-        hboxIndex.get(currentIndex).setVisible(false);
-        currentIndex = (currentIndex + 4) % 5;
-        hboxIndex.get(currentIndex).setVisible(true);
+        carouselStackPane.getChildren().get(currentIndex).setVisible(false);
+        currentIndex = (currentIndex + (numberOfReviews-1)) % numberOfReviews;
+        carouselStackPane.getChildren().get(currentIndex).setVisible(true);
     }
 
     /**
@@ -72,9 +117,9 @@ public class LandingPageController extends ScreenControl {
      **/
     @FXML
     public void nextReview() {
-        hboxIndex.get(currentIndex).setVisible(false);
-        currentIndex = (currentIndex + 1) % 5;
-        hboxIndex.get(currentIndex).setVisible(true);
+        carouselStackPane.getChildren().get(currentIndex).setVisible(false);
+        currentIndex = (currentIndex + 1) % numberOfReviews;
+        carouselStackPane.getChildren().get(currentIndex).setVisible(true);
     }
 
 }
