@@ -144,7 +144,7 @@ public abstract class ScreenControl {
 
         // Main Review Content
         Text reviewCardTextpaneText = new Text(review.getText());
-        reviewCardTextpaneText.setWrappingWidth(500);
+        reviewCardTextpaneText.setWrappingWidth(700);
 
         // Vbox which holds the main Text
         VBox reviewCardTextpaneTextContainer = new VBox();
@@ -155,7 +155,6 @@ public abstract class ScreenControl {
         // Scroll Pane which stores the reviewCardTextpaneTextContainer
         ScrollPane reviewCardTextpaneScrollPane = createReviewCardTextScrollPane();
         reviewCardTextpaneScrollPane.setContent(reviewCardTextpaneTextContainer);
-        reviewCardTextpaneScrollPane.setMaxWidth(600);
 
         VBox sightings = new VBox();
         if (!review.getTags().isEmpty()) {
