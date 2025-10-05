@@ -83,22 +83,15 @@ public abstract class ScreenControl {
      * @return an HBox with the correct background imag
      */
     private HBox createReviewCardImage(Review review) {
-        HBox reviewCardImageHbox = new HBox();
-        ImageView reviewCardImage = new ImageView();
-        reviewCardImage.setPreserveRatio(true);
-        reviewCardImageHbox.getChildren().add(reviewCardImage);
-
-        reviewCardImageHbox.getStyleClass().add("review-card__content__image");
-        // Wrap the ImageView in a Group so rotation won't break layout
-        Group imageGroup = new Group(reviewCardImage);
-        reviewCardImageHbox.getChildren().add(imageGroup);
-
+        HBox reviewCardImage = new HBox();
+        reviewCardImage.getStyleClass().add("review-card__content__image");
         String reviewImageURL = review.getImageURL();
-
-
-        SupabaseBuckets.correctImageRotation(reviewImageURL, reviewCardImage);
-
-        return reviewCardImageHbox;
+        if (reviewImageURL.equals("defaultReview.jpg")) {
+            reviewCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+        } else {
+            SupabaseBuckets.correctImageRotation(reviewImageURL, reviewCardImage);
+        }
+        return reviewCardImage;
     }
 
     /**

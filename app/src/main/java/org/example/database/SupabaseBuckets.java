@@ -5,6 +5,7 @@ import javafx.scene.image.ImageView;
 import com.drew.imaging.ImageMetadataReader;
 import com.drew.metadata.Metadata;
 import com.drew.metadata.exif.ExifIFD0Directory;
+import javafx.scene.layout.HBox;
 
 import java.io.File;
 import java.io.IOException;
@@ -71,7 +72,7 @@ public class SupabaseBuckets {
         }
     }
 
-    public static void correctImageRotation(String reviewImageURL, ImageView reviewCardImage) {
+    public static void correctImageRotation(String reviewImageURL, HBox reviewCardImage) {
         try {
             InputStream imageStream;
             if (reviewImageURL.equals("defaultReview.jpg")) {
@@ -88,37 +89,29 @@ public class SupabaseBuckets {
                 orientation = directory.getInt(ExifIFD0Directory.TAG_ORIENTATION);
             }
 
-            // Reopen the stream for Image (since metadata reading consumes it)
-            if (reviewImageURL.equals("defaultReview.jpg")) {
-                imageStream = SupabaseBuckets.class.getResourceAsStream("/Images/default.jpg");
-            } else {
-                imageStream = new URL(SupabaseBuckets.bucketGet(reviewImageURL)).openStream();
-            }
-            Image reviewImageObject = new Image(imageStream);
-            reviewCardImage.setImage(reviewImageObject);
+            reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(reviewImageURL) + "');");
 
             // Rotate based on EXIF orientation
             switch (orientation) {
                 case 3:
                     reviewCardImage.setRotate(180);
-                    reviewCardImage.setFitHeight(400);
+                    reviewCardImage.setMaxHeight(400);
                     break;
                 case 6:
                     reviewCardImage.setRotate(90);
-                    reviewCardImage.setFitWidth(400);
+                    reviewCardImage.setMaxWidth(400);
                     break;
                 case 8:
                     reviewCardImage.setRotate(-90);
-                    reviewCardImage.setFitWidth(400);
+                    reviewCardImage.setMaxWidth(400);
                     break;
                 default:
                     reviewCardImage.setRotate(0);
-                    reviewCardImage.setFitHeight(400);
+                    reviewCardImage.setMaxHeight(400);
             }
 
         } catch (Exception e) {
             e.printStackTrace();
-            reviewCardImage.setImage(new Image("/Images/default.jpg"));
         }
     }
 

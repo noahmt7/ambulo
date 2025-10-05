@@ -32,7 +32,8 @@
 }
 
 .review-card__content__image {
-    -fx-max-height: 400;
+    -fx-pref-height: 400;
+    -fx-pref-width: 600;
     -fx-background-color: grey;
     -fx-background-position: center;
     -fx-background-size: cover;
