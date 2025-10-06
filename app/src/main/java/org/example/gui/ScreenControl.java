@@ -114,7 +114,12 @@ public abstract class ScreenControl {
     private HBox createReviewCardImage(Review review) {
         HBox reviewCardImage = new HBox();
         reviewCardImage.getStyleClass().add("review-card__content__image");
-        reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
+        String reviewImageURL = review.getImageURL();
+        if (reviewImageURL.equals("defaultReview.jpg")) {
+            reviewCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+        } else {
+            reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
+        }
         return reviewCardImage;
     }
 
@@ -322,10 +327,15 @@ public abstract class ScreenControl {
      * @param review the review that was liked
      */
     private void onLikeButtonClicked(Review review, Button likeButton, Label numLikesLabel) {
-        SystemManager.getInstance().getReviewService().toggleLikeStatus(review);
-        updateLikeButton(review, likeButton);
-        review.setLikedByUser(!review.getLikedByUser());
-        numLikesLabel.setText("" + review.getNumLikes());
+        if (SystemManager.getSignedIn()) {
+            SystemManager.getInstance().getReviewService().toggleLikeStatus(review);
+            updateLikeButton(review, likeButton);
+            review.setLikedByUser(!review.getLikedByUser());
+            numLikesLabel.setText("" + review.getNumLikes());
+        } else {
+            SystemManager.getNavigator().launchSignupLoginPage();
+        }
+
     }
 
     /**
@@ -348,9 +358,13 @@ public abstract class ScreenControl {
      * @param review the review that was flagged
      */
     private void onFlagButtonClicked(Review review, Button flagButton) {
-        SystemManager.getInstance().getReviewService().toggleFlagStatus(review);
-        updateFlagButton(review, flagButton);
-        review.setFlaggedByUser(!review.getFlaggedByUser());
+        if (SystemManager.getSignedIn()) {
+            SystemManager.getInstance().getReviewService().toggleFlagStatus(review);
+            updateFlagButton(review, flagButton);
+            review.setFlaggedByUser(!review.getFlaggedByUser());
+        } else {
+            SystemManager.getNavigator().launchSignupLoginPage();
+        }
     }
 
     /**

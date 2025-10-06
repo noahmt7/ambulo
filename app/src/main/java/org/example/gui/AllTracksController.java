@@ -170,7 +170,7 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackPreviewImage(Track track) {
         HBox allTracksContainerImage = new HBox();
         allTracksContainerImage.getStyleClass().add("review-preview__content__image");
-        allTracksContainerImage.setStyle("-fx-background-image: url('" + track.getImageURL() + "');");
+        allTracksContainerImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
         return allTracksContainerImage;
     }
 
@@ -180,7 +180,7 @@ public class AllTracksController extends ScreenControl {
      * @param track Used to set the SystemManager selected track variable which keeps tabs on which track the user is looking at
      **/
     private void onTrackPreviewClicked(Track track) {
-        SystemManager.setSelectedTrack(track);
+        sm.getTrackService().setCurrentTrack(track);
         SystemManager.getNavigator().launchTrackPage();
     }
 
@@ -278,7 +278,7 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackCardImage(Track track) {
         HBox trackCardImage = new HBox();
         trackCardImage.getStyleClass().add("review-card__content__image");
-        trackCardImage.setStyle("-fx-background-image: url('" + track.getImageURL() + "');");
+        trackCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
         return trackCardImage;
     }
 

@@ -84,17 +84,14 @@ public class ReviewService {
                 hour = Integer.parseInt(inputHours);
                 minute = Integer.parseInt(inputMinutes);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid hours or minutes");
                 throw new InvalidInputException("Hours and minutes must be integers");
             }
 
             if (hour < 0 || minute < 0 || hour > 140 || minute > 59) {
-                System.out.println("Invalid hours or minutes");
                 throw new InvalidInputException("Hours must be between 0 and 140. Minutes between 0 and 59");
             }
 
             if (hour == 0 && minute == 0) {
-                System.out.println("Walk must take at least 1 minute");
                 throw new InvalidInputException("Walk must take at least 1 minute");
             }
             newReviewHours = hour;
@@ -116,11 +113,9 @@ public class ReviewService {
     public String checkComment(String comment) {
         try {
             if (comment.strip().length() < 4) {
-                System.out.println("Please enter something for the review comment");
                 throw new InvalidInputException("Please enter at least 4 non-whitespace characters for your comment");
             }
             if (comment.length() >= 800) {
-                System.out.println("Invalid comment: Comment is too long");
                 throw new InvalidInputException("Invalid comment: Comment must be less than 800 characters");
             }
             return null;
@@ -161,10 +156,9 @@ public class ReviewService {
         int newReviewId = writeReviewtoDatabase(newReview, imageType, trackId);
         if (!imageURL.equals("defaultReview.jpg")) {
             SupabaseBuckets.bucketPost(selectedImage, imageType, newReviewId);
-            System.out.println("Review image uploaded to bucket");
-        } else {
-            System.out.println("Default image used");
         }
+        // reset the selected image
+        this.resetSelectedImage();
     }
 
 
@@ -188,7 +182,6 @@ public class ReviewService {
             String filename = selected.getName().toLowerCase();
             if (!(filename.endsWith(".jpg") || filename.endsWith(".jpeg") ||
                     filename.endsWith(".png") || filename.endsWith(".webp"))) {
-                System.out.println("Unsupported image format: " + filename);
                 selectedImage = null;
             } else {
                 selectedImage = selected.toPath();
@@ -212,7 +205,6 @@ public class ReviewService {
      **/
     public int writeReviewtoDatabase(Review newReview, String imageType, int trackId) {
         String newReviewId = SupabaseAuthHelper.javainsertReviewDB(newReview, imageType, trackId);
-        System.out.println(sightings);
         Integer[] kotlinSightings = sightings.toArray(new Integer[0]);
         SupabaseAuthHelper.javainsertSightingDB(kotlinSightings, Integer.parseInt(newReviewId));
         return Integer.parseInt(newReviewId);
@@ -226,7 +218,6 @@ public class ReviewService {
      **/
     public void getInitialSpecies() {
         var result = SupabaseAuthHelper.javaQueryDB("get_vernacular_names");
-        System.out.println(result);
         JSONArray speciesNames = new JSONArray(result);
 
         for (int i = 0; i < speciesNames.length(); i++) {
@@ -234,7 +225,6 @@ public class ReviewService {
 
             species.put(speciesName.getString("vernacular"), speciesName.getInt("species_id"));
         }
-        System.out.println("returning all vernacular names and id's");
     }
 
 
@@ -344,7 +334,6 @@ public class ReviewService {
 
             // 2MB = 2 * 1024 * 1024 bytes
             if (sizeInBytes >= 2 * 1024 * 1024) {
-                System.out.println("File is larger than 2MB");
                 result = false;
             }
         } catch (IOException e) {
@@ -358,7 +347,7 @@ public class ReviewService {
      * @param reviewId the relevant review id
      * @return ArrayList of all the sightings in the review
      */
-    private ArrayList<Sighting> getReviewSightings(int reviewId) {
+    public ArrayList<Sighting> getReviewSightings(int reviewId) {
         String result = SupabaseAuthHelper.javaGetReviewSightings(reviewId);
         JSONArray sightings = new JSONArray(result);
         ArrayList<Sighting> tags = new ArrayList<>();

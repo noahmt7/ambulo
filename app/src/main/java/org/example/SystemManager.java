@@ -4,6 +4,11 @@ import org.example.gui.ScreenNavigator;
 import org.example.models.Track;
 import org.example.models.User;
 import org.example.services.*;
+import org.example.services.LandingService;
+import org.example.services.ProfileService;
+import org.example.services.ReviewService;
+import org.example.services.TrackService;
+
 
 public class SystemManager {
     private static ScreenNavigator navigator;
@@ -11,6 +16,7 @@ public class SystemManager {
     private final ReviewService reviewService;
     private final TrackService trackService;
     private final ProfileService profileService;
+    private final LandingService landingService;
     private final LoginService loginService;
     private final SignupService signupService;
     private static Boolean signedIn;
@@ -28,6 +34,7 @@ public class SystemManager {
         this.profileService = new ProfileService();
         this.loginService = new LoginService();
         this.signupService = new SignupService();
+        this.landingService = new LandingService();
         signedIn = false;
     }
 
@@ -37,6 +44,7 @@ public class SystemManager {
         this.reviewService = new ReviewService();
         this.trackService = new TrackService();
         this.profileService = new ProfileService();
+        this.landingService = new LandingService();
         this.loginService = new LoginService();
         this.signupService = new SignupService();
         signedIn = false;
@@ -51,13 +59,14 @@ public class SystemManager {
         return navigator;
     }
 
-    public static Track getSelectedTrack() { return selectedTrack; }
-
-    public static void setSelectedTrack(Track newSelectedTrack) { selectedTrack = newSelectedTrack; }
+//    public static Track getSelectedTrack() { return selectedTrack; }
+//
+//    public static void setSelectedTrack(Track newSelectedTrack) { selectedTrack = newSelectedTrack; }
 
     public ReviewService getReviewService() {return this.reviewService;}
     public TrackService getTrackService() {return this.trackService;}
     public ProfileService getProfileService() {return this.profileService;}
+    public LandingService getLandingService() {return this.landingService;}
     public LoginService getLoginService() {return this.loginService;}
     public SignupService getSignupService() {return this.signupService;}
 
