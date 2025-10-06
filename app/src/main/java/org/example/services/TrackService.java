@@ -27,6 +27,7 @@ public class TrackService {
 
     public void setReturnedTracks(ArrayList<Track> newTracks) {this.returnedTracks = newTracks;}
 
+
     /**
      * This method uses the SupabaseAuthHelper class to query the "get_tracks" function in the database. Then the
      * function sets up a JSON array of this result  and iterates through this. Each track in the JSON array gets set

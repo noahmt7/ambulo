@@ -61,7 +61,7 @@ public class AllTracksController extends ScreenControl {
     public void init(Stage stage) {
         System.out.println("Initializing AllTracksController");
         sm.getTrackService().getAllTracks();
-        numTracks = sm.getTrackService().getReturnedTracks().size();
+        setPagination();
     }
 
     /**
@@ -80,7 +80,6 @@ public class AllTracksController extends ScreenControl {
         VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
 
         displayTracks();
-        numTracks = sm.getTrackService().getReturnedTracks().size();
 
         searchBarAllTracks.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
@@ -94,12 +93,9 @@ public class AllTracksController extends ScreenControl {
         hardFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         expertFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
 
-//        setPagination();
         allTracksPagination.currentPageIndexProperty().addListener((obs, currentIndex, newIndex) -> {
-            clearTracks();
             displayTracks();
         });
-        setPagination();
     }
 
     /**
@@ -136,7 +132,7 @@ public class AllTracksController extends ScreenControl {
     private void searchTracks(String searchRequest) {
         sm.getTrackService().getTracksWithName(searchRequest, selectedFilters);
 
-        clearTracks();
+        setPagination();
         displayTracks();
         String selected = sortByComboBox.getSelectionModel().getSelectedItem();
         sortingTracks(selected);
@@ -216,7 +212,6 @@ public class AllTracksController extends ScreenControl {
             switch (selected) {
                 case "Duration" -> {
                     sm.getTrackService().getReturnedTracks().sort(Comparator.comparing(Track::getDuration));
-                    clearTracks();
                     if (arrowImage.getRotate() != 90) {
                         sm.getTrackService().getReturnedTracks().reversed();
                         displayTracks();
@@ -225,14 +220,11 @@ public class AllTracksController extends ScreenControl {
                     }
                 }
                 case "Name" -> {
-                    System.out.println("ON NAME");
-                    clearTracks();
                     displayTracks();
                 }
                 case "Arrow" -> {
                     arrowImage.setRotate(arrowImage.getRotate() + 180);
                     sm.getTrackService().setReturnedTracks((ArrayList<Track>) sm.getTrackService().getReturnedTracks().reversed());
-                    clearTracks();
                     displayTracks();
                 }
             }
@@ -245,8 +237,7 @@ public class AllTracksController extends ScreenControl {
      */
     private void displayTracks() {
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
-//        int maxResults = Math.min(sm.getTrackService().getReturnedTracks().size(), 25);
-//        ArrayList<Track> tracks = sm.getTrackService().getReturnedTracks();
+        clearTracks();
         populateTracks(trackCardColors);
     }
 
@@ -256,16 +247,27 @@ public class AllTracksController extends ScreenControl {
         int currentTrackIndex = allTracksPagination.getCurrentPageIndex()*25;
         int maxTrackIndex = Math.min(currentTrackIndex+numTracksPerPage, numTracks);
 
-//        System.out.println("MAX: " + maxTrackIndex);
-        System.out.println(currentTrackIndex+numTracksPerPage + " " + numTracks);
         for (int i = currentTrackIndex; i < maxTrackIndex; i++) {
-//            System.out.println(i);
             Track track = sm.getTrackService().getReturnedTracks().get(i);
             VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
             trackPreviewsVBox.getChildren().add(newTrack);
             colorIndex = (colorIndex + 1) % trackCardColors.size();
         }
 
+    }
+
+    private void clearTracks() {
+        trackPreviewsVBox.getChildren().clear();
+        trackPreviewsVBox.getChildren().add(trackPreviewsInnerVBox);
+    }
+
+    private void setPagination() {
+        numTracks = sm.getTrackService().getReturnedTracks().size();
+        int pages = numTracks/25;
+        if (numTracks % 25 != 0) {
+            pages += 1;
+        }
+        allTracksPagination.setPageCount(pages);
     }
 
     /**
@@ -366,19 +368,4 @@ public class AllTracksController extends ScreenControl {
         trackCardTextpaneScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         return trackCardTextpaneScrollPane;
     }
-
-
-    private void clearTracks() {
-        trackPreviewsVBox.getChildren().clear();
-        trackPreviewsVBox.getChildren().add(trackPreviewsInnerVBox);
-    }
-
-    private void setPagination() {
-        int pages = numTracks/25;
-        if (numTracks % 25 != 0) {
-            pages += 1;
-        }
-        allTracksPagination.setPageCount(pages);
-    }
-
 }
