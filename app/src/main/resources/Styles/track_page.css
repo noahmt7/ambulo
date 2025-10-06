@@ -178,6 +178,11 @@
     -fx-background-color: rgba(255, 255, 255, 0.7);
 }
 
+.extended-review-card__scroll {
+    -fx-border-color: #333333;
+    -fx-border-width: 5;
+}
+
 .extended-review-card__content__image {
     -fx-pref-height: 300;
     -fx-pref-width: 450;
@@ -204,6 +209,12 @@
     -fx-padding: 8 16 8 16;
     -fx-font-size: 25px;
 }
+
+.extended-review-card__content__exit-button:hover {
+    -fx-background-color: white;
+    -fx-text-fill: #333333;
+}
+
 
 .extended-review-card__overall-card-vbox {
     -fx-background-color: rgba(255, 255, 255, 0.7);

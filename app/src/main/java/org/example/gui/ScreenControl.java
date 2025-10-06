@@ -67,7 +67,7 @@ public abstract class ScreenControl {
     private Button createReviewButton(ScreenControl controller, Review review, String color) {
         Button addReviewButton = new Button();
         if (controller instanceof ProfileController) {
-            addReviewButton.setText("Track");
+            addReviewButton.setText("View Track");
         } else {
             addReviewButton.setText("More...");
         }
@@ -387,7 +387,9 @@ public abstract class ScreenControl {
         HBox reviewHBox = new HBox();
         HBox menu = createReviewCardMenu(review, controller, colour, true);
         VBox.setMargin(menu, new Insets(20, 20, 20, 20));
-        overallReviewVbox.getChildren().addAll(reviewHBox, menu);
+        Region spaceVertical = new Region();
+        VBox.setVgrow(spaceVertical, Priority.ALWAYS);
+        overallReviewVbox.getChildren().addAll(reviewHBox, spaceVertical, menu);
         VBox reviewImageBox = createExtReviewCardImageBox(review);
         VBox sightings = createExtReviewSightings(review);
         reviewImageBox.getChildren().add(sightings);
@@ -395,9 +397,9 @@ public abstract class ScreenControl {
         VBox reviewContentBox = extendedTextVbox(review);
         HBox.setMargin(reviewContentBox, new Insets(20, 20, 0, 20));
         Button exitButton = createExtReviewExitButton(reviewCard);
-        Region space = new Region();
-        HBox.setHgrow(space, Priority.ALWAYS);
-        reviewHBox.getChildren().addAll(reviewImageBox, reviewContentBox, space, exitButton);
+        Region spaceHorizontal = new Region();
+        HBox.setHgrow(spaceHorizontal, Priority.ALWAYS);
+        reviewHBox.getChildren().addAll(reviewImageBox, reviewContentBox, spaceHorizontal, exitButton);
         return reviewCard;
     }
 
@@ -438,8 +440,7 @@ public abstract class ScreenControl {
     private ScrollPane createExtReviewScrollPane() {
         ScrollPane newScrollPane = new ScrollPane();
         VBox.setVgrow(newScrollPane, Priority.ALWAYS);
-        VBox.setMargin(newScrollPane, new Insets(50, 50, 50, 50));
-
+        VBox.setMargin(newScrollPane, new Insets(125, 125, 125, 125));
         newScrollPane.getStyleClass().add("extended-review-card__scroll");
         newScrollPane.setFitToHeight(true);
         newScrollPane.setFitToWidth(true);
