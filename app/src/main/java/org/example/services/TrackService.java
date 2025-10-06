@@ -111,10 +111,7 @@ public class TrackService {
             Sighting sighting = new Sighting(0, null, null);
             JSONObject currentSighting = sightings.getJSONObject(i);
             sighting.setVernacularName(currentSighting.getString("vernacular"));
-            System.out.println("overalll:::::" + currentSighting);
             if (!(currentSighting.isNull("te_reo"))) {
-                System.out.println("HERE!!!");
-                System.out.println(currentSighting.get("te_reo"));
                 sighting.setTeReoTranslation(currentSighting.getString("te_reo"));
             } else {
                 sighting.setTeReoTranslation("");

@@ -152,3 +152,18 @@
     -fx-text-fill: white;
     -fx-font-size: 20px;
 }
+
+/* ------------------------------
+       TRACK INFORMATION
+ ------------------------------ */
+
+.top-sightings__label {
+    -fx-font-size: 25px;
+}
+
+.top-sightings__tag {
+    -fx-padding: 4;
+    -fx-background-color: #333333;
+    -fx-text-fill: white;
+    -fx-background-insets: 20 20 20 20;
+}

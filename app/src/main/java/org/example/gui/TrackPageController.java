@@ -24,6 +24,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class TrackPageController extends ScreenControl {
 
@@ -288,7 +289,11 @@ public class TrackPageController extends ScreenControl {
 
     private void displayTopSightings() {
         VBox topSightings = new VBox();
+        topSightings.getStylesheets().add("track_page.css");
         Map<Sighting, String> allSightings = sm.getTrackService().getTopSightings();
+        Label topThreeSightings = new Label("Top Three NZ Animals Sighted");
+        topThreeSightings.getStyleClass().add("top-sightings__label");
+        topSightings.getChildren().add(topThreeSightings);
         int i = 0;
         for (Map.Entry<Sighting, String> sighting : allSightings.entrySet()) {
             if (i < 3) {
@@ -298,13 +303,12 @@ public class TrackPageController extends ScreenControl {
                 numSightingLabel.setText(numberSighting + " x ");
                 Label sightingTypeLabel = new Label();
                 Sighting currentSighting = sighting.getKey();
-                System.out.println("venacular: " + currentSighting.getVernacularName());
-                System.out.println("te reo name: " + currentSighting.getTeReoTranslation());
-                if (!(currentSighting.getTeReoTranslation() == "")) {
+                if (!(Objects.equals(currentSighting.getTeReoTranslation(), ""))) {
                     sightingTypeLabel.setText(currentSighting.getVernacularName() + " | " + currentSighting.getTeReoTranslation());
                 } else {
                     sightingTypeLabel.setText(currentSighting.getVernacularName());
                 }
+                sightingTypeLabel.getStyleClass().add("top-sightings__tag");
                 topSightingContainer.getChildren().addAll(numSightingLabel, sightingTypeLabel);
                 topSightings.getChildren().add(topSightingContainer);
             }
