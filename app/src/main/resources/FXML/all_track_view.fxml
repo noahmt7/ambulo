@@ -89,7 +89,7 @@
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </padding>
                   </BorderPane>
-                  <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="all-tracks-scroll-pane" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
+                  <ScrollPane fx:id="allTracksScrollPane" fitToHeight="true" fitToWidth="true" styleClass="all-tracks-scroll-pane" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
                      <content>
                         <VBox fx:id="trackPreviewsVBox">
                            <children>

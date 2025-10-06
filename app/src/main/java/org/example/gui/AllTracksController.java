@@ -46,6 +46,8 @@ public class AllTracksController extends ScreenControl {
     private Button arrowButton;
     @FXML
     private Pagination allTracksPagination;
+    @FXML
+    private ScrollPane allTracksScrollPane;
 
     private final SystemManager sm = SystemManager.getInstance();
 
@@ -95,6 +97,7 @@ public class AllTracksController extends ScreenControl {
 
         allTracksPagination.currentPageIndexProperty().addListener((obs, currentIndex, newIndex) -> {
             displayTracks();
+            allTracksScrollPane.setVvalue(allTracksScrollPane.getVmin());
         });
     }
 
@@ -239,6 +242,7 @@ public class AllTracksController extends ScreenControl {
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         clearTracks();
         populateTracks(trackCardColors);
+        addPagination();
     }
 
     private void populateTracks(List<String> trackCardColors) {
@@ -250,15 +254,17 @@ public class AllTracksController extends ScreenControl {
         for (int i = currentTrackIndex; i < maxTrackIndex; i++) {
             Track track = sm.getTrackService().getReturnedTracks().get(i);
             VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
-            trackPreviewsVBox.getChildren().add(newTrack);
+            trackPreviewsInnerVBox.getChildren().add(newTrack);
             colorIndex = (colorIndex + 1) % trackCardColors.size();
         }
+    }
 
+    private void addPagination() {
+        trackPreviewsInnerVBox.getChildren().add(allTracksPagination);
     }
 
     private void clearTracks() {
-        trackPreviewsVBox.getChildren().clear();
-        trackPreviewsVBox.getChildren().add(trackPreviewsInnerVBox);
+        trackPreviewsInnerVBox.getChildren().clear();
     }
 
     private void setPagination() {
