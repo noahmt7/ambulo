@@ -1,7 +1,16 @@
 package org.example.database;
 
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import com.drew.imaging.ImageMetadataReader;
+import com.drew.metadata.Metadata;
+import com.drew.metadata.exif.ExifIFD0Directory;
+
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
+import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -59,6 +68,61 @@ public class SupabaseBuckets {
         }
         catch (IOException | InterruptedException e) {
             System.err.println(e);
+        }
+    }
+
+    public static void correctImageRotation(String reviewImageURL, ImageView reviewCardImage) {
+        try {
+            InputStream imageStream;
+            if (reviewImageURL.equals("defaultReview.jpg")) {
+                imageStream = SupabaseBuckets.class.getResourceAsStream("/Images/default.jpg");
+            } else {
+                imageStream = new URL(SupabaseBuckets.bucketGet(reviewImageURL)).openStream();
+            }
+
+            // Read EXIF metadata
+            Metadata metadata = ImageMetadataReader.readMetadata(imageStream);
+            ExifIFD0Directory directory = metadata.getFirstDirectoryOfType(ExifIFD0Directory.class);
+            int orientation = 1;
+            if (directory != null && directory.containsTag(ExifIFD0Directory.TAG_ORIENTATION)) {
+                orientation = directory.getInt(ExifIFD0Directory.TAG_ORIENTATION);
+            }
+
+            // Reopen the stream for Image (since metadata reading consumes it)
+            if (reviewImageURL.equals("defaultReview.jpg")) {
+                imageStream = SupabaseBuckets.class.getResourceAsStream("/Images/default.jpg");
+            } else {
+                imageStream = new URL(SupabaseBuckets.bucketGet(reviewImageURL)).openStream();
+            }
+            Image reviewImageObject = new Image(imageStream);
+            reviewCardImage.setImage(reviewImageObject);
+
+            // Rotate based on EXIF orientation
+            switch (orientation) {
+                case 3:
+                    reviewCardImage.setRotate(180);
+                    reviewCardImage.setFitHeight(400);
+                    reviewCardImage.setFitWidth(600);
+                    break;
+                case 6:
+                    reviewCardImage.setRotate(90);
+                    reviewCardImage.setFitWidth(400);
+                    reviewCardImage.setFitHeight(600);
+                    break;
+                case 8:
+                    reviewCardImage.setRotate(-90);
+                    reviewCardImage.setFitWidth(400);
+                    reviewCardImage.setFitHeight(600);
+                    break;
+                default:
+                    reviewCardImage.setRotate(0);
+                    reviewCardImage.setFitHeight(400);
+                    reviewCardImage.setFitWidth(600);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            reviewCardImage.setImage(new Image("/Images/default.jpg"));
         }
     }
 
