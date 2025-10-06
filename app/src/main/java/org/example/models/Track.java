@@ -6,8 +6,8 @@ public class Track {
     private String description;
     private String difficulty;
     private int duration;
-    private Double longitude;
-    private Double latitude;
+    private double longitude;
+    private double latitude;
     private String imageURL;
 
     /**
@@ -94,34 +94,5 @@ public class Track {
      */
     public String getImageURL() {
         return imageURL;
-    }
-
-    /**
-     * Formats the duration of the track
-     * @return the duration of the track in day/hour/minute format
-     */
-    public String getFormattedDuration() {
-        int days = duration / (24 * 60);
-        int remainingMinutes = duration % (24 * 60);
-        int hours = remainingMinutes / 60;
-        int minutes = remainingMinutes % 60;
-
-        String results = "";
-
-        if (days > 0) {
-            results += days + "d ";
-        }
-        if (hours > 0) {
-            results += hours + "h ";
-        }
-        if (minutes > 0) {
-            results += minutes + "m ";
-        }
-
-        if (results == "") {
-            results += "N/A";
-        }
-
-        return results;
     }
 }

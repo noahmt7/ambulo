@@ -23,10 +23,9 @@ public class SignupService {
 
     /**
      * Constructor for SignupService
-     * @param systemManager Ambulo's SystemManager
      */
-    public SignupService(SystemManager systemManager) {
-        this.systemManager = systemManager;
+    public SignupService() {
+        this.systemManager = SystemManager.getInstance();
     }
 
     /**
@@ -42,9 +41,8 @@ public class SignupService {
             throw new IllegalArgumentException("Please fill in all fields.");
         }
 
-        if (!username.isBlank()) {
-            validateUsername(username);
-        }
+        validateUsername(username);
+
     }
 
     /**
@@ -65,7 +63,7 @@ public class SignupService {
         }
 
         // check that the username is unique
-        boolean taken = Boolean.parseBoolean((String) SupabaseAuthHelper.javaIsUsernameTaken(username.strip()));
+        boolean taken = Boolean.parseBoolean(SupabaseAuthHelper.javaIsUsernameTaken(username.strip()));
         if (taken) {
             throw new IllegalArgumentException("Username is not available.");
         }
@@ -91,7 +89,7 @@ public class SignupService {
      * {@link SystemManager#setUser(User)}
      */
     public void storeCurrentUser() {
-        JSONArray result = (JSONArray) new JSONTokener(String.valueOf(SupabaseAuthHelper.javaGetCurrentUser())).nextValue();
+        JSONArray result = (JSONArray) new JSONTokener(SupabaseAuthHelper.javaGetCurrentUser()).nextValue();
         //TODO: Add error checking if this doesn't work? 
         JSONObject userJson = (JSONObject) result.get(0);
         User user = new User(userJson);

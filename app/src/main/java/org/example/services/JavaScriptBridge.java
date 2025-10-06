@@ -23,7 +23,7 @@ public class JavaScriptBridge {
         /**
          * sets the location of the track
          * @param lat latitude for the track
-         * @param lng longitide for the track
+         * @param lng longitude for the track
          */
         void setLocation(double lat, double lng);
     }

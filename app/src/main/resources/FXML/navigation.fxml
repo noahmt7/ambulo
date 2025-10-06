@@ -62,7 +62,7 @@
                      <graphic>
                         <ImageView fitHeight="67.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../Images/icons8-user-50.png" />
+                              <Image url="@../Images/icons8-u2ser-50.png" />
                            </image>
                         </ImageView>
                      </graphic>
