@@ -80,15 +80,9 @@ public class AllTracksController extends ScreenControl {
      */
     @Override
     public void onDisplay() {
-        sortByComboBox.setItems(FXCollections.observableArrayList("Name", "Duration"));
-        sortByComboBox.setOnAction(e -> {
-            String selected = sortByComboBox.getSelectionModel().getSelectedItem();
-            sortingTracks(selected);
-        });
+        setSortBy();
 
         VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
-
-
 
         searchBarAllTracks.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
@@ -387,6 +381,15 @@ public class AllTracksController extends ScreenControl {
         trackCardTextpaneScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         trackCardTextpaneScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         return trackCardTextpaneScrollPane;
+    }
+
+    private void setSortBy() {
+        sortByComboBox.setItems(FXCollections.observableArrayList("Name", "Duration"));
+        sortByComboBox.setValue(sortByComboBox.getItems().getFirst());
+        sortByComboBox.setOnAction(e -> {
+            String selected = sortByComboBox.getSelectionModel().getSelectedItem();
+            sortingTracks(selected);
+        });
     }
 
     private void setPagination() {
