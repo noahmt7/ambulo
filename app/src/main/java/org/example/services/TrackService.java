@@ -110,8 +110,7 @@ public class TrackService {
     }
 
     public void setCurrentTrack(int trackId) {
-        Track currentTrack = getTrackWithID(trackId);
-        sm.setSelectedTrack(currentTrack);
+        this.currentTrack = getTrackWithID(trackId);
     }
 
     public Track getTrackWithID(int trackId) {

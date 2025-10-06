@@ -68,6 +68,8 @@ public abstract class ScreenControl {
         Button addReviewButton = new Button();
         if (controller instanceof ProfileController) {
             addReviewButton.setText("View Track");
+        } else if (controller instanceof LandingPageController) {
+
         } else {
             addReviewButton.setText("More...");
         }
@@ -274,7 +276,7 @@ public abstract class ScreenControl {
         Button likeButton = createLikeButton(review, numLikesLabel);
         Button flagButton = createFlagButton(review);
 
-        if (!extended) {
+        if (!extended && !(controller instanceof LandingPageController)) {
             Button extendedReviewButton = createReviewButton(controller, review, color);
             reviewCardMenu.getChildren().addAll(extendedReviewButton, space, likeButton, numLikesLabel, flagButton);
         } else {

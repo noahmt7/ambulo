@@ -46,7 +46,6 @@ public class ProfileController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Initializing ProfileController");
         logOutButton.setOnAction((e) -> onLogOutClicked());
 
         SystemManager systemManager = SystemManager.getInstance();

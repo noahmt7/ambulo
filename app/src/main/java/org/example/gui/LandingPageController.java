@@ -50,8 +50,6 @@ public class LandingPageController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Initializing LandingPageController");
-
         loadReviews();
         setEventHandlers();
         showFirstReview();
@@ -79,7 +77,7 @@ public class LandingPageController extends ScreenControl {
         for (int i = 0; i < vBoxes.size(); i++) {
             VBox vBox = (VBox) vBoxes.get(i);
             vBox.getChildren().clear();
-            VBox newReview = createReviewCard(reviews.get(i), reviewCardColors.get(colorIndex), true);
+            VBox newReview = createReviewCard(reviews.get(i), reviewCardColors.get(colorIndex), true, this);
             vBox.getChildren().add(newReview);
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
