@@ -386,7 +386,7 @@ public abstract class ScreenControl {
 
         HBox reviewHBox = new HBox();
         HBox menu = createReviewCardMenu(review, controller, colour, true);
-        VBox.setMargin(menu, new Insets(20, 20, 20, 20));
+        VBox.setMargin(menu, new Insets(30, 30, 30, 30));
         Region spaceVertical = new Region();
         VBox.setVgrow(spaceVertical, Priority.ALWAYS);
         overallReviewVbox.getChildren().addAll(reviewHBox, spaceVertical, menu);
@@ -395,7 +395,7 @@ public abstract class ScreenControl {
         reviewImageBox.getChildren().add(sightings);
 
         VBox reviewContentBox = extendedTextVbox(review);
-        HBox.setMargin(reviewContentBox, new Insets(20, 20, 0, 20));
+        HBox.setMargin(reviewContentBox, new Insets(30, 30, 0, 30));
         Button exitButton = createExtReviewExitButton(reviewCard);
         Region spaceHorizontal = new Region();
         HBox.setHgrow(spaceHorizontal, Priority.ALWAYS);
@@ -440,7 +440,7 @@ public abstract class ScreenControl {
     private ScrollPane createExtReviewScrollPane() {
         ScrollPane newScrollPane = new ScrollPane();
         VBox.setVgrow(newScrollPane, Priority.ALWAYS);
-        VBox.setMargin(newScrollPane, new Insets(125, 125, 125, 125));
+        VBox.setMargin(newScrollPane, new Insets(100, 100, 100, 100));
         newScrollPane.getStyleClass().add("extended-review-card__scroll");
         newScrollPane.setFitToHeight(true);
         newScrollPane.setFitToWidth(true);
@@ -471,7 +471,7 @@ public abstract class ScreenControl {
         reviewCardImage.getStyleClass().add("extended-review-card__content__image");
         reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
         reviewImageBox.getChildren().add(reviewCardImage);
-        HBox.setMargin(reviewImageBox, new Insets(20, 0, 0, 20));
+        HBox.setMargin(reviewImageBox, new Insets(30, 0, 0, 30));
         return reviewImageBox;
     }
 
@@ -497,7 +497,7 @@ public abstract class ScreenControl {
         Button exitButton = new Button("X");
         exitButton.setOnAction(e -> {exitReview(review);});
         exitButton.getStyleClass().add("extended-review-card__content__exit-button");
-        HBox.setMargin(exitButton, new Insets(20, 20, 0, 0));
+        HBox.setMargin(exitButton, new Insets(30, 30, 0, 0));
         return exitButton;
     }
 
