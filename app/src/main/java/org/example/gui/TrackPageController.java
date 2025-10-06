@@ -5,6 +5,7 @@ import javafx.collections.FXCollections;
 import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.web.WebEngine;
@@ -13,6 +14,7 @@ import javafx.stage.Stage;
 import netscape.javascript.JSObject;
 import org.example.SystemManager;
 import org.example.models.Review;
+import org.example.models.Sighting;
 import org.example.models.Track;
 import org.example.services.JavaScriptBridge;
 import org.example.services.TrackService;
@@ -21,6 +23,7 @@ import org.example.services.ReviewService;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class TrackPageController extends ScreenControl {
 
@@ -56,6 +59,9 @@ public class TrackPageController extends ScreenControl {
 
     @FXML
     private Slider starsSlider;
+
+    @FXML
+    private VBox trackInformationVBox;
 
     private Track currentTrack;
 
@@ -118,6 +124,7 @@ public class TrackPageController extends ScreenControl {
         initMap();
         inputErrorsLabel.setText("");
         this.displayCurrentSightings("", true);
+        displayTopSightings();
     }
 
     /**
@@ -279,6 +286,33 @@ public class TrackPageController extends ScreenControl {
         );
     }
 
+    private void displayTopSightings() {
+        VBox topSightings = new VBox();
+        Map<Sighting, String> allSightings = sm.getTrackService().getTopSightings();
+        int i = 0;
+        for (Map.Entry<Sighting, String> sighting : allSightings.entrySet()) {
+            if (i < 3) {
+                HBox topSightingContainer = new HBox();
+                String numberSighting = sighting.getValue();
+                Label numSightingLabel = new Label();
+                numSightingLabel.setText(numberSighting + " x ");
+                Label sightingTypeLabel = new Label();
+                Sighting currentSighting = sighting.getKey();
+                System.out.println("venacular: " + currentSighting.getVernacularName());
+                System.out.println("te reo name: " + currentSighting.getTeReoTranslation());
+                if (!(currentSighting.getTeReoTranslation() == "")) {
+                    sightingTypeLabel.setText(currentSighting.getVernacularName() + " | " + currentSighting.getTeReoTranslation());
+                } else {
+                    sightingTypeLabel.setText(currentSighting.getVernacularName());
+                }
+                topSightingContainer.getChildren().addAll(numSightingLabel, sightingTypeLabel);
+                topSightings.getChildren().add(topSightingContainer);
+            }
+            i++;
+        }
+
+        trackInformationVBox.getChildren().add(topSightings);
+    }
 }
 
 

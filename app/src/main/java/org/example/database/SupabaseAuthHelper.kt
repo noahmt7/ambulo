@@ -165,6 +165,29 @@ object SupabaseAuthHelper {
         }
     }
 
+    @JvmStatic
+    fun javaQueryDBTopSightings(functionStr: String, trackId: Int): String {
+        return runBlocking {
+            queryDBTopSightings(functionStr, trackId)
+        }
+    }
+
+    @JvmStatic
+    suspend fun queryDBTopSightings(functionStr: String, trackId: Int): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = functionStr,
+                parameters = buildJsonObject {
+                    put("trackid", trackId)
+                })
+            return result.data
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
     /**
      * Given a database function name (defined in our Supabase project) and a track name we are searching for
      * Calls the function with the client and return its result

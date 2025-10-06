@@ -2,12 +2,15 @@ package org.example.services;
 
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
+import org.example.models.Sighting;
 import org.example.models.Track;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class TrackService {
     private final SystemManager sm;
@@ -97,5 +100,27 @@ public class TrackService {
         }
 
         return results;
+    }
+
+    public Map<Sighting, String> getTopSightings() {
+        Track currentTrack = SystemManager.getSelectedTrack();
+        String result = SupabaseAuthHelper.javaQueryDBTopSightings("all_sightings_and_counts_of_track", currentTrack.getId());
+        JSONArray sightings = new JSONArray(result);
+        Map<Sighting, String> sightingsAndAmounts = new HashMap<>();
+        for (int i = 0; i < sightings.length(); i++) {
+            Sighting sighting = new Sighting(0, null, null);
+            JSONObject currentSighting = sightings.getJSONObject(i);
+            sighting.setVernacularName(currentSighting.getString("vernacular"));
+            System.out.println("overalll:::::" + currentSighting);
+            if (!(currentSighting.isNull("te_reo"))) {
+                System.out.println("HERE!!!");
+                System.out.println(currentSighting.get("te_reo"));
+                sighting.setTeReoTranslation(currentSighting.getString("te_reo"));
+            } else {
+                sighting.setTeReoTranslation("");
+            }
+            sightingsAndAmounts.put(sighting, (String) currentSighting.get("num_sightings"));
+        }
+        return sightingsAndAmounts;
     }
 }
