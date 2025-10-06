@@ -1,6 +1,7 @@
 package org.example.gui;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
@@ -227,7 +228,9 @@ public class AllTracksController extends ScreenControl {
         tracksVBox.getChildren().clear();
         if (sm.getTrackService().getReturnedTracks().size() == 0) {
             Label noTracksLabel = new Label("No Tracks Found.");
-            noTracksLabel.setStyle("-fx-alignment: Pos.CENTER;");
+            noTracksLabel.setStyle("-fx-font-size: 50");
+            tracksVBox.setAlignment(Pos.CENTER);
+
             tracksVBox.getChildren().setAll(noTracksLabel);
         }
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
