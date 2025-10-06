@@ -101,7 +101,13 @@ public class TrackService {
         return results;
     }
 
-    public static String getTrackImageUrl(String imageName) {
-        return SupabaseBuckets.bucketGet(imageName);
+    public String getMostLikedReviewImage(int trackId) {
+        String result = SupabaseAuthHelper.javaGetMostLikedReviewImage(trackId);
+        JSONArray jsonArray = new JSONArray(result);
+        if (jsonArray.length() > 0) {
+            JSONObject firstResult = jsonArray.getJSONObject(0);
+            return firstResult.getString("image");
+        }
+        return null;
     }
 }

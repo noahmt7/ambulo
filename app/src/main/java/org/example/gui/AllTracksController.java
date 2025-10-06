@@ -10,6 +10,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
 import org.example.SystemManager;
+import org.example.database.SupabaseBuckets;
 import org.example.models.Track;
 import javafx.scene.input.KeyCode;
 import javafx.scene.image.ImageView;
@@ -171,7 +172,16 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackPreviewImage(Track track) {
         HBox allTracksContainerImage = new HBox();
         allTracksContainerImage.getStyleClass().add("review-preview__content__image");
-        allTracksContainerImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+
+        String mostLikedImage = sm.getTrackService().getMostLikedReviewImage(track.getId());
+        System.out.println(mostLikedImage);
+
+        if (mostLikedImage != null) {
+            allTracksContainerImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(mostLikedImage) + "');");
+        } else {
+            allTracksContainerImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+        }
+
         return allTracksContainerImage;
     }
 
@@ -287,7 +297,15 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackCardImage(Track track) {
         HBox trackCardImage = new HBox();
         trackCardImage.getStyleClass().add("review-card__content__image");
-        trackCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+
+        String mostLikedImage = sm.getTrackService().getMostLikedReviewImage(track.getId());
+
+        if (mostLikedImage != null) {
+            trackCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(mostLikedImage) + "');");
+        } else {
+            trackCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+        }
+
         return trackCardImage;
     }
 
