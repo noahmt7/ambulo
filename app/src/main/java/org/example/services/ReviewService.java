@@ -22,7 +22,8 @@ public class ReviewService {
 
     private final SystemManager systemManager;
     private Path selectedImage;
-    private final ArrayList<Integer> sightings = new ArrayList<>();
+    private final ArrayList<String> sightings = new ArrayList<>();
+    private final ArrayList<Integer> integerSightings = new ArrayList<>();
     private final HashMap<String, Integer> species = new HashMap<>();
     private ArrayList<Review> trackReviews = new ArrayList<>();
     int newReviewHours;
@@ -42,8 +43,9 @@ public class ReviewService {
         return selectedImage;
     }
 
-    public void addSighting(String sighting) {sightings.add(species.get(sighting));}
-
+    public ArrayList<String> getSelectedSightings() {return sightings;}
+    public void addSighting(String sighting) {sightings.add(sighting);}
+    public void removeSighting(String sighting) {sightings.remove(sighting);}
     public void clearSightings() {sightings.clear();}
 
     public HashMap<String, Integer> getSpecies() {return species;}
@@ -205,7 +207,8 @@ public class ReviewService {
      **/
     public int writeReviewtoDatabase(Review newReview, String imageType, int trackId) {
         String newReviewId = SupabaseAuthHelper.javainsertReviewDB(newReview, imageType, trackId);
-        Integer[] kotlinSightings = sightings.toArray(new Integer[0]);
+        convertSightingsToInteger();
+        Integer[] kotlinSightings = integerSightings.toArray(new Integer[0]);
         SupabaseAuthHelper.javainsertSightingDB(kotlinSightings, Integer.parseInt(newReviewId));
         return Integer.parseInt(newReviewId);
     }
@@ -381,6 +384,20 @@ public class ReviewService {
             }
         }
         trackReviews = visibleReviews;
+    }
+
+    public String sightingsToString() {
+        String result = "";
+        for (String sighting : sightings) {
+            result +=  sighting + ", ";
+        }
+        return result.substring(0, result.length() - 2);
+    }
+
+    private void convertSightingsToInteger() {
+        for (String sighting : sightings) {
+            integerSightings.add(species.get(sighting));
+        }
     }
 
 }

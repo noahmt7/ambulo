@@ -23,34 +23,27 @@ import java.util.List;
 public class TrackPageController extends ScreenControl {
 
     @FXML
-    private Label trackNameLabel, inputErrorsLabel, currentSightingsLabel, taggedStatusLabel;
+    private Label trackNameLabel, inputErrorsLabel, currentSightingsLabel, taggedStatusLabel, descriptionLabel,
+            difficultyLabel, lengthLabel, imageNameLabel, sightingInputErrorsLabel;
 
     @FXML
-    private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton;
-
-    @FXML
-    private Label descriptionLabel, difficultyLabel, lengthLabel, imageNameLabel;
+    private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton,
+            addMySightingButton, newSpeciesButton, removeMySightingButton, clearMySightingsButton, selectSightingsButton;
 
     @FXML
     private WebView mapWebView;
 
     @FXML
-    private VBox allReviewsVBox;
+    private VBox allReviewsVBox, trackPageContentVBox, individualTrackPageVbox, writeReviewVbox, sightingsVbox;
 
     @FXML
-    private VBox trackPageContentVBox;
-
-    @FXML
-    private VBox individualTrackPageVbox, writeReviewVbox;
-
-    @FXML
-    private TextField hoursTextField, minutesTextField;
+    private TextField hoursTextField, minutesTextField, searchSpeciesTextField;
 
     @FXML
     private TextArea commentTextArea;
 
     @FXML
-    private ComboBox<String> speciesComboBox;
+    private ListView<String> allSpeciesListView, mySightingsListView;
 
     @FXML
     private Slider starsSlider;
@@ -80,9 +73,14 @@ public class TrackPageController extends ScreenControl {
         uploadButton.setOnAction(e -> onUploadButtonClick());
         addSightingButton.setOnAction(e -> onAddSightingButtonClick());
         clearSightingButton.setOnAction(e -> onClearSightingButtonClick());
+        selectSightingsButton.setOnAction(e -> onSelectSightingsButtonClick());
+        addMySightingButton.setOnAction(e -> onAddMySightingButtonClick());
+        removeMySightingButton.setOnAction(e -> onRemoveMySightingButtonClick());
+        clearMySightingsButton.setOnAction(e -> onClearMySightingsButtonClick());
         sm.getReviewService().getInitialSpecies();
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
+        sightingsVbox.setVisible(false);
 
         mapWebView.setContextMenuEnabled(false);
 
@@ -110,9 +108,10 @@ public class TrackPageController extends ScreenControl {
         displayReviews(sm.getReviewService().getDisplayReviews());
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
+        sightingsVbox.setVisible(false);
         initMap();
         inputErrorsLabel.setText("");
-        this.displayCurrentSightings("", true);
+        displayCurrentSightings("", true);
     }
 
     /**
@@ -125,7 +124,7 @@ public class TrackPageController extends ScreenControl {
         if (SystemManager.getInstance().getUser() != null) {
             individualTrackPageVbox.setVisible(false);
             writeReviewVbox.setVisible(true);
-            speciesComboBox.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
+            sightingsVbox.setVisible(false);
             System.out.println("Post button pressed! Setting buttons to enabled.");
         } else {
             System.out.println("You are not logged in");
@@ -150,6 +149,7 @@ public class TrackPageController extends ScreenControl {
             sm.getReviewService().processReview(starsSlider.getValue(), comment, sm.getTrackService().getCurrentTrack().getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
+            sightingsVbox.setVisible(false);
             SystemManager.getNavigator().launchTrackPage();
         } else {
             if (errorMessageDuration != null) {
@@ -169,6 +169,7 @@ public class TrackPageController extends ScreenControl {
     public void onBackButtonClick() {
         writeReviewVbox.setVisible(false);
         individualTrackPageVbox.setVisible(true);
+        sightingsVbox.setVisible(false);
     }
 
     /**
@@ -188,20 +189,14 @@ public class TrackPageController extends ScreenControl {
         }
     }
 
-    /**
-     * A user selects a species which they sighted from the speciesComboBox. This selected animal is added to a list of
-     * sightings and then removed from the list of available species so that you cannot sight a species more than once.
-     **/
+
     @FXML
     public void onAddSightingButtonClick() {
-        String currSelected = speciesComboBox.getEditor().getText().trim();
-        if (!currSelected.isEmpty()) {
-            sm.getReviewService().addSighting(currSelected);
-            this.displayCurrentSightings(currSelected, false);
-            speciesComboBox.getSelectionModel().clearSelection();
-            speciesComboBox.getEditor().clear();
-            speciesComboBox.getItems().remove(currSelected);
-        }
+        writeReviewVbox.setVisible(false);
+        individualTrackPageVbox.setVisible(false);
+        sightingsVbox.setVisible(true);
+        displayCurrentSightings("", true);
+        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
     }
 
     /**
@@ -210,17 +205,58 @@ public class TrackPageController extends ScreenControl {
      **/
     @FXML
     public void onClearSightingButtonClick() {
-        speciesComboBox.getSelectionModel().clearSelection();
-        speciesComboBox.getEditor().clear();
-        speciesComboBox.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
         sm.getReviewService().clearSightings();
-        this.displayCurrentSightings("", true);
+        mySightingsListView.getItems().clear();
+        displayCurrentSightings("", true);
+    }
+
+
+    @FXML
+    public void onSelectSightingsButtonClick() {
+        writeReviewVbox.setVisible(true);
+        individualTrackPageVbox.setVisible(false);
+        sightingsVbox.setVisible(false);
+        System.out.println("Selected sightings: " + sm.getReviewService().getSelectedSightings());
+        System.out.println("String sightings: " + sm.getReviewService().sightingsToString());
+        displayCurrentSightings(sm.getReviewService().sightingsToString(), false);
+    }
+
+    @FXML
+    public void onAddMySightingButtonClick() {
+        String currSelected = allSpeciesListView.getSelectionModel().getSelectedItem();
+        if (!currSelected.isEmpty()) {
+            sm.getReviewService().addSighting(currSelected);
+            allSpeciesListView.getSelectionModel().clearSelection();
+            allSpeciesListView.getItems().remove(currSelected);
+            mySightingsListView.getItems().add(currSelected);
+        }
+    }
+
+
+    @FXML
+    public void onRemoveMySightingButtonClick() {
+        String currSelected = mySightingsListView.getSelectionModel().getSelectedItem();
+        if (!currSelected.isEmpty()) {
+            sm.getReviewService().removeSighting(currSelected);
+            mySightingsListView.getSelectionModel().clearSelection();
+            mySightingsListView.getItems().remove(currSelected);
+            allSpeciesListView.getItems().add(currSelected);
+        }
+    }
+
+
+    @FXML
+    public void onClearMySightingsButtonClick() {
+        mySightingsListView.getItems().clear();
+        sm.getReviewService().clearSightings();
+        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
+        displayCurrentSightings("", true);
     }
 
     /**
      * Updates currentSightingsLabel and tagged Status Labels to match the current sightings tagged by the user
      * @param sighting the new sighting to be added
-     * @param shouldClear  weather the label should be reset
+     * @param shouldClear  whether the label should be reset
      */
     private void displayCurrentSightings(String sighting, Boolean shouldClear) {
         if (shouldClear) {
