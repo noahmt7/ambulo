@@ -77,7 +77,7 @@ public class TrackPageController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        reviewsList = sm.getTrackService().getTrackReviews(SystemManager.getSelectedTrack());
+        sm.getReviewService().getTrackReviews(SystemManager.getSelectedTrack());
         postButton.setOnAction(e -> onPostButtonClick());
         continueButton.setOnAction(e -> onContinueButtonClick());
         backButton.setOnAction(e -> onBackButtonClick());
@@ -217,7 +217,7 @@ public class TrackPageController extends ScreenControl {
     public void onClearSightingButtonClick() {
         speciesComboBox.getSelectionModel().clearSelection();
         speciesComboBox.getEditor().clear();
-        speciesComboBox.setItems(FXCollections.observableArrayList(reviewService.getSpecies().keySet()));
+        speciesComboBox.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
         sm.getReviewService().clearSightings();
         this.displayCurrentSightings("", true);
     }
