@@ -123,7 +123,7 @@
             </ScrollPane>
          </children>
       </VBox>
-      <VBox fx:id="writeReviewVbox" alignment="CENTER" StackPane.alignment="CENTER">
+      <VBox fx:id="writeReviewVbox" alignment="CENTER" visible="false" StackPane.alignment="CENTER">
          <children>
             <HBox alignment="CENTER" fillHeight="false" maxHeight="-Infinity" maxWidth="-Infinity" styleClass="review-menu" stylesheets="@../Styles/review_menu.css">
                <children>
@@ -340,7 +340,7 @@
             </HBox>
          </children>
       </VBox>
-      <VBox fx:id="sightingsVbox" alignment="CENTER" visible="false">
+      <VBox fx:id="sightingsVbox" alignment="CENTER">
          <children>
             <HBox alignment="CENTER" fillHeight="false" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="1127.0" styleClass="review-menu" stylesheets="@../Styles/review_menu.css">
                <children>
@@ -376,12 +376,29 @@
                                  <children>
                                     <HBox alignment="CENTER" prefHeight="245.0" prefWidth="584.0">
                                        <children>
-                                          <Label prefHeight="42.0" prefWidth="153.0" text="Species:">
-                                             <font>
-                                                <Font size="24.0" />
-                                             </font>
-                                          </Label>
-                                          <TextField fx:id="searchSpeciesTextField" prefHeight="40.0" prefWidth="324.0" />
+                                          <VBox prefHeight="176.0" prefWidth="560.0">
+                                             <children>
+                                                <VBox prefHeight="124.0" prefWidth="560.0">
+                                                   <children>
+                                                      <HBox alignment="CENTER" prefHeight="142.0" prefWidth="560.0">
+                                                         <children>
+                                                            <Label prefHeight="42.0" prefWidth="153.0" text="Species:">
+                                                               <font>
+                                                                  <Font size="24.0" />
+                                                               </font>
+                                                            </Label>
+                                                            <TextField fx:id="searchSpeciesTextField" prefHeight="40.0" prefWidth="324.0" />
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                </VBox>
+                                                <VBox alignment="TOP_CENTER" prefHeight="110.0" prefWidth="560.0">
+                                                   <children>
+                                                      <Button fx:id="searchSpeciesButton" mnemonicParsing="false" text="Search" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </VBox>
                                        </children>
                                     </HBox>
                                     <ListView fx:id="allSpeciesListView" prefHeight="240.0" prefWidth="611.0" />

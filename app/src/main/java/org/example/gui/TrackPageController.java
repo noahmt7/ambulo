@@ -28,7 +28,8 @@ public class TrackPageController extends ScreenControl {
 
     @FXML
     private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton,
-            addMySightingButton, newSpeciesButton, removeMySightingButton, clearMySightingsButton, selectSightingsButton;
+            addMySightingButton, newSpeciesButton, removeMySightingButton, clearMySightingsButton, selectSightingsButton,
+            searchSpeciesButton;
 
     @FXML
     private WebView mapWebView;
