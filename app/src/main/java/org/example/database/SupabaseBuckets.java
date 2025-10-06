@@ -102,18 +102,22 @@ public class SupabaseBuckets {
                 case 3:
                     reviewCardImage.setRotate(180);
                     reviewCardImage.setFitHeight(400);
+                    reviewCardImage.setFitWidth(600);
                     break;
                 case 6:
                     reviewCardImage.setRotate(90);
                     reviewCardImage.setFitWidth(400);
+                    reviewCardImage.setFitHeight(600);
                     break;
                 case 8:
                     reviewCardImage.setRotate(-90);
                     reviewCardImage.setFitWidth(400);
+                    reviewCardImage.setFitHeight(600);
                     break;
                 default:
                     reviewCardImage.setRotate(0);
                     reviewCardImage.setFitHeight(400);
+                    reviewCardImage.setFitWidth(600);
             }
 
         } catch (Exception e) {
