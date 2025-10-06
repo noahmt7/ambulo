@@ -25,7 +25,7 @@ import java.util.List;
 public class TrackPageController extends ScreenControl {
 
     @FXML
-    private Label trackNameLabel, inputErrorsLabel;
+    private Label trackNameLabel, inputErrorsLabel, currentSightingsLabel, taggedStatusLabel;
 
     @FXML
     private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton;
@@ -121,6 +121,7 @@ public class TrackPageController extends ScreenControl {
         writeReviewVbox.setVisible(false);
         initMap();
         inputErrorsLabel.setText("");
+        this.displayCurrentSightings("", true);
     }
 
     /**
@@ -202,6 +203,7 @@ public class TrackPageController extends ScreenControl {
         String currSelected = speciesComboBox.getEditor().getText().trim();
         if (!currSelected.isEmpty()) {
             reviewService.addSighting(currSelected);
+            this.displayCurrentSightings(currSelected, false);
             speciesComboBox.getSelectionModel().clearSelection();
             speciesComboBox.getEditor().clear();
             speciesComboBox.getItems().remove(currSelected);
@@ -218,6 +220,26 @@ public class TrackPageController extends ScreenControl {
         speciesComboBox.getEditor().clear();
         speciesComboBox.setItems(FXCollections.observableArrayList(reviewService.getSpecies().keySet()));
         reviewService.clearSightings();
+        this.displayCurrentSightings("", true);
+    }
+
+    /**
+     * Updates currentSightingsLabel and tagged Status Labels to match the current sightings tagged by the user
+     * @param sighting the new sighting to be added
+     * @param shouldClear  weather the label should be reset
+     */
+    private void displayCurrentSightings(String sighting, Boolean shouldClear) {
+        if (shouldClear) {
+            taggedStatusLabel.setText("No species tagged yet!");
+            currentSightingsLabel.setText("");
+        } else {
+            taggedStatusLabel.setText("Tagged: ");
+            if (currentSightingsLabel.getText().isEmpty()) {
+                currentSightingsLabel.setText(sighting);
+            } else {
+                currentSightingsLabel.setText(currentSightingsLabel.getText() + ", " + sighting);
+            }
+        }
     }
 
     /**
