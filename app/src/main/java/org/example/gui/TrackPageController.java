@@ -73,7 +73,7 @@ public class TrackPageController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        sm.getReviewService().getTrackReviews(SystemManager.getSelectedTrack());
+        sm.getReviewService().getTrackReviews(sm.getTrackService().getCurrentTrack());
         postButton.setOnAction(e -> onPostButtonClick());
         continueButton.setOnAction(e -> onContinueButtonClick());
         backButton.setOnAction(e -> onBackButtonClick());
