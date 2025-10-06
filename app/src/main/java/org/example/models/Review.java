@@ -8,6 +8,7 @@ public class Review {
     private int stars;
     private String imageURL;
     private String text;
+    private int track;
     private int numLikes;
     private boolean likedByUser;
     private boolean flaggedByUser;
@@ -46,6 +47,7 @@ public class Review {
         this.flaggedByUser = builder.flaggedByUser;
         this.isHidden = builder.isHidden;
         this.tags = builder.tags;
+        this.track = builder.track;
     }
 
 
@@ -61,6 +63,7 @@ public class Review {
         private boolean isHidden = false;
         private int duration = 1;
         private ArrayList<Sighting> tags = new ArrayList<>();
+        private int track = 1;
 
         public Builder id(int id) {this.id = id; return this;}
         public Builder username(String username) {this.username = username; return this;}
@@ -74,6 +77,7 @@ public class Review {
         public Builder duration(int duration) {this.duration = duration; return this;}
         public Builder tags(ArrayList<Sighting> tags) {this.tags = tags; return this;}
         public Review build() {return new Review(this);}
+        public Builder track(int track) {this.track = track; return this;}
     }
 
     /**
@@ -180,5 +184,7 @@ public class Review {
     public int getDuration() {
         return duration;
     }
+
+    public int getTrackId() { return track; }
 }
 

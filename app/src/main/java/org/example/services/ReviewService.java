@@ -249,6 +249,7 @@ public class ReviewService {
                     .stars(reviewRow.getInt("stars"))
                     .imageURL(reviewRow.getString("image"))
                     .text(reviewRow.getString("text"))
+                    .track(reviewRow.getInt("track"))
                     .numLikes(numLikes)
                     .likedByUser(reviewRow.getBoolean("liked"))
                     .flaggedByUser(reviewRow.getBoolean("flagged"))

@@ -4,8 +4,10 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
@@ -54,6 +56,9 @@ public class TrackPageController extends ScreenControl {
 
     @FXML
     private Slider starsSlider;
+
+    @FXML
+    private StackPane trackStackPane;
 
     private WebEngine mapWebEngine;
 
@@ -238,7 +243,7 @@ public class TrackPageController extends ScreenControl {
 
     /**
      * Iterates through every Review in the given list
-     * Calls {@link #createReviewCard(Review, String, Boolean)} and adds the new Review Card to allReviewsVBox
+     * Calls {@link #createReviewCard(Review, String, Boolean, ScreenControl)} and adds the new Review Card to allReviewsVBox
      *
      * @param reviews a list of Review Objects Associated with this track
      */
@@ -246,10 +251,29 @@ public class TrackPageController extends ScreenControl {
         List<String> reviewCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
         for (Review review : reviews) {
-            VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), true);
+            VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), true, this);
             allReviewsVBox.getChildren().add(newReview);
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
+    }
+
+    /**
+     * Method that adds the extended review to the StackPane when a review is clicked
+     * @param extendedReview the VBox of the extended review pane
+     */
+    public void reviewClicked(VBox extendedReview) {
+        trackStackPane.getChildren().add(extendedReview);
+        trackStackPane.setAlignment(extendedReview, Pos.CENTER);
+    }
+
+    /**
+     * Method that removes the extended review from the StackPane when it is exited out of
+     * @param extendedReview the VBox pane of the extended review
+     */
+    void reviewClosed(VBox extendedReview) {
+        trackStackPane.getChildren().remove(extendedReview);
+        allReviewsVBox.getChildren().clear();
+        displayReviews(sm.getReviewService().getDisplayReviews());
     }
 
     /**

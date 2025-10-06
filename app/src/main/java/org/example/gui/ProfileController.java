@@ -46,7 +46,6 @@ public class ProfileController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Initializing ProfileController");
         logOutButton.setOnAction((e) -> onLogOutClicked());
 
         SystemManager systemManager = SystemManager.getInstance();
@@ -67,7 +66,7 @@ public class ProfileController extends ScreenControl {
      * signup/login page and updates that the user has signed out.
      **/
     private void onLogOutClicked() {
-        sm.updateSignedIn(false);
+        SystemManager.updateSignedIn(false);
         sm.getProfileService().logOutUser();
         SystemManager.getNavigator().updateProfileButton();
         SystemManager.getNavigator().launchSignupLoginPage();
@@ -93,7 +92,7 @@ public class ProfileController extends ScreenControl {
 
     /**
      * Iterates through every Review in the given list
-     * Calls {@link #createReviewCard(Review, String, Boolean)} and adds the new Review Card to the given VBox
+     * Calls {@link #createReviewCard(Review, String, Boolean, ScreenControl)} and adds the new Review Card to the given VBox
      *
      * @param reviews a list of Review Objects Associated with this track
      */
@@ -101,7 +100,7 @@ public class ProfileController extends ScreenControl {
         List<String> reviewCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
         for (Review review : reviews) {
-            VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), false);
+            VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), false, this);
             reviewsVBox.getChildren().add(newReview);
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
