@@ -15,11 +15,20 @@ public class LandingService {
 
     private int numFeaturedReviews;
 
+    /**
+     * Constructor gets LandingService instance from SystemManager
+     */
     public LandingService() {
         this.sm = SystemManager.getInstance();
         this.landingService = sm.getLandingService();
     }
 
+    /**
+     * Method gets featured reviews for carousal on landing page
+     * Method checks if user is signed in to determine what query to use
+     * Then builders review through builder pattern
+     * @return Arraylist of reviews
+     */
     public ArrayList<Review> getFeaturedReviews() {
         String result;
         if (SystemManager.getSignedIn()) {
@@ -54,6 +63,10 @@ public class LandingService {
         return reviewsList;
     }
 
+    /**
+     * Gets the number of featured reviews
+     * @return number of featured reviews
+     */
     public int getNumFeaturedReviews() {
         return numFeaturedReviews;
     }
