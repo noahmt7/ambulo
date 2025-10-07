@@ -128,6 +128,6 @@ public class TrackService {
             JSONObject firstResult = jsonArray.getJSONObject(0);
             return firstResult.getString("image");
         }
-        return null;
+        return "defaultReview.jpg";
     }
 }

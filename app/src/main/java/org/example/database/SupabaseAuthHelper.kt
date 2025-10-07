@@ -785,7 +785,7 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Calls the database function test_test_most_liked_review_image
+     * Calls the database function get_most_liked_review_image
      * to get the image for the most liked review for a given track
      *
      * @param trackId the given track id

@@ -307,10 +307,6 @@ public class AllTracksController extends ScreenControl {
 
         String mostLikedImage = sm.getTrackService().getMostLikedReviewImage(track.getId());
 
-        if (mostLikedImage == null) {
-            mostLikedImage = "defaultReview.jpg";
-        }
-
         SupabaseBuckets.correctImageRotation(mostLikedImage, trackImageView);
 
         return trackCardImage;
