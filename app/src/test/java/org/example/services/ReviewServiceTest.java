@@ -45,7 +45,7 @@ public class ReviewServiceTest {
     public void testParseReviewsFromJson() {
         String json = "[{\"id\":7,\"username\":\"testuser\",\"stars\":3," +
                 "\"image\":\"testimage.jpg\",\"text\":\"Some descriptive text\"," +
-                "\"liked\":true,\"flagged\":false,\"hidden\":false}]";
+                "\"track\":1,\"liked\":true,\"flagged\":false,\"hidden\":false}]";
 
         List<Review> reviews = reviewService.parseReviewsFromJson(json);
         Review review = reviews.getFirst();
@@ -56,6 +56,7 @@ public class ReviewServiceTest {
         Assertions.assertEquals(3, review.getStars());
         Assertions.assertEquals("testimage.jpg", review.getImageURL());
         Assertions.assertEquals("Some descriptive text", review.getText());
+        Assertions.assertEquals(1, review.getTrackId());
         Assertions.assertTrue(review.getLikedByUser());
         Assertions.assertFalse(review.getFlaggedByUser());
         Assertions.assertFalse(review.getHidden());
