@@ -2,6 +2,7 @@ package org.example.gui;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.scene.control.*;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
@@ -298,13 +299,19 @@ public class AllTracksController extends ScreenControl {
         HBox trackCardImage = new HBox();
         trackCardImage.getStyleClass().add("review-card__content__image");
 
+        ImageView trackImageView = new ImageView();
+        trackImageView.setPreserveRatio(true);
+
+        Group imageGroup = new Group(trackImageView);
+        trackCardImage.getChildren().add(imageGroup);
+
         String mostLikedImage = sm.getTrackService().getMostLikedReviewImage(track.getId());
 
-        if (mostLikedImage != null) {
-            trackCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(mostLikedImage) + "');");
-        } else {
-            trackCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+        if (mostLikedImage == null) {
+            mostLikedImage = "defaultReview.jpg";
         }
+
+        SupabaseBuckets.correctImageRotation(mostLikedImage, trackImageView);
 
         return trackCardImage;
     }
