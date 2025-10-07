@@ -13,11 +13,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
+<VBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.ProfileController">
    <children>
       <HBox>
          <children>
-            <VBox alignment="TOP_CENTER" prefHeight="977.0" prefWidth="560.0" spacing="10.0" style="-fx-background-color: #14251d; -fx-border-width: 0.5; -fx-border-color: #000000;" HBox.hgrow="ALWAYS">
+            <VBox fx:id="profileSideVBox" alignment="TOP_CENTER" prefHeight="977.0" prefWidth="560.0" spacing="10.0" style="-fx-background-color: #14251d; -fx-border-width: 0.5; -fx-border-color: #000000;" HBox.hgrow="ALWAYS">
                <children>
                   <Label fx:id="usernameLabel" alignment="CENTER" prefHeight="63.0" text="Username" textFill="#b4db74" wrapText="true">
                      <VBox.margin>

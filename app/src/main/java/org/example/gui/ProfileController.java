@@ -2,7 +2,12 @@ package org.example.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.text.Font;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.example.SystemManager;
@@ -18,7 +23,7 @@ public class ProfileController extends ScreenControl {
     private Button logOutButton;
 
     @FXML
-    private VBox userPostsVBox, savedPostsVBox;
+    private VBox userPostsVBox, savedPostsVBox, profileSideVBox;
 
     @FXML
     private ScrollPane userPostsScrollPane, savedPostsScrollPane;
@@ -59,6 +64,8 @@ public class ProfileController extends ScreenControl {
         profileTabPane.getTabs().remove(savedTracksTab);
 //        To make visible later
 //        profileTabPane.getTabs().add(savedTracksTab);
+
+        setModerationButton();
     }
 
     /**
@@ -104,6 +111,21 @@ public class ProfileController extends ScreenControl {
             reviewsVBox.getChildren().add(newReview);
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
+    }
+
+    private void setModerationButton() {
+        Button modViewButton = new Button();
+        Font font = new Font("System", 18);
+        modViewButton.setText("Moderation View");
+        modViewButton.setFont(font);
+        modViewButton.setOnAction((e) -> {
+            SystemManager.getNavigator().launchModerationPage();
+        });
+
+        Region space = new Region();
+        VBox.setVgrow(space, Priority.ALWAYS);
+
+        profileSideVBox.getChildren().addAll(space, modViewButton);
     }
 }
 

@@ -138,6 +138,14 @@ public class ScreenNavigator extends ScreenControl {
         launchPage(controller);
     }
 
+    /**
+     * This method calls the to launch the moderation page.
+     */
+    public void launchModerationPage() {
+        ScreenControl controller = new ModerationPageController();
+        launchPage(controller);
+    }
+
     public static ScreenControl getController() {
         return controller;
     }

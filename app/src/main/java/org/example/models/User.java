@@ -8,6 +8,7 @@ public class User {
     private String username;
     private String createdAt;
     private String profileImageUrl;
+    private String role;
 
     /**
      * Constructor for User
