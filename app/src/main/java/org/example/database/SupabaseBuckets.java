@@ -21,6 +21,12 @@ public class SupabaseBuckets {
 
     private static final HttpClient client = HttpClient.newHttpClient();
 
+    /**
+     * This method gets an image stored in the Supabase Bucket, returning a URL which can then be used by imageViews
+     * to display
+     * @param imageName The name of the image stored in the bucket which is to be fetched
+     * @return String containing the web URL of the image
+     **/
     public static String bucketGet(String imageName) {
 
         String url = SupabaseAuthHelper.getSupabaseURL();
@@ -30,6 +36,14 @@ public class SupabaseBuckets {
         return url;
     }
 
+    /**
+     * This method posts an image to the bucket, authorizing the request to post with a JWT
+     * @param filePath The Path object containing the file which the user selected to upload
+     * @param imageType The extension of the image (i.e. .jpg, .png etc.) so that the name given to the image in the
+     *                  bucket can maintain this type
+     * @param newReviewId The id of the new review to which this image is attached to. This is important for the image
+     *                    naming process
+     **/
     public static void bucketPost(Path filePath, String imageType, int newReviewId) {
 
         String url = SupabaseAuthHelper.getSupabaseURL();
@@ -71,6 +85,13 @@ public class SupabaseBuckets {
         }
     }
 
+    /**
+     * This method reads metadata containing the orientation of a loaded image (from the bucket) and rotates the image
+     * such that it is upright. If the requested metadata does not exist, the image is assumed to be up-right
+     * @param reviewImageURL The string containing the name for the image which is to be uploaded (and potentially
+     *                       fetched from the bucket).
+     * @param reviewCardImage The ImageView to which the image will be displayed within on the review card
+     **/
     public static void correctImageRotation(String reviewImageURL, ImageView reviewCardImage) {
         try {
             InputStream imageStream;
@@ -82,8 +103,10 @@ public class SupabaseBuckets {
 
             // Read EXIF metadata
             Metadata metadata = ImageMetadataReader.readMetadata(imageStream);
+            // Checking for a specific directory in the header
             ExifIFD0Directory directory = metadata.getFirstDirectoryOfType(ExifIFD0Directory.class);
             int orientation = 1;
+            // Checking for the orientation tag/field in the metadata directory. If it exists, then we read it!
             if (directory != null && directory.containsTag(ExifIFD0Directory.TAG_ORIENTATION)) {
                 orientation = directory.getInt(ExifIFD0Directory.TAG_ORIENTATION);
             }
