@@ -12,6 +12,7 @@ import javafx.scene.web.WebView;
 import javafx.stage.Stage;
 import netscape.javascript.JSObject;
 import org.example.SystemManager;
+import org.example.database.SupabaseAuthHelper;
 import org.example.models.Review;
 import org.example.services.JavaScriptBridge;
 
@@ -259,7 +260,15 @@ public class TrackPageController extends ScreenControl {
 
     @FXML
     public void onNewSpeciesButtonClick() {
-
+        String newSpeciesName = searchSpeciesTextField.getText().strip();
+        //TODO: Check if the newSpeciesName is already in the list of species
+        if (newSpeciesName.isBlank() || !sm.getSightingService().validSpecies(newSpeciesName)) {
+            sightingInputErrorsLabel.setText("Please enter a valid and full scientific species name to add.");
+        } else {
+            sightingInputErrorsLabel.setText("");
+            String newSpeciesVernName = sm.getSightingService().getNewSpecies().getVernacularName();
+            allSpeciesListView.getItems().add(newSpeciesVernName);
+        }
     }
 
 

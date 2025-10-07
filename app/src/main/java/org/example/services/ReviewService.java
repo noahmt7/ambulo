@@ -49,6 +49,10 @@ public class ReviewService {
     public void clearSightings() {sightings.clear();}
 
     public HashMap<String, Integer> getSpecies() {return species;}
+    public void addSpecies(Sighting newSpecies) {
+        Integer newIndex = species.size();
+        species.put(newSpecies.getVernacularName(), newIndex);
+    }
 
     public void resetSelectedImage() {
         this.selectedImage = null;
@@ -354,7 +358,7 @@ public class ReviewService {
         JSONArray sightings = new JSONArray(result);
         ArrayList<Sighting> tags = new ArrayList<>();
         for (int i = 0; i < sightings.length(); i++) {
-            Sighting sighting = new Sighting(0, null, null);
+            Sighting sighting = new Sighting(0, null, null, null);
             JSONObject sightingRow = sightings.getJSONObject(i);
             sighting.setVernacularName(sightingRow.getString("vernacular"));
             if (!sightingRow.isNull("te_reo_translation")) {

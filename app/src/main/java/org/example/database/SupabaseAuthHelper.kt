@@ -13,6 +13,7 @@ import io.github.jan.supabase.postgrest.result.PostgrestResult
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
 import org.example.models.Review
+import org.example.models.Sighting
 import reactor.core.publisher.Mono
 import java.util.*
 
@@ -713,6 +714,33 @@ object SupabaseAuthHelper {
             throw java.lang.IllegalArgumentException(e.errorDescription)
         } catch (e: PostgrestRestException) {
             throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+
+    @JvmStatic
+    suspend fun insertNewSpcies(newSpecies: Sighting) {
+        try {
+            supabase.postgrest.rpc(
+                function = "add_new_species",
+                parameters = buildJsonObject {
+                    put("scientificname", newSpecies.scientificName)
+                    put("vernacularname", newSpecies.vernacularName)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+
+    @JvmStatic
+    fun javaInsertNewSpecies(newSpecies: Sighting) {
+        return runBlocking {
+            insertNewSpcies(newSpecies)
         }
     }
 }
