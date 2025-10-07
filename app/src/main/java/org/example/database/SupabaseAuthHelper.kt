@@ -748,6 +748,41 @@ object SupabaseAuthHelper {
             throw java.lang.IllegalArgumentException(e.message)
         }
     }
+
+    /**
+     * Allows [getFeaturedReviews] to be called by a Java Class
+     *
+     * @param userId the given user id
+     */
+    @JvmStatic
+    fun javaGetFeaturedReviews(userId: String): String {
+        return runBlocking {
+            getFeaturedReviews(userId)
+        }
+    }
+
+    /**
+     * Calls the database function get_review_sightings to get sightings for the relevant review
+     *
+     * @param userId the given user id
+     */
+    @JvmStatic
+    suspend fun getFeaturedReviews(userId: String): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "test_get_featured_reviews",
+                parameters = buildJsonObject {
+                    put("user_id", userId)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
 }
 
 
