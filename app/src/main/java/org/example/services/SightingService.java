@@ -11,6 +11,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class SightingService {
@@ -118,6 +119,16 @@ public class SightingService {
 
     public void uploadSpeciesToDB() {
         SupabaseAuthHelper.javaInsertNewSpecies(newSpecies);
+    }
+
+    public boolean speciesIsNew(String enteredSpeciesName) {
+        ArrayList<Sighting> allSpecies = sm.getReviewService().getSpecies();
+        for (Sighting species : allSpecies) {
+            if (species.getScientificName().equals(enteredSpeciesName)) {
+                return false;
+            }
+        }
+        return true;
     }
 
 }

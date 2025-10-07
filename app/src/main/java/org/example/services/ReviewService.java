@@ -1,6 +1,7 @@
 package org.example.services;
 
 import javafx.stage.FileChooser;
+import org.checkerframework.checker.units.qual.A;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
@@ -24,7 +25,8 @@ public class ReviewService {
     private Path selectedImage;
     private final ArrayList<String> sightings = new ArrayList<>();
     private final ArrayList<Integer> integerSightings = new ArrayList<>();
-    private final HashMap<String, Integer> species = new HashMap<>();
+    private final ArrayList<Sighting> species = new ArrayList<>();
+    private final ArrayList<String> speciesNames = new ArrayList<>();
     private ArrayList<Review> trackReviews = new ArrayList<>();
     int newReviewHours;
     int newReviewMinutes;
@@ -48,11 +50,10 @@ public class ReviewService {
     public void removeSighting(String sighting) {sightings.remove(sighting);}
     public void clearSightings() {sightings.clear();}
 
-    public HashMap<String, Integer> getSpecies() {return species;}
-    public void addSpecies(Sighting newSpecies) {
-        Integer newIndex = species.size();
-        species.put(newSpecies.getVernacularName(), newIndex);
-    }
+    public ArrayList<String> getSpeciesNames() {return speciesNames;}
+
+    public ArrayList<Sighting> getSpecies() {return species;}
+    public void addSpecies(Sighting newSpecies) {species.add(newSpecies);}
 
     public void resetSelectedImage() {
         this.selectedImage = null;
@@ -224,13 +225,17 @@ public class ReviewService {
      * review and the id of that species is uploaded into the DB (rather than just the name).
      **/
     public void getInitialSpecies() {
-        var result = SupabaseAuthHelper.javaQueryDB("get_vernacular_names");
-        JSONArray speciesNames = new JSONArray(result);
+        var result = SupabaseAuthHelper.javaQueryDB("get_all_species");
+        JSONArray allSpecies = new JSONArray(result);
 
-        for (int i = 0; i < speciesNames.length(); i++) {
-            JSONObject speciesName = speciesNames.getJSONObject(i);
+        for (int i = 0; i < allSpecies.length(); i++) {
+            JSONObject speciesObject = allSpecies.getJSONObject(i);
+            int speciesId = speciesObject.getInt("species_id");
+            String speciesVernacularName = speciesObject.getString("vernacular");
+            speciesNames.add(speciesVernacularName);
+            String speciesScientificName = speciesObject.getString("scientific");
 
-            species.put(speciesName.getString("vernacular"), speciesName.getInt("species_id"));
+            species.add(new Sighting(speciesId, speciesVernacularName, speciesScientificName, null));
         }
     }
 
@@ -400,7 +405,11 @@ public class ReviewService {
 
     private void convertSightingsToInteger() {
         for (String sighting : sightings) {
-            integerSightings.add(species.get(sighting));
+            for (Sighting species : species) {
+                if (species.getVernacularName().equals(sighting)) {
+                    integerSightings.add(species.getId());
+                }
+            }
         }
     }
 

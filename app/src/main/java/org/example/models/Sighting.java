@@ -7,11 +7,11 @@ public class Sighting {
     private String teReoTranslation;
     private String scientificName;
 
-    public Sighting(int id, String vernacularName, String teReoTranslation, String scientificName) {
+    public Sighting(int id, String vernacularName, String scientificName, String teReoTranslation) {
         this.id = id;
         this.vernacularName = vernacularName;
-        this.teReoTranslation = teReoTranslation;
         this.scientificName = scientificName;
+        this.teReoTranslation = teReoTranslation;
     }
 
     public int getId() {return id;}
@@ -26,6 +26,6 @@ public class Sighting {
 
     @Override
     public String toString() {
-        return "Sighting: " + id + " " + vernacularName + " " + teReoTranslation + " " + scientificName;
+        return String.format("Sighting: [id:%s] [vernacular:%s] [scientific:%s] [te_reo:%s]", id, vernacularName, scientificName, teReoTranslation);
     }
 }

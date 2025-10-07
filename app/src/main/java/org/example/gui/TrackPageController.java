@@ -200,7 +200,7 @@ public class TrackPageController extends ScreenControl {
         individualTrackPageVbox.setVisible(false);
         sightingsVbox.setVisible(true);
         displayCurrentSightings("", true);
-        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
+        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpeciesNames()));
     }
 
     /**
@@ -253,7 +253,7 @@ public class TrackPageController extends ScreenControl {
     public void onClearMySightingsButtonClick() {
         mySightingsListView.getItems().clear();
         sm.getReviewService().clearSightings();
-        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
+        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpeciesNames()));
         displayCurrentSightings("", true);
     }
 
@@ -261,13 +261,16 @@ public class TrackPageController extends ScreenControl {
     @FXML
     public void onNewSpeciesButtonClick() {
         String newSpeciesName = searchSpeciesTextField.getText().strip();
-        //TODO: Check if the newSpeciesName is already in the list of species
-        if (newSpeciesName.isBlank() || !sm.getSightingService().validSpecies(newSpeciesName)) {
-            sightingInputErrorsLabel.setText("Please enter a valid and full scientific species name to add.");
+        if (sm.getSightingService().speciesIsNew(newSpeciesName)){
+            if (newSpeciesName.isBlank() || !sm.getSightingService().validSpecies(newSpeciesName)) {
+                sightingInputErrorsLabel.setText("Please enter a valid and full scientific species name to add.");
+            } else {
+                sightingInputErrorsLabel.setText("");
+                String newSpeciesVernName = sm.getSightingService().getNewSpecies().getVernacularName();
+                allSpeciesListView.getItems().add(newSpeciesVernName);
+            }
         } else {
-            sightingInputErrorsLabel.setText("");
-            String newSpeciesVernName = sm.getSightingService().getNewSpecies().getVernacularName();
-            allSpeciesListView.getItems().add(newSpeciesVernName);
+            sightingInputErrorsLabel.setText("Species already exists.");
         }
     }
 
@@ -277,7 +280,7 @@ public class TrackPageController extends ScreenControl {
         String searchQuery = searchSpeciesTextField.getText();
         if (!searchQuery.isEmpty()) {
             ArrayList<String> newResults = new ArrayList<>();
-            for (String s : sm.getReviewService().getSpecies().keySet()) {
+            for (String s : sm.getReviewService().getSpeciesNames()) {
                 if (s.toLowerCase().contains(searchQuery.toLowerCase())) {
                     System.out.println("adding to results: " + s);
                     newResults.add(s);
@@ -285,7 +288,7 @@ public class TrackPageController extends ScreenControl {
             }
             allSpeciesListView.setItems(FXCollections.observableArrayList(newResults));
         } else {
-            allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
+            allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpeciesNames()));
         }
     }
 
