@@ -275,7 +275,7 @@ object SupabaseAuthHelper {
             try {
                 val userId = session.user?.id
                 val result = supabase.postgrest.rpc(
-                    function = "select_user_with_id",
+                    function = "new_select_user_with_id",
                     parameters = buildJsonObject {
                         put("user_id", userId)
                     }

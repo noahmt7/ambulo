@@ -65,7 +65,9 @@ public class ProfileController extends ScreenControl {
 //        To make visible later
 //        profileTabPane.getTabs().add(savedTracksTab);
 
-        setModerationButton();
+        if (sm.getUser().getRole().equals("moderator") || sm.getUser().getRole().equals("admin")) {
+            setModerationButton();
+        }
     }
 
     /**

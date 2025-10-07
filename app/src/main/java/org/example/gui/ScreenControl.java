@@ -11,6 +11,7 @@ import org.example.SystemManager;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 import org.example.models.Sighting;
+import org.example.services.ModerationService;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -170,7 +171,16 @@ public abstract class ScreenControl {
             reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, reviewCardMenu);
         } else {
             Button trackLinkButton = createReviewButton(controller, review, color);
-            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, trackLinkButton);
+            if (controller instanceof ModerationPageController) {
+                reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, trackLinkButton);
+            } else {
+                reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, trackLinkButton);
+            }
+
+        }
+
+         {
+
         }
 
         return reviewCardTextpane;
@@ -312,7 +322,7 @@ public abstract class ScreenControl {
      * @param review the relevant Review object
      * @return setup flagButton
      */
-    private Button createFlagButton(Review review) {
+    public Button createFlagButton(Review review) {
         Button flagButton = new Button("");
         flagButton.setOnMouseClicked(event -> {onFlagButtonClicked(review, flagButton);});
 
