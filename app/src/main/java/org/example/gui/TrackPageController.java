@@ -13,7 +13,6 @@ import javafx.stage.Stage;
 import netscape.javascript.JSObject;
 import org.example.SystemManager;
 import org.example.models.Review;
-import org.example.models.Track;
 import org.example.services.JavaScriptBridge;
 
 import java.net.URL;
@@ -78,6 +77,9 @@ public class TrackPageController extends ScreenControl {
         addMySightingButton.setOnAction(e -> onAddMySightingButtonClick());
         removeMySightingButton.setOnAction(e -> onRemoveMySightingButtonClick());
         clearMySightingsButton.setOnAction(e -> onClearMySightingsButtonClick());
+        newSpeciesButton.setOnAction(e -> onNewSpeciesButtonClick());
+        searchSpeciesButton.setOnAction(e -> onSearchSpeciesButtonClick());
+
         sm.getReviewService().getInitialSpecies();
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
@@ -252,6 +254,30 @@ public class TrackPageController extends ScreenControl {
         sm.getReviewService().clearSightings();
         allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
         displayCurrentSightings("", true);
+    }
+
+
+    @FXML
+    public void onNewSpeciesButtonClick() {
+
+    }
+
+
+    @FXML
+    public void onSearchSpeciesButtonClick() {
+        String searchQuery = searchSpeciesTextField.getText();
+        if (!searchQuery.isEmpty()) {
+            ArrayList<String> newResults = new ArrayList<>();
+            for (String s : sm.getReviewService().getSpecies().keySet()) {
+                if (s.toLowerCase().contains(searchQuery.toLowerCase())) {
+                    System.out.println("adding to results: " + s);
+                    newResults.add(s);
+                }
+            }
+            allSpeciesListView.setItems(FXCollections.observableArrayList(newResults));
+        } else {
+            allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
+        }
     }
 
     /**
