@@ -171,7 +171,7 @@ public abstract class ScreenControl {
             HBox reviewCardMenu = createReviewCardMenu(review, controller, color, false);
             reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, reviewCardMenu);
         } else {
-            HBox innerHBox = new HBox();
+            HBox innerModerationHBox = new HBox();
             Button trackLinkButton = createReviewButton(controller, review, color);
             if (controller instanceof ModerationPageController) {
                 Label flagCountLabel = new Label("Number of Flags: " + review.getNumFlags());
@@ -179,17 +179,30 @@ public abstract class ScreenControl {
                 HBox reviewEvaluation = createReviewEvaluation(review, reviewCardTextpane);
                 Region region = new Region();
                 HBox.setHgrow(region, Priority.ALWAYS);
-                innerHBox.getChildren().addAll(trackLinkButton, region, flagCountLabel, reviewEvaluation);
-                reviewCardTextpane.getChildren().addAll(trackName, rating, reviewCardTextpaneScrollPane, sightings, innerHBox);
+                innerModerationHBox.getChildren().addAll(trackLinkButton, region, flagCountLabel, reviewEvaluation);
+                reviewCardTextpane.getChildren().addAll(trackName, rating, reviewCardTextpaneScrollPane, sightings, innerModerationHBox);
 
             } else {
 //                FOR profile page, need to impliment likes aswell but no menu
-                reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, trackLinkButton);
+                HBox likes = setLikes(review);
+                HBox innerProfileHBox = new HBox();
+                Region region = new Region();
+                HBox.setHgrow(region, Priority.ALWAYS);
+                innerProfileHBox.getChildren().addAll(trackLinkButton, region, likes);
+                reviewCardTextpane.getChildren().addAll(trackName, rating, reviewCardTextpaneScrollPane, sightings, innerProfileHBox);
             }
 
         }
 
         return reviewCardTextpane;
+    }
+
+    private HBox setLikes(Review review) {
+        HBox likesHBox = new HBox();
+        Label numLikesLabel = new Label("" + review.getNumLikes());
+        Button likeButton = createLikeButton(review, numLikesLabel);
+        likesHBox.getChildren().addAll(likeButton, numLikesLabel);
+        return likesHBox;
     }
 
     private HBox createReviewEvaluation(Review review, VBox reviewCardTextpane) {
