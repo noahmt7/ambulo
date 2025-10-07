@@ -770,7 +770,7 @@ object SupabaseAuthHelper {
     suspend fun getFeaturedReviews(userId: String): String {
         try {
             val result = supabase.postgrest.rpc(
-                function = "test_get_featured_reviews",
+                function = "user_get_featured_reviews",
                 parameters = buildJsonObject {
                     put("user_id", userId)
                 }
