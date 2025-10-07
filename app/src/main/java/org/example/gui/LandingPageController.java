@@ -15,6 +15,7 @@ import org.example.models.Review;
 import org.example.services.LandingService;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class LandingPageController extends ScreenControl {
 
@@ -49,8 +50,6 @@ public class LandingPageController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Initializing LandingPageController");
-
         loadReviews();
         setEventHandlers();
         showFirstReview();
@@ -73,11 +72,14 @@ public class LandingPageController extends ScreenControl {
         ArrayList<Review> reviews =  SystemManager.getInstance().getLandingService().getFeaturedReviews();
 
         ObservableList<Node> vBoxes = carouselStackPane.getChildren();
+        List<String> reviewCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
+        int colorIndex = 0;
         for (int i = 0; i < vBoxes.size(); i++) {
             VBox vBox = (VBox) vBoxes.get(i);
             vBox.getChildren().clear();
-            VBox newReview = createReviewCard(reviews.get(i), "#FEC133", true);
+            VBox newReview = createReviewCard(reviews.get(i), reviewCardColors.get(colorIndex), true, this);
             vBox.getChildren().add(newReview);
+            colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
     }
 

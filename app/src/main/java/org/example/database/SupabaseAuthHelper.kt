@@ -10,6 +10,7 @@ import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.result.PostgrestResult
+import io.github.jan.supabase.postgrest.rpc
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
 import org.example.models.Review
@@ -215,6 +216,39 @@ object SupabaseAuthHelper {
             val data = queryDBTrackName(functionStr, params, selectedFilters)
             return@mono data
         }
+    }
+
+    /**
+     * Allows the function [queryDBTrackID] to be called from Java
+     *
+     * @param functionStr the function name which we are calling
+     * @param trackId the track ID which links to the track we are querying about
+     */
+    @JvmStatic
+    fun javaQueryDBTrackID(functionStr: String, trackId: Int): Mono<String> {
+        return mono {
+            val data = queryDBTrackID(functionStr, trackId)
+            return@mono data
+        }
+    }
+
+    /**
+     * Given a database function string name (as defined in the Supabase project) and an Integer track ID (for the
+     * track we are requesting information about)
+     * Calls the supabase and returns the result as a String
+     *
+     * @param functionStr the function name which we are calling
+     * @param trackId the track ID which links to the track we are querying about
+     */
+    @JvmStatic
+    suspend fun queryDBTrackID(functionStr: String, trackId: Int) : String {
+        val result = supabase.postgrest.rpc(
+            function = functionStr,
+            parameters = buildJsonObject {
+                put("track_id", trackId)
+            }
+        )
+        return result.data
     }
 
     /**
@@ -729,7 +763,6 @@ object SupabaseAuthHelper {
                     put("review_id", reviewId)
                 }
             )
-            print("RESULT: " + result.data)
             return result.data
 
         } catch (e: AuthRestException) {

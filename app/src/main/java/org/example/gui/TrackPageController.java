@@ -4,9 +4,11 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
@@ -62,9 +64,9 @@ public class TrackPageController extends ScreenControl {
     private Slider starsSlider;
 
     @FXML
+    private StackPane trackStackPane;
+    @FXML
     private VBox trackInformationVBox;
-
-    private Track currentTrack;
 
     private WebEngine mapWebEngine;
 
@@ -84,7 +86,7 @@ public class TrackPageController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        sm.getReviewService().getTrackReviews(SystemManager.getSelectedTrack());
+        sm.getReviewService().getTrackReviews(sm.getTrackService().getCurrentTrack());
         postButton.setOnAction(e -> onPostButtonClick());
         continueButton.setOnAction(e -> onContinueButtonClick());
         backButton.setOnAction(e -> onBackButtonClick());
@@ -105,18 +107,17 @@ public class TrackPageController extends ScreenControl {
      * Displays the name, description, difficulty and duration
      */
     private void updateTrackInfo() {
-        trackNameLabel.setText(currentTrack.getName());
-        descriptionLabel.setText(currentTrack.getDescription());
-        difficultyLabel.setText("Uauatanga | Difficulty: " + currentTrack.getDifficulty());
-        lengthLabel.setText("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(currentTrack));
+        trackNameLabel.setText(sm.getTrackService().getCurrentTrack().getName());
+        descriptionLabel.setText(sm.getTrackService().getCurrentTrack().getDescription());
+        difficultyLabel.setText("Uauatanga | Difficulty: " + sm.getTrackService().getCurrentTrack().getDifficulty());
+        lengthLabel.setText("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(sm.getTrackService().getCurrentTrack()));
     }
 
 
     @Override
     public void onDisplay() {
         VBox.setVgrow(trackPageContentVBox, Priority.ALWAYS);
-        sm.getReviewService().getTrackReviews(SystemManager.getSelectedTrack());
-        currentTrack = SystemManager.getSelectedTrack();
+        sm.getReviewService().getTrackReviews(sm.getTrackService().getCurrentTrack());
         updateTrackInfo();
         allReviewsVBox.getChildren().clear();
         displayReviews(sm.getReviewService().getDisplayReviews());
@@ -160,7 +161,7 @@ public class TrackPageController extends ScreenControl {
         String errorMessageDuration = sm.getReviewService().checkDuration(hours, minutes);
         String errorMessageComment = sm.getReviewService().checkComment(comment);
         if (errorMessageDuration == null && errorMessageComment == null) {
-            sm.getReviewService().processReview(starsSlider.getValue(), comment, currentTrack.getId());
+            sm.getReviewService().processReview(starsSlider.getValue(), comment, sm.getTrackService().getCurrentTrack().getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
             SystemManager.getNavigator().launchTrackPage();
@@ -251,7 +252,7 @@ public class TrackPageController extends ScreenControl {
 
     /**
      * Iterates through every Review in the given list
-     * Calls {@link #createReviewCard(Review, String, Boolean)} and adds the new Review Card to allReviewsVBox
+     * Calls {@link #createReviewCard(Review, String, Boolean, ScreenControl)} and adds the new Review Card to allReviewsVBox
      *
      * @param reviews a list of Review Objects Associated with this track
      */
@@ -259,10 +260,29 @@ public class TrackPageController extends ScreenControl {
         List<String> reviewCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
         for (Review review : reviews) {
-            VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), true);
+            VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), true, this);
             allReviewsVBox.getChildren().add(newReview);
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
+    }
+
+    /**
+     * Method that adds the extended review to the StackPane when a review is clicked
+     * @param extendedReview the VBox of the extended review pane
+     */
+    public void reviewClicked(VBox extendedReview) {
+        trackStackPane.getChildren().add(extendedReview);
+        trackStackPane.setAlignment(extendedReview, Pos.CENTER);
+    }
+
+    /**
+     * Method that removes the extended review from the StackPane when it is exited out of
+     * @param extendedReview the VBox pane of the extended review
+     */
+    void reviewClosed(VBox extendedReview) {
+        trackStackPane.getChildren().remove(extendedReview);
+        allReviewsVBox.getChildren().clear();
+        displayReviews(sm.getReviewService().getDisplayReviews());
     }
 
     /**
@@ -281,7 +301,7 @@ public class TrackPageController extends ScreenControl {
                         JSObject window = (JSObject) mapWebEngine.executeScript("window");
                         window.setMember("javaScriptBridge", javaScriptBridge);
                         javaScriptConnector = (JSObject) mapWebEngine.executeScript("jsConnector");
-                        javaScriptConnector.call("initMap", currentTrack.getLatitude(), currentTrack.getLongitude());
+                        javaScriptConnector.call("initMap", sm.getTrackService().getCurrentTrack().getLatitude(), sm.getTrackService().getCurrentTrack().getLongitude());
                     }
                 }
         );
