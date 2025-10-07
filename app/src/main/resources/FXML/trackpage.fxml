@@ -19,7 +19,7 @@
    <children>
       <VBox fx:id="individualTrackPageVbox" stylesheets="@../styles.css">
          <children>
-            <ScrollPane fitToWidth="true" pannable="true" VBox.vgrow="ALWAYS">
+            <ScrollPane fx:id="overallScrollPane" fitToWidth="true" pannable="true" VBox.vgrow="ALWAYS">
                <content>
                   <VBox fx:id="trackPageContentVBox" prefHeight="2214.0" spacing="10.0">
                      <padding>
@@ -31,10 +31,10 @@
                               <Font size="48.0" />
                            </font>
                         </Label>
-                        <HBox fillHeight="false" minHeight="600.0" prefHeight="600.0" prefWidth="2432.0">
+                        <HBox fillHeight="false" minHeight="600.0" prefHeight="550.0" prefWidth="2432.0">
                            <children>
-                              <WebView fx:id="mapWebView" minHeight="600.0" prefWidth="1300.0" />
-                              <VBox prefHeight="600.0" prefWidth="941.0">
+                              <WebView fx:id="mapWebView" minHeight="550.0" prefWidth="1300.0" />
+                              <VBox prefHeight="550.0" prefWidth="941.0">
                                  <children>
                                     <Label fx:id="difficultyLabel" prefHeight="38.0" prefWidth="800.0" text="Difficulty:" wrapText="true">
                                        <font>

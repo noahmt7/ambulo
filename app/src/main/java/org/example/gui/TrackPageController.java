@@ -15,7 +15,6 @@ import javafx.stage.Stage;
 import netscape.javascript.JSObject;
 import org.example.SystemManager;
 import org.example.models.Review;
-import org.example.models.Track;
 import org.example.services.JavaScriptBridge;
 
 import java.net.URL;
@@ -59,6 +58,9 @@ public class TrackPageController extends ScreenControl {
 
     @FXML
     private StackPane trackStackPane;
+
+    @FXML
+    private ScrollPane overallScrollPane;
 
     private WebEngine mapWebEngine;
 
@@ -118,6 +120,8 @@ public class TrackPageController extends ScreenControl {
         initMap();
         inputErrorsLabel.setText("");
         this.displayCurrentSightings("", true);
+        trackStackPane.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
+        overallScrollPane.getStyleClass().add("track-page-scroll-pane");
     }
 
     /**

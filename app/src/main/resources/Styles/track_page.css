@@ -219,3 +219,8 @@
 .extended-review-card__overall-card-vbox {
     -fx-background-color: rgba(255, 255, 255, 0.7);
 }
+
+
+.track-page-scroll-pane .scroll-bar {
+    -fx-pref-width: 30;
+}
