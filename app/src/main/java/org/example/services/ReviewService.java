@@ -245,6 +245,7 @@ public class ReviewService {
             int reviewId = reviewRow.getInt("id");
             Review review = new Review.Builder()
                     .id(reviewId)
+                    .trackName(reviewRow.getString("name"))
                     .username(reviewRow.getString("username"))
                     .stars(reviewRow.getInt("stars"))
                     .imageURL(reviewRow.getString("image"))
@@ -257,6 +258,8 @@ public class ReviewService {
                     .tags(getReviewSightings(reviewId))
                     .build();
             reviewsList.add(review);
+            System.out.println("Track Name: " + review.getTrackName());
+            System.out.println("Track Name: " + reviewRow.getString("name"));
         }
         return reviewsList;
     }

@@ -4,10 +4,15 @@
 <?import javafx.scene.layout.VBox?>
 
 <?import javafx.scene.control.ScrollPane?>
+<?import java.net.URL?>
 <VBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.ModerationPageController">
     <children>
         <ScrollPane fitToWidth="true" pannable="true" VBox.vgrow="ALWAYS">
             <VBox fx:id="allReviewsVBox" stylesheets="@../Styles/track_page.css" VBox.vgrow="ALWAYS">
+                <stylesheets>
+                    <URL value="@../Styles/track_page.css"/>
+                    <URL value="@../styles.css"/>
+                </stylesheets>
                 <children>
 
                 </children>

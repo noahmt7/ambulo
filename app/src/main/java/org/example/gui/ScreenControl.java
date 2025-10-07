@@ -8,10 +8,10 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import org.example.SystemManager;
+import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 import org.example.models.Sighting;
-import org.example.services.ModerationService;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -141,6 +141,7 @@ public abstract class ScreenControl {
 
         // add key information
         Label username = new Label("@" + review.getUsername());
+        Label trackName = new Label(review.getTrackName());
         int MAX_STARS = 5;
         String stars = "★".repeat(review.getStars()) + "☆".repeat(MAX_STARS - review.getStars());
         Label rating = new Label(stars);
@@ -170,20 +171,57 @@ public abstract class ScreenControl {
             HBox reviewCardMenu = createReviewCardMenu(review, controller, color, false);
             reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, reviewCardMenu);
         } else {
+            HBox innerHBox = new HBox();
             Button trackLinkButton = createReviewButton(controller, review, color);
             if (controller instanceof ModerationPageController) {
-                reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, trackLinkButton);
+                Label flagCountLabel = new Label("Number of Flags: " + review.getNumFlags());
+                flagCountLabel.getStyleClass().add("flag-count-label");
+                HBox reviewEvaluation = createReviewEvaluation(review, reviewCardTextpane);
+                Region region = new Region();
+                HBox.setHgrow(region, Priority.ALWAYS);
+                innerHBox.getChildren().addAll(trackLinkButton, region, flagCountLabel, reviewEvaluation);
+                reviewCardTextpane.getChildren().addAll(trackName, rating, reviewCardTextpaneScrollPane, sightings, innerHBox);
+
             } else {
+//                FOR profile page, need to impliment likes aswell but no menu
                 reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, trackLinkButton);
             }
 
         }
 
-         {
-
-        }
-
         return reviewCardTextpane;
+    }
+
+    private HBox createReviewEvaluation(Review review, VBox reviewCardTextpane) {
+        HBox reviewEvaluation = new HBox();
+        Button removeButton = new Button("Remove");
+        Button acceptButton = new Button("Accept");
+
+        removeButton.getStyleClass().add("remove-button");
+        acceptButton.getStyleClass().add("accept-button");
+
+        reviewEvaluation.getChildren().addAll(removeButton, acceptButton);
+        setEvaluationButtonOnActions(review, removeButton, acceptButton, reviewCardTextpane);
+        return reviewEvaluation;
+    }
+
+    private void setEvaluationButtonOnActions(Review review, Button removeButton, Button acceptButton, VBox reviewCardTextpane) {
+        removeButton.setOnAction((event) -> {
+            SupabaseAuthHelper.javaDeleteReview(review.getId());
+            evaluationButtonClicked(reviewCardTextpane);
+        });
+        acceptButton.setOnAction((event) -> {
+            SupabaseAuthHelper.javaDeleteAllFlagsForReview(review.getId());
+            evaluationButtonClicked(reviewCardTextpane);
+
+        });
+    }
+
+    private void evaluationButtonClicked(VBox reviewCardTextpane) {
+        HBox outer = (HBox) reviewCardTextpane.getParent();
+        VBox outerOuter = (VBox) outer.getParent();
+        outerOuter.setOpacity(0.5);
+        outerOuter.setDisable(true);
     }
 
     /**

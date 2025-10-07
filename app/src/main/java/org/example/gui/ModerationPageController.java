@@ -45,4 +45,5 @@ public class ModerationPageController extends ScreenControl {
         }
 
     }
+
 }

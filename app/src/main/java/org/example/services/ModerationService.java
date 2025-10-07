@@ -31,10 +31,12 @@ public class ModerationService {
             int reviewId = reviewRow.getInt("id");
             Review.Builder builder = new Review.Builder()
                     .id(reviewId)
+                    .trackName(reviewRow.getString("name"))
                     .username(reviewRow.getString("username"))
                     .stars(reviewRow.getInt("stars"))
                     .imageURL(reviewRow.getString("image"))
                     .text(reviewRow.getString("text"))
+                    .numFlags(reviewRow.getInt("num_flags"))
                     .tags(sm.getReviewService().getReviewSightings(reviewId));
 
             Review review = builder.build();

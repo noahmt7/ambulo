@@ -4,12 +4,14 @@ import java.util.ArrayList;
 
 public class Review {
     private int id;
+    private String trackName;
     private String username;
     private int stars;
     private String imageURL;
     private String text;
     private int track;
     private int numLikes;
+    private int numFlags;
     private boolean likedByUser;
     private boolean flaggedByUser;
     private boolean isHidden;
@@ -37,12 +39,14 @@ public class Review {
     public Review(Builder builder) {
         // This constructor is for fetching already existing reviews from the database
         this.id = builder.id;
+        this.trackName = builder.trackName;
         this.username = builder.username;
         this.stars = builder.stars;
         this.imageURL = builder.imageURL;
         this.text = builder.text;
         this.duration = builder.duration;
         this.numLikes = builder.numLikes;
+        this.numFlags = builder.numFlags;
         this.likedByUser = builder.likedByUser;
         this.flaggedByUser = builder.flaggedByUser;
         this.isHidden = builder.isHidden;
@@ -53,11 +57,13 @@ public class Review {
 
     public static class Builder {
         private int id = 1;
+        private String trackName = null;
         private String username = null;
         private int stars = 0;
         private String imageURL = null;
         private String text = null;
         private int numLikes = 0;
+        private int numFlags = 0;
         private boolean likedByUser = false;
         private boolean flaggedByUser = false;
         private boolean isHidden = false;
@@ -66,11 +72,13 @@ public class Review {
         private int track = 1;
 
         public Builder id(int id) {this.id = id; return this;}
+        public Builder trackName(String trackName) {this.trackName = trackName; return this;}
         public Builder username(String username) {this.username = username; return this;}
         public Builder stars(int stars) {this.stars = stars; return this;}
         public Builder imageURL(String imageURL) {this.imageURL = imageURL; return this;}
         public Builder text(String text) {this.text = text; return this;}
         public Builder numLikes(int numLikes) {this.numLikes = numLikes; return this;}
+        public Builder numFlags(int numFlags) {this.numFlags = numFlags; return this;}
         public Builder likedByUser(boolean likedByUser) {this.likedByUser = likedByUser; return this;}
         public Builder flaggedByUser(boolean flaggedByUser) {this.flaggedByUser = flaggedByUser; return this;}
         public Builder isHidden(boolean isHidden) {this.isHidden = isHidden; return this;}
@@ -86,6 +94,14 @@ public class Review {
      */
     public int getId() {
         return id;
+    }
+
+    /**
+     * Getter for track name
+     * @return the track name
+     */
+    public String getTrackName() {
+        return trackName;
     }
 
     /**
@@ -134,6 +150,14 @@ public class Review {
      * @param numLikes the value numLikes should be set to
      */
     public void setNumLikes(int numLikes) {this.numLikes = numLikes;}
+
+    /**
+     * Getter for number of flags
+     * @return the number of flags for the review
+     */
+    public int getNumFlags() {
+        return numFlags;
+    }
 
     /**
      * Increments number of likes for Review object by 1

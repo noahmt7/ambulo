@@ -157,3 +157,25 @@
 .tab-header-background {
     -fx-background-color: #14251d;
 }
+
+/* ------------------------------
+         Moderation View
+ ------------------------------ */
+.remove-button {
+    /*-fx-background-color: red;*/
+    /*-fx-padding: 7;*/
+    /*-fx-text-fill: #333333;*/
+    /*-fx-font-size: 20;*/
+}
+
+.accept-button {
+    /*-fx-background-color: green;*/
+    /*-fx-padding: 7;*/
+    /*-fx-text-fill: #333333;*/
+    /*-fx-font-size: 20;*/
+}
+
+.flag-count-label {
+    -fx-padding: 0 50 0 0;
+
+}

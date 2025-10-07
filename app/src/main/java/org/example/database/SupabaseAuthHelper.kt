@@ -358,7 +358,7 @@ object SupabaseAuthHelper {
     suspend fun getUserReviews(userId: String): String {
         try {
             val result = supabase.postgrest.rpc(
-                function = "get_user_reviews",
+                function = "test_get_user_reviews",
                 parameters = buildJsonObject {
                     put("user_id", userId)
                 }
@@ -550,7 +550,7 @@ object SupabaseAuthHelper {
     suspend fun getTrackReviews(trackId: Int, userId: String): String {
         try {
             val result = supabase.postgrest.rpc(
-                function = "get_track_reviews",
+                function = "test_get_track_reviews",
                 parameters = buildJsonObject {
                     put("track_id", trackId)
                     put("user_id", userId)
@@ -776,6 +776,74 @@ object SupabaseAuthHelper {
                 }
             )
             return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [deleteAllFlagsForReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaDeleteAllFlagsForReview(reviewId: Int) {
+        runBlocking {
+            deleteAllFlagsForReview(reviewId)
+        }
+    }
+
+    /**
+     * Calls the database function delete_all_flags_for_review to delete all flags for the relevant review
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    suspend fun deleteAllFlagsForReview(reviewId: Int) {
+        try {
+            supabase.postgrest.rpc(
+                function = "delete_all_flags_for_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [deleteAllFlagsForReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaDeleteReview(reviewId: Int) {
+        runBlocking {
+            deleteReview(reviewId)
+        }
+    }
+
+    /**
+     * Calls the database function delete_all_flags_for_review to delete all flags for the relevant review
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    suspend fun deleteReview(reviewId: Int) {
+        try {
+            supabase.postgrest.rpc(
+                function = "delete_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
 
         } catch (e: AuthRestException) {
             throw java.lang.IllegalArgumentException(e.errorDescription)
