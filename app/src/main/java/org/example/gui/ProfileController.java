@@ -16,6 +16,7 @@ import org.example.services.ProfileService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ProfileController extends ScreenControl {
 
@@ -117,6 +118,7 @@ public class ProfileController extends ScreenControl {
 
     private void setModerationButton() {
         Button modViewButton = new Button();
+        modViewButton.getStyleClass().add("moderation-button");
         Font font = new Font("System", 18);
         modViewButton.setText("Moderation View");
         modViewButton.setFont(font);

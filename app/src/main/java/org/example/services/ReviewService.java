@@ -258,8 +258,6 @@ public class ReviewService {
                     .tags(getReviewSightings(reviewId))
                     .build();
             reviewsList.add(review);
-            System.out.println("Track Name: " + review.getTrackName());
-            System.out.println("Track Name: " + reviewRow.getString("name"));
         }
         return reviewsList;
     }
