@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import org.example.SystemManager;
 
@@ -16,6 +17,8 @@ public class ScreenNavigator extends ScreenControl {
     private BorderPane mainPane;
     @FXML
     private Button homeButton, viewTracksButton, signupLoginButton;
+    @FXML
+    private HBox homeButtonHBox, viewTracksButtonHBox, signupLoginButtonHBox;
 
     private static Stage currentStage;
 
@@ -87,6 +90,9 @@ public class ScreenNavigator extends ScreenControl {
     public void launchLandingPage() {
         ScreenControl controller = new LandingPageController();
         launchPage(controller);
+        homeButtonHBox.setStyle("-fx-background-color: #ffbf32");
+        viewTracksButtonHBox.setStyle("");
+        signupLoginButtonHBox.setStyle("");
     }
 
     /**
@@ -95,6 +101,9 @@ public class ScreenNavigator extends ScreenControl {
     public void launchAllTracksPage() {
         ScreenControl controller = new AllTracksController();
         launchPage(controller);
+        homeButtonHBox.setStyle("");
+        viewTracksButtonHBox.setStyle("-fx-background-color: #fa8148");
+        signupLoginButtonHBox.setStyle("");
     }
 
     /**
@@ -103,6 +112,9 @@ public class ScreenNavigator extends ScreenControl {
     public void launchSignupLoginPage() {
         ScreenControl controller = new SignupLoginController();
         launchPage(controller);
+        homeButtonHBox.setStyle("");
+        viewTracksButtonHBox.setStyle("");
+        signupLoginButtonHBox.setStyle("-fx-background-color: #009053");
     }
 
     /**
@@ -111,6 +123,9 @@ public class ScreenNavigator extends ScreenControl {
     public void launchProfilePage() {
         ScreenControl controller = new ProfileController();
         launchPage(controller);
+        homeButtonHBox.setStyle("");
+        viewTracksButtonHBox.setStyle("");
+        signupLoginButtonHBox.setStyle("-fx-background-color: #009053");
     }
 
     /**
@@ -119,6 +134,9 @@ public class ScreenNavigator extends ScreenControl {
     public void launchLoginPage() {
         ScreenControl controller = new LoginController();
         launchPage(controller);
+        homeButtonHBox.setStyle("");
+        viewTracksButtonHBox.setStyle("");
+        signupLoginButtonHBox.setStyle("-fx-background-color: #009053");
     }
 
     /**
@@ -127,6 +145,10 @@ public class ScreenNavigator extends ScreenControl {
     public void launchTrackPage() {
         ScreenControl controller = new TrackPageController();
         launchPage(controller);
+        homeButtonHBox.setStyle("");
+        viewTracksButtonHBox.setStyle("-fx-background-color: #fa8148");
+        signupLoginButtonHBox.setStyle("");
+
     }
 
     /**
@@ -135,6 +157,9 @@ public class ScreenNavigator extends ScreenControl {
     public void launchSignupPage() {
         ScreenControl controller = new SignupController();
         launchPage(controller);
+        homeButtonHBox.setStyle("");
+        viewTracksButtonHBox.setStyle("");
+        signupLoginButtonHBox.setStyle("-fx-background-color: #009053");
     }
 
     /**
