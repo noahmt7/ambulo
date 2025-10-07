@@ -306,6 +306,9 @@ public class TrackPageController extends ScreenControl {
         );
     }
 
+    /**
+     * Method that displays the top three sightings for a track on the track page.
+     */
     private void displayTopSightings() {
         VBox topSightings = new VBox();
         topSightings.getStyleClass().add("top-sightings__container");
@@ -313,6 +316,27 @@ public class TrackPageController extends ScreenControl {
         Label topThreeSightings = new Label("Top Three NZ Animals Sighted");
         topThreeSightings.getStyleClass().add("top-sightings__label");
         topSightings.getChildren().add(topThreeSightings);
+        VBox topThreeSightingsContainer = creatingIndividualSightings(allSightings);
+        topSightings.getChildren().add(topThreeSightingsContainer);
+
+        VBox allSightingsButton = createAllSightingsButton();
+        VBox topSightingsContainer = new VBox();
+        topSightingsContainer.getChildren().addAll(topSightings, allSightingsButton);
+        topSightingsContainer.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
+        topSightingsContainer.getStyleClass().add("top-sightings__overall-VBox");
+        trackInformationVBox.getChildren().add(topSightingsContainer);
+    }
+
+    /**
+     * Helper function of {@link #displayTopSightings()}
+     * Method that creates individual HBox's for each of the top three sightings of a track. It puts the animals name
+     * and the number of sightings for each sighting.
+     *
+     * @param allSightings a Map containing Sighting objects and their number of times they've been tagged.
+     * @return A VBox containing the individual HBox's
+     */
+    private VBox creatingIndividualSightings(Map<Sighting, String> allSightings) {
+        VBox topThreeContainer = new VBox();
         int i = 0;
         for (Map.Entry<Sighting, String> sighting : allSightings.entrySet()) {
             if (i < 3) {
@@ -329,19 +353,19 @@ public class TrackPageController extends ScreenControl {
                 }
                 sightingTypeLabel.getStyleClass().add("top-sightings__tag");
                 topSightingContainer.getChildren().addAll(numSightingLabel, sightingTypeLabel);
-                topSightings.getChildren().add(topSightingContainer);
+                topThreeContainer.getChildren().add(topSightingContainer);
             }
             i++;
         }
-        VBox allSightingsButton = createAllSightingsButton();
-        VBox topSightingsContainer = new VBox();
-        topSightingsContainer.getChildren().addAll(topSightings, allSightingsButton);
-        topSightingsContainer.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
-        topSightingsContainer.getStyleClass().add("top-sightings__overall-VBox");
-        trackInformationVBox.getChildren().add(topSightingsContainer);
+        return topThreeContainer;
     }
 
-
+    /**
+     * Helper function of {@link #displayTopSightings()}
+     * Method that creates the show all sightings button. It then links this button to the function {@link #displayAllSightings()}
+     *
+     * @return a VBox containing the button
+     */
     private VBox createAllSightingsButton() {
         Button showAllSightings = new Button();
         VBox showSightingsButtonContainer = new VBox(showAllSightings);
@@ -349,13 +373,16 @@ public class TrackPageController extends ScreenControl {
         showAllSightings.setText("Show all sightings");
         showAllSightings.getStyleClass().add("overall-sightings__button");
         showAllSightings.setOnAction(e -> {
-            diplayAllSightings();
+            displayAllSightings();
         });
 
         return showSightingsButtonContainer;
     }
 
-    private void diplayAllSightings() {
+    /**
+     * Method that adds a VBox to the StackPane containing all the sightings for a given track.
+     */
+    private void displayAllSightings() {
         VBox overallSightingsVbox = new VBox();
         overallSightingsVbox.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
 
@@ -364,14 +391,8 @@ public class TrackPageController extends ScreenControl {
         overallSightingsVbox.getChildren().add(sightingsScrollPane);
 
         VBox overallSightings = createSightingsVBox();
-        //HBox overallSightingsLayout = new HBox();
-        //overallSightingsLayout.getStyleClass().add("overall-sightings__container");
-        //Button exitButton = createOverallSightingsExitButton(overallSightingsVbox);
         Label titleOverallSightings = new Label("All Sightings From This Track");
         titleOverallSightings.getStyleClass().add("top-sightings__label");
-        //Region space = new Region();
-        //HBox.setHgrow(space, Priority.ALWAYS);
-        //overallSightingsLayout.getChildren().addAll(titleOverallSightings, space, exitButton);
 
 
         Button exitButton = createOverallSightingsExitButton(overallSightingsVbox);
@@ -382,6 +403,10 @@ public class TrackPageController extends ScreenControl {
         trackStackPane.getChildren().add(overallSightingsVbox);
     }
 
+    /**
+     * Helper function of {@link #displayAllSightings()}
+     * Method that creates
+     */
     private ScrollPane createSightingsScrollPane() {
         ScrollPane newScrollPane = new ScrollPane();
         VBox.setVgrow(newScrollPane, Priority.ALWAYS);
@@ -394,7 +419,7 @@ public class TrackPageController extends ScreenControl {
 
     private VBox createSightingsVBox() {
         VBox newOverallVBox = new VBox();
-        //newOverallVBox.getStyleClass().add("overall-sightings__container");
+        newOverallVBox.getStyleClass().add("overall-sightings__container");
         VBox.setVgrow(newOverallVBox, Priority.ALWAYS);
         HBox.setHgrow(newOverallVBox, Priority.ALWAYS);
         return newOverallVBox;

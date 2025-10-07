@@ -61,6 +61,12 @@ public class TrackService {
         parseTracksFromJson(result);
     }
 
+    /**
+     * This method iterates through a String of Track data which has been retrieved from the database. For each track
+     * it creates a Track object and stores them in the overall 'tracksList' list.
+     *
+     * @param result a String of track data needing sorting through
+     */
     public void parseTracksFromJson(String result) {
         ArrayList<Track> tracksList = new ArrayList<>();
         JSONArray tracks = new JSONArray(result);
@@ -111,16 +117,36 @@ public class TrackService {
         return results;
     }
 
+    /**
+     * Method that updates the current track stored in this TrackService service class
+     *
+     * @param trackId the track we are setting to be the current track
+     */
     public void setCurrentTrack(int trackId) {
         this.currentTrack = getTrackWithID(trackId);
     }
 
+    /**
+     * Method that calls a function within {@link SupabaseAuthHelper} in order to get the specific track using
+     * its unique id.
+     *
+     * @param trackId The track ID of the track being searched for.
+     * @return a Track of the track we are querying about.
+     */
     public Track getTrackWithID(int trackId) {
         String result = SupabaseAuthHelper.javaQueryDBTrackID("get_tracks_with_id", trackId).block();
         parseTracksFromJson(result);
         return returnedTracks.get(0);
     }
 
+    /**
+     * A method which iterates through the returned sightings (and number of times the sighting has been tagged) for
+     * the current track. For each sighting type, it creates a new Sighting object. Then it stores both this Sighting
+     * and the number of times this animal has been tagged into a Map which it returns.
+     *
+     * @return a Map<Sighting, String> which contains all the animals tagged on a track and how many times they have
+     * been tagged.
+     */
     public Map<Sighting, String> getTopSightings() {
         String result = SupabaseAuthHelper.javaQueryDBTopSightings("all_sightings_and_counts_of_track", currentTrack.getId());
         JSONArray sightings = new JSONArray(result);
@@ -128,8 +154,6 @@ public class TrackService {
         for (int i = 0; i < sightings.length(); i++) {
             Sighting sighting = new Sighting(0, null, null);
             JSONObject currentSighting = sightings.getJSONObject(i);
-            System.out.println("vern: " + currentSighting.getString("vernacular"));
-            System.out.println("count: " + currentSighting.get("num_sightings"));
             sighting.setVernacularName(currentSighting.getString("vernacular"));
             if (!(currentSighting.isNull("te_reo"))) {
                 sighting.setTeReoTranslation(currentSighting.getString("te_reo"));
@@ -141,6 +165,11 @@ public class TrackService {
         return currentSightings;
     }
 
+    /**
+     * A method that returns the current overall sightings for a track.
+     * @return a Map<Sighting, String> which contains all the animals tagged on a track and how many times they have
+     * been tagged.
+     */
     public Map<Sighting, String> getCurrentSightings() {
         return currentSightings;
     }
