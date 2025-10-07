@@ -4,12 +4,10 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
@@ -127,6 +125,7 @@ public class TrackPageController extends ScreenControl {
         inputErrorsLabel.setText("");
         this.displayCurrentSightings("", true);
         displayTopSightings();
+        trackStackPane.getStylesheets().add("track_page.css");
     }
 
     /**
@@ -309,7 +308,7 @@ public class TrackPageController extends ScreenControl {
 
     private void displayTopSightings() {
         VBox topSightings = new VBox();
-        topSightings.getStylesheets().add("track_page.css");
+        topSightings.getStyleClass().add("top-sightings__container");
         Map<Sighting, String> allSightings = sm.getTrackService().getTopSightings();
         Label topThreeSightings = new Label("Top Three NZ Animals Sighted");
         topThreeSightings.getStyleClass().add("top-sightings__label");
@@ -320,7 +319,7 @@ public class TrackPageController extends ScreenControl {
                 HBox topSightingContainer = new HBox();
                 String numberSighting = sighting.getValue();
                 Label numSightingLabel = new Label();
-                numSightingLabel.setText(numberSighting + " x ");
+                numSightingLabel.setText(numberSighting + " sightings of ");
                 Label sightingTypeLabel = new Label();
                 Sighting currentSighting = sighting.getKey();
                 if (!(Objects.equals(currentSighting.getTeReoTranslation(), ""))) {
@@ -334,9 +333,109 @@ public class TrackPageController extends ScreenControl {
             }
             i++;
         }
-
-        trackInformationVBox.getChildren().add(topSightings);
+        VBox allSightingsButton = createAllSightingsButton();
+        VBox topSightingsContainer = new VBox();
+        topSightingsContainer.getChildren().addAll(topSightings, allSightingsButton);
+        topSightingsContainer.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
+        topSightingsContainer.getStyleClass().add("top-sightings__overall-VBox");
+        trackInformationVBox.getChildren().add(topSightingsContainer);
     }
+
+
+    private VBox createAllSightingsButton() {
+        Button showAllSightings = new Button();
+        VBox showSightingsButtonContainer = new VBox(showAllSightings);
+        VBox.setMargin(showSightingsButtonContainer, new Insets(20, 0, 0, 0));
+        showAllSightings.setText("Show all sightings");
+        showAllSightings.getStyleClass().add("overall-sightings__button");
+        showAllSightings.setOnAction(e -> {
+            diplayAllSightings();
+        });
+
+        return showSightingsButtonContainer;
+    }
+
+    private void diplayAllSightings() {
+        VBox overallSightingsVbox = new VBox();
+        overallSightingsVbox.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
+
+        overallSightingsVbox.getStyleClass().add("extended-overall-sightings");
+        ScrollPane sightingsScrollPane = createSightingsScrollPane();
+        overallSightingsVbox.getChildren().add(sightingsScrollPane);
+
+        VBox overallSightings = createSightingsVBox();
+        //HBox overallSightingsLayout = new HBox();
+        //overallSightingsLayout.getStyleClass().add("overall-sightings__container");
+        //Button exitButton = createOverallSightingsExitButton(overallSightingsVbox);
+        Label titleOverallSightings = new Label("All Sightings From This Track");
+        titleOverallSightings.getStyleClass().add("top-sightings__label");
+        //Region space = new Region();
+        //HBox.setHgrow(space, Priority.ALWAYS);
+        //overallSightingsLayout.getChildren().addAll(titleOverallSightings, space, exitButton);
+
+
+        Button exitButton = createOverallSightingsExitButton(overallSightingsVbox);
+        VBox finalSightingsPopUp = createOverallSightingsValues(overallSightings);
+        VBox sightingsContainer = new VBox(titleOverallSightings, finalSightingsPopUp, exitButton);
+        sightingsContainer.getStyleClass().add("overall-sightings__container");
+        sightingsScrollPane.setContent(sightingsContainer);
+        trackStackPane.getChildren().add(overallSightingsVbox);
+    }
+
+    private ScrollPane createSightingsScrollPane() {
+        ScrollPane newScrollPane = new ScrollPane();
+        VBox.setVgrow(newScrollPane, Priority.ALWAYS);
+        VBox.setMargin(newScrollPane, new Insets(100, 400, 100, 400));
+        newScrollPane.getStyleClass().add("overall-sightings__scroll");
+        newScrollPane.setFitToHeight(true);
+        newScrollPane.setFitToWidth(true);
+        return newScrollPane;
+    }
+
+    private VBox createSightingsVBox() {
+        VBox newOverallVBox = new VBox();
+        //newOverallVBox.getStyleClass().add("overall-sightings__container");
+        VBox.setVgrow(newOverallVBox, Priority.ALWAYS);
+        HBox.setHgrow(newOverallVBox, Priority.ALWAYS);
+        return newOverallVBox;
+    }
+
+    private VBox createOverallSightingsValues(VBox overallSightings) {
+        overallSightings.getStyleClass().add("overall-sightings__main-text");
+        Map<Sighting, String> allSightings = sm.getTrackService().getCurrentSightings();
+        for (Map.Entry<Sighting, String> sighting : allSightings.entrySet()) {
+            HBox sightingContainer = new HBox();
+            String numberSighting = sighting.getValue();
+            Label numSightingLabel = new Label();
+            if (Integer.parseInt(numberSighting) > 1) {
+                numSightingLabel.setText(numberSighting + " sightings of ");
+            } else {
+                numSightingLabel.setText(numberSighting + " sighting of ");
+            }
+            numSightingLabel.getStyleClass().add("overall-sightings__number-sightings-label");
+            Label sightingTypeLabel = new Label();
+            Sighting currentSighting = sighting.getKey();
+            if (!(Objects.equals(currentSighting.getTeReoTranslation(), ""))) {
+                sightingTypeLabel.setText(currentSighting.getVernacularName() + " | " + currentSighting.getTeReoTranslation());
+            } else {
+                sightingTypeLabel.setText(currentSighting.getVernacularName());
+            }
+            sightingTypeLabel.getStyleClass().add("top-sightings__tag");
+            sightingContainer.getChildren().addAll(numSightingLabel, sightingTypeLabel);
+            sightingContainer.getStyleClass().add("overall-sightings__individual-sighting-HBox");
+            overallSightings.getChildren().add(sightingContainer);
+        }
+        return overallSightings;
+    }
+
+    private Button createOverallSightingsExitButton(VBox overallSightingsVbox) {
+        Button exitButton = new Button("Back");
+        exitButton.setOnAction(e -> trackStackPane.getChildren().remove(overallSightingsVbox));
+        exitButton.getStyleClass().add("overall-sightings__button");
+//        HBox.setMargin(exitButton, new Insets(10, 10, 0, 0));
+        return exitButton;
+    }
+
 }
 
 

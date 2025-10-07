@@ -171,20 +171,6 @@
 }
 
 /* ------------------------------
-       TRACK INFORMATION
- ------------------------------ */
-
-.top-sightings__label {
-    -fx-font-size: 25px;
-}
-
-.top-sightings__tag {
-    -fx-padding: 4;
-    -fx-background-color: #333333;
-    -fx-text-fill: white;
-    -fx-background-insets: 20 20 20 20;
-}
-/* ------------------------------
       EXTENDED REVIEW CARD
  ------------------------------ */
 
@@ -232,4 +218,85 @@
 
 .extended-review-card__overall-card-vbox {
     -fx-background-color: rgba(255, 255, 255, 0.7);
+}
+
+/* ------------------------------
+       TRACK INFORMATION
+ ------------------------------ */
+
+.top-sightings__label {
+    -fx-font-size: 30px;
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-weight: bold;
+}
+
+.top-sightings__tag {
+    -fx-font-size: 20px;
+    -fx-padding: 7;
+    -fx-background-color: #333333;
+    -fx-text-fill: white;
+    -fx-background-radius: 40 40 40 40;
+}
+
+.top-sightings__container {
+    -fx-spacing: 20px;
+}
+
+.top-sightings__overall-VBox {
+    -fx-alignment: center;
+}
+
+/* ------------------------------
+       OVERALL SIGHTINGS
+ ------------------------------ */
+
+.extended-overall-sightings {
+    -fx-background-color: rgba(255, 255, 255, 0.7);
+}
+
+.overall-sightings__scroll {
+    -fx-border-color: #333333;
+    -fx-border-width: 5;
+    -fx-background-color: #B5DE70;
+}
+
+.overall-sightings__container {
+    -fx-background-color: #B5DE70;
+    -fx-alignment: center;
+    -fx-spacing: 25px;
+    -fx-padding: 20;
+}
+
+.overall-sightings__number-sightings-label {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-spacing: 20px;
+    -fx-font-size: 25px;
+}
+
+.overall-sightings__main-text {
+    -fx-alignment: Pos.TOP_CENTER;
+    -fx-spacing: 30px;
+}
+
+.overall-sightings__individual-sighting-HBox {
+    -fx-alignment: center;
+}
+
+.overall-sightings__button {
+    -fx-background-color: white;
+    -fx-padding: 7;
+    -fx-text-fill: #333333;
+    -fx-border-color: #333333;
+    -fx-border-width: 3;
+    -fx-font-size: 20;
+    -fx-font-weight: bold;
+}
+
+.overall-sightings__button:hover {
+    -fx-background-color: #333333;
+    -fx-padding: 7;
+    -fx-text-fill: white;
+    -fx-border-color: #333333;
+    -fx-border-width: 3;
+    -fx-font-size: 20;
 }
