@@ -781,6 +781,41 @@ object SupabaseAuthHelper {
             throw java.lang.IllegalArgumentException(e.message)
         }
     }
+
+    /**
+     * Calls the database function get_most_liked_review_image
+     * to get the image for the most liked review for a given track
+     *
+     * @param trackId the given track id
+     */
+    @JvmStatic
+    suspend fun getMostLikedReviewImage(trackId: Int): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_most_liked_review_image",
+                parameters = buildJsonObject {
+                    put("trackid", trackId)
+                }
+            )
+            return result.data
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [getMostLikedReviewImage] to be called by a Java Class
+     *
+     * @param trackId the given track id
+     */
+    @JvmStatic
+    fun javaGetMostLikedReviewImage(trackId: Int): String {
+        return runBlocking {
+            getMostLikedReviewImage(trackId)
+        }
+    }
 }
 
 

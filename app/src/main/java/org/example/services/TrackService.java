@@ -2,6 +2,8 @@ package org.example.services;
 
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
+import org.example.database.SupabaseBuckets;
+import org.example.models.Review;
 import org.example.models.Track;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -136,5 +138,15 @@ public class TrackService {
         String result = SupabaseAuthHelper.javaQueryDBTrackID("get_tracks_with_id", trackId).block();
         parseTracksFromJson(result);
         return returnedTracks.get(0);
+    }
+
+    public String getMostLikedReviewImage(int trackId) {
+        String result = SupabaseAuthHelper.javaGetMostLikedReviewImage(trackId);
+        JSONArray jsonArray = new JSONArray(result);
+        if (jsonArray.length() > 0) {
+            JSONObject firstResult = jsonArray.getJSONObject(0);
+            return firstResult.getString("image");
+        }
+        return "defaultReview.jpg";
     }
 }

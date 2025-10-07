@@ -1,6 +1,8 @@
 package org.example.gui;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.control.ComboBox;
@@ -10,6 +12,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
 import org.example.SystemManager;
+import org.example.database.SupabaseBuckets;
 import org.example.models.Track;
 import javafx.scene.input.KeyCode;
 import javafx.scene.image.ImageView;
@@ -184,7 +187,16 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackPreviewImage(Track track) {
         HBox allTracksContainerImage = new HBox();
         allTracksContainerImage.getStyleClass().add("review-preview__content__image");
-        allTracksContainerImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+
+        String mostLikedImage = sm.getTrackService().getMostLikedReviewImage(track.getId());
+        System.out.println(mostLikedImage);
+
+        if (mostLikedImage != null) {
+            allTracksContainerImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(mostLikedImage) + "');");
+        } else {
+            allTracksContainerImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+        }
+
         return allTracksContainerImage;
     }
 
@@ -239,6 +251,14 @@ public class AllTracksController extends ScreenControl {
      * @param tracksVBox VBox to display track information
      */
     private void displayTracks(VBox tracksVBox) {
+        tracksVBox.getChildren().clear();
+        if (sm.getTrackService().getReturnedTracks().size() == 0) {
+            Label noTracksLabel = new Label("No Tracks Found.");
+            noTracksLabel.setStyle("-fx-font-size: 50");
+            tracksVBox.setAlignment(Pos.CENTER);
+
+            tracksVBox.getChildren().setAll(noTracksLabel);
+        }
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
         int maxResults = Math.min(sm.getTrackService().getReturnedTracks().size(), 25);
@@ -293,7 +313,17 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackCardImage(Track track) {
         HBox trackCardImage = new HBox();
         trackCardImage.getStyleClass().add("review-card__content__image");
-        trackCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+
+        ImageView trackImageView = new ImageView();
+        trackImageView.setPreserveRatio(true);
+
+        Group imageGroup = new Group(trackImageView);
+        trackCardImage.getChildren().add(imageGroup);
+
+        String mostLikedImage = sm.getTrackService().getMostLikedReviewImage(track.getId());
+
+        SupabaseBuckets.correctImageRotation(mostLikedImage, trackImageView);
+
         return trackCardImage;
     }
 
@@ -335,8 +365,6 @@ public class AllTracksController extends ScreenControl {
         ScrollPane contentScrollPane = createTrackCardTextScrollPane();
         contentScrollPane.setContent(scrollableContainer);
         contentScrollPane.setMaxHeight(250);
-
-
 
         trackCardTextpane.getChildren().addAll(name, contentScrollPane);
 
