@@ -15,7 +15,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.web.WebView?>
 
-<StackPane fx:id="trackStackPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
+<StackPane fx:id="trackStackPane" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
    <children>
       <VBox fx:id="individualTrackPageVbox" stylesheets="@../styles.css">
          <children>
@@ -31,7 +31,7 @@
                               <Font size="48.0" />
                            </font>
                         </Label>
-                        <HBox fillHeight="false" minHeight="600.0" prefHeight="600.0" prefWidth="2432.0" VBox.vgrow="ALWAYS">
+                        <HBox fillHeight="false" minHeight="600.0" prefHeight="600.0" prefWidth="2432.0">
                            <children>
                               <WebView fx:id="mapWebView" minHeight="600.0" prefWidth="1300.0" />
                               <VBox prefHeight="600.0" prefWidth="941.0">
@@ -64,7 +64,7 @@
                               </VBox>
                            </children>
                         </HBox>
-                        <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
+                        <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0">
                            <children>
                               <Button fx:id="postButton" mnemonicParsing="false" style="-fx-background-color: #FA8148;" text="Tukua | Post">
                                  <font>
@@ -76,7 +76,7 @@
                               </Button>
                            </children>
                            <VBox.margin>
-                              <Insets top="25.0" />
+                              <Insets bottom="50.0" top="50.0" />
                            </VBox.margin>
                         </VBox>
                         <VBox prefHeight="435.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
