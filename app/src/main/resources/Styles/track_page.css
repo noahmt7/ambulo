@@ -62,22 +62,20 @@
     -fx-pref-width: 100;
     -fx-spacing: 10;
     -fx-padding: 50;
-    -fx-text-fill: #15251C;
-
 }
 
 .review-card__content__textpane > .label {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 30px;
     -fx-font-weight: bold;
-    -fx-text-fill: #15251C;
+    -fx-text-fill: black;
 }
 
 .review-card__content__textpane > Text {
     -fx-font-family: "Atkinson Hyperlegible";
-    -fx-font-size: 30px;
+    -fx-font-size: 50px;
     -fx-font-weight: bold;
-    -fx-text-fill: #15251C;
+    -fx-text-fill: black;
 }
 
 .review-card__content__textpane > .scroll-pane {
@@ -85,17 +83,23 @@
     -fx-background-radius:  0 100 100 0;
     -fx-background-insets: 0;
     -fx-padding: 0;
-    -fx-text-fill: #15251C;
 }
 
 .review-card__content__textpane > .scroll-pane > .viewport{
     -fx-background-color: transparent;
 }
 
-.review-card__content__textpane__text {
+.review-card__content__textpane__text > Text {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 30px;
-    -fx-text-fill: #15251C;
+    -fx-text-fill: black;
+}
+
+.review-card__content__textpane__text > .label{
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 30px;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
 }
 
 /* ------------------------------
