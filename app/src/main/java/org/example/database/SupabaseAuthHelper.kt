@@ -718,8 +718,13 @@ object SupabaseAuthHelper {
     }
 
 
+    /**
+     * Inserts a new species into the species table based off the users input
+     * @param newSpecies The species which is being inserted. This is of type Sighting because it includes both the
+     *                   scientific and vernacular names in a single object
+     **/
     @JvmStatic
-    suspend fun insertNewSpcies(newSpecies: Sighting) {
+    suspend fun insertNewSpecies(newSpecies: Sighting) {
         try {
             supabase.postgrest.rpc(
                 function = "add_new_species",
@@ -736,11 +741,15 @@ object SupabaseAuthHelper {
         }
     }
 
-
+    /**
+     * Allows [insertNewSpecies] to be called from Java classes
+     *
+     * @param newSpecies The species which is being inserted into the species table
+     **/
     @JvmStatic
     fun javaInsertNewSpecies(newSpecies: Sighting) {
         return runBlocking {
-            insertNewSpcies(newSpecies)
+            insertNewSpecies(newSpecies)
         }
     }
 }

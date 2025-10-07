@@ -193,7 +193,10 @@ public class TrackPageController extends ScreenControl {
         }
     }
 
-
+    /**
+     * When the user clicks add species button on the main write review page they are directed to a place for more details.
+     * This method is responsible for that re-direction
+     **/
     @FXML
     public void onAddSightingButtonClick() {
         writeReviewVbox.setVisible(false);
@@ -214,7 +217,10 @@ public class TrackPageController extends ScreenControl {
         displayCurrentSightings("", true);
     }
 
-
+    /**
+     * The select button on the sightings page (which when pressed, triggers this method) takes you back to the write
+     * review page but importantly, the sighting list is displayed on the write review page as well for convenience.
+     **/
     @FXML
     public void onSelectSightingsButtonClick() {
         writeReviewVbox.setVisible(true);
@@ -225,6 +231,10 @@ public class TrackPageController extends ScreenControl {
         displayCurrentSightings(sm.getReviewService().sightingsToString(), false);
     }
 
+    /**
+     * This method is called when a user adds a species from the All Species list to My Sightings list. This method
+     * updates both listViews and adds the sighting to a list in the backend too!
+     **/
     @FXML
     public void onAddMySightingButtonClick() {
         String currSelected = allSpeciesListView.getSelectionModel().getSelectedItem();
@@ -237,6 +247,10 @@ public class TrackPageController extends ScreenControl {
     }
 
 
+    /**
+     * This method is called when a user removes a sighting from their my sightings list. The species is added back into
+     * the all species list and removed from the backend list as well.
+     **/
     @FXML
     public void onRemoveMySightingButtonClick() {
         String currSelected = mySightingsListView.getSelectionModel().getSelectedItem();
@@ -248,7 +262,10 @@ public class TrackPageController extends ScreenControl {
         }
     }
 
-
+    /**
+     * This method is called when the user clears their My Sightings list. Doing this re-populates the All Species view
+     * and clears the backend list
+     **/
     @FXML
     public void onClearMySightingsButtonClick() {
         mySightingsListView.getItems().clear();
@@ -258,6 +275,12 @@ public class TrackPageController extends ScreenControl {
     }
 
 
+    /**
+     * This method is called when the user attempts to add a new species to our application. The method performs checks
+     * to confirm the species is new, that it is not blank and that the species name is valid (i.e. there exists some
+     * species with that name). Depending on the flow, error messages may be displayed to the user. If successful, the new
+     * species is uploaded to Supabase and displayed to the user so it can be selected as a sighting
+     **/
     @FXML
     public void onNewSpeciesButtonClick() {
         String newSpeciesName = searchSpeciesTextField.getText().strip();
@@ -274,7 +297,11 @@ public class TrackPageController extends ScreenControl {
         }
     }
 
-
+    /**
+     * This method is called when a user tries to search for a species in the allSpecies list. This method makes use of
+     * toLowerCase() method to make the contains() method practically case-insensitive. On a non-empty search, only
+     * species vernacular names which contain the query are displayed
+     **/
     @FXML
     public void onSearchSpeciesButtonClick() {
         String searchQuery = searchSpeciesTextField.getText();
