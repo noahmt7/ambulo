@@ -1,6 +1,7 @@
 package org.example.gui;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
@@ -39,6 +40,8 @@ public class AllTracksController extends ScreenControl {
     private ImageView arrowImage;
     @FXML
     private Button arrowButton;
+    @FXML
+    private RadioButton searchByKeywordRadioButton, searchBySpeciesRadioButton;
 
     private final SystemManager sm = SystemManager.getInstance();
 
@@ -52,6 +55,13 @@ public class AllTracksController extends ScreenControl {
     public void init(Stage stage) {
         System.out.println("Initializing AllTracksController");
         sm.getTrackService().getAllTracks();
+
+        // create a toggle group and add search radio buttons
+        ToggleGroup searchToggleGroup = new ToggleGroup();
+        searchByKeywordRadioButton.setToggleGroup(searchToggleGroup);
+        searchBySpeciesRadioButton.setToggleGroup(searchToggleGroup);
+        // set keyword search as the default
+        searchByKeywordRadioButton.setSelected(true);
     }
 
     /**
@@ -71,8 +81,8 @@ public class AllTracksController extends ScreenControl {
         displayTracks(trackPreviewsVBox);
         searchBarAllTracks.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
-                currentSearch = searchBarAllTracks.getText();
-                searchTracks(searchBarAllTracks.getText());
+                currentSearch = searchBarAllTracks.getText().strip();
+                searchTracks(searchBarAllTracks.getText().strip());
             }
         });
         arrowButton.setOnAction((e) -> sortingTracks("Arrow"));
@@ -114,7 +124,11 @@ public class AllTracksController extends ScreenControl {
      * @param searchRequest The string containing the search input which the user has made
      */
     private void searchTracks(String searchRequest) {
-        sm.getTrackService().getTracksWithName(searchRequest, selectedFilters);
+       if (searchByKeywordRadioButton.isSelected()) {
+           sm.getTrackService().getTracksWithName(searchRequest, selectedFilters);
+       } else if (searchBySpeciesRadioButton.isSelected()) {
+           sm.getTrackService().getTracksWithSpecies(searchRequest, selectedFilters);
+       }
 
         trackPreviewsVBox.getChildren().clear();
         displayTracks(trackPreviewsVBox);
@@ -210,7 +224,8 @@ public class AllTracksController extends ScreenControl {
                 }
                 case "Arrow" -> {
                     arrowImage.setRotate(arrowImage.getRotate() + 180);
-                    sm.getTrackService().setReturnedTracks((ArrayList<Track>) sm.getTrackService().getReturnedTracks().reversed());
+                    ArrayList<Track> reversedTracks = new ArrayList<>(sm.getTrackService().getReturnedTracks().reversed());
+                    sm.getTrackService().setReturnedTracks(reversedTracks);
                     trackPreviewsVBox.getChildren().clear();
                     displayTracks(trackPreviewsVBox);
                 }
@@ -295,24 +310,33 @@ public class AllTracksController extends ScreenControl {
         VBox.setVgrow(trackCardTextpane, Priority.ALWAYS);
         trackCardTextpane.getStyleClass().add("review-card__content__textpane");
 
-        Label name = new Label(track.getName());
-        name.setStyle("-fx-font-size: 50px; -fx-font-weight: bold");
-        name.setWrapText(true);
+        Text name = new Text(track.getName());
+        name.setWrappingWidth(600);
         Text description = new Text(track.getDescription());
         description.setWrappingWidth(600);
-        description.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
+        description.getStyleClass().add("track-description");
         Label difficulty = new Label("Uauatanga | Difficulty: " + track.getDifficulty());
-        difficulty.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label duration = new Label("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(track));
-        duration.setStyle("-fx-fnt-size: 30px; -fx-font-weight: bold");
+        duration.setPadding(new Insets(0, 0, 10, 0));
+
+        Label matches = new Label("");
+        if (searchBySpeciesRadioButton.isSelected() && !(searchBarAllTracks.getText().isBlank())) {
+            matches.setText("Matches: " + track.getMatches());
+        }
 
         VBox scrollableContainer = new VBox();
-        scrollableContainer.getChildren().addAll(difficulty, duration, description);
+        if (matches.getText().isBlank()) {
+            scrollableContainer.getChildren().addAll(difficulty, duration, description);
+        } else {
+            scrollableContainer.getChildren().addAll(difficulty, duration, matches, description);
+        }
         scrollableContainer.getStyleClass().add("review-card__content__textpane__text");
 
         ScrollPane contentScrollPane = createTrackCardTextScrollPane();
         contentScrollPane.setContent(scrollableContainer);
         contentScrollPane.setMaxHeight(250);
+
+
 
         trackCardTextpane.getChildren().addAll(name, contentScrollPane);
 

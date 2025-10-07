@@ -167,30 +167,30 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Given a database function name (defined in our Supabase project) and a track name we are searching for
+     * Given a database function name (defined in our Supabase project) and a search term
      * Calls the function with the client and return its result
      *
      * @param functionStr the name of the database function we are calling
-     * @param name The search input
+     * @param searchTerm The search input
      * @param selectedFilters The filters which the user has selected from the all tracks page
      */
     @JvmStatic
-    suspend fun queryDBTrackName(functionStr: String, name: String, selectedFilters: List<String>) : String {
-        val jsonParams = mapToJson(name, selectedFilters)
+    suspend fun searchTracks(functionStr: String, searchTerm: String, selectedFilters: List<String>) : String {
+        val jsonParams = mapToJson(searchTerm, selectedFilters)
         val data: PostgrestResult = supabase.postgrest.rpc(functionStr, jsonParams)
         return data.data
     }
 
     /**
-     * Allows[queryDBTrackName] to be called by a Java Class
+     * Allows[searchTracks] to be called by a Java Class
      *
-     * @param params the track name the user is searching for
+     * @param searchTerm The search input
      * @param functionStr the name of the database function we are calling
      */
     @JvmStatic
-    fun javaQueryDBTrackName(functionStr: String, params: String, selectedFilters: List<String>): Mono<String?> {
+    fun javaSearchTracks(functionStr: String, searchTerm: String, selectedFilters: List<String>): Mono<String?> {
         return mono {
-            val data = queryDBTrackName(functionStr, params, selectedFilters)
+            val data = searchTracks(functionStr, searchTerm, selectedFilters)
             return@mono data
         }
     }
@@ -232,21 +232,19 @@ object SupabaseAuthHelper {
      * Converts a String map to a JSonObject
      * Only entries with String are included (as the user input only supplies String data)
      *
-     * @param name String that the user is searching for
+     * @param searchTerm String that the user is searching for
      * @param selectedFilters a list of string names of the user selected filers
      * @return the JSON object containing String entries
      */
-    private fun mapToJson(name: String, selectedFilters: List<String>): JsonObject {
+    private fun mapToJson(searchTerm: String, selectedFilters: List<String>): JsonObject {
         val filters = buildJsonArray {
             selectedFilters.forEach {
                 add(it)
             }
         }
         return buildJsonObject {
-            name.forEach {
-                put("search_term", name)
-                put("filters", filters)
-            }
+            put("search_term", searchTerm)
+            put("filters", filters)
         }
     }
 
