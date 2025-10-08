@@ -20,6 +20,10 @@ public class ModerationService {
         this.moderationService = sm.getModerationService();
     }
 
+    /**
+     * Method gets all featured reviews from the database, then iterates through arraylist and builds a Review object
+     * @return ArrayList of Review objects
+     */
     public ArrayList<Review> getFeaturedReviews() {
         String result = SupabaseAuthHelper.javaQueryDB("get_flagged_reviews");
 

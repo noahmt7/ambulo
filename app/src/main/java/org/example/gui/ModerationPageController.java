@@ -28,15 +28,25 @@ public class ModerationPageController extends ScreenControl {
         return "/FXML/moderationpage.fxml";
     }
 
+    /**
+     * Method calls {@link #displayReviews()}
+     * @param stage
+     */
     @Override
     public void init(Stage stage) {
         System.out.println("ModerationPageController init");
         displayReviews();
     }
 
+    /**
+     * Display initialise method
+     */
     @Override
     public void onDisplay() {}
 
+    /**
+     * Method gets arraylist of reviews that are flagged and loops through, displaying them by calling {@link #createReviewCard(Review, String, Boolean, ScreenControl)}
+     */
     private void displayReviews() {
         ArrayList<Review> reviews =  sm.getModerationService().getFeaturedReviews();
 

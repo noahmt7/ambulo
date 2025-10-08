@@ -59,6 +59,12 @@ public class TrackService {
         parseTracksFromJson(result);
     }
 
+    /**
+     * Method revives string of all tracks and converts it to a JSONArray then to JSONObjects,
+     * and creates a Track object for each review
+     * @param result the String of tracks
+     * @return Arraylist of Track objects
+     */
     public void parseTracksFromJson(String result) {
         ArrayList<Track> tracksList = new ArrayList<>();
         JSONArray tracks = new JSONArray(result);

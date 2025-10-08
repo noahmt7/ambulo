@@ -187,7 +187,7 @@ public abstract class ScreenControl {
                 reviewCardTextpane.getChildren().addAll(trackName, rating, reviewCardTextpaneScrollPane, sightings, innerModerationHBox);
 
             } else {
-//                FOR profile page, need to impliment likes aswell but no menu
+//                Profile page
                 HBox likes = setLikes(review);
                 HBox innerProfileHBox = new HBox();
                 Region region = new Region();
@@ -201,6 +201,12 @@ public abstract class ScreenControl {
         return reviewCardTextpane;
     }
 
+    /**
+     * Helper function of {@link #createReviewCardTextpane(Review, Boolean, ScreenControl, String)}
+     * Method sets up the numlikes and like button for a review in profile page
+     * @param review the given review
+     * @return HBox which includes like label and button
+     */
     private HBox setLikes(Review review) {
         HBox likesHBox = new HBox();
         Label numLikesLabel = new Label("" + review.getNumLikes());
@@ -209,6 +215,13 @@ public abstract class ScreenControl {
         return likesHBox;
     }
 
+    /**
+     * Helper function of {@link #createReviewCardTextpane(Review, Boolean, ScreenControl, String)}
+     * Method sets up number of flags label and accept/remove buttons for moderation page
+     * @param review the given review
+     * @param reviewCardTextpane the review card
+     * @return HBox containing label and buttons
+     */
     private HBox createReviewEvaluation(Review review, VBox reviewCardTextpane) {
         HBox reviewEvaluation = new HBox();
         Button removeButton = new Button("Remove");
@@ -224,6 +237,14 @@ public abstract class ScreenControl {
         return reviewEvaluation;
     }
 
+    /**
+     * Helper function of {@link #createReviewEvaluation(Review, VBox)}
+     * Method creates onActions for the remove and accept buttons on moderation page
+     * @param review the given review
+     * @param removeButton the remove button
+     * @param acceptButton the accept button
+     * @param reviewCardTextpane the review card
+     */
     private void setEvaluationButtonOnActions(Review review, Button removeButton, Button acceptButton, VBox reviewCardTextpane) {
         removeButton.setOnAction((event) -> {
             SupabaseAuthHelper.javaDeleteReview(review.getId());
@@ -236,6 +257,11 @@ public abstract class ScreenControl {
         });
     }
 
+    /**
+     * Helper function of {@link #setEvaluationButtonOnActions(Review, Button, Button, VBox)}
+     * Method sets review card as disabled and decreases opacity when the accept or remove button has been clicked for a review on the moderation page
+     * @param reviewCardTextpane the review card to be disabled and opacity to decrease
+     */
     private void evaluationButtonClicked(VBox reviewCardTextpane) {
         HBox outer = (HBox) reviewCardTextpane.getParent();
         VBox outerOuter = (VBox) outer.getParent();
