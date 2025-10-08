@@ -16,6 +16,24 @@
           REVIEW CARD
  ------------------------------ */
 
+.review-button {
+    -fx-background-color: white;
+    -fx-padding: 7;
+    -fx-text-fill: #333333;
+    -fx-border-color: #333333;
+    -fx-border-width: 3;
+    -fx-font-size: 20;
+}
+
+.review-button:hover {
+    -fx-background-color: #333333;
+    -fx-padding: 7;
+    -fx-text-fill: white;
+    -fx-border-color: #333333;
+    -fx-border-width: 3;
+    -fx-font-size: 20;
+}
+
 .review-card {
     -fx-padding: 30;
     -fx-pref-height: 400;
@@ -44,22 +62,20 @@
     -fx-pref-width: 100;
     -fx-spacing: 10;
     -fx-padding: 50;
-    -fx-text-fill: #15251C;
-
 }
 
 .review-card__content__textpane > .label {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 30px;
     -fx-font-weight: bold;
-    -fx-text-fill: #15251C;
+    -fx-text-fill: black;
 }
 
 .review-card__content__textpane > Text {
     -fx-font-family: "Atkinson Hyperlegible";
-    -fx-font-size: 30px;
+    -fx-font-size: 50px;
     -fx-font-weight: bold;
-    -fx-text-fill: #15251C;
+    -fx-text-fill: black;
 }
 
 .review-card__content__textpane > .scroll-pane {
@@ -67,17 +83,23 @@
     -fx-background-radius:  0 100 100 0;
     -fx-background-insets: 0;
     -fx-padding: 0;
-    -fx-text-fill: #15251C;
 }
 
 .review-card__content__textpane > .scroll-pane > .viewport{
     -fx-background-color: transparent;
 }
 
-.review-card__content__textpane__text {
+.review-card__content__textpane__text > Text {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 30px;
-    -fx-text-fill: #15251C;
+    -fx-text-fill: black;
+}
+
+.review-card__content__textpane__text > .label{
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 30px;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
 }
 
 /* ------------------------------
@@ -85,7 +107,6 @@
  ------------------------------ */
 
 .review-card__menu {
-    -fx-alignment: CENTER_RIGHT;
     -fx-spacing: 20px;
 }
 
@@ -150,4 +171,54 @@
 .review-card__sightings_label {
     -fx-text-fill: white;
     -fx-font-size: 20px;
+}
+
+/* ------------------------------
+      EXTENDED REVIEW CARD
+ ------------------------------ */
+
+.extended-review-card {
+    -fx-background-color: rgba(255, 255, 255, 0.7);
+}
+
+.extended-review-card__scroll {
+    -fx-border-color: #333333;
+    -fx-border-width: 5;
+}
+
+.extended-review-card__content__image {
+    -fx-pref-height: 300;
+    -fx-pref-width: 450;
+    -fx-background-color: grey;
+    -fx-background-position: center;
+    -fx-background-size: cover;
+}
+
+.extended-review-card__label {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #15251C;
+    -fx-padding: 10;
+}
+
+.extended-review-card__text {
+    -fx-padding: 10;
+}
+
+.extended-review-card__content__exit-button {
+    -fx-background-color: #333333;
+    -fx-text-fill: white;
+    -fx-padding: 8 16 8 16;
+    -fx-font-size: 25px;
+}
+
+.extended-review-card__content__exit-button:hover {
+    -fx-background-color: white;
+    -fx-text-fill: #333333;
+}
+
+
+.extended-review-card__overall-card-vbox {
+    -fx-background-color: rgba(255, 255, 255, 0.7);
 }

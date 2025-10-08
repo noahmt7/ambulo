@@ -1,6 +1,9 @@
 package org.example.gui;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
+import javafx.scene.Group;
+import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
@@ -9,6 +12,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
 import org.example.SystemManager;
+import org.example.database.SupabaseBuckets;
 import org.example.models.Track;
 import javafx.scene.input.KeyCode;
 import javafx.scene.image.ImageView;
@@ -39,6 +43,8 @@ public class AllTracksController extends ScreenControl {
     private ImageView arrowImage;
     @FXML
     private Button arrowButton;
+    @FXML
+    private RadioButton searchByKeywordRadioButton, searchBySpeciesRadioButton;
 
     private final SystemManager sm = SystemManager.getInstance();
 
@@ -52,6 +58,13 @@ public class AllTracksController extends ScreenControl {
     public void init(Stage stage) {
         System.out.println("Initializing AllTracksController");
         sm.getTrackService().getAllTracks();
+
+        // create a toggle group and add search radio buttons
+        ToggleGroup searchToggleGroup = new ToggleGroup();
+        searchByKeywordRadioButton.setToggleGroup(searchToggleGroup);
+        searchBySpeciesRadioButton.setToggleGroup(searchToggleGroup);
+        // set keyword search as the default
+        searchByKeywordRadioButton.setSelected(true);
     }
 
     /**
@@ -71,8 +84,8 @@ public class AllTracksController extends ScreenControl {
         displayTracks(trackPreviewsVBox);
         searchBarAllTracks.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
-                currentSearch = searchBarAllTracks.getText();
-                searchTracks(searchBarAllTracks.getText());
+                currentSearch = searchBarAllTracks.getText().strip();
+                searchTracks(searchBarAllTracks.getText().strip());
             }
         });
         arrowButton.setOnAction((e) -> sortingTracks("Arrow"));
@@ -114,7 +127,11 @@ public class AllTracksController extends ScreenControl {
      * @param searchRequest The string containing the search input which the user has made
      */
     private void searchTracks(String searchRequest) {
-        sm.getTrackService().getTracksWithName(searchRequest, selectedFilters);
+       if (searchByKeywordRadioButton.isSelected()) {
+           sm.getTrackService().getTracksWithName(searchRequest, selectedFilters);
+       } else if (searchBySpeciesRadioButton.isSelected()) {
+           sm.getTrackService().getTracksWithSpecies(searchRequest, selectedFilters);
+       }
 
         trackPreviewsVBox.getChildren().clear();
         displayTracks(trackPreviewsVBox);
@@ -170,7 +187,16 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackPreviewImage(Track track) {
         HBox allTracksContainerImage = new HBox();
         allTracksContainerImage.getStyleClass().add("review-preview__content__image");
-        allTracksContainerImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+
+        String mostLikedImage = sm.getTrackService().getMostLikedReviewImage(track.getId());
+        System.out.println(mostLikedImage);
+
+        if (mostLikedImage != null) {
+            allTracksContainerImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(mostLikedImage) + "');");
+        } else {
+            allTracksContainerImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+        }
+
         return allTracksContainerImage;
     }
 
@@ -180,7 +206,7 @@ public class AllTracksController extends ScreenControl {
      * @param track Used to set the SystemManager selected track variable which keeps tabs on which track the user is looking at
      **/
     private void onTrackPreviewClicked(Track track) {
-        SystemManager.setSelectedTrack(track);
+        sm.getTrackService().setCurrentTrack(track);
         SystemManager.getNavigator().launchTrackPage();
     }
 
@@ -210,7 +236,8 @@ public class AllTracksController extends ScreenControl {
                 }
                 case "Arrow" -> {
                     arrowImage.setRotate(arrowImage.getRotate() + 180);
-                    sm.getTrackService().setReturnedTracks((ArrayList<Track>) sm.getTrackService().getReturnedTracks().reversed());
+                    ArrayList<Track> reversedTracks = new ArrayList<>(sm.getTrackService().getReturnedTracks().reversed());
+                    sm.getTrackService().setReturnedTracks(reversedTracks);
                     trackPreviewsVBox.getChildren().clear();
                     displayTracks(trackPreviewsVBox);
                 }
@@ -224,6 +251,14 @@ public class AllTracksController extends ScreenControl {
      * @param tracksVBox VBox to display track information
      */
     private void displayTracks(VBox tracksVBox) {
+        tracksVBox.getChildren().clear();
+        if (sm.getTrackService().getReturnedTracks().size() == 0) {
+            Label noTracksLabel = new Label("No Tracks Found.");
+            noTracksLabel.setStyle("-fx-font-size: 50");
+            tracksVBox.setAlignment(Pos.CENTER);
+
+            tracksVBox.getChildren().setAll(noTracksLabel);
+        }
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
         int maxResults = Math.min(sm.getTrackService().getReturnedTracks().size(), 25);
@@ -278,7 +313,17 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackCardImage(Track track) {
         HBox trackCardImage = new HBox();
         trackCardImage.getStyleClass().add("review-card__content__image");
-        trackCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
+
+        ImageView trackImageView = new ImageView();
+        trackImageView.setPreserveRatio(true);
+
+        Group imageGroup = new Group(trackImageView);
+        trackCardImage.getChildren().add(imageGroup);
+
+        String mostLikedImage = sm.getTrackService().getMostLikedReviewImage(track.getId());
+
+        SupabaseBuckets.correctImageRotation(mostLikedImage, trackImageView);
+
         return trackCardImage;
     }
 
@@ -295,19 +340,26 @@ public class AllTracksController extends ScreenControl {
         VBox.setVgrow(trackCardTextpane, Priority.ALWAYS);
         trackCardTextpane.getStyleClass().add("review-card__content__textpane");
 
-        Label name = new Label(track.getName());
-        name.setStyle("-fx-font-size: 50px; -fx-font-weight: bold");
-        name.setWrapText(true);
+        Text name = new Text(track.getName());
+        name.setWrappingWidth(600);
         Text description = new Text(track.getDescription());
         description.setWrappingWidth(600);
-        description.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
+        description.getStyleClass().add("track-description");
         Label difficulty = new Label("Uauatanga | Difficulty: " + track.getDifficulty());
-        difficulty.setStyle("-fx-font-size: 30px; -fx-font-weight: bold");
         Label duration = new Label("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(track));
-        duration.setStyle("-fx-fnt-size: 30px; -fx-font-weight: bold");
+        duration.setPadding(new Insets(0, 0, 10, 0));
+
+        Label matches = new Label("");
+        if (searchBySpeciesRadioButton.isSelected() && !(searchBarAllTracks.getText().isBlank())) {
+            matches.setText("Matches: " + track.getMatches());
+        }
 
         VBox scrollableContainer = new VBox();
-        scrollableContainer.getChildren().addAll(difficulty, duration, description);
+        if (matches.getText().isBlank()) {
+            scrollableContainer.getChildren().addAll(difficulty, duration, description);
+        } else {
+            scrollableContainer.getChildren().addAll(difficulty, duration, matches, description);
+        }
         scrollableContainer.getStyleClass().add("review-card__content__textpane__text");
 
         ScrollPane contentScrollPane = createTrackCardTextScrollPane();
