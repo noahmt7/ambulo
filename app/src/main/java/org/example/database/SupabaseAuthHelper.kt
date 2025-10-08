@@ -166,6 +166,12 @@ object SupabaseAuthHelper {
         }
     }
 
+    /**
+     * Allows [queryDBTopSightings] to be called by a Java Class
+     *
+     * @param functionStr the name of the database function being called
+     * @param trackId an integer id linked to a track
+     */
     @JvmStatic
     fun javaQueryDBTopSightings(functionStr: String, trackId: Int): String {
         return runBlocking {
@@ -173,6 +179,14 @@ object SupabaseAuthHelper {
         }
     }
 
+    /**
+     * Given a database function name (defined in the Supabase project) and a track id that
+     * we are searching for
+     * Calls the function with the client and returns its result
+     *
+     * @param functionStr the name of the database function being called
+     * @param trackId an integer id linked to a track
+     */
     @JvmStatic
     suspend fun queryDBTopSightings(functionStr: String, trackId: Int): String {
         try {
