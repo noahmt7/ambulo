@@ -9,6 +9,7 @@ public class Track {
     private double longitude;
     private double latitude;
     private String imageURL;
+    private int matches;
 
     /**
      * Constructor for Track
@@ -20,8 +21,9 @@ public class Track {
      * @param longitude The track's longitude coordinate
      * @param latitude The track's latitude coordinate
      * @param imageURL The image URL for the track image
+     * @param matches the number of species matched (when searching by species)
      */
-    public Track(int id, String name, String description, String difficulty, int duration, Double longitude, Double latitude, String imageURL) {
+    public Track(int id, String name, String description, String difficulty, int duration, Double longitude, Double latitude, String imageURL, Integer matches) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -30,6 +32,7 @@ public class Track {
         this.longitude = longitude;
         this.latitude = latitude;
         this.imageURL = imageURL;
+        this.matches = matches;
     }
 
     /**
@@ -95,4 +98,11 @@ public class Track {
     public String getImageURL() {
         return imageURL;
     }
+
+    /**
+     * Getter for Track Matches
+     * this is the number of matches of species tags when searching by species
+     * @return number of matches of Track
+     */
+    public int getMatches() { return matches; }
 }

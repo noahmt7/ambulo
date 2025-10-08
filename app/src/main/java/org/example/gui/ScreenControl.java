@@ -1,9 +1,15 @@
 package org.example.gui;
 
+import javafx.scene.Group;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
 import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -114,15 +120,22 @@ public abstract class ScreenControl {
      * @return an HBox with the correct background imag
      */
     private HBox createReviewCardImage(Review review) {
-        HBox reviewCardImage = new HBox();
-        reviewCardImage.getStyleClass().add("review-card__content__image");
+        HBox reviewCardImageHbox = new HBox();
+        ImageView reviewCardImage = new ImageView();
+        reviewCardImage.setPreserveRatio(true);
+        reviewCardImageHbox.getChildren().add(reviewCardImage);
+
+        reviewCardImageHbox.getStyleClass().add("review-card__content__image");
+        // Wrap the ImageView in a Group so rotation won't break layout
+        Group imageGroup = new Group(reviewCardImage);
+        reviewCardImageHbox.getChildren().add(imageGroup);
+
         String reviewImageURL = review.getImageURL();
-        if (reviewImageURL.equals("defaultReview.jpg")) {
-            reviewCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
-        } else {
-            reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
-        }
-        return reviewCardImage;
+
+
+        SupabaseBuckets.correctImageRotation(reviewImageURL, reviewCardImage);
+
+        return reviewCardImageHbox;
     }
 
     /**
