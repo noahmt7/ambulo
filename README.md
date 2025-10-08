@@ -1,7 +1,7 @@
 # A New Version of Ambulō is Available!
 
 ## What it is:  
-Ambulō is a community-focused tramping app that encourages exploration. See other Users Reviews on Tracks and Plan your Next adventure based on what you want to see – not just duration or difficulty.  
+Ambulō is a community-focused tramping app that encourages exploration. Review Tracks and Tag Sighted Species. See other’s Reviews and Plan your Next adventure based on what you want to see.
 
 ### Main Features 
 
