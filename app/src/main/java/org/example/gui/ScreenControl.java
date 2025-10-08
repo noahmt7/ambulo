@@ -462,7 +462,6 @@ public abstract class ScreenControl {
         reviewCardTextpaneTextContainer.getStyleClass().add("extended-review-card__text");
         reviewCardTextpaneTextContainer.getStyleClass().add("review-card__content__textpane__text");
 
-        //reviewCardTextpaneText.setWrappingWidth(700);
         reviewCardTextpaneText.wrappingWidthProperty().bind(
                 reviewTextSection.widthProperty().subtract(20)
         );
