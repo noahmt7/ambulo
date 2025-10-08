@@ -51,6 +51,7 @@ public class ReviewService {
     public void clearSightings() {sightings.clear();}
 
     public ArrayList<String> getSpeciesNames() {return speciesNames;}
+    public void addSpeciesName(String speciesName) {speciesNames.add(speciesName);}
 
     public ArrayList<Sighting> getSpecies() {return species;}
     public void addSpecies(Sighting newSpecies) {species.add(newSpecies);}

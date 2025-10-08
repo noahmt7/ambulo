@@ -32,6 +32,7 @@ public class SightingService {
         if (callSpeciesSuggestAPI(speciesName)) {
             uploadSpeciesToDB();
             sm.getReviewService().addSpecies(newSpecies);
+            sm.getReviewService().addSpeciesName(newSpecies.getVernacularName());
             System.out.println("Species successfully added: " + newSpecies.toString());
             return true;
         } else {
@@ -121,14 +122,10 @@ public class SightingService {
         SupabaseAuthHelper.javaInsertNewSpecies(newSpecies);
     }
 
-    public boolean speciesIsNew(String enteredSpeciesName) {
-        ArrayList<Sighting> allSpecies = sm.getReviewService().getSpecies();
-        for (Sighting species : allSpecies) {
-            if (species.getScientificName().equals(enteredSpeciesName)) {
-                return false;
-            }
-        }
-        return true;
+    public boolean speciesIsTaken(String enteredSpeciesName) {
+        boolean queryResult = Boolean.parseBoolean(SupabaseAuthHelper.javaSpeciesIsNew(enteredSpeciesName));
+        System.out.println("Species " + enteredSpeciesName + " in DB: " + queryResult);
+        return queryResult;
     }
 
 }

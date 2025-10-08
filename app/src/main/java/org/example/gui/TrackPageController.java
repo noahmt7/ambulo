@@ -81,7 +81,6 @@ public class TrackPageController extends ScreenControl {
         newSpeciesButton.setOnAction(e -> onNewSpeciesButtonClick());
         searchSpeciesButton.setOnAction(e -> onSearchSpeciesButtonClick());
 
-        sm.getReviewService().getInitialSpecies();
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
         sightingsVbox.setVisible(false);
@@ -203,6 +202,7 @@ public class TrackPageController extends ScreenControl {
         individualTrackPageVbox.setVisible(false);
         sightingsVbox.setVisible(true);
         displayCurrentSightings("", true);
+        sm.getReviewService().getInitialSpecies();
         allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpeciesNames()));
     }
 
@@ -284,9 +284,9 @@ public class TrackPageController extends ScreenControl {
     @FXML
     public void onNewSpeciesButtonClick() {
         String newSpeciesName = searchSpeciesTextField.getText().strip();
-        if (sm.getSightingService().speciesIsNew(newSpeciesName)){
+        if (!sm.getSightingService().speciesIsTaken(newSpeciesName)){
             if (newSpeciesName.isBlank() || !sm.getSightingService().validSpecies(newSpeciesName)) {
-                sightingInputErrorsLabel.setText("Please enter a valid and full scientific species name to add.");
+                sightingInputErrorsLabel.setText("Species not found. Please enter a full scientific species name to add.");
             } else {
                 sightingInputErrorsLabel.setText("");
                 String newSpeciesVernName = sm.getSightingService().getNewSpecies().getVernacularName();

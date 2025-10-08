@@ -752,6 +752,42 @@ object SupabaseAuthHelper {
             insertNewSpecies(newSpecies)
         }
     }
+
+
+    /**
+     * Allows [SpeciesIsNew] to be called from Java classes
+     *
+     * @param newSpecies The species which is being inserted into the species table
+     **/
+    @JvmStatic
+    fun javaSpeciesIsNew(newSpecies: String): String{
+        return runBlocking {
+            SpeciesIsNew(newSpecies)
+        }
+    }
+
+
+    /**
+     * Given a species scientific name, check if it is already in the species table.
+     *
+     * @param checkingSpecies the given species which we are checking if it exists
+     */
+    private suspend fun SpeciesIsNew(checkingSpecies: String): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "species_is_new",
+                parameters = buildJsonObject {
+                    put("checkingspecies", checkingSpecies)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+        }
+    }
 }
 
 
