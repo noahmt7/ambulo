@@ -415,7 +415,6 @@ public abstract class ScreenControl {
         reviewScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
 
         HBox reviewHBox = new HBox();
-        //reviewHBox.setMaxWidth(reviewCard.getWidth());
         reviewHBox.setFillHeight(true);
         reviewHBox.setMaxWidth(Double.MAX_VALUE);
         HBox menu = createReviewCardMenu(review, controller, colour, true);
