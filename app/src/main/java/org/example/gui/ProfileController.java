@@ -99,6 +99,7 @@ public class ProfileController extends ScreenControl {
         displayReviews(sm.getProfileService().getUserReviews(), userPostsVBox);
 
         // creating the tab pane for badges if needed
+        System.out.println("Fetching all user badges");
         sm.getProfileService().getUserBadges();
         displayBadges();
     }
@@ -144,6 +145,7 @@ public class ProfileController extends ScreenControl {
      * a badge, you can hover over the image and a tool tip is displayed
      **/
     private void setupBadgeGrid(ArrayList<Badge> badges) {
+        System.out.println("Setting up the badge grid");
         int rows = (int) Math.ceil((double) badges.size() / 4);
         for (int i = 0; i < rows; i++) {
             HBox newRow = new HBox();
@@ -182,19 +184,23 @@ public class ProfileController extends ScreenControl {
      * the title and the image
      **/
     private void addBadgesToTop3(Badge first, Badge second, Badge third) {
+        System.out.println("Adding badges to the top: " + first.getTitle() + " " + second.getTitle() + " " + third.getTitle());
         if (first != null) {
             mostRecentBadgeLabel.setText(first.getTitle());
             String imageResourceURL = String.format("/Images/%s", first.getImageName());
+            System.out.println("Setting image " + imageResourceURL + " to the first badge");
             mostRecentImageView.setImage(new Image(imageResourceURL));
         }
         if (second != null) {
             secondRecentBadgeLabel.setText(second.getTitle());
             String imageResourceURL = String.format("/Images/%s", second.getImageName());
+            System.out.println("Setting image " + imageResourceURL + " to the second badge");
             secondRecentImageView.setImage(new Image(imageResourceURL));
         }
         if (third != null) {
             thirdRecentBadgeLabel.setText(third.getTitle());
             String imageResourceURL = String.format("/Images/%s", third.getImageName());
+            System.out.println("Setting image " + imageResourceURL + " to the third badge");
             thirdRecentImageView.setImage(new Image(imageResourceURL));
         }
     }
