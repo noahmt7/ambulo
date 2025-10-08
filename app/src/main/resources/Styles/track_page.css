@@ -189,7 +189,7 @@
 .extended-review-card__content__image {
     -fx-pref-height: 300;
     -fx-pref-width: 450;
-    -fx-background-color: grey;
+    -fx-background-color: transparent;
     -fx-background-position: center;
     -fx-background-size: cover;
 }

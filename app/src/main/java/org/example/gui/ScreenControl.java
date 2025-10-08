@@ -498,7 +498,15 @@ public abstract class ScreenControl {
         VBox reviewImageBox = new VBox();
         HBox reviewCardImage = new HBox();
         reviewCardImage.getStyleClass().add("extended-review-card__content__image");
-        reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
+
+        ImageView extendReviewImageView = new ImageView();
+        extendReviewImageView.setPreserveRatio(true);
+
+        Group extendReviewGroup = new Group(extendReviewImageView);
+        reviewCardImage.getChildren().add(extendReviewGroup);
+
+        SupabaseBuckets.correctImageRotation(review.getImageURL(), extendReviewImageView);
+
         reviewImageBox.getChildren().add(reviewCardImage);
         HBox.setMargin(reviewImageBox, new Insets(30, 0, 0, 30));
         return reviewImageBox;
