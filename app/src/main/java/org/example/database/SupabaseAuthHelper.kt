@@ -851,7 +851,6 @@ object SupabaseAuthHelper {
         } catch (e: AuthRestException) {
             throw java.lang.IllegalArgumentException(e.errorDescription)
         } catch (e: PostgrestRestException) {
-            println(e.message)
             throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
         }
     }
