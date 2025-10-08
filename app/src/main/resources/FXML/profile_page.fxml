@@ -403,14 +403,14 @@
                            </content>
                         </Tab>
                      </tabs>
-                     <stylesheets>
-                        <URL value="@../Styles/track_page.css" />
-                        <URL value="@../styles.css" />
-                     </stylesheets>
                   </TabPane>
                </children>
             </VBox>
          </children>
       </HBox>
    </children>
+   <stylesheets>
+      <URL value="@../Styles/track_page.css" />
+      <URL value="@../styles.css" />
+   </stylesheets>
 </VBox>

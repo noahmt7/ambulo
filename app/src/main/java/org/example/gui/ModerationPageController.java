@@ -1,8 +1,10 @@
 package org.example.gui;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.example.SystemManager;
@@ -16,6 +18,8 @@ public class ModerationPageController extends ScreenControl {
 
     @FXML
     public VBox allReviewsVBox;
+    @FXML
+    public StackPane moderationStackPane;
 
     private final SystemManager sm = SystemManager.getInstance();
 
@@ -44,6 +48,25 @@ public class ModerationPageController extends ScreenControl {
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
 
+    }
+
+    /**
+     * Method that adds the extended review to the StackPane when a review is clicked
+     * @param extendedReview the VBox of the extended review pane
+     */
+    public void reviewClicked(VBox extendedReview) {
+        moderationStackPane.getChildren().add(extendedReview);
+        moderationStackPane.setAlignment(extendedReview, Pos.CENTER);
+    }
+
+    /**
+     * Method that removes the extended review from the StackPane when it is exited out of
+     * @param extendedReview the VBox pane of the extended review
+     */
+    void reviewClosed(VBox extendedReview) {
+        moderationStackPane.getChildren().remove(extendedReview);
+        allReviewsVBox.getChildren().clear();
+        displayReviews();
     }
 
 }

@@ -80,6 +80,10 @@ public abstract class ScreenControl {
                 VBox newReviewPopUp = createExtendedReview(review, color, controller);
                 newReviewPopUp.idProperty().set("extendedReview");
                 track.reviewClicked(newReviewPopUp);
+            } else if (controller instanceof ModerationPageController moderation) {
+                VBox newReviewPopUp = createExtendedReview(review, color, controller);
+                newReviewPopUp.idProperty().set("extendedReview");
+                moderation.reviewClicked(newReviewPopUp);
             } else {
                 SystemManager sm = SystemManager.getInstance();
                 if (SystemManager.getSignedIn()) {
@@ -210,8 +214,10 @@ public abstract class ScreenControl {
         Button removeButton = new Button("Remove");
         Button acceptButton = new Button("Accept");
 
-        removeButton.getStyleClass().add("remove-button");
-        acceptButton.getStyleClass().add("accept-button");
+        removeButton.getStyleClass().add("review-button");
+        acceptButton.getStyleClass().add("review-button");
+
+        reviewEvaluation.setSpacing(10);
 
         reviewEvaluation.getChildren().addAll(removeButton, acceptButton);
         setEvaluationButtonOnActions(review, removeButton, acceptButton, reviewCardTextpane);
@@ -462,18 +468,22 @@ public abstract class ScreenControl {
         reviewScrollPane.setContent(overallReviewVbox);
 
         HBox reviewHBox = new HBox();
-        HBox menu = createReviewCardMenu(review, controller, colour, true);
-        VBox.setMargin(menu, new Insets(30, 30, 30, 30));
-        Region spaceVertical = new Region();
-        VBox.setVgrow(spaceVertical, Priority.ALWAYS);
-        overallReviewVbox.getChildren().addAll(reviewHBox, spaceVertical, menu);
+        overallReviewVbox.getChildren().add(reviewHBox);
+        if (controller instanceof TrackPageController) {
+            HBox menu = createReviewCardMenu(review, controller, colour, true);
+            VBox.setMargin(menu, new Insets(30, 30, 30, 30));
+            Region spaceVertical = new Region();
+            VBox.setVgrow(spaceVertical, Priority.ALWAYS);
+            overallReviewVbox.getChildren().addAll(spaceVertical, menu);
+        }
+
         VBox reviewImageBox = createExtReviewCardImageBox(review);
         VBox sightings = createExtReviewSightings(review);
         reviewImageBox.getChildren().add(sightings);
 
         VBox reviewContentBox = extendedTextVbox(review);
         HBox.setMargin(reviewContentBox, new Insets(30, 30, 0, 30));
-        Button exitButton = createExtReviewExitButton(reviewCard);
+        Button exitButton = createExtReviewExitButton(reviewCard, controller);
         Region spaceHorizontal = new Region();
         HBox.setHgrow(spaceHorizontal, Priority.ALWAYS);
         reviewHBox.getChildren().addAll(reviewImageBox, reviewContentBox, spaceHorizontal, exitButton);
@@ -543,6 +553,7 @@ public abstract class ScreenControl {
      * @param review The review currently being displayed
      */
     private VBox createExtReviewCardImageBox(Review review) {
+        System.out.println("HEREEEEE");
         VBox reviewImageBox = new VBox();
         HBox reviewCardImage = new HBox();
         reviewCardImage.getStyleClass().add("extended-review-card__content__image");
@@ -570,21 +581,27 @@ public abstract class ScreenControl {
      * Helper function of {@link #createExtendedReview(Review, String, ScreenControl))}
      * Creates the exit button displayed in the top right corner of the extended review
      */
-    private Button createExtReviewExitButton(VBox review) {
+    private Button createExtReviewExitButton(VBox review, ScreenControl controller) {
         Button exitButton = new Button("X");
-        exitButton.setOnAction(e -> {exitReview(review);});
+        exitButton.setOnAction(e -> {exitReview(review, controller);});
         exitButton.getStyleClass().add("extended-review-card__content__exit-button");
         HBox.setMargin(exitButton, new Insets(30, 30, 0, 0));
         return exitButton;
     }
 
     /**
-     * Helper function of {@link #createExtReviewExitButton(VBox))}
+     * Helper function of {@link #createExtReviewExitButton(VBox, ScreenControl)}
      * Calls the TrackPageController function which removes the extended review from being displayed
      */
-    private void exitReview(VBox review) {
-        TrackPageController track = (TrackPageController) ScreenNavigator.getController();
-        track.reviewClosed(review);
+    private void exitReview(VBox review, ScreenControl controller) {
+        if (controller instanceof ModerationPageController) {
+            ModerationPageController track = (ModerationPageController) ScreenNavigator.getController();
+            track.reviewClosed(review);
+        } else {
+            TrackPageController track = (TrackPageController) ScreenNavigator.getController();
+            track.reviewClosed(review);
+        }
+
     }
 }
 
