@@ -36,10 +36,10 @@
       JAVAFX BUILT IN CLASSES
  ------------------------------ */
 
-.label {
-    -fx-font-family: "Atkinson Hyperlegible";
-    -fx-font-size: 24px;
-}
+/*.label {*/
+/*    -fx-font-family: "Atkinson Hyperlegible";*/
+/*    -fx-font-size: 24px;*/
+/*}*/
 
 #subheading, #subheading1, #subheading2, #subheading3 {
     -fx-font-family: "Atkinson Hyperlegible";
@@ -51,10 +51,10 @@
     -fx-font-size: 120px;
 }
 
-.button, .button:hover, .button:pressed, .button:focused {
-    -fx-font-family: "Atkinson Hyperlegible Bold";
-    -fx-font-size: 24;
-}
+/*.button, .button:hover, .button:pressed, .button:focused {*/
+/*    -fx-font-family: "Atkinson Hyperlegible Bold";*/
+/*    -fx-font-size: 24;*/
+/*}*/
 
 .all-tracks-scroll-pane .scroll-bar {
     -fx-pref-width: 30;
@@ -161,24 +161,12 @@
 /* ------------------------------
          Moderation View
  ------------------------------ */
-.remove-button {
-    -fx-background-color: red;
-    -fx-padding: 7;
-}
-
-.remove-button:hover {
-    -fx-opacity: 0.7;
-}
-
-.accept-button {
-    -fx-background-color: green;
-    -fx-padding: 7;
-}
-
-.accept-button:hover {
-    -fx-opacity: 0.7;
-}
 
 .flag-count-label {
-    -fx-padding: 7 50 0 0;
+    -fx-font-size: 18;
+    -fx-padding: 10 40 0 0;
+}
+
+.moderation-button {
+    -fx-background-color: #B5DE70;
 }

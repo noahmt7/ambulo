@@ -197,8 +197,10 @@ public abstract class ScreenControl {
         Button removeButton = new Button("Remove");
         Button acceptButton = new Button("Accept");
 
-        removeButton.getStyleClass().add("remove-button");
-        acceptButton.getStyleClass().add("accept-button");
+        removeButton.getStyleClass().add("review-button");
+        acceptButton.getStyleClass().add("review-button");
+
+        reviewEvaluation.setSpacing(10);
 
         reviewEvaluation.getChildren().addAll(removeButton, acceptButton);
         setEvaluationButtonOnActions(review, removeButton, acceptButton, reviewCardTextpane);
