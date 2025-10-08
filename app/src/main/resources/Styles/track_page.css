@@ -244,6 +244,7 @@
 
 .top-sightings__overall-VBox {
     -fx-alignment: center;
+    -fx-spacing: 25px;
 }
 
 /* ------------------------------

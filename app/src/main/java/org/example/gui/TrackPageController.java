@@ -357,6 +357,7 @@ public class TrackPageController extends ScreenControl {
             }
             i++;
         }
+        topThreeContainer.getStyleClass().add("top-sightings__overall-VBox");
         return topThreeContainer;
     }
 
