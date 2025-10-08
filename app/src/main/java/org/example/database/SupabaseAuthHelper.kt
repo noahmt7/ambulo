@@ -137,9 +137,9 @@ object SupabaseAuthHelper {
      */
     @JvmStatic
     fun javaLogOutCall() {
-       runBlocking {
+        runBlocking {
             logOut()
-       }
+        }
     }
 
     /**
@@ -509,7 +509,7 @@ object SupabaseAuthHelper {
     @JvmStatic
     fun javainsertReviewDB(inputData: Review, imageType:String, trackId: Int): String {
         return runBlocking {
-           insertReviewDB(inputData, imageType, trackId)
+            insertReviewDB(inputData, imageType, trackId)
         }
     }
 
@@ -520,7 +520,7 @@ object SupabaseAuthHelper {
      * @return - A String which holds the supabase URL
      **/
     @JvmStatic
-     fun getSupabaseURL(): String {
+    fun getSupabaseURL(): String {
         return SUPABASE_URL
     }
 
@@ -586,7 +586,7 @@ object SupabaseAuthHelper {
     @JvmStatic
     suspend fun likeReview(reviewId: Int, userId: String) {
         try {
-           supabase.postgrest.rpc(
+            supabase.postgrest.rpc(
                 function = "like_review",
                 parameters = buildJsonObject {
                     put("review_id", reviewId)
@@ -814,6 +814,81 @@ object SupabaseAuthHelper {
     fun javaGetMostLikedReviewImage(trackId: Int): String {
         return runBlocking {
             getMostLikedReviewImage(trackId)
+        }
+    }
+
+
+    /**
+     * Allows [getAverageTrackDuration] to be called by a Java Class
+     *
+     * @param trackid the given track id
+     */
+    @JvmStatic
+    fun javaGetAverageTrackDuration(trackid: Int): String {
+        return runBlocking {
+            getAverageTrackDuration(trackid)
+        }
+    }
+
+    /**
+     * Gets the average track duration for a given track based on the reviews for that track
+     *
+     * @param trackid the given track id
+     *
+     * @return the average track duration from reviews.
+     */
+    @JvmStatic
+    suspend fun getAverageTrackDuration(trackid: Int) : String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_average_track_duration",
+                parameters = buildJsonObject {
+                    put("trackid", trackid)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+        }
+    }
+
+    /**
+     * Allows [getAverageTrackRating] to be called by a Java Class
+     *
+     * @param trackid the given track id
+     */
+    @JvmStatic
+    fun javaGetAverageTrackRating(trackid: Int): String {
+        return runBlocking {
+            getAverageTrackRating(trackid)
+        }
+    }
+
+    /**
+     * Gets the average track rating for a given track based on the reviews for that track
+     *
+     * @param trackid the given track id
+     *
+     * @return the average track rating from reviews.
+     */
+    @JvmStatic
+    suspend fun getAverageTrackRating(trackid: Int) : String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_average_track_rating",
+                parameters = buildJsonObject {
+                    put("trackid", trackid)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
         }
     }
 }
