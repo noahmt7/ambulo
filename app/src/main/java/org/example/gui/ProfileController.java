@@ -1,6 +1,7 @@
 package org.example.gui;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -103,6 +104,14 @@ public class ProfileController extends ScreenControl {
             VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), false, this);
             reviewsVBox.getChildren().add(newReview);
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
+        }
+
+        if (reviews.isEmpty()) {
+            Label noReviewsLabel = new Label("No posts made. Please view a track to make a post.");
+            noReviewsLabel.setStyle("-fx-font-size: 30; -fx-padding: 40");
+            reviewsVBox.setAlignment(Pos.CENTER);
+
+            reviewsVBox.getChildren().setAll(noReviewsLabel);
         }
     }
 }
