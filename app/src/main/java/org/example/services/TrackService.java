@@ -194,7 +194,7 @@ public class TrackService {
     public Map<Sighting, String> getCurrentSightings() {
         return currentSightings;
     }
-}
+
 
     public String getMostLikedReviewImage(int trackId) {
         String result = SupabaseAuthHelper.javaGetMostLikedReviewImage(trackId);
