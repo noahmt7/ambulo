@@ -293,7 +293,7 @@ public class TrackPageController extends ScreenControl {
                 allSpeciesListView.getItems().add(newSpeciesVernName);
             }
         } else {
-            sightingInputErrorsLabel.setText("Species already exists.");
+            sightingInputErrorsLabel.setText("Species already exists. Please refresh if not in all species list.");
         }
     }
 

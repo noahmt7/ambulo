@@ -396,14 +396,32 @@ public class ReviewService {
         trackReviews = visibleReviews;
     }
 
+    /**
+     * This method converts the ArrayList of sightings (using the vernacular name only list) to a comma seperated
+     * list which then can be displayed on the write a review page
+     * @return A string containing a comma seperated list of all the user's sightings
+     **/
     public String sightingsToString() {
         String result = "";
-        for (String sighting : sightings) {
-            result +=  sighting + ", ";
+        if (sightings.size() > 5) {
+            for (String sighting : sightings.subList(0, 4)) {
+                result += sighting + ", ";
+            }
+            result = result.substring(0, result.length() - 2) + "...";
+            return result;
+        } else {
+            for (String sighting : sightings.subList(0, 4)) {
+                result += sighting + ", ";
+            }
+            result = result.substring(0, result.length() - 2);
+            return result;
         }
-        return result.substring(0, result.length() - 2);
     }
 
+    /**
+     * This method is used to convert the ArrayList of sightings (in the simple vernacular only list) to an ArrayList
+     * of sightings were only the id is given. The result of this id only list is stored in the integerSightings ArrayList
+     **/
     private void convertSightingsToInteger() {
         for (String sighting : sightings) {
             for (Sighting species : species) {
