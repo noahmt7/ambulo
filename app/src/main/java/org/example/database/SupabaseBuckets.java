@@ -71,7 +71,7 @@ public class SupabaseBuckets {
         }
     }
 
-    public static void correctImageRotation(String reviewImageURL, ImageView reviewCardImage) {
+    public static void correctImageRotation(String reviewImageURL, ImageView reviewCardImage, boolean extended) {
         try {
             InputStream imageStream;
             if (reviewImageURL.equals("defaultReview.jpg")) {
@@ -103,21 +103,37 @@ public class SupabaseBuckets {
                     reviewCardImage.setRotate(180);
                     reviewCardImage.setFitHeight(400);
                     reviewCardImage.setFitWidth(600);
+                    if (extended) {
+                        reviewCardImage.setFitHeight(300);
+                        reviewCardImage.setFitWidth(450);
+                    }
                     break;
                 case 6:
                     reviewCardImage.setRotate(90);
                     reviewCardImage.setFitWidth(400);
                     reviewCardImage.setFitHeight(600);
+                    if (extended) {
+                        reviewCardImage.setFitWidth(300);
+                        reviewCardImage.setFitHeight(450);
+                    }
                     break;
                 case 8:
                     reviewCardImage.setRotate(-90);
                     reviewCardImage.setFitWidth(400);
                     reviewCardImage.setFitHeight(600);
+                    if (extended) {
+                        reviewCardImage.setFitWidth(300);
+                        reviewCardImage.setFitHeight(450);
+                    }
                     break;
                 default:
                     reviewCardImage.setRotate(0);
                     reviewCardImage.setFitHeight(400);
                     reviewCardImage.setFitWidth(600);
+                    if (extended) {
+                        reviewCardImage.setFitHeight(300);
+                        reviewCardImage.setFitWidth(450);
+                    }
             }
 
         } catch (Exception e) {

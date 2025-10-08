@@ -133,7 +133,7 @@ public abstract class ScreenControl {
         String reviewImageURL = review.getImageURL();
 
 
-        SupabaseBuckets.correctImageRotation(reviewImageURL, reviewCardImage);
+        SupabaseBuckets.correctImageRotation(reviewImageURL, reviewCardImage, false);
 
         return reviewCardImageHbox;
     }
@@ -412,18 +412,24 @@ public abstract class ScreenControl {
 
         VBox overallReviewVbox = createExtReviewOverallVBox(colour);
         reviewScrollPane.setContent(overallReviewVbox);
+        reviewScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
 
         HBox reviewHBox = new HBox();
+        //reviewHBox.setMaxWidth(reviewCard.getWidth());
+        reviewHBox.setFillHeight(true);
+        reviewHBox.setMaxWidth(Double.MAX_VALUE);
         HBox menu = createReviewCardMenu(review, controller, colour, true);
         VBox.setMargin(menu, new Insets(30, 30, 30, 30));
         Region spaceVertical = new Region();
         VBox.setVgrow(spaceVertical, Priority.ALWAYS);
         overallReviewVbox.getChildren().addAll(reviewHBox, spaceVertical, menu);
         VBox reviewImageBox = createExtReviewCardImageBox(review);
+        reviewImageBox.setMaxWidth(Double.MAX_VALUE);
         VBox sightings = createExtReviewSightings(review);
         reviewImageBox.getChildren().add(sightings);
 
         VBox reviewContentBox = extendedTextVbox(review);
+        reviewContentBox.setMaxWidth(Double.MAX_VALUE);
         HBox.setMargin(reviewContentBox, new Insets(30, 30, 0, 30));
         Button exitButton = createExtReviewExitButton(reviewCard);
         Region spaceHorizontal = new Region();
@@ -445,15 +451,23 @@ public abstract class ScreenControl {
         String stars = "★".repeat(review.getStars()) + "☆".repeat(MAX_STARS - review.getStars());
         Label rating = new Label(stars);
         rating.getStyleClass().add("extended-review-card__label");
+
+        reviewTextSection.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(reviewTextSection, Priority.ALWAYS);
         // Main Review Content
         Text reviewCardTextpaneText = new Text(review.getText());
-        reviewCardTextpaneText.setWrappingWidth(700);
 
         // Vbox which holds the main Text
         VBox reviewCardTextpaneTextContainer = new VBox();
         VBox.setVgrow(reviewCardTextpaneTextContainer, Priority.ALWAYS);
         reviewCardTextpaneTextContainer.getStyleClass().add("extended-review-card__text");
         reviewCardTextpaneTextContainer.getStyleClass().add("review-card__content__textpane__text");
+
+        //reviewCardTextpaneText.setWrappingWidth(700);
+        reviewCardTextpaneText.wrappingWidthProperty().bind(
+                reviewTextSection.widthProperty().subtract(20)
+        );
+
         reviewCardTextpaneTextContainer.getChildren().add(reviewCardTextpaneText);
 
         reviewTextSection.getChildren().add(username);
@@ -486,6 +500,7 @@ public abstract class ScreenControl {
         newOverallVBox.setStyle("-fx-background-color: "+ colour +";");
         VBox.setVgrow(newOverallVBox, Priority.ALWAYS);
         HBox.setHgrow(newOverallVBox, Priority.ALWAYS);
+        newOverallVBox.setFillWidth(true);
         return newOverallVBox;
     }
 
@@ -505,7 +520,7 @@ public abstract class ScreenControl {
         Group extendReviewGroup = new Group(extendReviewImageView);
         reviewCardImage.getChildren().add(extendReviewGroup);
 
-        SupabaseBuckets.correctImageRotation(review.getImageURL(), extendReviewImageView);
+        SupabaseBuckets.correctImageRotation(review.getImageURL(), extendReviewImageView, true);
 
         reviewImageBox.getChildren().add(reviewCardImage);
         HBox.setMargin(reviewImageBox, new Insets(30, 0, 0, 30));

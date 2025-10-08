@@ -191,6 +191,7 @@
     -fx-pref-width: 450;
     -fx-background-color: transparent;
     -fx-background-position: center;
+    -fx-alignment: center;
     -fx-background-size: cover;
 }
 
