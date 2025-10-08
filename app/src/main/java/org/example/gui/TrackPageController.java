@@ -313,7 +313,7 @@ public class TrackPageController extends ScreenControl {
         VBox topSightings = new VBox();
         topSightings.getStyleClass().add("top-sightings__container");
         Map<Sighting, String> allSightings = sm.getTrackService().getTopSightings();
-        Label topThreeSightings = new Label("Top Three NZ Animals Sighted");
+        Label topThreeSightings = new Label("Top Three Tagged Species");
         topThreeSightings.getStyleClass().add("top-sightings__label");
         topSightings.getChildren().add(topThreeSightings);
         VBox topThreeSightingsContainer = creatingIndividualSightings(allSightings);
@@ -405,7 +405,9 @@ public class TrackPageController extends ScreenControl {
 
     /**
      * Helper function of {@link #displayAllSightings()}
-     * Method that creates
+     * Method that creates a ScrollPane for the track sightings pop-up
+     *
+     * @return the ScrollPane for the sightings pop-up
      */
     private ScrollPane createSightingsScrollPane() {
         ScrollPane newScrollPane = new ScrollPane();
@@ -417,6 +419,12 @@ public class TrackPageController extends ScreenControl {
         return newScrollPane;
     }
 
+    /**
+     * Helper function of {@link #displayAllSightings()}
+     * Method that sets up an overall container VBox for the sightings.
+     *
+     * @return the container VBox
+     */
     private VBox createSightingsVBox() {
         VBox newOverallVBox = new VBox();
         newOverallVBox.getStyleClass().add("overall-sightings__container");
@@ -425,6 +433,12 @@ public class TrackPageController extends ScreenControl {
         return newOverallVBox;
     }
 
+    /**
+     * Helper function of {@link #displayAllSightings()}
+     *
+     * @param overallSightings
+     * @return
+     */
     private VBox createOverallSightingsValues(VBox overallSightings) {
         overallSightings.getStyleClass().add("overall-sightings__main-text");
         Map<Sighting, String> allSightings = sm.getTrackService().getCurrentSightings();
