@@ -233,14 +233,6 @@
     -fx-font-weight: bold;
 }
 
-.top-sightings__tag {
-    -fx-font-size: 20px;
-    -fx-padding: 7;
-    -fx-background-color: #333333;
-    -fx-text-fill: white;
-    -fx-background-radius: 40 40 40 40;
-}
-
 .top-sightings__container {
     -fx-spacing: 25px;
 }
@@ -253,6 +245,14 @@
 /* ------------------------------
        OVERALL SIGHTINGS
  ------------------------------ */
+
+.overall-sightings__tag {
+    -fx-font-size: 20px;
+    -fx-padding: 7;
+    -fx-background-color: #333333;
+    -fx-text-fill: white;
+    -fx-background-radius: 40 40 40 40;
+}
 
 .extended-overall-sightings {
     -fx-background-color: rgba(255, 255, 255, 0.7);

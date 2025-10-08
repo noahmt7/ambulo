@@ -15,16 +15,10 @@ import netscape.javascript.JSObject;
 import org.example.SystemManager;
 import org.example.models.Review;
 import org.example.models.Sighting;
-import org.example.models.Track;
 import org.example.services.JavaScriptBridge;
-import org.example.services.TrackService;
-import org.example.services.ReviewService;
 
 import java.net.URL;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 public class TrackPageController extends ScreenControl {
 
@@ -271,7 +265,7 @@ public class TrackPageController extends ScreenControl {
      */
     public void reviewClicked(VBox extendedReview) {
         trackStackPane.getChildren().add(extendedReview);
-        trackStackPane.setAlignment(extendedReview, Pos.CENTER);
+        StackPane.setAlignment(extendedReview, Pos.CENTER);
     }
 
     /**
@@ -312,11 +306,11 @@ public class TrackPageController extends ScreenControl {
     private void displayTopSightings() {
         VBox topSightings = new VBox();
         topSightings.getStyleClass().add("top-sightings__container");
-        Map<Sighting, String> allSightings = sm.getTrackService().getTopSightings();
         Label topThreeSightings = new Label("Top Three Tagged Species");
         topThreeSightings.getStyleClass().add("top-sightings__label");
         topSightings.getChildren().add(topThreeSightings);
-        VBox topThreeSightingsContainer = creatingIndividualSightings(allSightings);
+        VBox topSightingsVBox = new VBox();
+        VBox topThreeSightingsContainer = creatingIndividualSightings(topSightingsVBox, false);
         topSightings.getChildren().add(topThreeSightingsContainer);
 
         VBox allSightingsButton = createAllSightingsButton();
@@ -328,22 +322,35 @@ public class TrackPageController extends ScreenControl {
     }
 
     /**
-     * Helper function of {@link #displayTopSightings()}
+     * Helper function of {@link #displayTopSightings()} and {@link #displayAllSightings()}
      * Method that creates individual HBox's for each of the top three sightings of a track. It puts the animals name
      * and the number of sightings for each sighting.
      *
-     * @param allSightings a Map containing Sighting objects and their number of times they've been tagged.
+     * @param overallSightings The VBox getting updated to contain the sightings.
+     * @param extended a boolean value stating whether the sightings are being displayed in the extended pop-up
+     * or just in the top 3 section of the page.
      * @return A VBox containing the individual HBox's
      */
-    private VBox creatingIndividualSightings(Map<Sighting, String> allSightings) {
-        VBox topThreeContainer = new VBox();
+    private VBox creatingIndividualSightings(VBox overallSightings, boolean extended) {
+        Map<Sighting, String> allSightings;
+        if (!extended) {
+            allSightings = sm.getTrackService().getTopSightings();
+        } else {
+            allSightings = sm.getTrackService().getCurrentSightings();
+        }
+        overallSightings.getStyleClass().add("overall-sightings__main-text");
         int i = 0;
         for (Map.Entry<Sighting, String> sighting : allSightings.entrySet()) {
-            if (i < 3) {
+            if (i < 3 || extended) {
                 HBox topSightingContainer = new HBox();
                 String numberSighting = sighting.getValue();
                 Label numSightingLabel = new Label();
-                numSightingLabel.setText(numberSighting + " sightings of ");
+                if (Integer.parseInt(numberSighting) >1) {
+                    numSightingLabel.setText(numberSighting + " sightings of ");
+                } else {
+                    numSightingLabel.setText(numberSighting + " sighting of ");
+                }
+                numSightingLabel.getStyleClass().add("overall-sightings__number-sightings-label");
                 Label sightingTypeLabel = new Label();
                 Sighting currentSighting = sighting.getKey();
                 if (!(Objects.equals(currentSighting.getTeReoTranslation(), ""))) {
@@ -351,14 +358,17 @@ public class TrackPageController extends ScreenControl {
                 } else {
                     sightingTypeLabel.setText(currentSighting.getVernacularName());
                 }
-                sightingTypeLabel.getStyleClass().add("top-sightings__tag");
+                sightingTypeLabel.getStyleClass().add("overall-sightings__tag");
                 topSightingContainer.getChildren().addAll(numSightingLabel, sightingTypeLabel);
-                topThreeContainer.getChildren().add(topSightingContainer);
+                if (extended) {
+                    topSightingContainer.getStyleClass().add("overall-sightings__individual-sighting-HBox");
+                }
+                overallSightings.getChildren().add(topSightingContainer);
             }
             i++;
         }
-        topThreeContainer.getStyleClass().add("top-sightings__overall-VBox");
-        return topThreeContainer;
+        overallSightings.getStyleClass().add("top-sightings__overall-VBox");
+        return overallSightings;
     }
 
     /**
@@ -392,12 +402,13 @@ public class TrackPageController extends ScreenControl {
         overallSightingsVbox.getChildren().add(sightingsScrollPane);
 
         VBox overallSightings = createSightingsVBox();
+        overallSightings.getStyleClass().add("overall-sightings__main-text");
         Label titleOverallSightings = new Label("All Sightings From This Track");
         titleOverallSightings.getStyleClass().add("top-sightings__label");
 
 
         Button exitButton = createOverallSightingsExitButton(overallSightingsVbox);
-        VBox finalSightingsPopUp = createOverallSightingsValues(overallSightings);
+        VBox finalSightingsPopUp = creatingIndividualSightings(overallSightings, true);
         VBox sightingsContainer = new VBox(titleOverallSightings, finalSightingsPopUp, exitButton);
         sightingsContainer.getStyleClass().add("overall-sightings__container");
         sightingsScrollPane.setContent(sightingsContainer);
@@ -432,42 +443,6 @@ public class TrackPageController extends ScreenControl {
         VBox.setVgrow(newOverallVBox, Priority.ALWAYS);
         HBox.setHgrow(newOverallVBox, Priority.ALWAYS);
         return newOverallVBox;
-    }
-
-    /**
-     * Helper function of {@link #displayAllSightings()}
-     * Creates an HBox for each sighting type and how many have been sighted. The function then returns a VBox
-     * containing these.
-     *
-     * @param overallSightings A container VBox which the HBox's are being inserted into.
-     * @return The updated overallSightings VBox.
-     */
-    private VBox createOverallSightingsValues(VBox overallSightings) {
-        overallSightings.getStyleClass().add("overall-sightings__main-text");
-        Map<Sighting, String> allSightings = sm.getTrackService().getCurrentSightings();
-        for (Map.Entry<Sighting, String> sighting : allSightings.entrySet()) {
-            HBox sightingContainer = new HBox();
-            String numberSighting = sighting.getValue();
-            Label numSightingLabel = new Label();
-            if (Integer.parseInt(numberSighting) > 1) {
-                numSightingLabel.setText(numberSighting + " sightings of ");
-            } else {
-                numSightingLabel.setText(numberSighting + " sighting of ");
-            }
-            numSightingLabel.getStyleClass().add("overall-sightings__number-sightings-label");
-            Label sightingTypeLabel = new Label();
-            Sighting currentSighting = sighting.getKey();
-            if (!(Objects.equals(currentSighting.getTeReoTranslation(), ""))) {
-                sightingTypeLabel.setText(currentSighting.getVernacularName() + " | " + currentSighting.getTeReoTranslation());
-            } else {
-                sightingTypeLabel.setText(currentSighting.getVernacularName());
-            }
-            sightingTypeLabel.getStyleClass().add("top-sightings__tag");
-            sightingContainer.getChildren().addAll(numSightingLabel, sightingTypeLabel);
-            sightingContainer.getStyleClass().add("overall-sightings__individual-sighting-HBox");
-            overallSightings.getChildren().add(sightingContainer);
-        }
-        return overallSightings;
     }
 
     /**
