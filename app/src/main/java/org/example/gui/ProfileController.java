@@ -1,15 +1,26 @@
 package org.example.gui;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import org.example.SystemManager;
+import org.example.models.Badge;
 import org.example.models.Review;
 import org.example.services.ProfileService;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class ProfileController extends ScreenControl {
@@ -18,13 +29,17 @@ public class ProfileController extends ScreenControl {
     private Button logOutButton;
 
     @FXML
-    private VBox userPostsVBox, savedPostsVBox;
+    private VBox userPostsVBox, myBadgesVBox;
 
     @FXML
-    private ScrollPane userPostsScrollPane, savedPostsScrollPane;
+    private ImageView mostRecentImageView, secondRecentImageView, thirdRecentImageView;
 
     @FXML
-    private Label usernameLabel, postsNumberLabel, badgesNumberLabel;
+    private ScrollPane userPostsScrollPane, myBadgesScrollPane;
+
+    @FXML
+    private Label usernameLabel, postsNumberLabel, badgesNumberLabel, mostRecentBadgeLabel, secondRecentBadgeLabel,
+    thirdRecentBadgeLabel;
 
     @FXML
     private TabPane profileTabPane;
@@ -54,11 +69,6 @@ public class ProfileController extends ScreenControl {
         sm.getProfileService().storeUserReviews();
         usernameLabel.setText("@" + profileService.getUserName());
         postsNumberLabel.setText("#Tukua | #Posts: " + sm.getProfileService().getUserReviews().size());
-
-//        To hide saved tracks tab for now
-        profileTabPane.getTabs().remove(savedTracksTab);
-//        To make visible later
-//        profileTabPane.getTabs().add(savedTracksTab);
     }
 
     /**
@@ -80,14 +90,17 @@ public class ProfileController extends ScreenControl {
     public void onDisplay() {
         // clear the VBoxes
         userPostsVBox.getChildren().clear();
-        savedPostsVBox.getChildren().clear();
+        myBadgesVBox.getChildren().clear();
         // set VGrow
         VBox.setVgrow(userPostsVBox, Priority.ALWAYS);
-        VBox.setVgrow(savedPostsVBox, Priority.ALWAYS);
+        VBox.setVgrow(myBadgesVBox, Priority.ALWAYS);
 
         // display reviews
         displayReviews(sm.getProfileService().getUserReviews(), userPostsVBox);
 
+        // creating the tab pane for badges if needed
+        sm.getProfileService().getUserBadges();
+        displayBadges();
     }
 
     /**
@@ -103,6 +116,86 @@ public class ProfileController extends ScreenControl {
             VBox newReview = createReviewCard(review, reviewCardColors.get(colorIndex), false, this);
             reviewsVBox.getChildren().add(newReview);
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
+        }
+    }
+
+    /**
+     * This method is the master method for setting up the page display on the profile page. It calls the addBadgesToTop3
+     * method for the most recently obtained badges and fills out the list of all user badges in the setupBadgeGrid method
+     **/
+    private void displayBadges() {
+        ArrayList<Badge> badges = sm.getProfileService().getUserOwnedBadges();
+        Badge mostRecentBadge = null, secondMostRecentBadge = null, thirdMostRecentBadge = null;
+        try {
+            mostRecentBadge = badges.get(0);
+            secondMostRecentBadge = badges.get(1);
+            thirdMostRecentBadge = badges.get(2);
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println("User has less than 3 badges");
+        }
+        Collections.reverse(badges);
+        addBadgesToTop3(mostRecentBadge, secondMostRecentBadge, thirdMostRecentBadge);
+        setupBadgeGrid(badges);
+    }
+
+    /**
+     * This creates a grid of cells, using HBoxes and VBoxes. In each cell, there is a Hbox containing the image of the
+     * badge and then also a label underneath containing the badgeName. Finally, to obtain information on how to obtain
+     * a badge, you can hover over the image and a tool tip is displayed
+     **/
+    private void setupBadgeGrid(ArrayList<Badge> badges) {
+        int rows = (int) Math.ceil((double) badges.size() / 4);
+        for (int i = 0; i < rows; i++) {
+            HBox newRow = new HBox();
+            newRow.setAlignment(Pos.CENTER);
+            myBadgesVBox.getChildren().add(newRow);
+            for (int j = 0; j < 4; j++) {
+                VBox newCell = new VBox();
+                newCell.setAlignment(Pos.CENTER);
+                Insets insets = new Insets(10, 80, 10, 80);
+                newCell.paddingProperty().setValue(insets);
+                newRow.getChildren().add(newCell);
+                if (i * 4 + j < badges.size()) {
+                    HBox badgeImage = new HBox();
+                    Label badgeTitle = new Label();
+
+                    badgeImage.setPrefSize(200, 280);
+
+                    Tooltip badgeTooltip = new Tooltip(badges.get(i * 4 + j).getDescription());
+                    badgeTooltip.setShowDelay(Duration.seconds(0.2));
+                    Tooltip.install(badgeImage, badgeTooltip);
+
+                    String imageResourceURL = String.format("/Images/%s", badges.get(i * 4 + j).getImageName());
+                    System.out.println(imageResourceURL);
+                    badgeImage.setStyle("-fx-background-image: url('" + imageResourceURL + "'); -fx-background-repeat: no-repeat; -fx-background-size: contain");
+                    badgeTitle.setText(badges.get(i * 4 + j).getTitle());
+
+                    newCell.getChildren().add(badgeImage);
+                    newCell.getChildren().add(badgeTitle);
+                }
+            }
+        }
+    }
+
+    /**
+     * This method handles the top 3 most recent badges display at the top of the profile page. This method sets
+     * the title and the image
+     **/
+    private void addBadgesToTop3(Badge first, Badge second, Badge third) {
+        if (first != null) {
+            mostRecentBadgeLabel.setText(first.getTitle());
+            String imageResourceURL = String.format("/Images/%s", first.getImageName());
+            mostRecentImageView.setImage(new Image(imageResourceURL));
+        }
+        if (second != null) {
+            secondRecentBadgeLabel.setText(second.getTitle());
+            String imageResourceURL = String.format("/Images/%s", second.getImageName());
+            secondRecentImageView.setImage(new Image(imageResourceURL));
+        }
+        if (third != null) {
+            thirdRecentBadgeLabel.setText(third.getTitle());
+            String imageResourceURL = String.format("/Images/%s", third.getImageName());
+            thirdRecentImageView.setImage(new Image(imageResourceURL));
         }
     }
 }
