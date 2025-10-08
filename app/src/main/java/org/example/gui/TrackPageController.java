@@ -436,9 +436,11 @@ public class TrackPageController extends ScreenControl {
 
     /**
      * Helper function of {@link #displayAllSightings()}
+     * Creates an HBox for each sighting type and how many have been sighted. The function then returns a VBox
+     * containing these.
      *
-     * @param overallSightings
-     * @return
+     * @param overallSightings A container VBox which the HBox's are being inserted into.
+     * @return The updated overallSightings VBox.
      */
     private VBox createOverallSightingsValues(VBox overallSightings) {
         overallSightings.getStyleClass().add("overall-sightings__main-text");
@@ -468,11 +470,17 @@ public class TrackPageController extends ScreenControl {
         return overallSightings;
     }
 
+    /**
+     * Helper function of {@link #displayAllSightings()}
+     * Creates an exit button for the pop-up VBox containing the sightings.
+     *
+     * @param overallSightingsVbox The container VBox which gets updated to remove the pop-up sightings VBox.
+     * @return the exit button to be added.
+     */
     private Button createOverallSightingsExitButton(VBox overallSightingsVbox) {
         Button exitButton = new Button("Back");
         exitButton.setOnAction(e -> trackStackPane.getChildren().remove(overallSightingsVbox));
         exitButton.getStyleClass().add("overall-sightings__button");
-//        HBox.setMargin(exitButton, new Insets(10, 10, 0, 0));
         return exitButton;
     }
 
