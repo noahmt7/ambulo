@@ -12,6 +12,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
 import org.example.SystemManager;
+import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Track;
 import javafx.scene.input.KeyCode;
@@ -56,7 +57,6 @@ public class AllTracksController extends ScreenControl {
      * for the buttons on this page.
      **/
     public void init(Stage stage) {
-        System.out.println("Initializing AllTracksController");
         sm.getTrackService().getAllTracks();
 
         // create a toggle group and add search radio buttons
@@ -137,67 +137,6 @@ public class AllTracksController extends ScreenControl {
         displayTracks(trackPreviewsVBox);
         String selected = sortByComboBox.getSelectionModel().getSelectedItem();
         sortingTracks(selected);
-    }
-
-    /**
-     * This method is responsible for building the individual track views. Because there can be any number of tracks
-     * displayed on the page depending on the users search criteria, this method was needed rather than hard-coding structure
-     * into SceneBuilder through the FXML file itself. This method also handles the use of custom stylesheets
-     * @param track This method only creates a Vbox for a single track and as such this track object is passed in
-     * @return Vbox with the correct FXML hierarchy, components and stylesheets attached
-     **/
-    private VBox createTrackPreview(Track track) {
-        // create the image of the track preview
-        HBox trackPreviewImage = createTrackPreviewImage(track);
-        // create the labels based on track information
-        VBox trackPreviewText = createTrackCardTextpane(track);
-        // Create the track preview content
-        HBox trackPreviewContent = createTrackPreviewContent(trackPreviewImage, trackPreviewText, track);
-        // Create and set the children of the track preview object
-        VBox trackPreview = new VBox();
-        trackPreview.getStyleClass().add("review-preview");
-        trackPreview.getChildren().add(trackPreviewContent);
-
-        return trackPreview;
-    }
-
-    /**
-     * Helper Function for {@link #createTrackPreview(Track)}
-     * Creates an HBOx. Adds the given track preview image and text containers as children,
-     * sets on click property
-     * @param trackPreviewImage the image of this track preview
-     * @param trackPreviewText the container which holds all information for this track review
-     * @param track the Track we are creating a track preview of
-     * @return an HBox with the associated track's image, text and on mouse click method
-     */
-    private HBox createTrackPreviewContent(HBox trackPreviewImage, VBox trackPreviewText, Track track) {
-        HBox trackPreviewContent = new HBox();
-        trackPreviewContent.setOnMouseClicked(event -> onTrackPreviewClicked(track));
-        trackPreviewContent.getStyleClass().add("review-preview__content");
-        trackPreviewContent.getChildren().addAll(trackPreviewImage, trackPreviewText);
-        return trackPreviewContent;
-    }
-
-    /**
-     * Helper Function for {@link #createTrackPreview(Track)}
-     * Creates a HBox with the image associated with the given Track object
-     * @param track the Track we are creating a track preview of
-     * @return an HBox with a background image associated with the given Track
-     */
-    private HBox createTrackPreviewImage(Track track) {
-        HBox allTracksContainerImage = new HBox();
-        allTracksContainerImage.getStyleClass().add("review-preview__content__image");
-
-        String mostLikedImage = sm.getTrackService().getMostLikedReviewImage(track.getId());
-        System.out.println(mostLikedImage);
-
-        if (mostLikedImage != null) {
-            allTracksContainerImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(mostLikedImage) + "');");
-        } else {
-            allTracksContainerImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
-        }
-
-        return allTracksContainerImage;
     }
 
     /**
