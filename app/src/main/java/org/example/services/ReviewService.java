@@ -410,7 +410,7 @@ public class ReviewService {
             result = result.substring(0, result.length() - 2) + "...";
             return result;
         } else {
-            for (String sighting : sightings.subList(0, 4)) {
+            for (String sighting : sightings) {
                 result += sighting + ", ";
             }
             result = result.substring(0, result.length() - 2);
