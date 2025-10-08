@@ -577,7 +577,7 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createExtReviewExitButton(VBox))}
+     * Helper function of {@link #createExtReviewExitButton(VBox, ScreenControl)}
      * Calls the TrackPageController function which removes the extended review from being displayed
      */
     private void exitReview(VBox review, ScreenControl controller) {
