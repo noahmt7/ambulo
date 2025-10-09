@@ -35,6 +35,13 @@ public class ReviewService {
         this.systemManager = SystemManager.getInstance();
     }
 
+    /**
+     * Constructor for ReviewService - for testing
+     */
+    public ReviewService(SystemManager systemManager) {
+        this.systemManager = systemManager;
+    }
+
 
     public void setImage(Path imagePath) {this.selectedImage = imagePath;}
 
