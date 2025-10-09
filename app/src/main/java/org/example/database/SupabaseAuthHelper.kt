@@ -225,9 +225,12 @@ object SupabaseAuthHelper {
      * Given a database function name (defined in our Supabase project) and a search term
      * Calls the function with the client and return its result
      *
-     * @param functionStr the name of the database function we are calling
+     * @param functionStr the name of the database function we are calling. This takes two values and depends on if
+     *        we are searching by track name or by species
      * @param searchTerm The search input
      * @param selectedFilters The filters which the user has selected from the all tracks page
+     *
+     * @return A JSON Array (wrapped as a String) containing the tracks which match the given searchTerm and selectedFilters
      */
     @JvmStatic
     suspend fun searchTracks(functionStr: String, searchTerm: String, selectedFilters: List<String>) : String {
@@ -243,10 +246,9 @@ object SupabaseAuthHelper {
      * @param functionStr the name of the database function we are calling
      */
     @JvmStatic
-    fun javaSearchTracks(functionStr: String, searchTerm: String, selectedFilters: List<String>): Mono<String?> {
-        return mono {
-            val data = searchTracks(functionStr, searchTerm, selectedFilters)
-            return@mono data
+    fun javaSearchTracks(functionStr: String, searchTerm: String, selectedFilters: List<String>): String {
+        return runBlocking {
+            searchTracks(functionStr, searchTerm, selectedFilters)
         }
     }
 
@@ -257,20 +259,20 @@ object SupabaseAuthHelper {
      * @param trackId the track ID which links to the track we are querying about
      */
     @JvmStatic
-    fun javaQueryDBTrackID(functionStr: String, trackId: Int): Mono<String> {
-        return mono {
-            val data = queryDBTrackID(functionStr, trackId)
-            return@mono data
+    fun javaQueryDBTrackID(functionStr: String, trackId: Int): String {
+        return runBlocking {
+            queryDBTrackID(functionStr, trackId)
         }
     }
 
     /**
      * Given a database function string name (as defined in the Supabase project) and an Integer track ID (for the
      * track we are requesting information about)
-     * Calls the supabase and returns the result as a String
      *
      * @param functionStr the function name which we are calling
      * @param trackId the track ID which links to the track we are querying about
+     *
+     * @return A JSON Array (wrapped as a String) containing the track with the selected id
      */
     @JvmStatic
     suspend fun queryDBTrackID(functionStr: String, trackId: Int) : String {
@@ -304,10 +306,11 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Logs in with the shared account if not already logged in,
-     * then returns the JWT access token.
+     * Returns the JWT access token, if the user has a current active session
      *
      * Can be called directly from Java.
+     *
+     * @return A string containing the JWT token which the user can use to upload an image to the bucket
      */
     @JvmStatic
     fun getJwtToken(): String? = runBlocking {
@@ -320,7 +323,7 @@ object SupabaseAuthHelper {
     /**
      * Gets the current logged in User (if there is one)
      *
-     * @return the User's information.
+     * @return The User's information (id, email, username, date the profile was created, profile pic imageUrl and role/access level)
      */
     suspend fun getCurrentUser() : String {
         val session = supabase.auth.currentSessionOrNull()
@@ -358,6 +361,8 @@ object SupabaseAuthHelper {
      * Given a Username, check if the username is taken.
      *
      * @param username the given username
+     *
+     * @return A boolean (wrapped as a String) which is True if there already exists a user with that userName
      */
     private suspend fun isUsernameTaken(username: String): String {
         try {
@@ -405,7 +410,7 @@ object SupabaseAuthHelper {
      *
      * @param userId the given user id
      *
-     * @return the User's reviews they have created.
+     * @return A JSON Array (wrapped as a String) containing all the reviews a given user has made
      */
     @JvmStatic
     suspend fun getUserReviews(userId: String): String {
@@ -438,11 +443,11 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Receives a review id
+     * This method fetches the number of likes a given review has (specified by the reviewId)
      *
      * @param reviewId the given review id
      *
-     * @return the number of likes the review has.
+     * @return An integer containing the number of likes the review has.
      */
     @JvmStatic
     suspend fun getReviewLikes(reviewId: Int) : Int {
@@ -465,9 +470,10 @@ object SupabaseAuthHelper {
     /**
      * Inserts new sightings into the database. Iterating through a list of sightings that were made in a single review
      *
-     * @param sightings - The list of sightings made in the review
+     * @param sightings - The list of sightings made in the review, as Integers such that each integer contains the species id
+     *                    of the species that was sighted
      * @param reviewId - The id of the review that was just inserted into the database. This id was returned by the
-     *                   insertReviewDB function and is important for linking a sighting to a specific review
+     *                   insertReviewDB function and is important for linking the sightings to a specific review
      ***/
     private suspend fun insertSigthingDB(sightings: Array<Int>, reviewId: Int) {
         try {
@@ -597,7 +603,7 @@ object SupabaseAuthHelper {
      * @param trackId the given track id
      * @param userId the given user id
      *
-     * @return the tracks reviews
+     * @return A JSON Array (wrapped as a String) containing all the reviews on a given track
      */
     @JvmStatic
     suspend fun getTrackReviews(trackId: Int, userId: String): String {
@@ -783,6 +789,8 @@ object SupabaseAuthHelper {
      * Calls the database function get_review_sightings to get sightings for the relevant review
      *
      * @param reviewId the given review id
+     *
+     * @return A JSON Array (wrapped as a String) containing the vernacular and te-reo names of each species sighted in that review
      */
     @JvmStatic
     suspend fun getReviewSightings(reviewId: Int): String {
@@ -818,6 +826,8 @@ object SupabaseAuthHelper {
      * Calls the database function get_review_sightings to get sightings for the relevant review
      *
      * @param userId the given user id
+     *
+     * @return A JSON Array (wrapped as a String) containing the top 5 most liked reviews made in the last week
      */
     @JvmStatic
     suspend fun getFeaturedReviews(userId: String): String {
@@ -1060,7 +1070,7 @@ object SupabaseAuthHelper {
     @JvmStatic
     fun javaSpeciesIsNew(newSpecies: String): String{
         return runBlocking {
-            SpeciesIsNew(newSpecies)
+            speciesIsNew(newSpecies)
         }
     }
 
@@ -1068,9 +1078,11 @@ object SupabaseAuthHelper {
     /**
      * Given a species scientific name, check if it is already in the species table.
      *
-     * @param checkingSpecies the given species which we are checking if it exists
+     * @param checkingSpecies the given species (scientific name given) which we are checking if it exists
+     *
+     * @return A boolean which is True if the speciesIsNew
      */
-    private suspend fun SpeciesIsNew(checkingSpecies: String): String {
+    private suspend fun speciesIsNew(checkingSpecies: String): String {
         try {
             val result = supabase.postgrest.rpc(
                 function = "species_is_new",

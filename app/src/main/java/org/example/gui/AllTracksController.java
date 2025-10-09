@@ -53,8 +53,8 @@ public class AllTracksController extends ScreenControl {
     String currentSearch = " ";
 
     /**
-     * Initialising the All Tracks page; creating a list of tracks to be displayed to the user and defining the events
-     * for the buttons on this page.
+     * Initialising the All Tracks page; creating a list of tracks to be displayed to the user and setting up the radio
+     * buttons so that a user can search by track or by species
      **/
     public void init(Stage stage) {
         sm.getTrackService().getAllTracks();
@@ -68,9 +68,8 @@ public class AllTracksController extends ScreenControl {
     }
 
     /**
-     * AllTracksController onDisplay Method
      * This method is called when the All Tracks Page is opened
-     * Prevents NullPointerException errors caused by code being in init
+     * (Doing this prevents NullPointerException errors caused by code being in init
      */
     @Override
     public void onDisplay() {

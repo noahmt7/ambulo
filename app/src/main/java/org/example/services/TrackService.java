@@ -59,7 +59,7 @@ public class TrackService {
      * @param name track name we are searching the database for
      */
     public void getTracksWithName(String name, List<String> selectedFilters) {
-        String result = SupabaseAuthHelper.javaSearchTracks("get_tracks_with_name", name, selectedFilters).block();
+        String result = SupabaseAuthHelper.javaSearchTracks("get_tracks_with_name", name, selectedFilters);
         parseTracksFromJson(result);
     }
 
@@ -71,7 +71,7 @@ public class TrackService {
      * @param species track name we are searching the database for
      */
     public void getTracksWithSpecies(String species, List<String> selectedFilters) {
-        String result = SupabaseAuthHelper.javaSearchTracks("search_by_species", species, selectedFilters).block();
+        String result = SupabaseAuthHelper.javaSearchTracks("search_by_species", species, selectedFilters);
         parseTracksFromJson(result);
     }
 
@@ -155,7 +155,7 @@ public class TrackService {
      * @return a Track of the track we are querying about.
      */
     public Track getTrackWithID(int trackId) {
-        String result = SupabaseAuthHelper.javaQueryDBTrackID("get_tracks_with_id", trackId).block();
+        String result = SupabaseAuthHelper.javaQueryDBTrackID("get_tracks_with_id", trackId);
         parseTracksFromJson(result);
         return returnedTracks.get(0);
     }
