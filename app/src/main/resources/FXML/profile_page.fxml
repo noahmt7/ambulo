@@ -102,7 +102,7 @@
                                  <children>
                                     <ImageView fx:id="thirdRecentImageView" fitHeight="179.0" fitWidth="181.0" pickOnBounds="true" preserveRatio="true">
                                     </ImageView>
-                                    <Label fx:id="thirdRecentBranchLabel">
+                                    <Label fx:id="thirdRecentBadgeLabel">
                                        <VBox.margin>
                                           <Insets top="10.0" />
                                        </VBox.margin>

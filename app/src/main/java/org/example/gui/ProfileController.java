@@ -12,6 +12,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import org.example.SystemManager;
@@ -154,13 +155,14 @@ public class ProfileController extends ScreenControl {
             for (int j = 0; j < 4; j++) {
                 VBox newCell = new VBox();
                 newCell.setAlignment(Pos.CENTER);
-                Insets insets = new Insets(10, 80, 10, 80);
+                Insets insets = new Insets(10, 50, 10, 50);
                 newCell.paddingProperty().setValue(insets);
                 newRow.getChildren().add(newCell);
                 if (i * 4 + j < badges.size()) {
                     HBox badgeImage = new HBox();
                     Label badgeTitle = new Label();
 
+                    badgeTitle.setFont(new Font("Atkinson Hyperlegible", 18));
                     badgeImage.setPrefSize(200, 280);
 
                     Tooltip badgeTooltip = new Tooltip(badges.get(i * 4 + j).getDescription());
