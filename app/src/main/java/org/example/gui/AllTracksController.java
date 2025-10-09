@@ -240,7 +240,7 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackCardContent(Track track, String color) {
         HBox trackCardContent = new HBox();
         trackCardContent.getStyleClass().add("review-card__content");
-        trackCardContent.setStyle("-fx-background-color: " + color + ";");
+        trackCardContent.setStyle("-fx-base: " + color + ";");
         HBox.setHgrow(trackCardContent, Priority.ALWAYS);
         return trackCardContent;
     }

@@ -25,7 +25,7 @@
                      <children>
                         <Label fx:id="trackNameLabel" styleClass="header" text="[TRACK NAME]">
                         </Label>
-                        <HBox fillHeight="false" minHeight="600.0" prefHeight="700.0" prefWidth="2432.0">
+                        <HBox fillHeight="false" minHeight="700.0" prefHeight="700.0" prefWidth="2432.0">
                            <children>
                               <WebView fx:id="mapWebView" minHeight="700.0" prefWidth="1000.0" prefHeight="700" />
                               <VBox fx:id="trackInformationVBox" prefWidth="1241.0">
@@ -70,10 +70,7 @@
                                     </Button>
                                  </right>
                                  <left>
-                                    <Label text="Reviews:" BorderPane.alignment="CENTER">
-                                       <font>
-                                          <Font size="36.0" />
-                                       </font>
+                                    <Label text="Reviews:" BorderPane.alignment="CENTER" style="-fx-font-size: 36.0;">
                                        <padding>
                                           <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                                        </padding>
@@ -241,11 +238,7 @@
                               </HBox>
                               <HBox alignment="CENTER">
                                  <children>
-                                    <Label fx:id="taggedStatusLabel" layoutX="661.0" layoutY="10.0" text="Tagged:" style="-fx-font-size: 18">
-                                    <Label fx:id="taggedStatusLabel" layoutX="661.0" layoutY="10.0" text="No species tagged yet!">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
+                                    <Label fx:id="taggedStatusLabel" layoutX="661.0" layoutY="10.0" text="No species tagged yet!" style="-fx-font-size: 18">
                                        <opaqueInsets>
                                           <Insets left="10.0" right="10.0" />
                                        </opaqueInsets>
@@ -254,10 +247,6 @@
                                        </padding>
                                     </Label>
                                     <Label fx:id="currentSightingsLabel" text="species" style="-fx-font-size: 18">
-                                    <Label fx:id="currentSightingsLabel" text="">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
                                        <opaqueInsets>
                                           <Insets left="10.0" right="10.0" />
                                        </opaqueInsets>
@@ -327,10 +316,7 @@
                               </HBox>
                               <HBox HBox.hgrow="ALWAYS">
                                  <children>
-                                    <Label styleClass="review-menu__title" text="Your Sightings">
-                                       <font>
-                                          <Font size="30.0" />
-                                       </font>
+                                    <Label styleClass="review-menu__title" text="Your Sightings" style="-fx-font-size: 30px;">
                                        <opaqueInsets>
                                           <Insets />
                                        </opaqueInsets>
@@ -354,10 +340,7 @@
                                                    <children>
                                                       <HBox alignment="CENTER" prefHeight="142.0" prefWidth="560.0">
                                                          <children>
-                                                            <Label prefHeight="42.0" prefWidth="153.0" text="Species:">
-                                                               <font>
-                                                                  <Font size="24.0" />
-                                                               </font>
+                                                            <Label prefHeight="42.0" prefWidth="153.0" text="Species:" style="-fx-font-size: 24px;">
                                                             </Label>
                                                             <TextField fx:id="searchSpeciesTextField" prefHeight="40.0" prefWidth="258.0" />
                                                          </children>
@@ -416,10 +399,7 @@
                               </HBox>
                               <HBox alignment="CENTER_RIGHT" prefHeight="0.0" prefWidth="1446.0" VBox.vgrow="ALWAYS">
                                  <children>
-                                    <Label fx:id="sightingInputErrorsLabel" styleClass="label--error" textFill="RED">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
+                                    <Label fx:id="sightingInputErrorsLabel" styleClass="label--error" textFill="RED" style="-fx-font-size: 18px;">
                                        <opaqueInsets>
                                           <Insets left="10.0" right="10.0" />
                                        </opaqueInsets>

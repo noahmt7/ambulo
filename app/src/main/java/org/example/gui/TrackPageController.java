@@ -17,23 +17,23 @@ import org.example.SystemManager;
 import org.example.models.Review;
 import org.example.models.Sighting;
 import org.example.services.JavaScriptBridge;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.net.URL;
 import java.util.*;
 
 public class TrackPageController extends ScreenControl {
 
+    private static final Logger log = LoggerFactory.getLogger(TrackPageController.class);
     @FXML
-    private Label trackNameLabel, inputErrorsLabel, currentSightingsLabel, taggedStatusLabel, descriptionLabel,
+    private Label trackNameLabel, inputErrorsLabel, currentSightingsLabel, taggedStatusLabel,
             difficultyLabel, lengthLabel, imageNameLabel, sightingInputErrorsLabel, averageDurationLabel, averageRatingLabel;;
 
     @FXML
     private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton,
             refreshButton, addMySightingButton, newSpeciesButton, removeMySightingButton, clearMySightingsButton, selectSightingsButton,
             searchSpeciesButton;
-
-    @FXML
-    private Label difficultyLabel, lengthLabel, averageDurationLabel, averageRatingLabel, imageNameLabel;
 
     @FXML
     private WebView mapWebView;
@@ -448,7 +448,7 @@ public class TrackPageController extends ScreenControl {
      */
     private void displayTopSightings() {
         Map<Sighting, String> allSightings = sm.getTrackService().getTopSightings();
-        if (allSightings.size() > 0) {
+        if (!allSightings.isEmpty()) {
             VBox topSightings = new VBox();
             topSightings.getStyleClass().add("top-sightings__container");
             Label topThreeSightings = new Label("Top Three Tagged Species");
@@ -456,13 +456,13 @@ public class TrackPageController extends ScreenControl {
             topSightings.getChildren().add(topThreeSightings);
             VBox topThreeSightingsContainer = creatingIndividualTopSightings(allSightings);
             topSightings.getChildren().add(topThreeSightingsContainer);
-
             VBox allSightingsButton = createAllSightingsButton();
             VBox topSightingsContainer = new VBox();
             topSightingsContainer.getChildren().addAll(topSightings, allSightingsButton);
             topSightingsContainer.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
             topSightingsContainer.getStyleClass().add("top-sightings__overall-VBox");
             topSightingsContainer.setAlignment(Pos.TOP_LEFT);
+            trackInformationVBox.getChildren().add(topSightingsContainer);
         }
     }
 
