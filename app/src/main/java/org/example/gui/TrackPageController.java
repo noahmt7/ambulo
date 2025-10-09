@@ -379,7 +379,7 @@ public class TrackPageController extends ScreenControl {
      */
     public void reviewClicked(VBox extendedReview) {
         trackStackPane.getChildren().add(extendedReview);
-        trackStackPane.setAlignment(extendedReview, Pos.CENTER);
+        StackPane.setAlignment(extendedReview, Pos.CENTER);
     }
 
     /**
