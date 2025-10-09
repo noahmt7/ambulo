@@ -281,10 +281,15 @@ public abstract class ScreenControl {
      * @param review the review that was liked
      */
     private void onLikeButtonClicked(Review review, Button likeButton, Label numLikesLabel) {
-        SystemManager.getInstance().getReviewService().toggleLikeStatus(review);
-        updateLikeButton(review, likeButton);
-        review.setLikedByUser(!review.getLikedByUser());
-        numLikesLabel.setText("" + review.getNumLikes());
+        if (SystemManager.getSignedIn()) {
+            SystemManager.getInstance().getReviewService().toggleLikeStatus(review);
+            updateLikeButton(review, likeButton);
+            review.setLikedByUser(!review.getLikedByUser());
+            numLikesLabel.setText("" + review.getNumLikes());
+        } else {
+            SystemManager.getNavigator().launchSignupLoginPage();
+        }
+
     }
 
     /**

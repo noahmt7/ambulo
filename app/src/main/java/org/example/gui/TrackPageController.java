@@ -23,7 +23,7 @@ import java.util.List;
 public class TrackPageController extends ScreenControl {
 
     @FXML
-    private Label trackNameLabel, inputErrorsLabel;
+    private Label trackNameLabel, inputErrorsLabel, currentSightingsLabel, taggedStatusLabel;
 
     @FXML
     private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton,
@@ -56,8 +56,6 @@ public class TrackPageController extends ScreenControl {
     @FXML
     private Slider starsSlider;
 
-    private Track currentTrack;
-
     private WebEngine mapWebEngine;
 
     private JSObject javaScriptConnector;
@@ -76,7 +74,7 @@ public class TrackPageController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Track Page!");
+        sm.getReviewService().getTrackReviews(sm.getTrackService().getCurrentTrack());
         postButton.setOnAction(e -> onPostButtonClick());
         continueButton.setOnAction(e -> onContinueButtonClick());
         backButton.setOnAction(e -> onBackButtonClick());
@@ -90,8 +88,6 @@ public class TrackPageController extends ScreenControl {
 
         mapWebView.setContextMenuEnabled(false);
 
-
-
         javaScriptBridge = new JavaScriptBridge((lat, lng) -> Platform.runLater(() -> javaScriptConnector.call("setTrackLocation", lat, lng)));
     }
 
@@ -100,18 +96,17 @@ public class TrackPageController extends ScreenControl {
      * Displays the name, description, difficulty and duration
      */
     private void updateTrackInfo() {
-        trackNameLabel.setText(currentTrack.getName());
-        descriptionLabel.setText(currentTrack.getDescription());
-        difficultyLabel.setText("Uauatanga | Difficulty: " + currentTrack.getDifficulty());
-        lengthLabel.setText("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(currentTrack));
+        trackNameLabel.setText(sm.getTrackService().getCurrentTrack().getName());
+        descriptionLabel.setText(sm.getTrackService().getCurrentTrack().getDescription());
+        difficultyLabel.setText("Uauatanga | Difficulty: " + sm.getTrackService().getCurrentTrack().getDifficulty());
+        lengthLabel.setText("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(sm.getTrackService().getCurrentTrack()));
     }
 
 
     @Override
     public void onDisplay() {
         VBox.setVgrow(trackPageContentVBox, Priority.ALWAYS);
-        sm.getReviewService().getTrackReviews(SystemManager.getSelectedTrack());
-        currentTrack = SystemManager.getSelectedTrack();
+        sm.getReviewService().getTrackReviews(sm.getTrackService().getCurrentTrack());
         updateTrackInfo();
         allReviewsVBox.getChildren().clear();
         displayReviews(sm.getReviewService().getDisplayReviews());
@@ -119,6 +114,7 @@ public class TrackPageController extends ScreenControl {
         writeReviewVbox.setVisible(false);
         initMap();
         inputErrorsLabel.setText("");
+        this.displayCurrentSightings("", true);
     }
 
     /**
@@ -153,8 +149,7 @@ public class TrackPageController extends ScreenControl {
         String errorMessageDuration = sm.getReviewService().checkDuration(hours, minutes);
         String errorMessageComment = sm.getReviewService().checkComment(comment);
         if (errorMessageDuration == null && errorMessageComment == null) {
-            System.out.println("Uploading Review!");
-            sm.getReviewService().processReview(starsSlider.getValue(), comment, currentTrack.getId());
+            sm.getReviewService().processReview(starsSlider.getValue(), comment, sm.getTrackService().getCurrentTrack().getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
             SystemManager.getNavigator().launchTrackPage();
@@ -170,13 +165,12 @@ public class TrackPageController extends ScreenControl {
 
     /**
      * If the user selects the back button when making a review they are taken back to the individual page information
-     * view. The selected image is set to null but all other details are kept
+     * view. All details are kept
      **/
     @FXML
     public void onBackButtonClick() {
         writeReviewVbox.setVisible(false);
         individualTrackPageVbox.setVisible(true);
-        sm.getReviewService().setImage(null);
     }
 
     /**
@@ -203,10 +197,9 @@ public class TrackPageController extends ScreenControl {
     @FXML
     public void onAddSightingButtonClick() {
         String currSelected = speciesComboBox.getEditor().getText().trim();
-        if (currSelected.isEmpty()) {
-            System.out.println("Add sighting button pressed! But no species selected.");
-        } else {
+        if (!currSelected.isEmpty()) {
             sm.getReviewService().addSighting(currSelected);
+            this.displayCurrentSightings(currSelected, false);
             speciesComboBox.getSelectionModel().clearSelection();
             speciesComboBox.getEditor().clear();
             speciesComboBox.getItems().remove(currSelected);
@@ -223,6 +216,26 @@ public class TrackPageController extends ScreenControl {
         speciesComboBox.getEditor().clear();
         speciesComboBox.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
         sm.getReviewService().clearSightings();
+        this.displayCurrentSightings("", true);
+    }
+
+    /**
+     * Updates currentSightingsLabel and tagged Status Labels to match the current sightings tagged by the user
+     * @param sighting the new sighting to be added
+     * @param shouldClear  weather the label should be reset
+     */
+    private void displayCurrentSightings(String sighting, Boolean shouldClear) {
+        if (shouldClear) {
+            taggedStatusLabel.setText("No species tagged yet!");
+            currentSightingsLabel.setText("");
+        } else {
+            taggedStatusLabel.setText("Tagged: ");
+            if (currentSightingsLabel.getText().isEmpty()) {
+                currentSightingsLabel.setText(sighting);
+            } else {
+                currentSightingsLabel.setText(currentSightingsLabel.getText() + ", " + sighting);
+            }
+        }
     }
 
     /**
@@ -267,7 +280,7 @@ public class TrackPageController extends ScreenControl {
                         JSObject window = (JSObject) mapWebEngine.executeScript("window");
                         window.setMember("javaScriptBridge", javaScriptBridge);
                         javaScriptConnector = (JSObject) mapWebEngine.executeScript("jsConnector");
-                        javaScriptConnector.call("initMap", currentTrack.getLatitude(), currentTrack.getLongitude());
+                        javaScriptConnector.call("initMap", sm.getTrackService().getCurrentTrack().getLatitude(), sm.getTrackService().getCurrentTrack().getLongitude());
                     }
                 }
         );
