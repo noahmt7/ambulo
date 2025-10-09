@@ -13,13 +13,16 @@ import org.example.services.TrackService;
 public class SystemManager {
     private static ScreenNavigator navigator;
     private static SystemManager managerInstance;
+
     private final ReviewService reviewService;
     private final TrackService trackService;
     private final ProfileService profileService;
     private final LandingService landingService;
     private final LoginService loginService;
     private final SignupService signupService;
+    private final SightingService sightingService;
     private final ModerationService moderationService;
+
     private static Boolean signedIn;
 
     private static Track selectedTrack;
@@ -37,6 +40,7 @@ public class SystemManager {
         this.signupService = new SignupService();
         this.landingService = new LandingService();
         this.moderationService = new ModerationService();
+        this.sightingService = new SightingService();
         signedIn = false;
     }
 
@@ -50,6 +54,7 @@ public class SystemManager {
         this.loginService = new LoginService();
         this.signupService = new SignupService();
         this.moderationService = new ModerationService();
+        this.sightingService = new SightingService();
         signedIn = false;
         navigator.launchLandingPage();
     }
@@ -73,6 +78,7 @@ public class SystemManager {
     public LoginService getLoginService() {return this.loginService;}
     public SignupService getSignupService() {return this.signupService;}
     public ModerationService getModerationService() {return this.moderationService;}
+    public SightingService getSightingService() {return this.sightingService;}
 
     /**
      * Method that returns the current user

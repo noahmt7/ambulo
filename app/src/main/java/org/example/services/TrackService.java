@@ -173,7 +173,7 @@ public class TrackService {
         JSONArray sightings = new JSONArray(result);
         currentSightings = new LinkedHashMap<>();
         for (int i = 0; i < sightings.length(); i++) {
-            Sighting sighting = new Sighting(0, null, null);
+            Sighting sighting = new Sighting(0, null, null, null);
             JSONObject currentSighting = sightings.getJSONObject(i);
             sighting.setVernacularName(currentSighting.getString("vernacular"));
             if (!(currentSighting.isNull("te_reo"))) {
