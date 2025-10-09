@@ -1,6 +1,10 @@
-/* TODO: MAKE SEPARATE CSS STYLESHEETS PER PAGE?*/
-/* TODO: DELETE ME !!! */
-/* TODO: MOVE ME INTO STYLES FOLDER !!!! */
+/* ------------------------------
+            MAIN CSS
+ ------------------------------ */
+
+/* ------------------------------
+             COLOURS
+ ------------------------------ */
 .color-references {
     -fx-background-color: #FEC133;
     -fx-background-color: #FA8148;
@@ -12,7 +16,6 @@
 /* ------------------------------
               FONTS
  ------------------------------ */
-
 @font-face {
     font-family: Atkinson Hyperlegible;
     src: url("Fonts/AtkinsonHyperlegible-Regular.ttf");
@@ -24,43 +27,43 @@
 }
 
 /* ------------------------------
-          GENERAL STYLES
+          LANDING PAGE
  ------------------------------ */
-.header {
+#main_heading {
     -fx-font-family: "Atkinson Hyperlegible";
-    -fx-font-size: 48px;
-    -fx-font-weight: bold;
+    -fx-font-size: 120px;
+    -fx-border-color: black;
+    -fx-background-color: #009053;
+    -fx-text-fill: #15251C;
 }
 
-/* ------------------------------
-      JAVAFX BUILT IN CLASSES
- ------------------------------ */
-
-#subheading, #subheading1, #subheading2, #subheading3 {
+#subheading, #subheading1, #subheading2, #subheading3, #subheading4 {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 36px;
 }
 
-#main_heading {
-    -fx-font-family: "Atkinson Hyperlegible";
-    -fx-font-size: 120px;
+.tab-header-background {
+    -fx-background-color: #14251d;
 }
 
+/* ------------------------------
+         ALL TRACKS PAGE
+ ------------------------------ */
 .all-tracks-scroll-pane .scroll-bar {
     -fx-pref-width: 30;
 }
 
-.text-field {
+.text-field { /* Dont know */
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 24;
 }
 
-.text-field > .text {
+.text-field > .text { /* Dont know */
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 24;
 }
 
-
+/* ---------SEARCH BY--------- */
 .radio-button > .text {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 24px;
@@ -81,8 +84,8 @@
     -fx-scale-y: 1.5;
 }
 
-/* ---------- FILTER BUTTON ---------- */
 
+/* ---------FILTER BY--------- */
 .split-menu-button > .label {
     -fx-background-color: #FEC133;
 }
@@ -107,71 +110,8 @@
 }
 
 /* ------------------------------
-          TRACK PREVIEW
- ------------------------------ */
-
-.track-preview {
-    -fx-padding: 30;
-    -fx-pref-height: 450;
-    -fx-pref-width: 100;
-    -fx-spacing: 10;
-}
-
-.track-preview__content {
-    -fx-min-height: 400;
-    -fx-pref-height: 400;
-    -fx-pref-width: 400;
-    -fx-background-color: #B5DE70;
-    -fx-background-radius:  0 100 100 0;
-}
-
-.track-preview__content__image {
-    -fx-pref-height: 400;
-    -fx-pref-width: 600;
-    -fx-background-position: center;
-    -fx-background-size: cover;
-}
-
-.track-preview__content__text {
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 0 0 0 50;
-    -fx-pref-height: 200;
-    -fx-pref-width: 100;
-    -fx-font-size: 40px;
-}
-
-
-/* ------------------------------
-             NAVBAR
- ------------------------------ */
-/* TODO: DELETE ME / MOVE ME TO SEPARATE STYLESHEET */
-.navbar__home-button {
-    -fx-background-color: #FEC133;
-}
-
-.navbar__all-tracks-button {
-    -fx-background-color: #FA8148;
-}
-
-.navbar__filler {
-    -fx-background-color: #B5DE70;
-}
-
-.navbar__login-signup {
-    -fx-background-color: #029155;
-}
-
-/* ------------------------------
-             TAB PANES
- ------------------------------ */
-.tab-header-background {
-    -fx-background-color: #14251d;
-}
-
-/* ------------------------------
          Moderation View
  ------------------------------ */
-
 .flag-count-label {
     -fx-font-size: 18;
     -fx-padding: 10 40 0 0;

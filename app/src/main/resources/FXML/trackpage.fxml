@@ -11,58 +11,33 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.web.WebView?>
 
-<StackPane fx:id="trackStackPane" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
+<StackPane fx:id="trackStackPane" stylesheets="@../Styles/track_page.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
    <children>
-      <VBox fx:id="individualTrackPageVbox" stylesheets="@../styles.css">
+      <VBox fx:id="individualTrackPageVbox">
          <children>
             <ScrollPane fx:id="overallScrollPane" fitToWidth="true" pannable="true" VBox.vgrow="ALWAYS">
                <content>
-                  <VBox fx:id="trackPageContentVBox" prefHeight="2214.0" spacing="10.0">
-                     <padding>
-                        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
-                     </padding>
+                  <VBox fx:id="trackPageContentVBox" prefHeight="2214.0" spacing="10.0" style="-fx-padding: 40">
                      <children>
                         <Label fx:id="trackNameLabel" styleClass="header" text="[TRACK NAME]">
-                           <font>
-                              <Font size="48.0" />
-                           </font>
                         </Label>
                         <HBox fillHeight="false" minHeight="600.0" prefHeight="700.0" prefWidth="2432.0">
                            <children>
                               <WebView fx:id="mapWebView" minHeight="550.0" prefWidth="1000.0" prefHeight="700" />
                               <VBox fx:id="trackInformationVBox" prefWidth="1241.0">
                                  <children>
-                                    <Label fx:id="difficultyLabel" prefHeight="38.0" prefWidth="800.0" text="Difficulty:" wrapText="true">
-                                       <font>
-                                          <Font size="24.0" />
-                                       </font>
-                                       <VBox.margin>
-                                          <Insets />
-                                       </VBox.margin>
+                                    <Label fx:id="difficultyLabel" prefHeight="38.0" prefWidth="400.0" text="Difficulty:" wrapText="true">
                                     </Label>
                                     <Label fx:id="lengthLabel" prefHeight="11.0" prefWidth="400.0" text="Length:" wrapText="true">
-                                       <font>
-                                          <Font size="24.0" />
-                                       </font>
                                     </Label>
                                     <Label fx:id="averageDurationLabel" prefHeight="11.0" prefWidth="400.0" text="Average Duration: " wrapText="true">
-                                       <font>
-                                          <Font size="24.0" />
-                                       </font>
                                     </Label>
                                     <Label fx:id="averageRatingLabel" prefHeight="11.0" prefWidth="400.0" text="Average Rating: " wrapText="true">
-                                       <font>
-                                          <Font size="24.0" />
-                                       </font>
                                     </Label>
-                                    <Label fx:id="descriptionLabel" alignment="TOP_LEFT" prefWidth="800.0" text="Description: " wrapText="true">
-                                       <font>
-                                          <Font size="24.0" />
-                                       </font>
+                                    <Label fx:id="descriptionLabel" alignment="TOP_LEFT" prefHeight="291.0" prefWidth="284.0" text="Description: " wrapText="true">
                                        <VBox.margin>
                                           <Insets top="40.0" bottom="40.0" />
                                        </VBox.margin>
@@ -77,12 +52,6 @@
                         <VBox alignment="CENTER" prefHeight="0.0" prefWidth="1900.0">
                            <children>
                               <Button fx:id="postButton" mnemonicParsing="false" style="-fx-background-color: #FA8148;" text="Tukua | Post">
-                                 <font>
-                                    <Font size="40.0" />
-                                 </font>
-                                 <padding>
-                                    <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                                 </padding>
                               </Button>
                            </children>
                            <VBox.margin>
@@ -91,19 +60,13 @@
                         </VBox>
                         <VBox prefHeight="300" prefWidth="1900.0" VBox.vgrow="ALWAYS">
                            <children>
-                              <Label text="Reviews:">
-                                 <font>
-                                    <Font size="36.0" />
-                                 </font>
-                                 <padding>
-                                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                                 </padding>
+                              <Label text="Reviews:" style="-fx-font-size: 36; -fx-padding: 20;">
                               </Label>
-                              <VBox fx:id="allReviewsVBox" stylesheets="@../Styles/track_page.css" VBox.vgrow="ALWAYS">
+                              <VBox fx:id="allReviewsVBox" VBox.vgrow="ALWAYS">
                                  <children>
                                     <VBox layoutX="10.0" layoutY="470.0" styleClass="review-card">
                                        <children>
-                                          <HBox style="-fx-background-color: #B5DE70;" styleClass="review-card__content">
+                                          <HBox styleClass="review-card__content">
                                              <children>
                                                 <HBox styleClass="review-card__content__image" />
                                                 <VBox styleClass="review-card__content__textpane" HBox.hgrow="ALWAYS">
@@ -151,10 +114,7 @@
                               </HBox>
                               <HBox HBox.hgrow="ALWAYS">
                                  <children>
-                                    <Label styleClass="review-menu__title" text="Your Review">
-                                       <font>
-                                          <Font size="30.0" />
-                                       </font>
+                                    <Label styleClass="review-menu__title" text="Your Review" style="-fx-font-size: 30">
                                        <opaqueInsets>
                                           <Insets />
                                        </opaqueInsets>
@@ -172,10 +132,7 @@
                                  <children>
                                     <HBox alignment="CENTER">
                                        <children>
-                                          <Label text="Stars:">
-                                             <font>
-                                                <Font size="18.0" />
-                                             </font>
+                                          <Label text="Stars:" style="-fx-font-size: 18">
                                              <padding>
                                                 <Insets left="10.0" right="10.0" />
                                              </padding>
@@ -192,10 +149,7 @@
                                     </HBox>
                                     <HBox alignment="CENTER">
                                        <children>
-                                          <Label text="Roanga | Duration:">
-                                             <font>
-                                                <Font size="18.0" />
-                                             </font>
+                                          <Label text="Roanga | Duration:" style="-fx-font-size: 18">
                                              <padding>
                                                 <Insets left="10.0" right="10.0" />
                                              </padding>
@@ -229,10 +183,7 @@
                               </HBox>
                               <HBox alignment="CENTER">
                                  <children>
-                                    <Label text="Image:">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
+                                    <Label text="Image:" style="-fx-font-size: 18">
                                        <padding>
                                           <Insets left="10.0" right="10.0" />
                                        </padding>
@@ -247,10 +198,7 @@
                               </HBox>
                               <HBox alignment="CENTER">
                                  <children>
-                                    <Label text="Sightings:">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
+                                    <Label text="Sightings:" style="-fx-font-size: 18">
                                        <opaqueInsets>
                                           <Insets left="10.0" right="10.0" />
                                        </opaqueInsets>
@@ -283,10 +231,7 @@
                               </HBox>
                               <HBox alignment="CENTER">
                                  <children>
-                                    <Label fx:id="taggedStatusLabel" layoutX="661.0" layoutY="10.0" text="Tagged:">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
+                                    <Label fx:id="taggedStatusLabel" layoutX="661.0" layoutY="10.0" text="Tagged:" style="-fx-font-size: 18">
                                        <opaqueInsets>
                                           <Insets left="10.0" right="10.0" />
                                        </opaqueInsets>
@@ -294,10 +239,7 @@
                                           <Insets left="10.0" right="10.0" />
                                        </padding>
                                     </Label>
-                                    <Label fx:id="currentSightingsLabel" text="species">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
+                                    <Label fx:id="currentSightingsLabel" text="species" style="-fx-font-size: 18">
                                        <opaqueInsets>
                                           <Insets left="10.0" right="10.0" />
                                        </opaqueInsets>
@@ -309,10 +251,7 @@
                               </HBox>
                               <HBox alignment="CENTER" styleClass="comment-area">
                                  <children>
-                                    <Label text="Comments:" HBox.hgrow="SOMETIMES">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
+                                    <Label text="Comments:" HBox.hgrow="SOMETIMES" style="-fx-font-size: 18">
                                        <padding>
                                           <Insets left="10.0" right="10.0" />
                                        </padding>
@@ -332,10 +271,7 @@
                               </HBox>
                               <HBox alignment="CENTER_RIGHT" prefHeight="135.0" prefWidth="1440.0" VBox.vgrow="ALWAYS">
                                  <children>
-                                    <Label fx:id="inputErrorsLabel" styleClass="label--error" textFill="RED">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
+                                    <Label fx:id="inputErrorsLabel" styleClass="label--error" textFill="RED" style="-fx-font-size: 18">
                                        <opaqueInsets>
                                           <Insets left="10.0" right="10.0" />
                                        </opaqueInsets>
