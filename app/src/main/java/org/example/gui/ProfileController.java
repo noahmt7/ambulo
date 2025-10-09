@@ -129,7 +129,7 @@ public class ProfileController extends ScreenControl {
         Button modViewButton = new Button();
         modViewButton.getStyleClass().add("moderation-button");
         Font font = new Font("System", 18);
-        modViewButton.setText("Moderation View");
+        modViewButton.setText("Moderation");
         modViewButton.setFont(font);
         modViewButton.setOnAction((e) -> {
             SystemManager.getNavigator().launchModerationPage();

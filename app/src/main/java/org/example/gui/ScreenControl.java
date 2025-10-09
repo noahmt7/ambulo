@@ -519,11 +519,6 @@ public abstract class ScreenControl {
 
         reviewHBox.setFillHeight(true);
         reviewHBox.setMaxWidth(Double.MAX_VALUE);
-        HBox menu = createReviewCardMenu(review, controller, colour, true);
-        VBox.setMargin(menu, new Insets(30, 30, 30, 30));
-        Region spaceVertical = new Region();
-        VBox.setVgrow(spaceVertical, Priority.ALWAYS);
-        overallReviewVbox.getChildren().addAll(reviewHBox, spaceVertical, menu);
         VBox reviewImageBox = createExtReviewCardImageBox(review);
         reviewImageBox.setMaxWidth(Double.MAX_VALUE);
         VBox sightings = createExtReviewSightings(review);
