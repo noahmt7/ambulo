@@ -245,6 +245,7 @@ public class ReviewService {
             int reviewId = reviewRow.getInt("id");
             Review review = new Review.Builder()
                     .id(reviewId)
+                    .trackName(reviewRow.getString("name"))
                     .username(reviewRow.getString("username"))
                     .stars(reviewRow.getInt("stars"))
                     .imageURL(reviewRow.getString("image"))
