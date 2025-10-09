@@ -243,7 +243,7 @@ public class TrackPageController extends ScreenControl {
      **/
     @FXML
     public void onRefreshButtonClick() {
-        sm.getReviewService().getTrackReviews(SystemManager.getSelectedTrack());
+        sm.getReviewService().getTrackReviews(sm.getTrackService().getCurrentTrack());
         allReviewsVBox.getChildren().clear();
         displayReviews(sm.getReviewService().getDisplayReviews());
     }
