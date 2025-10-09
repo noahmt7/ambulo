@@ -23,17 +23,37 @@ public class ReviewServiceTestUtils {
         return new User(userJson);
     }
 
-    public static Review hiddenReview() {
+    public static Review likedReview() {
         return new Review.Builder()
-                .isHidden(true)
+                .id(1)
+                .likedByUser(true)
                 .build();
 
     }
 
-    public static Review visibleReview() {
+    public static Review unlikedReview() {
         return new Review.Builder()
-                .isHidden(false)
+                .id(2)
+                .likedByUser(false)
                 .build();
 
     }
+
+    public static Review flaggedReview() {
+        return new Review.Builder()
+                .id(3)
+                .flaggedByUser(true)
+                .build();
+
+    }
+
+    public static Review unflaggedReview() {
+        return new Review.Builder()
+                .id(4)
+                .flaggedByUser(false)
+                .build();
+
+    }
+
+
 }

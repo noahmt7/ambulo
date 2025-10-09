@@ -47,26 +47,21 @@ public class ReviewService {
 
     public void setImage(Path imagePath) {this.selectedImage = imagePath;}
 
-    public Path getImagePath() {
-        return selectedImage;
-    }
+    public Path getImagePath() {return selectedImage;}
 
     public ArrayList<String> getSelectedSightings() {return sightings;}
+
     public void addSighting(String sighting) {sightings.add(sighting);}
+
     public void removeSighting(String sighting) {sightings.remove(sighting);}
+
     public void clearSightings() {sightings.clear();}
 
-    public Set<String> getAvailableToSight() {
-        return availableToSight;
-    }
+    public Set<String> getAvailableToSight() {return availableToSight;}
 
-    public void addAvailableToSight(String sighting) {
-        availableToSight.add(sighting);
-    }
+    public void addAvailableToSight(String sighting) {availableToSight.add(sighting);}
 
-    public void removeAvailableToSight(String sighting) {
-        availableToSight.remove(sighting);
-    }
+    public void removeAvailableToSight(String sighting) {availableToSight.remove(sighting);}
 
     public void setAvailableToSight(ArrayList<String> sightings) {
         availableToSight.clear();
@@ -74,14 +69,14 @@ public class ReviewService {
     }
 
     public ArrayList<String> getSpeciesNames() {return speciesNames;}
+
     public void addSpeciesName(String speciesName) {speciesNames.add(speciesName);}
 
     public ArrayList<Sighting> getSpecies() {return species;}
+
     public void addSpecies(Sighting newSpecies) {species.add(newSpecies);}
 
-    public void resetSelectedImage() {
-        this.selectedImage = null;
-    }
+    public void resetSelectedImage() {this.selectedImage = null;}
 
     public ArrayList<Review> getDisplayReviews() {return trackReviews;}
 

@@ -12,12 +12,13 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
-import org.mockito.Mockito.*;
+
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.mockito.Mockito.mock;
 
@@ -161,19 +162,27 @@ public class ReviewServiceTest {
     }
 
     @Test
-    public void testValidAverageTrackRating() {
+    public void testAverageTrackRating() {
         try (MockedStatic<SupabaseAuthHelper> mockSupabaseAuthHelper = Mockito.mockStatic(SupabaseAuthHelper.class)) {
+            // valid
             mockSupabaseAuthHelper.when(() -> SupabaseAuthHelper.javaGetAverageTrackRating(1))
                     .thenReturn("[{\"averagerating\":3}]");
+            // null return
+            mockSupabaseAuthHelper.when(() -> SupabaseAuthHelper.javaGetAverageTrackRating(2))
+                    .thenReturn("[{\"averagerating\":null}]");
 
             String result = reviewService.getAverageTrackRating(1);
             Assertions.assertEquals("★★★☆☆", result);
             mockSupabaseAuthHelper.verify(() -> SupabaseAuthHelper.javaGetAverageTrackRating(1), Mockito.times(1));
+
+            result = reviewService.getAverageTrackRating(2);
+            Assertions.assertEquals("N/A", result);
+            mockSupabaseAuthHelper.verify(() -> SupabaseAuthHelper.javaGetAverageTrackRating(2), Mockito.times(1));
         }
     }
 
     @Test
-    public void testValidAverageTrackDuration() {
+    public void testAverageTrackDuration() {
         try (MockedStatic<SupabaseAuthHelper> mockSupabaseAuthHelper = Mockito.mockStatic(SupabaseAuthHelper.class)) {
             // one day
             mockSupabaseAuthHelper.when(() -> SupabaseAuthHelper.javaGetAverageTrackDuration(1))
@@ -187,6 +196,9 @@ public class ReviewServiceTest {
             // no averare
             mockSupabaseAuthHelper.when(() -> SupabaseAuthHelper.javaGetAverageTrackDuration(4))
                     .thenReturn("[{\"averageduration\":0}]");
+            // null return
+            mockSupabaseAuthHelper.when(() -> SupabaseAuthHelper.javaGetAverageTrackDuration(5))
+                    .thenReturn("[{\"averageduration\":null}]");
 
             String result = reviewService.getAverageTrackDuration(1);
             Assertions.assertEquals("1d ", result);
@@ -200,19 +212,22 @@ public class ReviewServiceTest {
             result = reviewService.getAverageTrackDuration(4);
             Assertions.assertEquals("N/A", result);
 
+            result = reviewService.getAverageTrackDuration(5);
+            Assertions.assertEquals("N/A", result);
+
         }
     }
 
     @Test
     public void testGetTrackReviews() {
         Track testTrack = new Track(1, "testTrack", "", "", 1, 1.0, 1.0, "", 1);
-        User testUser = ReviewServiceTestUtils.defaultUser();
+
 
         String testReviews = "[{\"id\":1,\"name\":\"Archer track\",\"username\":\"visible\",\"stars\":3,\"image\":\"testimage.jpg\",\"text\":\"Some descriptive text\",\"track\":1,\"liked\":true,\"flagged\":false,\"hidden\":false}," +
                 "{\"id\":2,\"name\":\"Archer track\",\"username\":\"hidden\",\"stars\":3,\"image\":\"testimage.jpg\",\"text\":\"Some descriptive text\",\"track\":1,\"liked\":true,\"flagged\":false,\"hidden\":true}]";
 
-
-        SystemManager mockedSystemManager = Mockito.mock(SystemManager.class);
+        User testUser = ReviewServiceTestUtils.defaultUser();
+        SystemManager mockedSystemManager = mock(SystemManager.class);
         Mockito.when(mockedSystemManager.getUser()).thenReturn(testUser);
 
         ReviewService testReviewService = new ReviewService(mockedSystemManager);
@@ -251,6 +266,72 @@ public class ReviewServiceTest {
             Assertions.assertEquals("", result.get(1).getTeReoTranslation());
         }
     }
+
+    @Test
+    public void testUpdateDatabaseLikeStatus() {
+        // mock system manager
+        User testUser = ReviewServiceTestUtils.defaultUser();
+        SystemManager mockedSystemManager = mock(SystemManager.class);
+        Mockito.when(mockedSystemManager.getUser()).thenReturn(testUser);
+
+        ReviewService testReviewService = new ReviewService(mockedSystemManager);
+
+
+        try (MockedStatic<SupabaseAuthHelper> mockSupabaseAuthHelper = Mockito.mockStatic(SupabaseAuthHelper.class)) {
+            // like
+            mockSupabaseAuthHelper.when(() -> SupabaseAuthHelper.javaLikeReview(1, "testId"))
+                    .thenAnswer(invocation -> null);
+
+            // unlike
+            mockSupabaseAuthHelper.when(() -> SupabaseAuthHelper.javaUnlikeReview(2, "testId"))
+                    .thenAnswer(invocation -> null);
+
+
+            Review likedReview = ReviewServiceTestUtils.likedReview();
+            testReviewService.updateDatabaseLikeStatus(likedReview);
+            mockSupabaseAuthHelper.verify(() -> SupabaseAuthHelper.javaUnlikeReview(1, "testId"));
+
+
+            Review unlikedReview = ReviewServiceTestUtils.unlikedReview();
+            testReviewService.updateDatabaseLikeStatus(unlikedReview);
+            mockSupabaseAuthHelper.verify(() -> SupabaseAuthHelper.javaLikeReview(2, "testId"));
+
+        }
+    }
+
+    @Test
+    public void testToggleFlagStatus() {
+        // mock system manager
+        User testUser = ReviewServiceTestUtils.defaultUser();
+        SystemManager mockedSystemManager = mock(SystemManager.class);
+        Mockito.when(mockedSystemManager.getUser()).thenReturn(testUser);
+
+        ReviewService testReviewService = new ReviewService(mockedSystemManager);
+
+        Review flaggedReview = ReviewServiceTestUtils.flaggedReview();
+
+        Review unflaggedReview = ReviewServiceTestUtils.unflaggedReview();
+
+        try (MockedStatic<SupabaseAuthHelper> mockSupabaseAuthHelper = Mockito.mockStatic(SupabaseAuthHelper.class)) {
+            // flag
+            mockSupabaseAuthHelper.when(() -> SupabaseAuthHelper.javaFlagReview(4, "testId"))
+                    .thenAnswer(invocation -> null);
+
+            // unflag
+            mockSupabaseAuthHelper.when(() -> SupabaseAuthHelper.javaUnflagReview(3, "testId"))
+                    .thenAnswer(invocation -> null);
+
+
+            testReviewService.toggleFlagStatus(flaggedReview);
+            mockSupabaseAuthHelper.verify(() -> SupabaseAuthHelper.javaUnflagReview(3, "testId"));
+
+            testReviewService.toggleFlagStatus(unflaggedReview);
+            mockSupabaseAuthHelper.verify(() -> SupabaseAuthHelper.javaFlagReview(4, "testId"));
+
+        }
+    }
+
+
 
 }
 
