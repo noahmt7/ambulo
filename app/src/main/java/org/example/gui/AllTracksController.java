@@ -18,10 +18,7 @@ import org.example.models.Track;
 import javafx.scene.input.KeyCode;
 import javafx.scene.image.ImageView;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class AllTracksController extends ScreenControl {
 
@@ -158,12 +155,16 @@ public class AllTracksController extends ScreenControl {
      */
     private void sortingTracks(String selected) {
         if (selected != null) {
+            ArrayList<Track> currentTracks = sm.getTrackService().getReturnedTracks();
             switch (selected) {
                 case "Duration" -> {
-                    sm.getTrackService().getReturnedTracks().sort(Comparator.comparing(Track::getDuration));
+                    currentTracks.sort(Comparator.comparing(Track::getDuration));
+                    sm.getTrackService().setReturnedTracks(currentTracks);
                     trackPreviewsVBox.getChildren().clear();
                     if (arrowImage.getRotate() != 90) {
-                        sm.getTrackService().getReturnedTracks().reversed();
+                        ArrayList<Track> before = sm.getTrackService().getReturnedTracks();
+                        Collections.reverse(before);
+                        sm.getTrackService().setReturnedTracks(before);
                         displayTracks(trackPreviewsVBox);
                     } else {
                         displayTracks(trackPreviewsVBox);
@@ -171,12 +172,20 @@ public class AllTracksController extends ScreenControl {
                 }
                 case "Default" -> {
                     // sorts alphabetically by name
-                    sm.getTrackService().getReturnedTracks().sort(Comparator.comparing(Track::getName));
+                    currentTracks.sort(Comparator.comparing(Track::getName));
+                    sm.getTrackService().setReturnedTracks(currentTracks);
                     trackPreviewsVBox.getChildren().clear();
-                    displayTracks(trackPreviewsVBox);
+                    if (arrowImage.getRotate() != 90) {
+                        ArrayList<Track> before = sm.getTrackService().getReturnedTracks();
+                        Collections.reverse(before);
+                        sm.getTrackService().setReturnedTracks(before);
+                        displayTracks(trackPreviewsVBox);
+                    } else {
+                        displayTracks(trackPreviewsVBox);
+                    }
                 }
                 case "Arrow" -> {
-                    arrowImage.setRotate(arrowImage.getRotate() + 180);
+                    arrowImage.setRotate((arrowImage.getRotate() + 180) % 360);
                     ArrayList<Track> reversedTracks = new ArrayList<>(sm.getTrackService().getReturnedTracks().reversed());
                     sm.getTrackService().setReturnedTracks(reversedTracks);
                     trackPreviewsVBox.getChildren().clear();
