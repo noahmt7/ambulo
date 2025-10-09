@@ -253,6 +253,7 @@ public abstract class ScreenControl {
     /**
      * Helper function of {@link #createReviewEvaluation(Review, VBox)}
      * Method creates onActions for the remove and accept buttons on moderation page
+     * Also gets the root review card VBox to pass through to {@link #evaluationButtonClicked(VBox)}
      * @param review the given review
      * @param removeButton the remove button
      * @param acceptButton the accept button
@@ -273,13 +274,13 @@ public abstract class ScreenControl {
     /**
      * Helper function of {@link #setEvaluationButtonOnActions(Review, Button, Button, VBox)}
      * Method sets review card as disabled and decreases opacity when the accept or remove button has been clicked for a review on the moderation page
-     * @param reviewCardTextpane the review card to be disabled and opacity to decrease
+     * @param reviewCardTextpane the textpane of the review card to be disabled and opacity to decrease
      */
     private void evaluationButtonClicked(VBox reviewCardTextpane) {
         HBox outer = (HBox) reviewCardTextpane.getParent();
-        VBox outerOuter = (VBox) outer.getParent();
-        outerOuter.setOpacity(0.5);
-        outerOuter.setDisable(true);
+        VBox reviewCard = (VBox) outer.getParent();
+        reviewCard.setOpacity(0.5);
+        reviewCard.setDisable(true);
     }
 
     /**
@@ -652,6 +653,8 @@ public abstract class ScreenControl {
     /**
      * Helper function of {@link #createExtReviewExitButton(VBox, ScreenControl)}
      * Calls the TrackPageController function which removes the extended review from being displayed
+     * @param review the extended review vBox to be closed
+     * @param controller to determine where the exit review call is coming from (moderationPageController or trackPageController)
      */
     private void exitReview(VBox review, ScreenControl controller) {
         if (controller instanceof ModerationPageController) {

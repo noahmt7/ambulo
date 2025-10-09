@@ -24,7 +24,7 @@ public class ModerationService {
      * Method gets all featured reviews from the database, then iterates through arraylist and builds a Review object
      * @return ArrayList of Review objects
      */
-    public ArrayList<Review> getFeaturedReviews() {
+    public ArrayList<Review> getFlaggedReviews() {
         String result = SupabaseAuthHelper.javaQueryDB("get_flagged_reviews");
 
         ArrayList<Review> reviewsList = new ArrayList<>();

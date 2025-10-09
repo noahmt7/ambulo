@@ -76,7 +76,7 @@ public class TrackService {
     }
 
     /**
-     * Method revives string of all tracks and converts it to a JSONArray then to JSONObjects,
+     * Method receives string of all tracks and converts it to a JSONArray then to JSONObjects,
      * and creates a Track object for each review
      * @param result the String of tracks
      * @return Arraylist of Track objects

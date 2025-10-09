@@ -48,7 +48,7 @@ public class ModerationPageController extends ScreenControl {
      * Method gets arraylist of reviews that are flagged and loops through, displaying them by calling {@link #createReviewCard(Review, String, Boolean, ScreenControl)}
      */
     private void displayReviews() {
-        ArrayList<Review> reviews =  sm.getModerationService().getFeaturedReviews();
+        ArrayList<Review> reviews =  sm.getModerationService().getFlaggedReviews();
 
         List<String> reviewCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;

@@ -866,7 +866,7 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Calls the database function delete_all_flags_for_review to delete all flags for the relevant review
+     * Calls the database function delete_review to delete the relevant review
      *
      * @param reviewId the given review id
      */

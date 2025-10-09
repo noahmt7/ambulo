@@ -36,11 +36,6 @@
       JAVAFX BUILT IN CLASSES
  ------------------------------ */
 
-/*.label {*/
-/*    -fx-font-family: "Atkinson Hyperlegible";*/
-/*    -fx-font-size: 24px;*/
-/*}*/
-
 #subheading, #subheading1, #subheading2, #subheading3 {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 36px;
@@ -50,11 +45,6 @@
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 120px;
 }
-
-/*.button, .button:hover, .button:pressed, .button:focused {*/
-/*    -fx-font-family: "Atkinson Hyperlegible Bold";*/
-/*    -fx-font-size: 24;*/
-/*}*/
 
 .all-tracks-scroll-pane .scroll-bar {
     -fx-pref-width: 30;
