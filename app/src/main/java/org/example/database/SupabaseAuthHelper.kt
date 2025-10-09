@@ -14,6 +14,7 @@ import io.github.jan.supabase.postgrest.rpc
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
 import org.example.models.Review
+import org.example.models.Sighting
 import reactor.core.publisher.Mono
 import java.util.*
 
@@ -137,9 +138,9 @@ object SupabaseAuthHelper {
      */
     @JvmStatic
     fun javaLogOutCall() {
-        runBlocking {
+       runBlocking {
             logOut()
-        }
+       }
     }
 
     /**
@@ -986,6 +987,78 @@ object SupabaseAuthHelper {
                 function = "get_average_track_rating",
                 parameters = buildJsonObject {
                     put("trackid", trackid)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+        }
+    }
+
+
+    /**
+     * Inserts a new species into the species table based off the users input
+     * @param newSpecies The species which is being inserted. This is of type Sighting because it includes both the
+     *                   scientific and vernacular names in a single object
+     **/
+    @JvmStatic
+    suspend fun insertNewSpecies(newSpecies: Sighting) {
+        try {
+            supabase.postgrest.rpc(
+                function = "add_new_species",
+                parameters = buildJsonObject {
+                    put("scientificname", newSpecies.scientificName)
+                    put("vernacularname", newSpecies.vernacularName)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [insertNewSpecies] to be called from Java classes
+     *
+     * @param newSpecies The species which is being inserted into the species table
+     **/
+    @JvmStatic
+    fun javaInsertNewSpecies(newSpecies: Sighting) {
+        return runBlocking {
+            insertNewSpecies(newSpecies)
+        }
+    }
+
+
+    /**
+     * Allows [SpeciesIsNew] to be called from Java classes
+     *
+     * @param newSpecies The species which is being inserted into the species table
+     **/
+    @JvmStatic
+    fun javaSpeciesIsNew(newSpecies: String): String{
+        return runBlocking {
+            SpeciesIsNew(newSpecies)
+        }
+    }
+
+
+    /**
+     * Given a species scientific name, check if it is already in the species table.
+     *
+     * @param checkingSpecies the given species which we are checking if it exists
+     */
+    private suspend fun SpeciesIsNew(checkingSpecies: String): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "species_is_new",
+                parameters = buildJsonObject {
+                    put("checkingspecies", checkingSpecies)
                 }
             )
             return result.data

@@ -24,10 +24,13 @@ import java.util.*;
 public class TrackPageController extends ScreenControl {
 
     @FXML
-    private Label trackNameLabel, inputErrorsLabel, currentSightingsLabel, taggedStatusLabel;
+    private Label trackNameLabel, inputErrorsLabel, currentSightingsLabel, taggedStatusLabel, descriptionLabel,
+            difficultyLabel, lengthLabel, imageNameLabel, sightingInputErrorsLabel, averageDurationLabel, averageRatingLabel;;
 
     @FXML
-    private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton;
+    private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton,
+            refreshButton, addMySightingButton, newSpeciesButton, removeMySightingButton, clearMySightingsButton, selectSightingsButton,
+            searchSpeciesButton;
 
     @FXML
     private Label difficultyLabel, lengthLabel, averageDurationLabel, averageRatingLabel, imageNameLabel;
@@ -36,22 +39,16 @@ public class TrackPageController extends ScreenControl {
     private WebView mapWebView;
 
     @FXML
-    private VBox allReviewsVBox;
+    private VBox allReviewsVBox, trackPageContentVBox, individualTrackPageVbox, writeReviewVbox, sightingsVbox;
 
     @FXML
-    private VBox trackPageContentVBox;
-
-    @FXML
-    private VBox individualTrackPageVbox, writeReviewVbox;
-
-    @FXML
-    private TextField hoursTextField, minutesTextField;
+    private TextField hoursTextField, minutesTextField, searchSpeciesTextField;
 
     @FXML
     private TextArea commentTextArea;
 
     @FXML
-    private ComboBox<String> speciesComboBox;
+    private ListView<String> allSpeciesListView, mySightingsListView;
 
     @FXML
     private Slider starsSlider;
@@ -74,6 +71,7 @@ public class TrackPageController extends ScreenControl {
     private JavaScriptBridge javaScriptBridge;
 
     private final SystemManager sm = SystemManager.getInstance();
+    private boolean isFirstTime = true;
 
     @Override
     public String getFxml() {
@@ -92,9 +90,17 @@ public class TrackPageController extends ScreenControl {
         uploadButton.setOnAction(e -> onUploadButtonClick());
         addSightingButton.setOnAction(e -> onAddSightingButtonClick());
         clearSightingButton.setOnAction(e -> onClearSightingButtonClick());
-        sm.getReviewService().getInitialSpecies();
+        selectSightingsButton.setOnAction(e -> onSelectSightingsButtonClick());
+        addMySightingButton.setOnAction(e -> onAddMySightingButtonClick());
+        removeMySightingButton.setOnAction(e -> onRemoveMySightingButtonClick());
+        clearMySightingsButton.setOnAction(e -> onClearMySightingsButtonClick());
+        newSpeciesButton.setOnAction(e -> onNewSpeciesButtonClick());
+        searchSpeciesButton.setOnAction(e -> onSearchSpeciesButtonClick());
+
+        refreshButton.setOnAction(e -> onRefreshButtonClick());
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
+        sightingsVbox.setVisible(false);
 
         mapWebView.setContextMenuEnabled(false);
 
@@ -125,9 +131,10 @@ public class TrackPageController extends ScreenControl {
         displayReviews(sm.getReviewService().getDisplayReviews());
         individualTrackPageVbox.setVisible(true);
         writeReviewVbox.setVisible(false);
+        sightingsVbox.setVisible(false);
         initMap();
         inputErrorsLabel.setText("");
-        this.displayCurrentSightings("", true);
+        displayCurrentSightings("", true);
         trackStackPane.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
         overallScrollPane.getStyleClass().add("track-page-scroll-pane");
         displayTopSightings();
@@ -143,8 +150,7 @@ public class TrackPageController extends ScreenControl {
         if (SystemManager.getInstance().getUser() != null) {
             individualTrackPageVbox.setVisible(false);
             writeReviewVbox.setVisible(true);
-            speciesComboBox.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
-            System.out.println("Post button pressed! Setting buttons to enabled.");
+            sightingsVbox.setVisible(false);
         } else {
             System.out.println("You are not logged in");
         }
@@ -168,6 +174,7 @@ public class TrackPageController extends ScreenControl {
             sm.getReviewService().processReview(starsSlider.getValue(), comment, sm.getTrackService().getCurrentTrack().getId());
             writeReviewVbox.setVisible(false);
             individualTrackPageVbox.setVisible(true);
+            sightingsVbox.setVisible(false);
             SystemManager.getNavigator().launchTrackPage();
         } else {
             if (errorMessageDuration != null) {
@@ -187,6 +194,7 @@ public class TrackPageController extends ScreenControl {
     public void onBackButtonClick() {
         writeReviewVbox.setVisible(false);
         individualTrackPageVbox.setVisible(true);
+        sightingsVbox.setVisible(false);
     }
 
     /**
@@ -207,19 +215,19 @@ public class TrackPageController extends ScreenControl {
     }
 
     /**
-     * A user selects a species which they sighted from the speciesComboBox. This selected animal is added to a list of
-     * sightings and then removed from the list of available species so that you cannot sight a species more than once.
+     * When the user clicks add species button on the main write review page they are directed to a place for more details.
+     * This method is responsible for that re-direction
      **/
     @FXML
     public void onAddSightingButtonClick() {
-        String currSelected = speciesComboBox.getEditor().getText().trim();
-        if (!currSelected.isEmpty()) {
-            sm.getReviewService().addSighting(currSelected);
-            this.displayCurrentSightings(currSelected, false);
-            speciesComboBox.getSelectionModel().clearSelection();
-            speciesComboBox.getEditor().clear();
-            speciesComboBox.getItems().remove(currSelected);
-        }
+        writeReviewVbox.setVisible(false);
+        individualTrackPageVbox.setVisible(false);
+        sightingsVbox.setVisible(true);
+        sightingInputErrorsLabel.setText("");
+        displayCurrentSightings("", true);
+        sm.getReviewService().getInitialSpecies(isFirstTime);
+        isFirstTime = false;
+        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getAvailableToSight()));
     }
 
     /**
@@ -228,20 +236,126 @@ public class TrackPageController extends ScreenControl {
      **/
     @FXML
     public void onClearSightingButtonClick() {
-        speciesComboBox.getSelectionModel().clearSelection();
-        speciesComboBox.getEditor().clear();
-        speciesComboBox.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpecies().keySet()));
         sm.getReviewService().clearSightings();
-        this.displayCurrentSightings("", true);
+        mySightingsListView.getItems().clear();
+        sm.getReviewService().setAvailableToSight(sm.getReviewService().getSpeciesNames());
+        displayCurrentSightings("", true);
+    }
+
+    /**
+     * The select button on the sightings page (which when pressed, triggers this method) takes you back to the write
+     * review page but importantly, the sighting list is displayed on the write review page as well for convenience.
+     **/
+    @FXML
+    public void onSelectSightingsButtonClick() {
+        writeReviewVbox.setVisible(true);
+        individualTrackPageVbox.setVisible(false);
+        sightingsVbox.setVisible(false);
+        displayCurrentSightings(sm.getReviewService().sightingsToString(), false);
+    }
+
+    /**
+     * This method is called when a user adds a species from the All Species list to My Sightings list. This method
+     * updates both listViews and adds the sighting to a list in the backend too!
+     **/
+    @FXML
+    public void onAddMySightingButtonClick() {
+        String currSelected = allSpeciesListView.getSelectionModel().getSelectedItem();
+        if (currSelected != null && !currSelected.isEmpty()) {
+            sm.getReviewService().addSighting(currSelected);
+            sm.getReviewService().removeAvailableToSight(currSelected);
+            allSpeciesListView.getSelectionModel().clearSelection();
+            allSpeciesListView.getItems().remove(currSelected);
+            mySightingsListView.getItems().add(currSelected);
+        } else {
+            sightingInputErrorsLabel.setText("Please select a valid species to sight.");
+        }
+    }
+
+
+    /**
+     * This method is called when a user removes a sighting from their my sightings list. The species is added back into
+     * the all species list and removed from the backend list as well.
+     **/
+    @FXML
+    public void onRemoveMySightingButtonClick() {
+        String currSelected = mySightingsListView.getSelectionModel().getSelectedItem();
+        if (currSelected != null && !currSelected.isEmpty()) {
+            sm.getReviewService().removeSighting(currSelected);
+            sm.getReviewService().addAvailableToSight(currSelected);
+            mySightingsListView.getSelectionModel().clearSelection();
+            mySightingsListView.getItems().remove(currSelected);
+            allSpeciesListView.getItems().add(currSelected);
+        } else {
+            sightingInputErrorsLabel.setText("Please select a sighting to remove");
+        }
+    }
+
+    /**
+     * This method is called when the user clears their My Sightings list. Doing this re-populates the All Species view
+     * and clears the backend list
+     **/
+    @FXML
+    public void onClearMySightingsButtonClick() {
+        mySightingsListView.getItems().clear();
+        sm.getReviewService().clearSightings();
+        sm.getReviewService().setAvailableToSight(sm.getReviewService().getSpeciesNames());
+        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpeciesNames()));
+        displayCurrentSightings("", true);
+    }
+
+
+    /**
+     * This method is called when the user attempts to add a new species to our application. The method performs checks
+     * to confirm the species is new, that it is not blank and that the species name is valid (i.e. there exists some
+     * species with that name). Depending on the flow, error messages may be displayed to the user. If successful, the new
+     * species is uploaded to Supabase and displayed to the user so it can be selected as a sighting
+     **/
+    @FXML
+    public void onNewSpeciesButtonClick() {
+        String newSpeciesName = searchSpeciesTextField.getText().strip();
+        if (!sm.getSightingService().speciesIsTaken(newSpeciesName)){
+            if (newSpeciesName.isBlank() || !sm.getSightingService().validSpecies(newSpeciesName)) {
+                sightingInputErrorsLabel.setText("Species not found. Please enter a full scientific species name to add.");
+            } else {
+                sightingInputErrorsLabel.setText("");
+                String newSpeciesVernName = sm.getSightingService().getNewSpecies().getVernacularName();
+                sm.getReviewService().addAvailableToSight(newSpeciesVernName);
+                allSpeciesListView.getItems().add(newSpeciesVernName);
+            }
+        } else {
+            sightingInputErrorsLabel.setText("Species already exists. Please refresh if not in all species list.");
+        }
+    }
+
+    /**
+     * This method is called when a user tries to search for a species in the allSpecies list. This method makes use of
+     * toLowerCase() method to make the contains() method practically case-insensitive. On a non-empty search, only
+     * species vernacular names which contain the query are displayed
+     **/
+    @FXML
+    public void onSearchSpeciesButtonClick() {
+        String searchQuery = searchSpeciesTextField.getText();
+        if (!searchQuery.isEmpty()) {
+            ArrayList<String> newResults = new ArrayList<>();
+            for (String s : sm.getReviewService().getAvailableToSight()) {
+                if (s.toLowerCase().contains(searchQuery.toLowerCase())) {
+                    newResults.add(s);
+                }
+            }
+            allSpeciesListView.setItems(FXCollections.observableArrayList(newResults));
+        } else {
+            allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getAvailableToSight()));
+        }
     }
 
     /**
      * Updates currentSightingsLabel and tagged Status Labels to match the current sightings tagged by the user
      * @param sighting the new sighting to be added
-     * @param shouldClear  weather the label should be reset
+     * @param shouldClear  whether the label should be reset
      */
     private void displayCurrentSightings(String sighting, Boolean shouldClear) {
-        if (shouldClear) {
+        if (shouldClear || sighting.isBlank()) {
             taggedStatusLabel.setText("No species tagged yet!");
             currentSightingsLabel.setText("");
         } else {
@@ -252,6 +366,16 @@ public class TrackPageController extends ScreenControl {
                 currentSightingsLabel.setText(currentSightingsLabel.getText() + ", " + sighting);
             }
         }
+    }
+
+    /**
+     * This just provides the user an easy alternative to leaving and going back onto the same page to reload the reviews!
+     **/
+    @FXML
+    public void onRefreshButtonClick() {
+        sm.getReviewService().getTrackReviews(sm.getTrackService().getCurrentTrack());
+        allReviewsVBox.getChildren().clear();
+        displayReviews(sm.getReviewService().getDisplayReviews());
     }
 
     /**
