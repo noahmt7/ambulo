@@ -60,6 +60,7 @@ public class ProfileService {
     public void getUserBadges() {
         ArrayList<Badge> usersBadges = new ArrayList<>();
         String result = SupabaseAuthHelper.javaGetUserBadges(sm.getUser().getId());
+        System.out.println("DB query: " + result);
         JSONArray badgesJSON = new JSONArray(result);
 
         for (int i = 0; i < badgesJSON.length(); i++) {
@@ -71,6 +72,7 @@ public class ProfileService {
             Badge newBadge = new Badge(badgeId, badgeTitle, badgeDescription, imageName);
             usersBadges.add(newBadge);
         }
+        System.out.println("User badges as Badge Objects: " + usersBadges);
         userOwnedBadges = usersBadges;
     }
 }
