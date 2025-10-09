@@ -56,6 +56,7 @@ public class TrackPageController extends ScreenControl {
     private JavaScriptBridge javaScriptBridge;
 
     private final SystemManager sm = SystemManager.getInstance();
+    private boolean isFirstTime = true;
 
     @Override
     public String getFxml() {
@@ -201,9 +202,11 @@ public class TrackPageController extends ScreenControl {
         writeReviewVbox.setVisible(false);
         individualTrackPageVbox.setVisible(false);
         sightingsVbox.setVisible(true);
+        sightingInputErrorsLabel.setText("");
         displayCurrentSightings("", true);
-        sm.getReviewService().getInitialSpecies();
-        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpeciesNames()));
+        sm.getReviewService().getInitialSpecies(isFirstTime);
+        isFirstTime = false;
+        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getAvailableToSight()));
     }
 
     /**
@@ -214,6 +217,7 @@ public class TrackPageController extends ScreenControl {
     public void onClearSightingButtonClick() {
         sm.getReviewService().clearSightings();
         mySightingsListView.getItems().clear();
+        sm.getReviewService().setAvailableToSight(sm.getReviewService().getSpeciesNames());
         displayCurrentSightings("", true);
     }
 
@@ -238,11 +242,14 @@ public class TrackPageController extends ScreenControl {
     @FXML
     public void onAddMySightingButtonClick() {
         String currSelected = allSpeciesListView.getSelectionModel().getSelectedItem();
-        if (!currSelected.isEmpty()) {
+        if (currSelected != null && !currSelected.isEmpty()) {
             sm.getReviewService().addSighting(currSelected);
+            sm.getReviewService().removeAvailableToSight(currSelected);
             allSpeciesListView.getSelectionModel().clearSelection();
             allSpeciesListView.getItems().remove(currSelected);
             mySightingsListView.getItems().add(currSelected);
+        } else {
+            sightingInputErrorsLabel.setText("Please select a valid species to sight.");
         }
     }
 
@@ -254,11 +261,14 @@ public class TrackPageController extends ScreenControl {
     @FXML
     public void onRemoveMySightingButtonClick() {
         String currSelected = mySightingsListView.getSelectionModel().getSelectedItem();
-        if (!currSelected.isEmpty()) {
+        if (currSelected != null && !currSelected.isEmpty()) {
             sm.getReviewService().removeSighting(currSelected);
+            sm.getReviewService().addAvailableToSight(currSelected);
             mySightingsListView.getSelectionModel().clearSelection();
             mySightingsListView.getItems().remove(currSelected);
             allSpeciesListView.getItems().add(currSelected);
+        } else {
+            sightingInputErrorsLabel.setText("Please select a sighting to remove");
         }
     }
 
@@ -270,6 +280,7 @@ public class TrackPageController extends ScreenControl {
     public void onClearMySightingsButtonClick() {
         mySightingsListView.getItems().clear();
         sm.getReviewService().clearSightings();
+        sm.getReviewService().setAvailableToSight(sm.getReviewService().getSpeciesNames());
         allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpeciesNames()));
         displayCurrentSightings("", true);
     }
@@ -290,6 +301,7 @@ public class TrackPageController extends ScreenControl {
             } else {
                 sightingInputErrorsLabel.setText("");
                 String newSpeciesVernName = sm.getSightingService().getNewSpecies().getVernacularName();
+                sm.getReviewService().addAvailableToSight(newSpeciesVernName);
                 allSpeciesListView.getItems().add(newSpeciesVernName);
             }
         } else {
@@ -307,7 +319,7 @@ public class TrackPageController extends ScreenControl {
         String searchQuery = searchSpeciesTextField.getText();
         if (!searchQuery.isEmpty()) {
             ArrayList<String> newResults = new ArrayList<>();
-            for (String s : sm.getReviewService().getSpeciesNames()) {
+            for (String s : sm.getReviewService().getAvailableToSight()) {
                 if (s.toLowerCase().contains(searchQuery.toLowerCase())) {
                     System.out.println("adding to results: " + s);
                     newResults.add(s);
@@ -315,7 +327,7 @@ public class TrackPageController extends ScreenControl {
             }
             allSpeciesListView.setItems(FXCollections.observableArrayList(newResults));
         } else {
-            allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSpeciesNames()));
+            allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getAvailableToSight()));
         }
     }
 

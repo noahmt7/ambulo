@@ -16,8 +16,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.*;
 
 public class ReviewService {
 
@@ -25,6 +24,7 @@ public class ReviewService {
     private Path selectedImage;
     private final ArrayList<String> sightings = new ArrayList<>();
     private final ArrayList<Integer> integerSightings = new ArrayList<>();
+    private final Set<String> availableToSight = new HashSet<>();
     private final ArrayList<Sighting> species = new ArrayList<>();
     private final ArrayList<String> speciesNames = new ArrayList<>();
     private ArrayList<Review> trackReviews = new ArrayList<>();
@@ -49,6 +49,23 @@ public class ReviewService {
     public void addSighting(String sighting) {sightings.add(sighting);}
     public void removeSighting(String sighting) {sightings.remove(sighting);}
     public void clearSightings() {sightings.clear();}
+
+    public Set<String> getAvailableToSight() {
+        return availableToSight;
+    }
+
+    public void addAvailableToSight(String sighting) {
+        availableToSight.add(sighting);
+    }
+
+    public void removeAvailableToSight(String sighting) {
+        availableToSight.remove(sighting);
+    }
+
+    public void setAvailableToSight(ArrayList<String> sightings) {
+        availableToSight.clear();
+        availableToSight.addAll(sightings);
+    }
 
     public ArrayList<String> getSpeciesNames() {return speciesNames;}
     public void addSpeciesName(String speciesName) {speciesNames.add(speciesName);}
@@ -225,7 +242,7 @@ public class ReviewService {
      * to populate a species hashMap. This hashmap is needed so that a user can select a species for a sighting on their
      * review and the id of that species is uploaded into the DB (rather than just the name).
      **/
-    public void getInitialSpecies() {
+    public void getInitialSpecies(boolean firstTime) {
         var result = SupabaseAuthHelper.javaQueryDB("get_all_species");
         JSONArray allSpecies = new JSONArray(result);
 
@@ -234,6 +251,9 @@ public class ReviewService {
             int speciesId = speciesObject.getInt("species_id");
             String speciesVernacularName = speciesObject.getString("vernacular");
             speciesNames.add(speciesVernacularName);
+            if (firstTime) {
+                availableToSight.add(speciesVernacularName);
+            }
             String speciesScientificName = speciesObject.getString("scientific");
 
             species.add(new Sighting(speciesId, speciesVernacularName, speciesScientificName, null));
