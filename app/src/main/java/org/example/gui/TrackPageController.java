@@ -29,7 +29,7 @@ public class TrackPageController extends ScreenControl {
     private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton;
 
     @FXML
-    private Label descriptionLabel, difficultyLabel, lengthLabel, imageNameLabel;
+    private Label descriptionLabel, difficultyLabel, lengthLabel, averageDurationLabel, averageRatingLabel, imageNameLabel;
 
     @FXML
     private WebView mapWebView;
@@ -103,6 +103,9 @@ public class TrackPageController extends ScreenControl {
         descriptionLabel.setText(sm.getTrackService().getCurrentTrack().getDescription());
         difficultyLabel.setText("Uauatanga | Difficulty: " + sm.getTrackService().getCurrentTrack().getDifficulty());
         lengthLabel.setText("Roanga | Duration: " + sm.getTrackService().getFormattedDuration(sm.getTrackService().getCurrentTrack()));
+        averageDurationLabel.setText("Average User Duration: " + sm.getReviewService().getAverageTrackDuration(sm.getTrackService().getCurrentTrack().getId()));
+        averageRatingLabel.setText("Average User Rating: " + sm.getReviewService().getAverageTrackRating(sm.getTrackService().getCurrentTrack().getId()));
+
     }
 
 
