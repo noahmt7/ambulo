@@ -30,6 +30,8 @@ public class SignupLoginController extends ScreenControl {
     public void onDisplay() {
         loginButton.setOnAction((e) -> onLogInClicked());
         signupButton.setOnAction((e) -> onSignUpClicked());
+        loginButton.getStyleClass().add("signup-login__button");
+        signupButton.getStyleClass().add("signup-login__button");
     }
 
     /**

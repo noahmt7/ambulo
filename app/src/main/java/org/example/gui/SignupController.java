@@ -1,6 +1,7 @@
 package org.example.gui;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -19,6 +20,9 @@ public class SignupController extends ScreenControl {
 
     @FXML
     private Label signUpErrorLabel;
+
+    @FXML
+    private Button signupButton;
 
     private final SystemManager sm = SystemManager.getInstance();
 

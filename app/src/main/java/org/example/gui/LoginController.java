@@ -48,11 +48,13 @@ public class LoginController extends ScreenControl {
         passwordPasswordField.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
                 onLogInClicked();
+                loginButton.setStyle("-fx-background-color: #15251C");
             }
         });
         emailTextField.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
                 onLogInClicked();
+                loginButton.setStyle("-fx-background-color: #15251C");
             }
         });
     }

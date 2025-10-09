@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<ScrollPane fitToHeight="true" fitToWidth="true" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LoginController">
+<ScrollPane stylesheets="@../Styles/signup_login.css" fitToHeight="true" fitToWidth="true" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LoginController">
    <content>
       <StackPane prefHeight="150.0" prefWidth="200.0">
          <children>
@@ -100,7 +100,7 @@
                                           </HBox>
                                           <HBox alignment="CENTER" prefHeight="146.0" prefWidth="666.0">
                                              <children>
-                                                <Button fx:id="loginButton" mnemonicParsing="false" prefHeight="48.0" prefWidth="215.0" style="-fx-background-color: #009053; -fx-background-radius: 50; -fx-border-radius: 50; -fx-border-color: #000000;" text="Log In" textAlignment="CENTER" textFill="WHITE">
+                                                <Button fx:id="loginButton" styleClass="signup-login__individual-buttons" mnemonicParsing="false" prefHeight="48.0" prefWidth="215.0" text="Log In" textAlignment="CENTER" textFill="WHITE">
                                                    <font>
                                                       <Font size="36.0" />
                                                    </font>

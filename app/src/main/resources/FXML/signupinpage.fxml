@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<ScrollPane fitToHeight="true" fitToWidth="true" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.SignupLoginController">
+<ScrollPane stylesheets="@../Styles/signup_login.css" fitToHeight="true" fitToWidth="true" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.SignupLoginController">
    <content>
       <StackPane prefHeight="150.0" prefWidth="200.0">
          <children>
@@ -56,7 +56,7 @@
                                        <children>
                                           <HBox alignment="CENTER" prefHeight="146.0" prefWidth="666.0">
                                              <children>
-                                                <Button fx:id="loginButton" mnemonicParsing="false" prefHeight="146.0" prefWidth="227.0" style="-fx-background-color: #009053; -fx-background-radius: 50; -fx-border-radius: 50; -fx-border-color: #000000;" text="Log In" textAlignment="CENTER" textFill="WHITE">
+                                                <Button fx:id="loginButton" mnemonicParsing="false" prefHeight="146.0" prefWidth="227.0" text="Log In" textAlignment="CENTER" textFill="WHITE">
                                                    <font>
                                                       <Font size="36.0" />
                                                    </font>
@@ -64,7 +64,7 @@
                                                       <Insets right="30.0" />
                                                    </HBox.margin>
                                                 </Button>
-                                                <Button fx:id="signupButton" mnemonicParsing="false" prefHeight="146.0" prefWidth="227.0" style="-fx-background-color: #009053; -fx-background-radius: 50; -fx-border-radius: 50; -fx-border-color: #000000;" text="Sign Up" textAlignment="CENTER" textFill="WHITE">
+                                                <Button fx:id="signupButton" mnemonicParsing="false" prefHeight="146.0" prefWidth="227.0" text="Sign Up" textAlignment="CENTER" textFill="WHITE">
                                                    <font>
                                                       <Font size="36.0" />
                                                    </font>

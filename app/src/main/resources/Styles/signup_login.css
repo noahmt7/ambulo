@@ -1,0 +1,21 @@
+.signup-login__button {
+    -fx-background-color: #009053;
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+    -fx-border-color: #000000;
+}
+
+.signup-login__button:hover {
+    -fx-background-color: #15251C;
+}
+
+.signup-login__individual-buttons {
+    -fx-background-color: #009053;
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+    -fx-border-color: #000000;
+}
+
+.signup-login__individual-buttons:hover {
+    -fx-background-color: #15251C;
+}
