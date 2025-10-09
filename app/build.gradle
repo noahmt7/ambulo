@@ -34,6 +34,9 @@ dependencies {
 
     implementation group: 'org.json', name: 'json', version: '20250517'
 
+    // For reading EXIF headers so we can determine orientation of images
+    implementation group: 'com.drewnoakes', name: 'metadata-extractor', version: '2.19.0'
+
 
     // For the Supabase Client
     implementation platform("io.github.jan-tennert.supabase:bom:2.4.0")

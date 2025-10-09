@@ -35,8 +35,6 @@ public class LoginController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Initializing Login Controller");
-
         logInErrorLabel.setText(""); // clear the error label
     }
 

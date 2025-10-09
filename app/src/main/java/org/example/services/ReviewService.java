@@ -1,7 +1,6 @@
 package org.example.services;
 
 import javafx.stage.FileChooser;
-import org.checkerframework.checker.units.qual.A;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
@@ -284,6 +283,7 @@ public class ReviewService {
                     .stars(reviewRow.getInt("stars"))
                     .imageURL(reviewRow.getString("image"))
                     .text(reviewRow.getString("text"))
+                    .track(reviewRow.getInt("track"))
                     .numLikes(numLikes)
                     .likedByUser(reviewRow.getBoolean("liked"))
                     .flaggedByUser(reviewRow.getBoolean("flagged"))
@@ -452,6 +452,59 @@ public class ReviewService {
                 }
             }
         }
+    }
+
+    /**
+     * Method to calculate the average track duration from user reviews
+     * @param trackId the given track id
+     * @return the average track duration from reviews
+     */
+    public String getAverageTrackDuration(int trackId) {
+        String supabaseResult = SupabaseAuthHelper.javaGetAverageTrackDuration(trackId);
+        JSONArray result = new JSONArray(supabaseResult);
+        JSONObject averageDuration = result.getJSONObject(0);
+        int duration = averageDuration.getInt("averageduration");
+
+        int days = duration / (24 * 60);
+        int remainingMinutes = duration % (24 * 60);
+        int hours = remainingMinutes / 60;
+        int minutes = remainingMinutes % 60;
+
+        String formatResults = "";
+
+        if (days > 0) {
+            formatResults += days + "d ";
+        }
+        if (hours > 0) {
+            formatResults += hours + "h ";
+        }
+        if (minutes > 0) {
+            formatResults += minutes + "m ";
+        }
+
+        if (formatResults.isEmpty()) {
+            formatResults += "N/A";
+        }
+
+        return formatResults;
+    }
+
+    /**
+     * Method to calculate the average track rating from user reviews
+     * @param trackId the given track id
+     * @return the average track rating from reviews
+     */
+    public String getAverageTrackRating(int trackId) {
+        String supabaseResult = SupabaseAuthHelper.javaGetAverageTrackRating(trackId);
+        JSONArray result = new JSONArray(supabaseResult);
+        JSONObject averageRating = result.getJSONObject(0);
+        int rating = averageRating.getInt("averagerating");
+
+
+        int MAX_STARS = 5;
+        String stars = "★".repeat(rating) + "☆".repeat(MAX_STARS - rating);
+
+        return stars;
     }
 
 }
