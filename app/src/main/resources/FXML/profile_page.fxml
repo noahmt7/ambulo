@@ -16,7 +16,7 @@
    <children>
       <HBox>
          <children>
-            <VBox alignment="TOP_CENTER" prefHeight="977.0" prefWidth="560.0" spacing="10.0" style="-fx-background-color: #14251d; -fx-border-width: 0.5; -fx-border-color: #000000;" HBox.hgrow="ALWAYS">
+            <VBox fx:id="profileSideVBox" alignment="TOP_CENTER" prefHeight="977.0" prefWidth="560.0" spacing="10.0" style="-fx-background-color: #14251d; -fx-border-width: 0.5; -fx-border-color: #000000;" HBox.hgrow="ALWAYS">
                <children>
                   <Label fx:id="usernameLabel" alignment="CENTER" prefHeight="63.0" text="Username" textFill="#b4db74" wrapText="true">
                      <VBox.margin>
@@ -137,14 +137,14 @@
                            </content>
                         </Tab>
                      </tabs>
-                     <stylesheets>
-                        <URL value="@../Styles/track_page.css" />
-                        <URL value="@../styles.css" />
-                     </stylesheets>
                   </TabPane>
                </children>
             </VBox>
          </children>
       </HBox>
    </children>
+   <stylesheets>
+      <URL value="@../Styles/track_page.css" />
+      <URL value="@../styles.css" />
+   </stylesheets>
 </VBox>

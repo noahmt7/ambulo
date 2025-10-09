@@ -14,6 +14,7 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import org.example.SystemManager;
+import org.example.database.SupabaseAuthHelper;
 import org.example.database.SupabaseBuckets;
 import org.example.models.Review;
 import org.example.models.Sighting;
@@ -85,6 +86,10 @@ public abstract class ScreenControl {
                 VBox newReviewPopUp = createExtendedReview(review, color, controller);
                 newReviewPopUp.idProperty().set("extendedReview");
                 track.reviewClicked(newReviewPopUp);
+            } else if (controller instanceof ModerationPageController moderation) {
+                VBox newReviewPopUp = createExtendedReview(review, color, controller);
+                newReviewPopUp.idProperty().set("extendedReview");
+                moderation.reviewClicked(newReviewPopUp);
             } else {
                 SystemManager sm = SystemManager.getInstance();
                 if (SystemManager.getSignedIn()) {
@@ -133,7 +138,7 @@ public abstract class ScreenControl {
         String reviewImageURL = review.getImageURL();
 
 
-        SupabaseBuckets.correctImageRotation(reviewImageURL, reviewCardImage);
+        SupabaseBuckets.correctImageRotation(reviewImageURL, reviewCardImage, false);
 
         return reviewCardImageHbox;
     }
@@ -153,6 +158,7 @@ public abstract class ScreenControl {
 
         // add key information
         Label username = new Label("@" + review.getUsername());
+        Label trackName = new Label(review.getTrackName());
         int MAX_STARS = 5;
         String stars = "★".repeat(review.getStars()) + "☆".repeat(MAX_STARS - review.getStars());
         Label rating = new Label(stars);
@@ -182,11 +188,99 @@ public abstract class ScreenControl {
             HBox reviewCardMenu = createReviewCardMenu(review, controller, color, false);
             reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, reviewCardMenu);
         } else {
+            HBox innerModerationHBox = new HBox();
             Button trackLinkButton = createReviewButton(controller, review, color);
-            reviewCardTextpane.getChildren().addAll(username, rating, reviewCardTextpaneScrollPane, sightings, trackLinkButton);
+            if (controller instanceof ModerationPageController) {
+                Label flagCountLabel = new Label("Number of Flags: " + review.getNumFlags());
+                flagCountLabel.getStyleClass().add("flag-count-label");
+                HBox reviewEvaluation = createReviewEvaluation(review, reviewCardTextpane);
+                Region region = new Region();
+                HBox.setHgrow(region, Priority.ALWAYS);
+                innerModerationHBox.getChildren().addAll(trackLinkButton, region, flagCountLabel, reviewEvaluation);
+                reviewCardTextpane.getChildren().addAll(trackName, rating, reviewCardTextpaneScrollPane, sightings, innerModerationHBox);
+
+            } else {
+//                Profile page
+                HBox likes = setLikes(review);
+                HBox innerProfileHBox = new HBox();
+                Region region = new Region();
+                HBox.setHgrow(region, Priority.ALWAYS);
+                innerProfileHBox.getChildren().addAll(trackLinkButton, region, likes);
+                reviewCardTextpane.getChildren().addAll(trackName, rating, reviewCardTextpaneScrollPane, sightings, innerProfileHBox);
+            }
+
         }
 
         return reviewCardTextpane;
+    }
+
+    /**
+     * Helper function of {@link #createReviewCardTextpane(Review, Boolean, ScreenControl, String)}
+     * Method sets up the numlikes and like button for a review in profile page
+     * @param review the given review
+     * @return HBox which includes like label and button
+     */
+    private HBox setLikes(Review review) {
+        HBox likesHBox = new HBox();
+        Label numLikesLabel = new Label("" + review.getNumLikes());
+        Button likeButton = createLikeButton(review, numLikesLabel);
+        likesHBox.getChildren().addAll(likeButton, numLikesLabel);
+        return likesHBox;
+    }
+
+    /**
+     * Helper function of {@link #createReviewCardTextpane(Review, Boolean, ScreenControl, String)}
+     * Method sets up number of flags label and accept/remove buttons for moderation page
+     * @param review the given review
+     * @param reviewCardTextpane the review card
+     * @return HBox containing label and buttons
+     */
+    private HBox createReviewEvaluation(Review review, VBox reviewCardTextpane) {
+        HBox reviewEvaluation = new HBox();
+        Button removeButton = new Button("Remove");
+        Button acceptButton = new Button("Accept");
+
+        removeButton.getStyleClass().add("review-button");
+        acceptButton.getStyleClass().add("review-button");
+
+        reviewEvaluation.setSpacing(10);
+
+        reviewEvaluation.getChildren().addAll(removeButton, acceptButton);
+        setEvaluationButtonOnActions(review, removeButton, acceptButton, reviewCardTextpane);
+        return reviewEvaluation;
+    }
+
+    /**
+     * Helper function of {@link #createReviewEvaluation(Review, VBox)}
+     * Method creates onActions for the remove and accept buttons on moderation page
+     * Also gets the root review card VBox to pass through to {@link #evaluationButtonClicked(VBox)}
+     * @param review the given review
+     * @param removeButton the remove button
+     * @param acceptButton the accept button
+     * @param reviewCardTextpane the review card
+     */
+    private void setEvaluationButtonOnActions(Review review, Button removeButton, Button acceptButton, VBox reviewCardTextpane) {
+        removeButton.setOnAction((event) -> {
+            SupabaseAuthHelper.javaDeleteReview(review.getId());
+            evaluationButtonClicked(reviewCardTextpane);
+        });
+        acceptButton.setOnAction((event) -> {
+            SupabaseAuthHelper.javaDeleteAllFlagsForReview(review.getId());
+            evaluationButtonClicked(reviewCardTextpane);
+
+        });
+    }
+
+    /**
+     * Helper function of {@link #setEvaluationButtonOnActions(Review, Button, Button, VBox)}
+     * Method sets review card as disabled and decreases opacity when the accept or remove button has been clicked for a review on the moderation page
+     * @param reviewCardTextpane the textpane of the review card to be disabled and opacity to decrease
+     */
+    private void evaluationButtonClicked(VBox reviewCardTextpane) {
+        HBox outer = (HBox) reviewCardTextpane.getParent();
+        VBox reviewCard = (VBox) outer.getParent();
+        reviewCard.setOpacity(0.5);
+        reviewCard.setDisable(true);
     }
 
     /**
@@ -412,20 +506,29 @@ public abstract class ScreenControl {
 
         VBox overallReviewVbox = createExtReviewOverallVBox(colour);
         reviewScrollPane.setContent(overallReviewVbox);
+        reviewScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
 
         HBox reviewHBox = new HBox();
-        HBox menu = createReviewCardMenu(review, controller, colour, true);
-        VBox.setMargin(menu, new Insets(30, 30, 30, 30));
-        Region spaceVertical = new Region();
-        VBox.setVgrow(spaceVertical, Priority.ALWAYS);
-        overallReviewVbox.getChildren().addAll(reviewHBox, spaceVertical, menu);
+        overallReviewVbox.getChildren().add(reviewHBox);
+        if (controller instanceof TrackPageController) {
+            HBox menu = createReviewCardMenu(review, controller, colour, true);
+            VBox.setMargin(menu, new Insets(30, 30, 30, 30));
+            Region spaceVertical = new Region();
+            VBox.setVgrow(spaceVertical, Priority.ALWAYS);
+            overallReviewVbox.getChildren().addAll(spaceVertical, menu);
+        }
+
+        reviewHBox.setFillHeight(true);
+        reviewHBox.setMaxWidth(Double.MAX_VALUE);
         VBox reviewImageBox = createExtReviewCardImageBox(review);
+        reviewImageBox.setMaxWidth(Double.MAX_VALUE);
         VBox sightings = createExtReviewSightings(review);
         reviewImageBox.getChildren().add(sightings);
 
         VBox reviewContentBox = extendedTextVbox(review);
+        reviewContentBox.setMaxWidth(Double.MAX_VALUE);
         HBox.setMargin(reviewContentBox, new Insets(30, 30, 0, 30));
-        Button exitButton = createExtReviewExitButton(reviewCard);
+        Button exitButton = createExtReviewExitButton(reviewCard, controller);
         Region spaceHorizontal = new Region();
         HBox.setHgrow(spaceHorizontal, Priority.ALWAYS);
         reviewHBox.getChildren().addAll(reviewImageBox, reviewContentBox, spaceHorizontal, exitButton);
@@ -445,6 +548,9 @@ public abstract class ScreenControl {
         String stars = "★".repeat(review.getStars()) + "☆".repeat(MAX_STARS - review.getStars());
         Label rating = new Label(stars);
         rating.getStyleClass().add("extended-review-card__label");
+
+        reviewTextSection.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(reviewTextSection, Priority.ALWAYS);
         // Main Review Content
         Text reviewCardTextpaneText = new Text(review.getText());
         reviewCardTextpaneText.setWrappingWidth(700);
@@ -454,6 +560,11 @@ public abstract class ScreenControl {
         VBox.setVgrow(reviewCardTextpaneTextContainer, Priority.ALWAYS);
         reviewCardTextpaneTextContainer.getStyleClass().add("extended-review-card__text");
         reviewCardTextpaneTextContainer.getStyleClass().add("review-card__content__textpane__text");
+
+        reviewCardTextpaneText.wrappingWidthProperty().bind(
+                reviewTextSection.widthProperty().subtract(20)
+        );
+
         reviewCardTextpaneTextContainer.getChildren().add(reviewCardTextpaneText);
 
         reviewTextSection.getChildren().add(username);
@@ -486,6 +597,7 @@ public abstract class ScreenControl {
         newOverallVBox.setStyle("-fx-background-color: "+ colour +";");
         VBox.setVgrow(newOverallVBox, Priority.ALWAYS);
         HBox.setHgrow(newOverallVBox, Priority.ALWAYS);
+        newOverallVBox.setFillWidth(true);
         return newOverallVBox;
     }
 
@@ -498,7 +610,15 @@ public abstract class ScreenControl {
         VBox reviewImageBox = new VBox();
         HBox reviewCardImage = new HBox();
         reviewCardImage.getStyleClass().add("extended-review-card__content__image");
-        reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
+
+        ImageView extendReviewImageView = new ImageView();
+        extendReviewImageView.setPreserveRatio(true);
+
+        Group extendReviewGroup = new Group(extendReviewImageView);
+        reviewCardImage.getChildren().add(extendReviewGroup);
+
+        SupabaseBuckets.correctImageRotation(review.getImageURL(), extendReviewImageView, true);
+
         reviewImageBox.getChildren().add(reviewCardImage);
         HBox.setMargin(reviewImageBox, new Insets(30, 0, 0, 30));
         return reviewImageBox;
@@ -522,21 +642,29 @@ public abstract class ScreenControl {
      * Helper function of {@link #createExtendedReview(Review, String, ScreenControl))}
      * Creates the exit button displayed in the top right corner of the extended review
      */
-    private Button createExtReviewExitButton(VBox review) {
+    private Button createExtReviewExitButton(VBox review, ScreenControl controller) {
         Button exitButton = new Button("X");
-        exitButton.setOnAction(e -> {exitReview(review);});
+        exitButton.setOnAction(e -> {exitReview(review, controller);});
         exitButton.getStyleClass().add("extended-review-card__content__exit-button");
         HBox.setMargin(exitButton, new Insets(30, 30, 0, 0));
         return exitButton;
     }
 
     /**
-     * Helper function of {@link #createExtReviewExitButton(VBox))}
+     * Helper function of {@link #createExtReviewExitButton(VBox, ScreenControl)}
      * Calls the TrackPageController function which removes the extended review from being displayed
+     * @param review the extended review vBox to be closed
+     * @param controller to determine where the exit review call is coming from (moderationPageController or trackPageController)
      */
-    private void exitReview(VBox review) {
-        TrackPageController track = (TrackPageController) ScreenNavigator.getController();
-        track.reviewClosed(review);
+    private void exitReview(VBox review, ScreenControl controller) {
+        if (controller instanceof ModerationPageController) {
+            ModerationPageController track = (ModerationPageController) ScreenNavigator.getController();
+            track.reviewClosed(review);
+        } else {
+            TrackPageController track = (TrackPageController) ScreenNavigator.getController();
+            track.reviewClosed(review);
+        }
+
     }
 }
 

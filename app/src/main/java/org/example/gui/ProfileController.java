@@ -3,6 +3,7 @@ package org.example.gui;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -10,7 +11,12 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.text.Font;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -23,6 +29,7 @@ import org.example.services.ProfileService;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 public class ProfileController extends ScreenControl {
 
@@ -30,7 +37,7 @@ public class ProfileController extends ScreenControl {
     private Button logOutButton;
 
     @FXML
-    private VBox userPostsVBox, myBadgesVBox;
+    private VBox userPostsVBox, myBadgesVBox, profileSideVBox;
 
     @FXML
     private ImageView mostRecentImageView, secondRecentImageView, thirdRecentImageView;
@@ -70,6 +77,10 @@ public class ProfileController extends ScreenControl {
         sm.getProfileService().storeUserReviews();
         usernameLabel.setText("@" + profileService.getUserName());
         postsNumberLabel.setText("#Tukua | #Posts: " + sm.getProfileService().getUserReviews().size());
+
+        if (sm.getUser().getRole().equals("moderator") || sm.getUser().getRole().equals("admin")) {
+            setModerationButton();
+        }
     }
 
     /**
@@ -119,6 +130,30 @@ public class ProfileController extends ScreenControl {
             reviewsVBox.getChildren().add(newReview);
             colorIndex = (colorIndex + 1) % reviewCardColors.size();
         }
+
+        if (reviews.isEmpty()) {
+            Label noReviewsLabel = new Label("No posts made. Please view a track to make a post.");
+            noReviewsLabel.setStyle("-fx-font-size: 30; -fx-padding: 40");
+            reviewsVBox.setAlignment(Pos.CENTER);
+
+            reviewsVBox.getChildren().setAll(noReviewsLabel);
+        }
+    }
+
+    private void setModerationButton() {
+        Button modViewButton = new Button();
+        modViewButton.getStyleClass().add("moderation-button");
+        Font font = new Font("System", 18);
+        modViewButton.setText("Moderation");
+        modViewButton.setFont(font);
+        modViewButton.setOnAction((e) -> {
+            SystemManager.getNavigator().launchModerationPage();
+        });
+
+        Region space = new Region();
+        VBox.setVgrow(space, Priority.ALWAYS);
+
+        profileSideVBox.getChildren().addAll(space, modViewButton);
     }
 
     /**
