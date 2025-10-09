@@ -19,6 +19,7 @@ public class SystemManager {
     private final LandingService landingService;
     private final LoginService loginService;
     private final SignupService signupService;
+    private final ModerationService moderationService;
     private static Boolean signedIn;
 
     private static Track selectedTrack;
@@ -35,6 +36,7 @@ public class SystemManager {
         this.loginService = new LoginService();
         this.signupService = new SignupService();
         this.landingService = new LandingService();
+        this.moderationService = new ModerationService();
         signedIn = false;
     }
 
@@ -47,6 +49,7 @@ public class SystemManager {
         this.landingService = new LandingService();
         this.loginService = new LoginService();
         this.signupService = new SignupService();
+        this.moderationService = new ModerationService();
         signedIn = false;
         navigator.launchLandingPage();
     }
@@ -69,6 +72,7 @@ public class SystemManager {
     public LandingService getLandingService() {return this.landingService;}
     public LoginService getLoginService() {return this.loginService;}
     public SignupService getSignupService() {return this.signupService;}
+    public ModerationService getModerationService() {return this.moderationService;}
 
     /**
      * Method that returns the current user

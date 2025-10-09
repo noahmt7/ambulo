@@ -137,9 +137,9 @@ object SupabaseAuthHelper {
      */
     @JvmStatic
     fun javaLogOutCall() {
-       runBlocking {
+        runBlocking {
             logOut()
-       }
+        }
     }
 
     /**
@@ -167,30 +167,67 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Given a database function name (defined in our Supabase project) and a track name we are searching for
+     * Allows [queryDBTopSightings] to be called by a Java Class
+     *
+     * @param functionStr the name of the database function being called
+     * @param trackId an integer id linked to a track
+     */
+    @JvmStatic
+    fun javaQueryDBTopSightings(functionStr: String, trackId: Int): String {
+        return runBlocking {
+            queryDBTopSightings(functionStr, trackId)
+        }
+    }
+
+    /**
+     * Given a database function name (defined in the Supabase project) and a track id that
+     * we are searching for
+     * Calls the function with the client and returns its result
+     *
+     * @param functionStr the name of the database function being called
+     * @param trackId an integer id linked to a track
+     */
+    @JvmStatic
+    suspend fun queryDBTopSightings(functionStr: String, trackId: Int): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = functionStr,
+                parameters = buildJsonObject {
+                    put("trackid", trackId)
+                })
+            return result.data
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Given a database function name (defined in our Supabase project) and a search term
      * Calls the function with the client and return its result
      *
      * @param functionStr the name of the database function we are calling
-     * @param name The search input
+     * @param searchTerm The search input
      * @param selectedFilters The filters which the user has selected from the all tracks page
      */
     @JvmStatic
-    suspend fun queryDBTrackName(functionStr: String, name: String, selectedFilters: List<String>) : String {
-        val jsonParams = mapToJson(name, selectedFilters)
+    suspend fun searchTracks(functionStr: String, searchTerm: String, selectedFilters: List<String>) : String {
+        val jsonParams = mapToJson(searchTerm, selectedFilters)
         val data: PostgrestResult = supabase.postgrest.rpc(functionStr, jsonParams)
         return data.data
     }
 
     /**
-     * Allows[queryDBTrackName] to be called by a Java Class
+     * Allows[searchTracks] to be called by a Java Class
      *
-     * @param params the track name the user is searching for
+     * @param searchTerm The search input
      * @param functionStr the name of the database function we are calling
      */
     @JvmStatic
-    fun javaQueryDBTrackName(functionStr: String, params: String, selectedFilters: List<String>): Mono<String?> {
+    fun javaSearchTracks(functionStr: String, searchTerm: String, selectedFilters: List<String>): Mono<String?> {
         return mono {
-            val data = queryDBTrackName(functionStr, params, selectedFilters)
+            val data = searchTracks(functionStr, searchTerm, selectedFilters)
             return@mono data
         }
     }
@@ -232,21 +269,19 @@ object SupabaseAuthHelper {
      * Converts a String map to a JSonObject
      * Only entries with String are included (as the user input only supplies String data)
      *
-     * @param name String that the user is searching for
+     * @param searchTerm String that the user is searching for
      * @param selectedFilters a list of string names of the user selected filers
      * @return the JSON object containing String entries
      */
-    private fun mapToJson(name: String, selectedFilters: List<String>): JsonObject {
+    private fun mapToJson(searchTerm: String, selectedFilters: List<String>): JsonObject {
         val filters = buildJsonArray {
             selectedFilters.forEach {
                 add(it)
             }
         }
         return buildJsonObject {
-            name.forEach {
-                put("search_term", name)
-                put("filters", filters)
-            }
+            put("search_term", searchTerm)
+            put("filters", filters)
         }
     }
 
@@ -275,7 +310,7 @@ object SupabaseAuthHelper {
             try {
                 val userId = session.user?.id
                 val result = supabase.postgrest.rpc(
-                    function = "select_user_with_id",
+                    function = "new_select_user_with_id",
                     parameters = buildJsonObject {
                         put("user_id", userId)
                     }
@@ -358,7 +393,7 @@ object SupabaseAuthHelper {
     suspend fun getUserReviews(userId: String): String {
         try {
             val result = supabase.postgrest.rpc(
-                function = "get_user_reviews",
+                function = "test_get_user_reviews",
                 parameters = buildJsonObject {
                     put("user_id", userId)
                 }
@@ -511,7 +546,7 @@ object SupabaseAuthHelper {
     @JvmStatic
     fun javainsertReviewDB(inputData: Review, imageType:String, trackId: Int): String {
         return runBlocking {
-           insertReviewDB(inputData, imageType, trackId)
+            insertReviewDB(inputData, imageType, trackId)
         }
     }
 
@@ -522,7 +557,7 @@ object SupabaseAuthHelper {
      * @return - A String which holds the supabase URL
      **/
     @JvmStatic
-     fun getSupabaseURL(): String {
+    fun getSupabaseURL(): String {
         return SUPABASE_URL
     }
 
@@ -550,7 +585,7 @@ object SupabaseAuthHelper {
     suspend fun getTrackReviews(trackId: Int, userId: String): String {
         try {
             val result = supabase.postgrest.rpc(
-                function = "get_track_reviews",
+                function = "test_get_track_reviews",
                 parameters = buildJsonObject {
                     put("track_id", trackId)
                     put("user_id", userId)
@@ -588,7 +623,7 @@ object SupabaseAuthHelper {
     @JvmStatic
     suspend fun likeReview(reviewId: Int, userId: String) {
         try {
-           supabase.postgrest.rpc(
+            supabase.postgrest.rpc(
                 function = "like_review",
                 parameters = buildJsonObject {
                     put("review_id", reviewId)
@@ -746,6 +781,219 @@ object SupabaseAuthHelper {
             throw java.lang.IllegalArgumentException(e.errorDescription)
         } catch (e: PostgrestRestException) {
             throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [getFeaturedReviews] to be called by a Java Class
+     *
+     * @param userId the given user id
+     */
+    @JvmStatic
+    fun javaGetFeaturedReviews(userId: String): String {
+        return runBlocking {
+            getFeaturedReviews(userId)
+        }
+    }
+
+    /**
+     * Calls the database function get_review_sightings to get sightings for the relevant review
+     *
+     * @param userId the given user id
+     */
+    @JvmStatic
+    suspend fun getFeaturedReviews(userId: String): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "user_get_featured_reviews",
+                parameters = buildJsonObject {
+                    put("user_id", userId)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [deleteAllFlagsForReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaDeleteAllFlagsForReview(reviewId: Int) {
+        runBlocking {
+            deleteAllFlagsForReview(reviewId)
+        }
+    }
+
+    /**
+     * Calls the database function delete_all_flags_for_review to delete all flags for the relevant review
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    suspend fun deleteAllFlagsForReview(reviewId: Int) {
+        try {
+            supabase.postgrest.rpc(
+                function = "delete_all_flags_for_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [deleteAllFlagsForReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaDeleteReview(reviewId: Int) {
+        runBlocking {
+            deleteReview(reviewId)
+        }
+    }
+
+    /**
+     * Calls the database function delete_review to delete the relevant review
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    suspend fun deleteReview(reviewId: Int) {
+        try {
+            supabase.postgrest.rpc(
+                function = "delete_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Calls the database function get_most_liked_review_image
+     * to get the image for the most liked review for a given track
+     *
+     * @param trackId the given track id
+     */
+    @JvmStatic
+    suspend fun getMostLikedReviewImage(trackId: Int): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_most_liked_review_image",
+                parameters = buildJsonObject {
+                    put("trackid", trackId)
+                }
+            )
+            return result.data
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [getMostLikedReviewImage] to be called by a Java Class
+     *
+     * @param trackId the given track id
+     */
+    @JvmStatic
+    fun javaGetMostLikedReviewImage(trackId: Int): String {
+        return runBlocking {
+            getMostLikedReviewImage(trackId)
+        }
+    }
+
+
+    /**
+     * Allows [getAverageTrackDuration] to be called by a Java Class
+     *
+     * @param trackid the given track id
+     */
+    @JvmStatic
+    fun javaGetAverageTrackDuration(trackid: Int): String {
+        return runBlocking {
+            getAverageTrackDuration(trackid)
+        }
+    }
+
+    /**
+     * Gets the average track duration for a given track based on the reviews for that track
+     *
+     * @param trackid the given track id
+     *
+     * @return the average track duration from reviews.
+     */
+    @JvmStatic
+    suspend fun getAverageTrackDuration(trackid: Int) : String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_average_track_duration",
+                parameters = buildJsonObject {
+                    put("trackid", trackid)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+        }
+    }
+
+    /**
+     * Allows [getAverageTrackRating] to be called by a Java Class
+     *
+     * @param trackid the given track id
+     */
+    @JvmStatic
+    fun javaGetAverageTrackRating(trackid: Int): String {
+        return runBlocking {
+            getAverageTrackRating(trackid)
+        }
+    }
+
+    /**
+     * Gets the average track rating for a given track based on the reviews for that track
+     *
+     * @param trackid the given track id
+     *
+     * @return the average track rating from reviews.
+     */
+    @JvmStatic
+    suspend fun getAverageTrackRating(trackid: Int) : String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_average_track_rating",
+                parameters = buildJsonObject {
+                    put("trackid", trackid)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
         }
     }
 }
