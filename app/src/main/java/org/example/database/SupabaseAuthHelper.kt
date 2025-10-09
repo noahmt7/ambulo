@@ -1069,6 +1069,43 @@ object SupabaseAuthHelper {
             throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
         }
     }
+
+
+    /**
+     * This method gets all the badges that a user owns/has unlocked.
+     *
+     * @param userId This a string containing the uuid of the current user
+     **/
+    @JvmStatic
+    suspend fun getUserBadges(userId: String): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_user_badges",
+                parameters = buildJsonObject {
+                    put("user_id", userId)
+                }
+            )
+            return result.data
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+
+    /**
+     * Allows [getUserBadges] to be called from Java classes
+     *
+     * @param userId A string containing the current user uuid which is needed to retrieve all the badges that are owned
+     *               by that user
+     **/
+    @JvmStatic
+    fun javaGetUserBadges(userId: String): String {
+        return runBlocking {
+            getUserBadges(userId)
+        }
+    }
 }
 
 
