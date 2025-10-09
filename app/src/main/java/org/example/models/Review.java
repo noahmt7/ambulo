@@ -33,6 +33,7 @@ public class Review {
      * - flaggedByUser true if the user has flagged this post. False otherwise
      * - isHidden true if the review is hidden due to high number of flags. False otherwise
      * - tags An ArrayList of Sightings which are attached to this review
+     * - track An integer track id which the review is associated with
      */
     public Review(Builder builder) {
         // This constructor is for fetching already existing reviews from the database
@@ -181,10 +182,18 @@ public class Review {
      */
     public ArrayList<Sighting> getTags() {return this.tags;}
 
+    /**
+     * Getter for the duration in a review
+     * @return the users duration
+     */
     public int getDuration() {
         return duration;
     }
 
+    /**
+     * Getter for the trackid for the track the review is written about
+     * @return track - the integer track id related to the review
+     */
     public int getTrackId() { return track; }
 }
 
