@@ -1,9 +1,15 @@
 package org.example.gui;
 
+import javafx.scene.Group;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
 import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -119,15 +125,22 @@ public abstract class ScreenControl {
      * @return an HBox with the correct background imag
      */
     private HBox createReviewCardImage(Review review) {
-        HBox reviewCardImage = new HBox();
-        reviewCardImage.getStyleClass().add("review-card__content__image");
+        HBox reviewCardImageHbox = new HBox();
+        ImageView reviewCardImage = new ImageView();
+        reviewCardImage.setPreserveRatio(true);
+        reviewCardImageHbox.getChildren().add(reviewCardImage);
+
+        reviewCardImageHbox.getStyleClass().add("review-card__content__image");
+        // Wrap the ImageView in a Group so rotation won't break layout
+        Group imageGroup = new Group(reviewCardImage);
+        reviewCardImageHbox.getChildren().add(imageGroup);
+
         String reviewImageURL = review.getImageURL();
-        if (reviewImageURL.equals("defaultReview.jpg")) {
-            reviewCardImage.setStyle("-fx-background-image: url('/Images/default.jpg');");
-        } else {
-            reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
-        }
-        return reviewCardImage;
+
+
+        SupabaseBuckets.correctImageRotation(reviewImageURL, reviewCardImage, false);
+
+        return reviewCardImageHbox;
     }
 
     /**
@@ -405,7 +418,7 @@ public abstract class ScreenControl {
      * @param review the relevant Review object
      * @return setup flagButton
      */
-    public Button createFlagButton(Review review) {
+    private Button createFlagButton(Review review) {
         Button flagButton = new Button("");
         flagButton.setOnMouseClicked(event -> {onFlagButtonClicked(review, flagButton);});
 
@@ -492,6 +505,7 @@ public abstract class ScreenControl {
 
         VBox overallReviewVbox = createExtReviewOverallVBox(colour);
         reviewScrollPane.setContent(overallReviewVbox);
+        reviewScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
 
         HBox reviewHBox = new HBox();
         overallReviewVbox.getChildren().add(reviewHBox);
@@ -503,11 +517,20 @@ public abstract class ScreenControl {
             overallReviewVbox.getChildren().addAll(spaceVertical, menu);
         }
 
+        reviewHBox.setFillHeight(true);
+        reviewHBox.setMaxWidth(Double.MAX_VALUE);
+        HBox menu = createReviewCardMenu(review, controller, colour, true);
+        VBox.setMargin(menu, new Insets(30, 30, 30, 30));
+        Region spaceVertical = new Region();
+        VBox.setVgrow(spaceVertical, Priority.ALWAYS);
+        overallReviewVbox.getChildren().addAll(reviewHBox, spaceVertical, menu);
         VBox reviewImageBox = createExtReviewCardImageBox(review);
+        reviewImageBox.setMaxWidth(Double.MAX_VALUE);
         VBox sightings = createExtReviewSightings(review);
         reviewImageBox.getChildren().add(sightings);
 
         VBox reviewContentBox = extendedTextVbox(review);
+        reviewContentBox.setMaxWidth(Double.MAX_VALUE);
         HBox.setMargin(reviewContentBox, new Insets(30, 30, 0, 30));
         Button exitButton = createExtReviewExitButton(reviewCard, controller);
         Region spaceHorizontal = new Region();
@@ -529,6 +552,9 @@ public abstract class ScreenControl {
         String stars = "★".repeat(review.getStars()) + "☆".repeat(MAX_STARS - review.getStars());
         Label rating = new Label(stars);
         rating.getStyleClass().add("extended-review-card__label");
+
+        reviewTextSection.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(reviewTextSection, Priority.ALWAYS);
         // Main Review Content
         Text reviewCardTextpaneText = new Text(review.getText());
         reviewCardTextpaneText.setWrappingWidth(700);
@@ -538,6 +564,11 @@ public abstract class ScreenControl {
         VBox.setVgrow(reviewCardTextpaneTextContainer, Priority.ALWAYS);
         reviewCardTextpaneTextContainer.getStyleClass().add("extended-review-card__text");
         reviewCardTextpaneTextContainer.getStyleClass().add("review-card__content__textpane__text");
+
+        reviewCardTextpaneText.wrappingWidthProperty().bind(
+                reviewTextSection.widthProperty().subtract(20)
+        );
+
         reviewCardTextpaneTextContainer.getChildren().add(reviewCardTextpaneText);
 
         reviewTextSection.getChildren().add(username);
@@ -570,6 +601,7 @@ public abstract class ScreenControl {
         newOverallVBox.setStyle("-fx-background-color: "+ colour +";");
         VBox.setVgrow(newOverallVBox, Priority.ALWAYS);
         HBox.setHgrow(newOverallVBox, Priority.ALWAYS);
+        newOverallVBox.setFillWidth(true);
         return newOverallVBox;
     }
 
@@ -579,11 +611,18 @@ public abstract class ScreenControl {
      * @param review The review currently being displayed
      */
     private VBox createExtReviewCardImageBox(Review review) {
-        System.out.println("HEREEEEE");
         VBox reviewImageBox = new VBox();
         HBox reviewCardImage = new HBox();
         reviewCardImage.getStyleClass().add("extended-review-card__content__image");
-        reviewCardImage.setStyle("-fx-background-image: url('" + SupabaseBuckets.bucketGet(review.getImageURL()) + "');");
+
+        ImageView extendReviewImageView = new ImageView();
+        extendReviewImageView.setPreserveRatio(true);
+
+        Group extendReviewGroup = new Group(extendReviewImageView);
+        reviewCardImage.getChildren().add(extendReviewGroup);
+
+        SupabaseBuckets.correctImageRotation(review.getImageURL(), extendReviewImageView, true);
+
         reviewImageBox.getChildren().add(reviewCardImage);
         HBox.setMargin(reviewImageBox, new Insets(30, 0, 0, 30));
         return reviewImageBox;
