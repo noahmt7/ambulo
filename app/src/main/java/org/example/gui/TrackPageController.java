@@ -319,20 +319,25 @@ public class TrackPageController extends ScreenControl {
      * Method that displays the top three sightings for a track on the track page.
      */
     private void displayTopSightings() {
-        VBox topSightings = new VBox();
-        topSightings.getStyleClass().add("top-sightings__container");
-        Label topThreeSightings = new Label("Top Three Tagged Species");
-        topThreeSightings.getStyleClass().add("top-sightings__label");
-        topSightings.getChildren().add(topThreeSightings);
-        VBox topThreeSightingsContainer = creatingIndividualTopSightings();
-        topSightings.getChildren().add(topThreeSightingsContainer);
+        Map<Sighting, String> allSightings = sm.getTrackService().getTopSightings();
+        if (allSightings.size() > 0) {
+            VBox topSightings = new VBox();
+            topSightings.getStyleClass().add("top-sightings__container");
+            Label topThreeSightings = new Label("Top Three Tagged Species");
+            topThreeSightings.getStyleClass().add("top-sightings__label");
+            topSightings.getChildren().add(topThreeSightings);
+            VBox topThreeSightingsContainer = creatingIndividualTopSightings(allSightings);
+            topSightings.getChildren().add(topThreeSightingsContainer);
 
-        VBox allSightingsButton = createAllSightingsButton();
-        VBox topSightingsContainer = new VBox();
-        topSightingsContainer.getChildren().addAll(topSightings, allSightingsButton);
-        topSightingsContainer.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
-        topSightingsContainer.getStyleClass().add("top-sightings__overall-VBox");
-        trackInformationVBox.getChildren().add(topSightingsContainer);
+            VBox allSightingsButton = createAllSightingsButton();
+            VBox topSightingsContainer = new VBox();
+            topSightingsContainer.getChildren().addAll(topSightings, allSightingsButton);
+            topSightingsContainer.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
+            topSightingsContainer.getStyleClass().add("top-sightings__overall-VBox");
+            topSightingsContainer.setAlignment(Pos.TOP_LEFT);
+            trackInformationVBox.getChildren().add(topSightingsContainer);
+            System.out.println(trackInformationVBox.getChildren());
+        }
     }
 
     /**
@@ -342,9 +347,8 @@ public class TrackPageController extends ScreenControl {
      *
      * @return A VBox populated with the 3 top sightings
      */
-    private VBox creatingIndividualTopSightings() {
+    private VBox creatingIndividualTopSightings(Map<Sighting, String> allSightings) {
         VBox topSightings = new VBox();
-        Map<Sighting, String> allSightings = sm.getTrackService().getTopSightings();
         topSightings.getStyleClass().add("overall-sightings__main-text");
         int max = 3;
         topSightings.getStyleClass().add("top-sightings__overall-VBox");

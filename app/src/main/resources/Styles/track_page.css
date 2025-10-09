@@ -236,12 +236,12 @@
 }
 
 .top-sightings__container {
-    -fx-spacing: 25px;
+    -fx-spacing: 10px;
 }
 
 .top-sightings__overall-VBox {
     -fx-alignment: center;
-    -fx-spacing: 25px;
+    -fx-spacing: 10px;
 }
 
 /* ------------------------------

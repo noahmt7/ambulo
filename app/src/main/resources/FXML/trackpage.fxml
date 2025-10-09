@@ -31,14 +31,14 @@
                               <Font size="48.0" />
                            </font>
                         </Label>
-                        <HBox fillHeight="false" minHeight="600.0" prefHeight="550.0" prefWidth="2432.0">
+                        <HBox fillHeight="false" minHeight="600.0" prefHeight="700.0" prefWidth="2432.0">
                            <children>
-                              <WebView fx:id="mapWebView" minHeight="550.0" prefWidth="1300.0" />
-                              <VBox fx:id="trackInformationVBox" prefHeight="550.0" prefWidth="941.0">
+                              <WebView fx:id="mapWebView" minHeight="550.0" prefWidth="1000.0" prefHeight="700" />
+                              <VBox fx:id="trackInformationVBox" prefWidth="1241.0">
                                  <children>
                                     <Label fx:id="difficultyLabel" prefHeight="38.0" prefWidth="800.0" text="Difficulty:" wrapText="true">
                                        <font>
-                                          <Font size="30.0" />
+                                          <Font size="24.0" />
                                        </font>
                                        <VBox.margin>
                                           <Insets />
@@ -46,25 +46,25 @@
                                     </Label>
                                     <Label fx:id="lengthLabel" prefHeight="11.0" prefWidth="400.0" text="Length:" wrapText="true">
                                        <font>
-                                          <Font size="30.0" />
+                                          <Font size="24.0" />
                                        </font>
                                     </Label>
                                     <Label fx:id="averageDurationLabel" prefHeight="11.0" prefWidth="400.0" text="Average Duration: " wrapText="true">
                                        <font>
-                                          <Font size="30.0" />
+                                          <Font size="24.0" />
                                        </font>
                                     </Label>
                                     <Label fx:id="averageRatingLabel" prefHeight="11.0" prefWidth="400.0" text="Average Rating: " wrapText="true">
                                        <font>
-                                          <Font size="30.0" />
+                                          <Font size="24.0" />
                                        </font>
                                     </Label>
-                                    <Label fx:id="descriptionLabel" alignment="TOP_LEFT" prefHeight="291.0" prefWidth="800.0" text="Description: " wrapText="true">
+                                    <Label fx:id="descriptionLabel" alignment="TOP_LEFT" prefWidth="800.0" text="Description: " wrapText="true">
                                        <font>
-                                          <Font size="30.0" />
+                                          <Font size="24.0" />
                                        </font>
                                        <VBox.margin>
-                                          <Insets top="40.0" />
+                                          <Insets top="40.0" bottom="40.0" />
                                        </VBox.margin>
                                     </Label>
                                  </children>
@@ -89,7 +89,7 @@
                               <Insets bottom="50.0" top="50.0" />
                            </VBox.margin>
                         </VBox>
-                        <VBox prefHeight="435.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
+                        <VBox prefHeight="300" prefWidth="1900.0" VBox.vgrow="ALWAYS">
                            <children>
                               <Label text="Reviews:">
                                  <font>
