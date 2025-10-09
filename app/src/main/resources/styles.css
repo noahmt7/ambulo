@@ -140,27 +140,6 @@
     -fx-font-size: 40px;
 }
 
-
-/* ------------------------------
-             NAVBAR
- ------------------------------ */
-/* TODO: DELETE ME / MOVE ME TO SEPARATE STYLESHEET */
-.navbar__home-button {
-    -fx-background-color: #FEC133;
-}
-
-.navbar__all-tracks-button {
-    -fx-background-color: #FA8148;
-}
-
-.navbar__filler {
-    -fx-background-color: #B5DE70;
-}
-
-.navbar__login-signup {
-    -fx-background-color: #029155;
-}
-
 /* ------------------------------
              TAB PANES
  ------------------------------ */
@@ -171,7 +150,6 @@
 /* ------------------------------
          Moderation View
  ------------------------------ */
-
 .flag-count-label {
     -fx-font-size: 18;
     -fx-padding: 10 40 0 0;
