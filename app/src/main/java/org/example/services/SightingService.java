@@ -156,6 +156,8 @@ public class SightingService {
 
     /**
      * This method checks if there exists a species in the database with the users entered name already.
+     * @param enteredSpeciesName The name of the species which the user entered (and the one which we are checking it
+     *                           already exists)
      * @return True if the speciesIsTaken. In this case, the userInput is then invalid so the same species cannot be
      *         added more than once
      **/

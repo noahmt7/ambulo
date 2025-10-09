@@ -241,6 +241,8 @@ public class ReviewService {
      * This method gets all the species in the database and uses their vernacular (common) names and unpacks a JSON Array
      * to populate a species hashMap. This hashmap is needed so that a user can select a species for a sighting on their
      * review and the id of that species is uploaded into the DB (rather than just the name).
+     * @param firstTime This boolean signifies if this is the first time the application has called this method. It is
+     *                  only during the first time that we initialise the availableToSight list
      **/
     public void getInitialSpecies(boolean firstTime) {
         var result = SupabaseAuthHelper.javaQueryDB("get_all_species");
