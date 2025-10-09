@@ -31,7 +31,7 @@ public class LoginController extends ScreenControl {
     private final SystemManager sm = SystemManager.getInstance();
 
     /**
-     * This init method is just defining the button events for this login page
+     * This init method is just making sure the error message is set to null/empty
      **/
     @Override
     public void init(Stage stage) {
@@ -56,10 +56,8 @@ public class LoginController extends ScreenControl {
     public void onLogInClicked() {
         try {
             sm.getLoginService().attemptLogin(emailTextField.getText(), passwordPasswordField.getText());
-            SupabaseAuthHelper
-                    .javaLogInCall(emailTextField.getText(), passwordPasswordField.getText());
+            SupabaseAuthHelper.javaLogInCall(emailTextField.getText(), passwordPasswordField.getText());
 
-            // TODO: Get the User and Store it in a Model
             SystemManager.updateSignedIn(true);
             SystemManager.getNavigator().updateProfileButton();
             SystemManager.getNavigator().launchProfilePage();

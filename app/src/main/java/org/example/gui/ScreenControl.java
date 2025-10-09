@@ -49,6 +49,8 @@ public abstract class ScreenControl {
      * @param review the Review the new Review card is of
      * @param color the background color of the text component
      * @param hasMenu weather this Review Card needs a menu or not
+     * @param controller The controller where the review is being displayed (there is some unique behaviour depending on
+     *                   this controller class)
      * @return the created Review Card object
      */
     protected VBox createReviewCard(Review review, String color, Boolean hasMenu, ScreenControl controller) {
@@ -65,7 +67,9 @@ public abstract class ScreenControl {
 
     /**
      * Helper function of {@link #createReviewCard(Review, String, Boolean, ScreenControl)}
-     * Adds a button behind each review so that they are able to be clicked onto
+     * Adds a button behind each review so that they are able to be clicked onto. This button is either a button to
+     * go to that track (the one which the review was left on), invisible (in the case of the featured reviews on the
+     * landing page) or a more button so that users can see further details on a single review
      * @param controller the controller in which the review card is displayed
      * @param review the Review being displayed in the review card
      * @param color the background color of review
@@ -120,7 +124,8 @@ public abstract class ScreenControl {
 
     /**
      * Helper function of {@link #createReviewCard(Review, String, Boolean, ScreenControl)}
-     * Creates the image of the Review Card
+     * Creates the image of the Review Card, utilising groups, imageViews and the correctImageRotation() static class
+     * to ensure that the image in the review is up-right (and respects the image ratios) when displayed
      * @param review the Review the new Review card is of
      * @return an HBox with the correct background imag
      */
@@ -301,9 +306,10 @@ public abstract class ScreenControl {
 
     /**
      * Helper function of  {@link #createReviewCardTextpane(Review, Boolean, ScreenControl, String)}
-     * Adds sightings into a VBox to be added to the review. It adds a max of 2 tags -
-     * if the user has more, it also adds a "More..." tag.
+     * Adds sightings (with both vernacular and maori names , if applicable) into a VBox to be added to the review.
+     * It adds a max of 2 tags - if the user has more, it also adds a "More..." tag.
      * @param tags - all the tags a user selected
+     * @param extended If true, all sightings are displayed. This is used in the extended review view
      * @return a VBox containing all the sighting tag objects
      */
     private VBox addSightings(ArrayList<Sighting> tags, boolean extended) {
@@ -330,9 +336,11 @@ public abstract class ScreenControl {
     /**
      * A helper function of {@link #addSightings(ArrayList, boolean)} in charge of adding individual
      * sightings to the FlowPane.
+     *
      * @param english, the English name for a given sighting.
      * @param maori, the Māori name for a given sighting.
      * @param sightings, the overall FlowPane of sighting tags.
+     *
      * @return sightings, the updated FlowPane containing the new sighting.
      */
     private FlowPane individualSightingAdd(String english, String maori, FlowPane sightings) {
@@ -370,7 +378,11 @@ public abstract class ScreenControl {
      * Helper function of {@link #createReviewCardTextpane(Review, Boolean, ScreenControl, String)}
      * If a menu is needed, create one
      * The consists of a Like button, A Label showing the number of likes, and a Flag Button
+     *
      * @param review the Review the new Review card is of
+     * @param controller the controller in which the review will be displayed
+     * @param color the color of the review card
+     * @param extended TODO: Figure out what this param does!
      */
     private HBox createReviewCardMenu(Review review, ScreenControl controller, String color, Boolean extended) {
         HBox reviewCardMenu = new HBox();
@@ -393,11 +405,13 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createReviewCardMenu(Review, ScreenControl, String, Boolean)}
+     * Helper function of {@link #createReviewCardMenu(Review, ScreenControl, String, Boolean)}.
      * Method creates like button and sets icon to reflect previous interactions
-     * Sets event if like button is clicked
+     * Sets event for when like button is clicked
+     *
      * @param review the relevant Review object
      * @param numLikesLabel the relevant label for displaying the reviews current amount of likes
+     *
      * @return setup likeButton
      */
     private Button createLikeButton(Review review, Label numLikesLabel) {
@@ -415,7 +429,7 @@ public abstract class ScreenControl {
     /**
      * Helper function of {@link #createReviewCardMenu(Review, ScreenControl, String, Boolean)}
      * Method creates flag button and sets icon to reflect previous interactions
-     * Sets event if flag button is clicked
+     * Sets event for when flag button is clicked
      * @param review the relevant Review object
      * @return setup flagButton
      */
@@ -432,8 +446,13 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Method that is called when a review's Like button is clicked
+     * Method that is called when a review's Like button is clicked. It updates the variables keeping track of the like
+     * status of that review. If the user is not signed in, they are directed to the signup page (this is used for when
+     * a user tries to like a review on the landing page carousel)
+     *
      * @param review the review that was liked
+     * @param likeButton the Button which has been clicked
+     * @param numLikesLabel the label which displays the number of likes for that review
      */
     private void onLikeButtonClicked(Review review, Button likeButton, Label numLikesLabel) {
         if (SystemManager.getSignedIn()) {
@@ -463,8 +482,11 @@ public abstract class ScreenControl {
     }
 
     /**
-     * Method that is called when a review's Flag button is clicked
+     * Method that is called when a review's Flag button is clicked. Once again we check that the user is logged in
+     * before we allow the flagging to be done
+     *
      * @param review the review that was flagged
+     * @param flagButton the button which was clicked to flag the review
      */
     private void onFlagButtonClicked(Review review, Button flagButton) {
         if (SystemManager.getSignedIn()) {
@@ -575,7 +597,8 @@ public abstract class ScreenControl {
 
     /**
      * Helper function of {@link #createExtendedReview(Review, String, ScreenControl))}
-     * Creates a ScrollPane for the extended review and returns this
+     *
+     * @return a ScrollPane for the extended review and returns this
      */
     private ScrollPane createExtReviewScrollPane() {
         ScrollPane newScrollPane = new ScrollPane();

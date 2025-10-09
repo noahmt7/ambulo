@@ -47,9 +47,7 @@ public class ProfileController extends ScreenControl {
     private final SystemManager sm = SystemManager.getInstance();
 
     /**
-     * This init method is just defining all the button click events for this page and
-     * creating an instance of ProfileService then calling getUserReviews. Then the method
-     * updates the users username label and no. of posts label.
+     * TODO: Write the javaDOC post badge merge
      **/
     @Override
     public void init(Stage stage) {
@@ -84,8 +82,7 @@ public class ProfileController extends ScreenControl {
     }
 
     /**
-     * This display method clears the parent VBox's for both user posts and saved tracks. Then it sets these VBox's to
-     * be able to grow and calls for the reviews to be displayed.
+     * TODO: Write the javaDOC post badge merge
      */
     @Override
     public void onDisplay() {
@@ -103,9 +100,12 @@ public class ProfileController extends ScreenControl {
 
     /**
      * Iterates through every Review in the given list
-     * Calls {@link #createReviewCard(Review, String, Boolean, ScreenControl)} and adds the new Review Card to the given VBox
+     * Calls {@link #createReviewCard(Review, String, Boolean, ScreenControl)} and adds the new Review Card to the given VBox.
+     * If the user has not made a review, a label states that the user will need to make a post for their reviews to
+     * be displayed
      *
      * @param reviews a list of Review Objects Associated with this track
+     * @param reviewsVBox The VBox in which the review cards will be loaded into
      */
     private void displayReviews(List<Review> reviews, VBox reviewsVBox) {
         List<String> reviewCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
@@ -125,6 +125,10 @@ public class ProfileController extends ScreenControl {
         }
     }
 
+    /**
+     * This method sets the moderation button on the profile page and sets an event which takes the admin to the moderation
+     * page
+     **/
     private void setModerationButton() {
         Button modViewButton = new Button();
         modViewButton.getStyleClass().add("moderation-button");

@@ -65,7 +65,7 @@ public class LandingPageController extends ScreenControl {
     }
 
     /**
-     * Method set label and image of each review HBox to correct review information
+     * This method sets the label and image of each review HBox to populate the featured review carousel.
      * Calls {@link LandingService#getNumFeaturedReviews()} to get featured reviews
      */
     public void setReviews() {

@@ -68,8 +68,10 @@ public class AllTracksController extends ScreenControl {
     }
 
     /**
-     * This method is called when the All Tracks Page is opened
-     * (Doing this prevents NullPointerException errors caused by code being in init
+     * This method is called when the All Tracks Page is opened (Doing this prevents NullPointerException errors caused
+     * by code being in init). It sets up onAction events for the buttons and other components and populates the page
+     * with the tracks and sorting options. Finally, the call to searchTracks() is also handled here upon user clicking
+     * the enter button
      */
     @Override
     public void onDisplay() {
@@ -121,8 +123,10 @@ public class AllTracksController extends ScreenControl {
     }
 
     /**
-     * This method searches calls to the database for tracks containing what the user is searching for. Then using these
-     * returned tracks, it displays the tracks in the search page.
+     * This method searches calls to the database for tracks containing what the user is searching for (this can be
+     * either keyword or species depending on the users selection). Then using these returned tracks, it displays the
+     * tracks in the search page.
+     *
      * @param searchRequest The string containing the search input which the user has made
      */
     private void searchTracks(String searchRequest) {
@@ -140,7 +144,8 @@ public class AllTracksController extends ScreenControl {
 
     /**
      * This method handles the case where the user selects a track for more information. This re-directs them to our
-     * individual track page.
+     * individual track page. Note that the SystemManager class keeps track of the selected track for later navigation
+     *
      * @param track Used to set the SystemManager selected track variable which keeps tabs on which track the user is looking at
      **/
     private void onTrackPreviewClicked(Track track) {
@@ -184,8 +189,9 @@ public class AllTracksController extends ScreenControl {
     }
 
     /**
-     * Make the cards for each of the Tracks
-     * Alternates through the given colours for the background
+     * Make the cards for each of the Tracks, alternating through the given colours for the background. If no tracks
+     * are to be displayed, a label is shown to the user indicating no tracks were found. Finally, the max results of 25
+     * tracks is also set here so that the user is not met with a never ending list of results
      * @param tracksVBox VBox to display track information
      */
     private void displayTracks(VBox tracksVBox) {
@@ -213,7 +219,7 @@ public class AllTracksController extends ScreenControl {
      * Creates a single review card by calling helper methods
      * @param track the Review the new Review card is of
      * @param color the background color of the text component
-     * @return the created Review Card object
+     * @return A VBox containing the created Review Card object
      */
     private VBox createTrackCard(Track track, String color) {
         VBox trackCard = new VBox();
@@ -229,7 +235,7 @@ public class AllTracksController extends ScreenControl {
 
     /**
      * Helper function of {@link #createTrackCard(Track, String)}
-     * Creates the HBox that stores all the Content of the Review card
+     * . Creates the HBox that stores all the Content of the Review card
      * @param track the Review the new Review card is of
      * @param color the background color of the content HBox
      * @return an HBox which will contain all the content of the Review Card
@@ -244,7 +250,10 @@ public class AllTracksController extends ScreenControl {
 
     /**
      * Helper function of {@link #createTrackCard(Track, String)}
-     * Creates the image of the Track Card
+     * Creates the image of the Track Card, pulling the image from the most liked review on that track and using the
+     * correctImageRotation method to rotate the image so that it is displayed upright (the group ensures the image is
+     * not rotated out of its parent HBox)
+     *
      * @param track the Track the new Track card is of
      * @return an HBox with the correct background imag
      */
@@ -266,8 +275,9 @@ public class AllTracksController extends ScreenControl {
     }
 
     /**
-     * Helper function of {@link #createTrackCard(Track, String)}
-     * Creates the Track Card "textpane" a VBox which stores the text components of the track Card
+     * Helper function of {@link #createTrackCard(Track, String)}.
+     * Creates the Track Card "textpane" a VBox which stores the text components of the track Card. If the user is
+     * searching by species then the number of matches is also included in the resulting track cards
      * @param track the Track the new Track card is of
      * @return a VBox with all the text content of the Track Card
      */

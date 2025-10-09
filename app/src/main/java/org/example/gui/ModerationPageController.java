@@ -30,7 +30,6 @@ public class ModerationPageController extends ScreenControl {
 
     /**
      * Method calls {@link #displayReviews()}
-     * @param stage
      */
     @Override
     public void init(Stage stage) {
@@ -66,7 +65,7 @@ public class ModerationPageController extends ScreenControl {
      */
     public void reviewClicked(VBox extendedReview) {
         moderationStackPane.getChildren().add(extendedReview);
-        moderationStackPane.setAlignment(extendedReview, Pos.CENTER);
+        StackPane.setAlignment(extendedReview, Pos.CENTER);
     }
 
     /**
