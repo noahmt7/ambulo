@@ -37,6 +37,9 @@ object SupabaseAuthHelper {
      *
      * @param userEmail the inputted email address
      * @param userPassword the inputted user password
+     *
+     * @throws IllegalArgumentException If there is an Auth exception (error codes explanations are available on the Supabase
+     * docs webpage) or a PostGrestRestException (something has gone wrong during the transaction with the database)
      */
     @JvmStatic
     @Throws (java.lang.IllegalArgumentException::class)
@@ -54,11 +57,15 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Allows [signUp] to be called by a Java Class
+     * Allows [signUp] to be called by a Java Class.
      * [setUsername] is also called upon signup
      *
      * @param userEmail the inputted email address
      * @param userPassword the inputted user password
+     * @param username the inputted username
+     *
+     * @throws IllegalArgumentException This exception comes from the [signUp] function itself and is propagated back
+     * to the java class calling this method for error handling
      */
     @JvmStatic
     @Throws (java.lang.IllegalArgumentException::class)
@@ -74,6 +81,9 @@ object SupabaseAuthHelper {
      *
      * @param userEmail the inputted email address
      * @param userPassword the inputted user password
+     *
+     * @throws IllegalArgumentException If there is an Auth exception (error codes explanations are available on the
+     * Supabase docs webpage)
      */
     @JvmStatic
     @Throws (java.lang.IllegalArgumentException::class)
@@ -89,7 +99,8 @@ object SupabaseAuthHelper {
     }
 
     /**
-     * Sets the current users username to the given username
+     * Sets the current users username to the given username. This will only execute if the user has already signed in and
+     * therefore has a current session
      *
      * @param username the given display name
      */
@@ -148,6 +159,8 @@ object SupabaseAuthHelper {
      * Call the function with the client and return its result
      *
      * @param functionStr the name of the database function we are calling
+     *
+     * @return A JSON Array (wrapped as a String) containing the data returned from the table
      */
     @JvmStatic
     suspend fun queryDB(functionStr: String) : String {
@@ -172,6 +185,7 @@ object SupabaseAuthHelper {
      *
      * @param functionStr the name of the database function being called
      * @param trackId an integer id linked to a track
+     *
      */
     @JvmStatic
     fun javaQueryDBTopSightings(functionStr: String, trackId: Int): String {
@@ -187,6 +201,9 @@ object SupabaseAuthHelper {
      *
      * @param functionStr the name of the database function being called
      * @param trackId an integer id linked to a track
+     *
+     * @return A JSON Array (wrapped as a String) containing the number sightings per species for a given track in desc
+     *         order
      */
     @JvmStatic
     suspend fun queryDBTopSightings(functionStr: String, trackId: Int): String {
