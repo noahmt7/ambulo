@@ -253,6 +253,14 @@ public class TrackPageController extends ScreenControl {
      * @param reviews a list of Review Objects Associated with this track
      */
     private void displayReviews(List<Review> reviews) {
+        allReviewsVBox.getChildren().clear();
+        if (sm.getReviewService().getDisplayReviews().isEmpty()) {
+            Label noReviewLabel = new Label("No reviews yet. Be the first to leave one.");
+            noReviewLabel.setStyle("-fx-font-size: 25");
+            allReviewsVBox.setAlignment(Pos.TOP_CENTER);
+
+            allReviewsVBox.getChildren().setAll(noReviewLabel);
+        }
         List<String> reviewCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
         int colorIndex = 0;
         for (Review review : reviews) {
