@@ -70,6 +70,12 @@
     -fx-text-fill: black;
 }
 
+.radio-button > .text:hover {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 24px;
+    -fx-text-fill: black;
+}
+
 .radio-button > .radio {
     -fx-padding: 5px;
     -fx-background-color: white;

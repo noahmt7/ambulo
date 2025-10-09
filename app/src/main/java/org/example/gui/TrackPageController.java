@@ -8,6 +8,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.scene.text.Text;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
@@ -29,7 +30,7 @@ public class TrackPageController extends ScreenControl {
     private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton;
 
     @FXML
-    private Label descriptionLabel, difficultyLabel, lengthLabel, averageDurationLabel, averageRatingLabel, imageNameLabel;
+    private Label difficultyLabel, lengthLabel, averageDurationLabel, averageRatingLabel, imageNameLabel;
 
     @FXML
     private WebView mapWebView;
@@ -62,6 +63,9 @@ public class TrackPageController extends ScreenControl {
 
     @FXML
     private ScrollPane overallScrollPane;
+
+    @FXML
+    private Text descriptionLabel;
 
     private WebEngine mapWebEngine;
 
@@ -335,8 +339,6 @@ public class TrackPageController extends ScreenControl {
             topSightingsContainer.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
             topSightingsContainer.getStyleClass().add("top-sightings__overall-VBox");
             topSightingsContainer.setAlignment(Pos.TOP_LEFT);
-            trackInformationVBox.getChildren().add(topSightingsContainer);
-            System.out.println(trackInformationVBox.getChildren());
         }
     }
 

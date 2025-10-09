@@ -26,7 +26,7 @@
                         </Label>
                         <HBox fillHeight="false" minHeight="600.0" prefHeight="700.0" prefWidth="2432.0">
                            <children>
-                              <WebView fx:id="mapWebView" minHeight="550.0" prefWidth="1000.0" prefHeight="700" />
+                              <WebView fx:id="mapWebView" minHeight="700.0" prefWidth="1000.0" prefHeight="700" />
                               <VBox fx:id="trackInformationVBox" prefWidth="1241.0">
                                  <children>
                                     <Label fx:id="difficultyLabel" prefHeight="38.0" prefWidth="400.0" text="Difficulty:" wrapText="true">
@@ -37,11 +37,11 @@
                                     </Label>
                                     <Label fx:id="averageRatingLabel" prefHeight="11.0" prefWidth="400.0" text="Average Rating: " wrapText="true">
                                     </Label>
-                                    <Label fx:id="descriptionLabel" alignment="TOP_LEFT" prefWidth="800.0" text="Description: " wrapText="true">
+                                    <Text fx:id="descriptionLabel" wrappingWidth="800" text="Description: ">
                                        <VBox.margin>
                                           <Insets top="40.0" bottom="40.0" />
                                        </VBox.margin>
-                                    </Label>
+                                    </Text>
                                  </children>
                                  <HBox.margin>
                                     <Insets left="20.0" />
