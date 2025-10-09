@@ -510,7 +510,6 @@ public class ReviewService {
         }
         int rating = averageRating.getInt("averagerating");
 
-
         int MAX_STARS = 5;
         String stars = "★".repeat(rating) + "☆".repeat(MAX_STARS - rating);
 
