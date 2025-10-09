@@ -1,9 +1,12 @@
-/* Navigation Pane */
+/* ------------------------------
+         NAVIGATION CSS
+ ------------------------------ */
+
 #navBarPane {
     -fx-background-color: #b4df71;
 }
 
-/* Home Button */
+/* --------HOME BUTTON-------- */
 #homeButtonHBox {
     -fx-background-color: #b4df71;
     -fx-border-color: #000000;
@@ -18,7 +21,7 @@
     -fx-background-color: transparent;
 }
 
-/* Tracks Button */
+/* -------TRACKS BUTTON------- */
 #viewTracksButtonHBox {
     -fx-background-color: #b4df71;
     -fx-border-color: #000000;
@@ -33,7 +36,7 @@
     -fx-background-color: transparent;
 }
 
-/* Signup Login Button */
+/* ----SIGNUP LOGIN BUTTON---- */
 #signupLoginButtonHBox {
     -fx-background-color: #b4df71;
     -fx-border-color: #000000;

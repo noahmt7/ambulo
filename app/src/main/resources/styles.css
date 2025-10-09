@@ -27,23 +27,17 @@
 }
 
 /* ------------------------------
-          GENERAL STYLES
- ------------------------------ */
-.header {   /* the header for the track pages */
-    -fx-font-family: "Atkinson Hyperlegible";
-    -fx-font-size: 48px;
-    -fx-font-weight: bold;
-}
-
-/* ------------------------------
           LANDING PAGE
  ------------------------------ */
 #main_heading {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 120px;
+    -fx-border-color: black;
+    -fx-background-color: #009053;
+    -fx-text-fill: #15251C;
 }
 
-#subheading, #subheading1, #subheading2, #subheading3 {
+#subheading, #subheading1, #subheading2, #subheading3, #subheading4 {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 36px;
 }

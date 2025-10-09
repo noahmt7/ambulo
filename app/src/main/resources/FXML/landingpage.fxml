@@ -22,7 +22,7 @@
          <children>
             <VBox prefHeight="512.0" prefWidth="1905.0">
                <children>
-                  <Label fx:id="main_heading" alignment="CENTER" prefHeight="523.0" prefWidth="1901.0" style="-fx-border-color: black; -fx-background-color: #009053;" text="Ambulō" textFill="#15251C">
+                  <Label fx:id="main_heading" alignment="CENTER" prefHeight="523.0" prefWidth="1901.0" text="Ambulō">
                      <font>
                         <Font size="160.0" />
                      </font>
