@@ -4,4 +4,5 @@
 
 .landing-page__carousel-button:hover {
     -fx-background-color: #B5DE70;
+    -fx-cursor: hand;
 }

@@ -32,6 +32,7 @@
     -fx-border-color: #333333;
     -fx-border-width: 3;
     -fx-font-size: 20;
+    -fx-cursor: hand;
 }
 
 .review-card {
@@ -45,8 +46,13 @@
     -fx-min-height: 400;
     -fx-pref-height: 400;
     -fx-pref-width: 400;
-    -fx-background-color: #B5DE70;
+    -fx-background-color: -fx-base;
     -fx-background-radius:  0 100 100 0;
+}
+
+.review-card__content:hover {
+    -fx-background-color: derive(-fx-base, 30%);
+    -fx-cursor: hand;
 }
 
 .review-card__content__image {
@@ -217,6 +223,7 @@
 .extended-review-card__content__exit-button:hover {
     -fx-background-color: white;
     -fx-text-fill: #333333;
+    -fx-cursor: hand;
 }
 
 
@@ -304,6 +311,7 @@
     -fx-border-color: #333333;
     -fx-border-width: 3;
     -fx-font-size: 20;
+    -fx-cursor: hand;
 }
 
 
@@ -340,8 +348,5 @@
 
 .all-tracks__arrow-button:hover {
     -fx-background-color: #B5DE70;
-}
-
-.all-tracks__track-card:hover .review-card__name {
-    -fx-fill: white;
+    -fx-cursor: hand;
 }

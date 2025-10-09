@@ -7,6 +7,7 @@
 
 .signup-login__button:hover {
     -fx-background-color: #15251C;
+    -fx-cursor: hand;
 }
 
 .signup-login__individual-buttons {
@@ -18,4 +19,5 @@
 
 .signup-login__individual-buttons:hover {
     -fx-background-color: #15251C;
+    -fx-cursor: hand;
 }

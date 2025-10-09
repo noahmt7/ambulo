@@ -139,4 +139,5 @@
 .profile__log-out-button:hover {
     -fx-background-color: #029155;
     -fx-border-color: #000000;
+    -fx-cursor: hand;
 }
