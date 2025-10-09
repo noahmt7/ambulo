@@ -93,32 +93,35 @@
                      <content>
                         <VBox fx:id="trackPreviewsVBox">
                            <children>
-                              <HBox prefHeight="100.0" prefWidth="525.0">
-                                 <children>
-                                    <VBox alignment="CENTER" prefHeight="100.0" prefWidth="742.5">
-                                       <children>
-                                          <Label fx:id="resultsLabel" text="Num Results">
-                                             <VBox.margin>
-                                                <Insets />
-                                             </VBox.margin></Label>
-                                       </children>
-                                    </VBox>
-                                    <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="742.5">
-                                       <children>
-                                          <ComboBox fx:id="numResultsComboBox" prefWidth="150.0">
-                                             <VBox.margin>
-                                                <Insets />
-                                             </VBox.margin></ComboBox>
-                                       </children>
-                                    </VBox>
-                                 </children>
-                                 <VBox.margin>
-                                    <Insets />
-                                 </VBox.margin>
+                              <HBox fx:id="resultsHBox">
+
                               </HBox>
+<!--                              <HBox prefHeight="100.0" prefWidth="525.0">-->
+<!--                                 <children>-->
+<!--                                    <VBox alignment="CENTER" prefHeight="100.0" prefWidth="742.5">-->
+<!--                                       <children>-->
+<!--                                          <Label fx:id="resultsLabel" text="Num Results">-->
+<!--                                             <VBox.margin>-->
+<!--                                                <Insets />-->
+<!--                                             </VBox.margin></Label>-->
+<!--                                       </children>-->
+<!--                                    </VBox>-->
+<!--&lt;!&ndash;                                    <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="742.5">&ndash;&gt;-->
+<!--&lt;!&ndash;                                       <children>&ndash;&gt;-->
+<!--&lt;!&ndash;                                          <ComboBox fx:id="numResultsComboBox" prefWidth="150.0">&ndash;&gt;-->
+<!--&lt;!&ndash;                                             <VBox.margin>&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <Insets />&ndash;&gt;-->
+<!--&lt;!&ndash;                                             </VBox.margin></ComboBox>&ndash;&gt;-->
+<!--&lt;!&ndash;                                       </children>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </VBox>&ndash;&gt;-->
+<!--                                 </children>-->
+<!--                                 <VBox.margin>-->
+<!--                                    <Insets />-->
+<!--                                 </VBox.margin>-->
+<!--                              </HBox>-->
                               <VBox fx:id="trackPreviewsInnerVBox" styleClass="track-preview" VBox.vgrow="ALWAYS">
                                  <children>
-                                    <Pagination fx:id="allTracksPagination" prefHeight="200.0" prefWidth="200.0" />
+<!--                                    <Pagination fx:id="allTracksPagination" prefHeight="200.0" prefWidth="200.0" />-->
                                  </children>
                               </VBox>
                            </children>
