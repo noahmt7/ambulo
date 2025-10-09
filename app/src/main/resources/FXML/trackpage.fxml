@@ -37,7 +37,7 @@
                                     </Label>
                                     <Label fx:id="averageRatingLabel" prefHeight="11.0" prefWidth="400.0" text="Average Rating: " wrapText="true">
                                     </Label>
-                                    <Label fx:id="descriptionLabel" alignment="TOP_LEFT" prefHeight="291.0" prefWidth="284.0" text="Description: " wrapText="true">
+                                    <Label fx:id="descriptionLabel" alignment="TOP_LEFT" prefWidth="800.0" text="Description: " wrapText="true">
                                        <VBox.margin>
                                           <Insets top="40.0" bottom="40.0" />
                                        </VBox.margin>
