@@ -28,6 +28,7 @@ public class TrackPageController extends ScreenControl {
     private Label trackNameLabel, inputErrorsLabel, currentSightingsLabel, taggedStatusLabel, descriptionLabel,
             difficultyLabel, lengthLabel, imageNameLabel, sightingInputErrorsLabel, averageDurationLabel, averageRatingLabel;
 
+    @FXML
     private Button postButton, continueButton, backButton, uploadButton, addSightingButton, clearSightingButton,
             addMySightingButton, newSpeciesButton, removeMySightingButton, clearMySightingsButton, selectSightingsButton,
             searchSpeciesButton;
