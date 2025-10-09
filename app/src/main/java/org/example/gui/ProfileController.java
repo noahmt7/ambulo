@@ -186,7 +186,6 @@ public class ProfileController extends ScreenControl {
      * the title and the image
      **/
     private void addBadgesToTop3(Badge first, Badge second, Badge third) {
-        System.out.println("Adding badges to the top: " + first.getTitle() + " " + second.getTitle() + " " + third.getTitle());
         if (first != null) {
             mostRecentBadgeLabel.setText(first.getTitle());
             String imageResourceURL = String.format("/Images/%s", first.getImageName());
