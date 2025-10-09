@@ -120,3 +120,17 @@
 .moderation-button {
     -fx-background-color: #B5DE70;
 }
+
+/* ------------------------------
+         Profile Page
+ ------------------------------ */
+
+.profile__log-out-button {
+    -fx-background-color: #b4df71;
+    -fx-border-color: #000000;
+}
+
+.profile__log-out-button:hover {
+    -fx-background-color: #029155;
+    -fx-border-color: #000000;
+}

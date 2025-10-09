@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.ProfileController">
+<VBox stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.ProfileController">
    <children>
       <HBox>
          <children>
@@ -40,7 +40,7 @@
                         <Font size="18.0" />
                      </font>
                   </Label>
-                  <Button fx:id="logOutButton" alignment="CENTER" mnemonicParsing="false" prefHeight="52.0" prefWidth="101.0" style="-fx-background-color: #b4df71; -fx-border-color: #000000;" text="Log Out" textFill="#14251d">
+                  <Button fx:id="logOutButton" alignment="CENTER" mnemonicParsing="false" prefHeight="52.0" prefWidth="101.0" text="Log Out" textFill="#14251d">
                      <VBox.margin>
                         <Insets top="20.0" />
                      </VBox.margin>

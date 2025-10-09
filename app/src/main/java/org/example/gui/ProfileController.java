@@ -54,6 +54,7 @@ public class ProfileController extends ScreenControl {
     @Override
     public void init(Stage stage) {
         logOutButton.setOnAction((e) -> onLogOutClicked());
+        logOutButton.getStyleClass().add("profile__log-out-button");
 
         SystemManager systemManager = SystemManager.getInstance();
 

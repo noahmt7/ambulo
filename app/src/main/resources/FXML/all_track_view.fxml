@@ -56,7 +56,7 @@
                         </HBox>
                         <HBox alignment="CENTER_LEFT" minWidth="-Infinity" prefWidth="200.0" spacing="30.0" VBox.vgrow="NEVER">
                            <children>
-                              <Label text="Search by:" />
+                              <Label text="Search by:" style="-fx-font-size: 24px;"/>
                               <RadioButton fx:id="searchByKeywordRadioButton" mnemonicParsing="false" text="Keyword" />
                               <RadioButton fx:id="searchBySpeciesRadioButton" mnemonicParsing="false" text="Species" />
                            </children>
@@ -83,7 +83,7 @@
                         </HBox>
                      </left>
                      <right>
-                        <Button fx:id="arrowButton" mnemonicParsing="false" prefHeight="56.0" prefWidth="69.0" style="-fx-background-color: white;" BorderPane.alignment="CENTER">
+                        <Button fx:id="arrowButton" mnemonicParsing="false" prefHeight="56.0" prefWidth="69.0" BorderPane.alignment="CENTER">
                            <graphic>
                               <ImageView fx:id="arrowImage" fitHeight="57.0" fitWidth="51.0" pickOnBounds="true" preserveRatio="true" rotate="90.0">
                                  <image>

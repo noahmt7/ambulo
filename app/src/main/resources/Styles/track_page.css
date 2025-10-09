@@ -110,7 +110,7 @@
     -fx-spacing: 20px;
 }
 
-.review-card__menu > .label {
+.review-card__menu > .label, .profile__likes-button {
     -fx-alignment: CENTER_RIGHT;
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-weight: bold;
@@ -328,4 +328,20 @@
 #postButton {
     -fx-font-size: 30;
     -fx-padding: 15;
+}
+
+/* ------------------------------
+          ALL TRACKS
+ ------------------------------ */
+
+.all-tracks__arrow-button {
+    -fx-background-color: white;
+}
+
+.all-tracks__arrow-button:hover {
+    -fx-background-color: #B5DE70;
+}
+
+.all-tracks__track-card:hover .review-card__name {
+    -fx-fill: white;
 }

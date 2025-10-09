@@ -202,6 +202,7 @@ public abstract class ScreenControl {
             } else {
 //                Profile page
                 HBox likes = setLikes(review);
+                likes.getStyleClass().add("profile__likes-button");
                 HBox innerProfileHBox = new HBox();
                 Region region = new Region();
                 HBox.setHgrow(region, Priority.ALWAYS);
