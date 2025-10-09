@@ -151,8 +151,8 @@ public class AllTracksController extends ScreenControl {
 
     /**
      * This method is for how the user chooses to sort the displayed tracks. If the user selects duration, the method
-     * sorts the current tracks shown by duration. If the user chooses featured, the tracks are shown in the original order
-     * that comes from the database. The user can also change between ascending and descending by clicking the arrow button
+     * sorts the current tracks shown by duration. If the user chooses default, the tracks are shown in the original alphabetical
+     * order that comes from the database. The user can also change between ascending and descending by clicking the arrow button
      * (which reverses the tracks list).
      * @param selected the selected sorting method by the user
      */
@@ -170,6 +170,8 @@ public class AllTracksController extends ScreenControl {
                     }
                 }
                 case "Default" -> {
+                    // sorts alphabetically by name
+                    sm.getTrackService().getReturnedTracks().sort(Comparator.comparing(Track::getName));
                     trackPreviewsVBox.getChildren().clear();
                     displayTracks(trackPreviewsVBox);
                 }
