@@ -184,6 +184,10 @@ public class ProfileController extends ScreenControl {
     /**
      * This method handles the top 3 most recent badges display at the top of the profile page. This method sets
      * the title and the image
+     *
+     * @param first The most recently earned badges
+     * @param second The second most recently earned badge
+     * @param third The third most recently earned badge
      **/
     private void addBadgesToTop3(Badge first, Badge second, Badge third) {
         if (first != null) {

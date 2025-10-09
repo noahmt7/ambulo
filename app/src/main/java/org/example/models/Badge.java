@@ -2,6 +2,12 @@ package org.example.models;
 
 public class Badge {
 
+    /**
+     * id - The id of the badge (when stored in the DB)
+     * title - The title/name of the badge
+     * description - The description of how a badge is obtained
+     * imageName - The name of the image which the badge is associated with
+     **/
     private int id;
     private String title;
     private String description;
