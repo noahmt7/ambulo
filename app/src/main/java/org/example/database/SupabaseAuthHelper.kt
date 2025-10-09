@@ -168,6 +168,43 @@ object SupabaseAuthHelper {
     }
 
     /**
+     * Allows [queryDBTopSightings] to be called by a Java Class
+     *
+     * @param functionStr the name of the database function being called
+     * @param trackId an integer id linked to a track
+     */
+    @JvmStatic
+    fun javaQueryDBTopSightings(functionStr: String, trackId: Int): String {
+        return runBlocking {
+            queryDBTopSightings(functionStr, trackId)
+        }
+    }
+
+    /**
+     * Given a database function name (defined in the Supabase project) and a track id that
+     * we are searching for
+     * Calls the function with the client and returns its result
+     *
+     * @param functionStr the name of the database function being called
+     * @param trackId an integer id linked to a track
+     */
+    @JvmStatic
+    suspend fun queryDBTopSightings(functionStr: String, trackId: Int): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = functionStr,
+                parameters = buildJsonObject {
+                    put("trackid", trackId)
+                })
+            return result.data
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
      * Given a database function name (defined in our Supabase project) and a search term
      * Calls the function with the client and return its result
      *
@@ -274,7 +311,7 @@ object SupabaseAuthHelper {
             try {
                 val userId = session.user?.id
                 val result = supabase.postgrest.rpc(
-                    function = "select_user_with_id",
+                    function = "new_select_user_with_id",
                     parameters = buildJsonObject {
                         put("user_id", userId)
                     }
@@ -357,7 +394,7 @@ object SupabaseAuthHelper {
     suspend fun getUserReviews(userId: String): String {
         try {
             val result = supabase.postgrest.rpc(
-                function = "get_user_reviews",
+                function = "test_get_user_reviews",
                 parameters = buildJsonObject {
                     put("user_id", userId)
                 }
@@ -549,7 +586,7 @@ object SupabaseAuthHelper {
     suspend fun getTrackReviews(trackId: Int, userId: String): String {
         try {
             val result = supabase.postgrest.rpc(
-                function = "get_track_reviews",
+                function = "test_get_track_reviews",
                 parameters = buildJsonObject {
                     put("track_id", trackId)
                     put("user_id", userId)
@@ -775,6 +812,74 @@ object SupabaseAuthHelper {
                 }
             )
             return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [deleteAllFlagsForReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaDeleteAllFlagsForReview(reviewId: Int) {
+        runBlocking {
+            deleteAllFlagsForReview(reviewId)
+        }
+    }
+
+    /**
+     * Calls the database function delete_all_flags_for_review to delete all flags for the relevant review
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    suspend fun deleteAllFlagsForReview(reviewId: Int) {
+        try {
+            supabase.postgrest.rpc(
+                function = "delete_all_flags_for_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [deleteAllFlagsForReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaDeleteReview(reviewId: Int) {
+        runBlocking {
+            deleteReview(reviewId)
+        }
+    }
+
+    /**
+     * Calls the database function delete_review to delete the relevant review
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    suspend fun deleteReview(reviewId: Int) {
+        try {
+            supabase.postgrest.rpc(
+                function = "delete_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
 
         } catch (e: AuthRestException) {
             throw java.lang.IllegalArgumentException(e.errorDescription)

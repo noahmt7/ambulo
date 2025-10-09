@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.ScrollPane?>
+<?import java.net.URL?>
+<?import javafx.scene.layout.StackPane?>
+<StackPane fx:controller="org.example.gui.ModerationPageController" fx:id="moderationStackPane" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <VBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" >
+            <children>
+                <ScrollPane fitToWidth="true" pannable="true" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="allReviewsVBox" stylesheets="@../Styles/track_page.css" VBox.vgrow="ALWAYS">
+                        <stylesheets>
+                            <URL value="@../Styles/track_page.css"/>
+                            <URL value="@../styles.css"/>
+                        </stylesheets>
+                        <children>
+
+                        </children>
+                    </VBox>
+                </ScrollPane>
+            </children>
+        </VBox>
+    </children>
+</StackPane>
+

@@ -8,6 +8,7 @@
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -34,7 +35,7 @@
                         <HBox fillHeight="false" minHeight="800.0" prefHeight="800.0" prefWidth="2432.0" VBox.vgrow="ALWAYS">
                            <children>
                               <WebView fx:id="mapWebView" minHeight="800.0" prefHeight="800.0" prefWidth="1493.0" />
-                              <VBox prefHeight="736.0" prefWidth="941.0">
+                              <VBox fx:id="trackInformationVBox" prefHeight="736.0" prefWidth="941.0">
                                  <children>
                                     <Label fx:id="difficultyLabel" prefHeight="38.0" prefWidth="400.0" text="Difficulty:" wrapText="true">
                                        <font>
@@ -91,14 +92,25 @@
                         </VBox>
                         <VBox prefHeight="435.0" prefWidth="1900.0" VBox.vgrow="ALWAYS">
                            <children>
-                              <Label text="Reviews:">
-                                 <font>
-                                    <Font size="36.0" />
-                                 </font>
-                                 <padding>
-                                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                                 </padding>
-                              </Label>
+                              <BorderPane prefHeight="59.0" prefWidth="2432.0">
+                                 <right>
+                                    <Button fx:id="refreshButton" mnemonicParsing="false" text="Refresh" BorderPane.alignment="CENTER">
+                                       <BorderPane.margin>
+                                          <Insets bottom="10.0" left="10.0" right="50.0" top="10.0" />
+                                       </BorderPane.margin>
+                                    </Button>
+                                 </right>
+                                 <left>
+                                    <Label text="Reviews:" BorderPane.alignment="CENTER">
+                                       <font>
+                                          <Font size="36.0" />
+                                       </font>
+                                       <padding>
+                                          <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                       </padding>
+                                    </Label>
+                                 </left>
+                              </BorderPane>
                               <VBox fx:id="allReviewsVBox" stylesheets="@../Styles/track_page.css" VBox.vgrow="ALWAYS">
                                  <children>
                                     <VBox layoutX="10.0" layoutY="470.0" styleClass="review-card" visible="false">

@@ -279,6 +279,7 @@ public class ReviewService {
             int reviewId = reviewRow.getInt("id");
             Review review = new Review.Builder()
                     .id(reviewId)
+                    .trackName(reviewRow.getString("name"))
                     .username(reviewRow.getString("username"))
                     .stars(reviewRow.getInt("stars"))
                     .imageURL(reviewRow.getString("image"))
@@ -464,6 +465,9 @@ public class ReviewService {
         String supabaseResult = SupabaseAuthHelper.javaGetAverageTrackDuration(trackId);
         JSONArray result = new JSONArray(supabaseResult);
         JSONObject averageDuration = result.getJSONObject(0);
+        if (averageDuration.get("averageduration") == JSONObject.NULL) {
+            return "N/A";
+        }
         int duration = averageDuration.getInt("averageduration");
 
         int days = duration / (24 * 60);
@@ -499,6 +503,9 @@ public class ReviewService {
         String supabaseResult = SupabaseAuthHelper.javaGetAverageTrackRating(trackId);
         JSONArray result = new JSONArray(supabaseResult);
         JSONObject averageRating = result.getJSONObject(0);
+        if (averageRating.get("averagerating") == JSONObject.NULL) {
+            return "N/A";
+        }
         int rating = averageRating.getInt("averagerating");
 
 

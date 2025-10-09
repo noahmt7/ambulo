@@ -36,11 +36,6 @@
       JAVAFX BUILT IN CLASSES
  ------------------------------ */
 
-.label {
-    -fx-font-family: "Atkinson Hyperlegible";
-    -fx-font-size: 24px;
-}
-
 #subheading, #subheading1, #subheading2, #subheading3 {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 36px;
@@ -49,11 +44,6 @@
 #main_heading {
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 120px;
-}
-
-.button, .button:hover, .button:pressed, .button:focused {
-    -fx-font-family: "Atkinson Hyperlegible Bold";
-    -fx-font-size: 24;
 }
 
 .all-tracks-scroll-pane .scroll-bar {
@@ -176,4 +166,17 @@
  ------------------------------ */
 .tab-header-background {
     -fx-background-color: #14251d;
+}
+
+/* ------------------------------
+         Moderation View
+ ------------------------------ */
+
+.flag-count-label {
+    -fx-font-size: 18;
+    -fx-padding: 10 40 0 0;
+}
+
+.moderation-button {
+    -fx-background-color: #B5DE70;
 }
