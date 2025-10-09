@@ -435,7 +435,8 @@ public class ReviewService {
             for (String sighting : sightings) {
                 result += sighting + ", ";
             }
-            result = result.substring(0, result.length() - 2);
+            int endIndex = result.length() > 2 ? result.length() - 2 : 0;
+            result = result.substring(0, endIndex);
             return result;
         }
     }

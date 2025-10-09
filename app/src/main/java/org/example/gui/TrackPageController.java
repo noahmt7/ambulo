@@ -137,7 +137,6 @@ public class TrackPageController extends ScreenControl {
             individualTrackPageVbox.setVisible(false);
             writeReviewVbox.setVisible(true);
             sightingsVbox.setVisible(false);
-            System.out.println("Post button pressed! Setting buttons to enabled.");
         } else {
             System.out.println("You are not logged in");
         }
@@ -238,8 +237,6 @@ public class TrackPageController extends ScreenControl {
         writeReviewVbox.setVisible(true);
         individualTrackPageVbox.setVisible(false);
         sightingsVbox.setVisible(false);
-        System.out.println("Selected sightings: " + sm.getReviewService().getSelectedSightings());
-        System.out.println("String sightings: " + sm.getReviewService().sightingsToString());
         displayCurrentSightings(sm.getReviewService().sightingsToString(), false);
     }
 
@@ -329,7 +326,6 @@ public class TrackPageController extends ScreenControl {
             ArrayList<String> newResults = new ArrayList<>();
             for (String s : sm.getReviewService().getAvailableToSight()) {
                 if (s.toLowerCase().contains(searchQuery.toLowerCase())) {
-                    System.out.println("adding to results: " + s);
                     newResults.add(s);
                 }
             }
@@ -345,7 +341,7 @@ public class TrackPageController extends ScreenControl {
      * @param shouldClear  whether the label should be reset
      */
     private void displayCurrentSightings(String sighting, Boolean shouldClear) {
-        if (shouldClear) {
+        if (shouldClear || sighting.isBlank()) {
             taggedStatusLabel.setText("No species tagged yet!");
             currentSightingsLabel.setText("");
         } else {
