@@ -463,7 +463,6 @@ object SupabaseAuthHelper {
                     }
                 )
             }
-            println("Sightings successfully inserted")
         } catch (e: AuthRestException) {
             throw java.lang.IllegalArgumentException(e.errorDescription)
         } catch (e: PostgrestRestException) {
@@ -505,7 +504,6 @@ object SupabaseAuthHelper {
         if (user != null) {
             val userId = user.id
             try {
-                println("Image uploading to DB:" + inputData.imageURL)
                 var inputImage: String = imageType
                 var functionName = "add_review_new"
                 if (inputData.imageURL == "defaultReview.jpg") {
@@ -523,7 +521,6 @@ object SupabaseAuthHelper {
                         put("curr_user", userId)
                     }
                 )
-                println("Review successfully inserted")
                 return data.data
             } catch (e: AuthRestException) {
                 throw java.lang.IllegalArgumentException(e.errorDescription)

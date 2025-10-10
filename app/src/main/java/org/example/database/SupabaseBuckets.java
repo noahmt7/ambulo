@@ -75,10 +75,6 @@ public class SupabaseBuckets {
                     .build();
 
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-            // Check Supabase response
-            System.out.println("Status: " + response.statusCode());
-            System.out.println("Response: " + response.body());
         }
         catch (IOException | InterruptedException e) {
             System.err.println(e);
