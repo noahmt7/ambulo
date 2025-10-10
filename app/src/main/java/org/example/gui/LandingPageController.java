@@ -1,11 +1,11 @@
 package org.example.gui;
 
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.scene.control.Hyperlink;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -33,6 +33,12 @@ public class LandingPageController extends ScreenControl {
 
     @FXML
     private Label landingPageErrorLabel;
+
+    @FXML
+    private TabPane landingTabPane;
+
+    @FXML
+    private Tab aboutUsTab, gearListTab, communityTab, safetyTab;
 
     private HashMap<Integer, HBox> hboxIndex = new HashMap<>();
 
@@ -100,6 +106,26 @@ public class LandingPageController extends ScreenControl {
 
     @Override
     public void onDisplay() {
+        nextReviewButton.getStyleClass().add("landing-page__carousel-button");
+        prevReviewButton.getStyleClass().add("landing-page__carousel-button");
+
+        landingTabPane.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Tab>() {
+            @Override
+            public void changed(ObservableValue<? extends Tab> observableValue, Tab oldTab, Tab clickedTab) {
+                if (clickedTab != null) {
+                    if (clickedTab == safetyTab) {
+                        clickedTab.setStyle("-fx-background-color: #ffbf32;");
+                    } else if (clickedTab == aboutUsTab) {
+                        clickedTab.setStyle("-fx-background-color: #fa8148;");
+                    } else if (clickedTab == gearListTab) {
+                        clickedTab.setStyle("-fx-background-color: #009053;");
+                    } else {
+                        clickedTab.setStyle("-fx-background-color: #ffbf32;");
+                    }
+                    oldTab.setStyle("-fx-background-color: #B5DE70;");
+                }
+            }
+        });
     }
 
     /**

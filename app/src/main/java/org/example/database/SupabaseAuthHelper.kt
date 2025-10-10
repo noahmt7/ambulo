@@ -452,7 +452,7 @@ object SupabaseAuthHelper {
      * @param reviewId - The id of the review that was just inserted into the database. This id was returned by the
      *                   insertReviewDB function and is important for linking a sighting to a specific review
      ***/
-    private suspend fun insertSigthingDB(sightings: Array<Int>, reviewId: Int) {
+    private suspend fun insertSightingDB(sightings: Array<Int>, reviewId: Int) {
         try {
             for (s in sightings) {
                 supabase.postgrest.rpc(
@@ -463,7 +463,6 @@ object SupabaseAuthHelper {
                     }
                 )
             }
-            println("Sightings successfully inserted")
         } catch (e: AuthRestException) {
             throw java.lang.IllegalArgumentException(e.errorDescription)
         } catch (e: PostgrestRestException) {
@@ -478,9 +477,9 @@ object SupabaseAuthHelper {
      * @param reviewId - The id of the review which these sightings were made/reported
      **/
     @JvmStatic
-    fun javainsertSightingDB(sightings: Array<Int>, reviewId: Int) {
+    fun javaInsertSightingDB(sightings: Array<Int>, reviewId: Int) {
         return runBlocking {
-            insertSigthingDB(sightings, reviewId)
+            insertSightingDB(sightings, reviewId)
         }
     }
 
@@ -505,7 +504,6 @@ object SupabaseAuthHelper {
         if (user != null) {
             val userId = user.id
             try {
-                println("Image uploading to DB:" + inputData.imageURL)
                 var inputImage: String = imageType
                 var functionName = "add_review_new"
                 if (inputData.imageURL == "defaultReview.jpg") {
@@ -523,7 +521,6 @@ object SupabaseAuthHelper {
                         put("curr_user", userId)
                     }
                 )
-                println("Review successfully inserted")
                 return data.data
             } catch (e: AuthRestException) {
                 throw java.lang.IllegalArgumentException(e.errorDescription)
@@ -1067,6 +1064,43 @@ object SupabaseAuthHelper {
             throw java.lang.IllegalArgumentException(e.errorDescription)
         } catch (e: PostgrestRestException) {
             throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+        }
+    }
+
+
+    /**
+     * This method gets all the badges that a user owns/has unlocked.
+     *
+     * @param userId This a string containing the uuid of the current user
+     **/
+    @JvmStatic
+    suspend fun getUserBadges(userId: String): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_user_badges",
+                parameters = buildJsonObject {
+                    put("user_id", userId)
+                }
+            )
+            return result.data
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+
+    /**
+     * Allows [getUserBadges] to be called from Java classes
+     *
+     * @param userId A string containing the current user uuid which is needed to retrieve all the badges that are owned
+     *               by that user
+     **/
+    @JvmStatic
+    fun javaGetUserBadges(userId: String): String {
+        return runBlocking {
+            getUserBadges(userId)
         }
     }
 }

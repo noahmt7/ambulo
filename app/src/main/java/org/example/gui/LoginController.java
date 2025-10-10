@@ -5,6 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import org.example.SystemManager;
 import org.example.database.SupabaseAuthHelper;
@@ -44,6 +45,18 @@ public class LoginController extends ScreenControl {
     @Override
     public void onDisplay() {
         loginButton.setOnAction((e) -> onLogInClicked());
+        passwordPasswordField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                onLogInClicked();
+                loginButton.setStyle("-fx-background-color: #15251C");
+            }
+        });
+        emailTextField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                onLogInClicked();
+                loginButton.setStyle("-fx-background-color: #15251C");
+            }
+        });
     }
 
     /**

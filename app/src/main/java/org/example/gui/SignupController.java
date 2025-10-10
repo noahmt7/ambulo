@@ -1,9 +1,11 @@
 package org.example.gui;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import org.example.SystemManager;
 
@@ -18,6 +20,9 @@ public class SignupController extends ScreenControl {
 
     @FXML
     private Label signUpErrorLabel;
+
+    @FXML
+    private Button signupButton;
 
     private final SystemManager sm = SystemManager.getInstance();
 
@@ -35,7 +40,23 @@ public class SignupController extends ScreenControl {
     }
 
     @Override
-    public void onDisplay(){}
+    public void onDisplay(){
+        passwordPasswordField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                onSignUpClicked();
+            }
+        });
+        emailTextField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                onSignUpClicked();
+            }
+        });
+        usernameTextField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                onSignUpClicked();
+            }
+        });
+    }
 
     /**
      * This method is called when a user enters their username, password and email and then clicks the signup button.

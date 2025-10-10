@@ -22,14 +22,14 @@ public class SignupLoginController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Initializing SignUp/ LogIn Controller");
-
     }
 
     @Override
     public void onDisplay() {
         loginButton.setOnAction((e) -> onLogInClicked());
         signupButton.setOnAction((e) -> onSignUpClicked());
+        loginButton.getStyleClass().add("signup-login__button");
+        signupButton.getStyleClass().add("signup-login__button");
     }
 
     /**

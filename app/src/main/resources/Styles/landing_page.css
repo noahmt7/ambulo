@@ -1,0 +1,8 @@
+.landing-page__carousel-button {
+    -fx-background-color: #009053;
+}
+
+.landing-page__carousel-button:hover {
+    -fx-background-color: #B5DE70;
+    -fx-cursor: hand;
+}

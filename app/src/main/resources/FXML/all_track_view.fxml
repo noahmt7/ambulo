@@ -19,7 +19,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane stylesheets="@../Styles/track_page.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
+<AnchorPane stylesheets="@../Styles/track_page.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
    <children>
       <VBox nodeOrientation="LEFT_TO_RIGHT" stylesheets="@../styles.css" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
          <children>
@@ -56,7 +56,7 @@
                         </HBox>
                         <HBox alignment="CENTER_LEFT" minWidth="-Infinity" prefWidth="200.0" spacing="30.0" VBox.vgrow="NEVER">
                            <children>
-                              <Label text="Search by:" />
+                              <Label text="Search by:" style="-fx-font-size: 24px;"/>
                               <RadioButton fx:id="searchByKeywordRadioButton" mnemonicParsing="false" text="Keyword" />
                               <RadioButton fx:id="searchBySpeciesRadioButton" mnemonicParsing="false" text="Species" />
                            </children>
@@ -83,7 +83,7 @@
                         </HBox>
                      </left>
                      <right>
-                        <Button fx:id="arrowButton" mnemonicParsing="false" prefHeight="56.0" prefWidth="69.0" style="-fx-background-color: white;" BorderPane.alignment="CENTER">
+                        <Button fx:id="arrowButton" mnemonicParsing="false" prefHeight="56.0" prefWidth="69.0" BorderPane.alignment="CENTER">
                            <graphic>
                               <ImageView fx:id="arrowImage" fitHeight="57.0" fitWidth="51.0" pickOnBounds="true" preserveRatio="true" rotate="90.0">
                                  <image>
@@ -104,12 +104,12 @@
                      <content>
                         <VBox fx:id="trackPreviewsVBox">
                            <children>
-                              <VBox styleClass="track-preview" VBox.vgrow="ALWAYS">
+                              <VBox VBox.vgrow="ALWAYS">
                                  <children>
-                                    <HBox prefHeight="100.0" prefWidth="200.0" styleClass="track-preview__content">
+                                    <HBox prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: grey;" styleClass="track-preview__content__image" />
-                                          <VBox prefHeight="200.0" prefWidth="100.0" styleClass="track-preview__content__text" HBox.hgrow="ALWAYS">
+                                          <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: grey;"/>
+                                          <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                                              <children>
                                                 <Label text="test bold" />
                                                 <Label text="test regular" />
