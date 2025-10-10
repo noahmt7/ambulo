@@ -47,7 +47,7 @@ public class TrackService {
      * up to be a Track object and then the function then returns an array of these tracks.
      */
     public void getAllTracks() {
-        String result = SupabaseAuthHelper.javaQueryDB("get_tracks");
+        String result = SupabaseAuthHelper.javaQueryDB("new_get_tracks");
         parseTracksFromJson(result);
     }
 
@@ -59,7 +59,7 @@ public class TrackService {
      * @param name track name we are searching the database for
      */
     public void getTracksWithName(String name, List<String> selectedFilters) {
-        String result = SupabaseAuthHelper.javaSearchTracks("get_tracks_with_name", name, selectedFilters).block();
+        String result = SupabaseAuthHelper.javaSearchTracks("new_get_tracks_with_name", name, selectedFilters).block();
         parseTracksFromJson(result);
     }
 
@@ -71,7 +71,7 @@ public class TrackService {
      * @param species track name we are searching the database for
      */
     public void getTracksWithSpecies(String species, List<String> selectedFilters) {
-        String result = SupabaseAuthHelper.javaSearchTracks("search_by_species", species, selectedFilters).block();
+        String result = SupabaseAuthHelper.javaSearchTracks("latest_search_by_species", species, selectedFilters).block();
         parseTracksFromJson(result);
     }
 
@@ -101,7 +101,7 @@ public class TrackService {
                     trackRow.getInt("duration"),
                     trackRow.getDouble("longitude"),
                     trackRow.getDouble("latitude"),
-                    trackRow.getString("image"),
+                    trackRow.optString("image", "defaultReview.jpg"),
                     matches
             );
             tracksList.add(track);

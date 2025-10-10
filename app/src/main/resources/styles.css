@@ -141,3 +141,23 @@
     -fx-border-color: #000000;
     -fx-cursor: hand;
 }
+
+/* ------------------------------
+           All Tracks
+ ------------------------------ */
+
+.results-label {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 22;
+}
+
+.results-combobox {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 22;
+    -fx-padding: 5;
+}
+
+.rows-per-page-label {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 22;
+}
