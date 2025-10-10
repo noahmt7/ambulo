@@ -65,6 +65,8 @@ public class AllTracksController extends ScreenControl {
     private int maxTrackIndex;
     private int numTracks;
     private int numTracksPerPage = 25;
+//    private boolean paginationUpdating = false;
+    private boolean settingPageCount = false;
 
     /**
      * Initialising the All Tracks page; creating a list of tracks to be displayed to the user and defining the events
@@ -73,11 +75,11 @@ public class AllTracksController extends ScreenControl {
     public void init(Stage stage) {
         System.out.println("Initializing AllTracksController");
         sm.getTrackService().getAllTracks();
-        numTracks = sm.getTrackService().getReturnedTracks().size();
 
         setPagination();
         displayTracks();
         setResultsInfo();
+        System.out.println("1st: " + settingPageCount);
     }
 
     /**
@@ -97,6 +99,7 @@ public class AllTracksController extends ScreenControl {
                 searchTracks(searchBarAllTracks.getText());
             }
         });
+
         arrowButton.setOnAction((e) -> sortingTracks("Arrow"));
         easyFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         mediumFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
@@ -138,11 +141,13 @@ public class AllTracksController extends ScreenControl {
      * @param searchRequest The string containing the search input which the user has made
      */
     private void searchTracks(String searchRequest) {
+        System.out.println("SEARCHING");
         sm.getTrackService().getTracksWithName(searchRequest, selectedFilters);
 
-        refreshResultsUI();
+
         String selected = sortByComboBox.getSelectionModel().getSelectedItem();
         sortingTracks(selected);
+        refreshResultsUI();
     }
 
     /**
@@ -215,24 +220,23 @@ public class AllTracksController extends ScreenControl {
      * @param selected the selected sorting method by the user
      */
     private void sortingTracks(String selected) {
+        System.out.println("SORTING TRACKS");
         if (selected != null) {
             switch (selected) {
                 case "Duration" -> {
                     sm.getTrackService().getReturnedTracks().sort(Comparator.comparing(Track::getDuration));
                     if (arrowImage.getRotate() != 90) {
                         sm.getTrackService().getReturnedTracks().reversed();
-                        displayTracks();
-                    } else {
-                        displayTracks();
                     }
+//                    displayTracks();
                 }
                 case "Name" -> {
-                    displayTracks();
+//                    displayTracks();
                 }
                 case "Arrow" -> {
                     arrowImage.setRotate(arrowImage.getRotate() + 180);
                     sm.getTrackService().setReturnedTracks((ArrayList<Track>) sm.getTrackService().getReturnedTracks().reversed());
-                    displayTracks();
+//                    displayTracks();
                 }
             }
         }
@@ -246,6 +250,7 @@ public class AllTracksController extends ScreenControl {
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
 //        clearTracks();
 //        addResultsInfo();
+        System.out.println("DISPLAYING TRACKS");
         populateTracks(trackCardColors);
 //        addPagination();
     }
@@ -254,6 +259,7 @@ public class AllTracksController extends ScreenControl {
         int colorIndex = 0;
         currentTrackIndex = allTracksPagination.getCurrentPageIndex()*numTracksPerPage;
         maxTrackIndex = Math.min(currentTrackIndex+numTracksPerPage, sm.getTrackService().getReturnedTracks().size());
+        System.out.println("maxTrackIndex: " + maxTrackIndex);
 
         for (int i = currentTrackIndex; i < maxTrackIndex; i++) {
             Track track = sm.getTrackService().getReturnedTracks().get(i);
@@ -264,10 +270,23 @@ public class AllTracksController extends ScreenControl {
     }
 
     private void refreshResultsUI() {
+        System.out.println("REFRESHING");
+
         clearTracks();
-        displayTracks();
-        updateNumResultsLabel();
+        System.out.println("tracks cleared");
         updatePageCount();
+        System.out.println("page count updated");
+        displayTracks();
+        System.out.println("tracks displayed");
+        updateNumResultsLabel();
+        System.out.println("results label updated");
+
+        System.out.println("REFRESH COMPLETE");
+
+//        setPagination();
+//        displayTracks();
+//        setResultsInfo();
+
     }
 
     private void updateNumResultsLabel() {
@@ -300,12 +319,15 @@ public class AllTracksController extends ScreenControl {
     }
 
     private void updatePageCount() {
+//        paginationUpdating = true;
+        numTracks = sm.getTrackService().getReturnedTracks().size();
         int numPages = numTracks/numTracksPerPage;
         if (numTracks % numTracksPerPage != 0) {
             numPages += 1;
         }
-        System.out.println("Num pages: " + numPages);
+        settingPageCount = true;
         allTracksPagination.setPageCount(numPages);
+        settingPageCount = false;
     }
 
     /**
@@ -418,9 +440,18 @@ public class AllTracksController extends ScreenControl {
 
     private void setPagination() {
         this.allTracksPagination = new Pagination();
+        System.out.println(settingPageCount);
         updatePageCount();
+        System.out.println(settingPageCount);
         allTracksPagination.currentPageIndexProperty().addListener((obs, currentIndex, newIndex) -> {
-            refreshResultsUI();
+            System.out.println("PAGINATION CLICKED");
+            if (!settingPageCount) {
+                refreshResultsUI();
+            } else {
+                settingPageCount = false;
+            }
+
+            System.out.println("PAGINATION UPDATED");
             allTracksScrollPane.setVvalue(allTracksScrollPane.getVmin());
         });
         trackPreviewsVBox.getChildren().add(allTracksPagination);
@@ -432,6 +463,7 @@ public class AllTracksController extends ScreenControl {
         numResultsComboBox.setValue(numResultsComboBox.getItems().getFirst());
         numTracksPerPage = numResultsComboBox.getValue();
         numResultsComboBox.setOnAction(e -> {
+            System.out.println("#################################");
             numTracksPerPage = numResultsComboBox.getValue();
             refreshResultsUI();
         });
