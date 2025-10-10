@@ -1,0 +1,46 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+class ReviewProduct {
+}
+
+class ReviewBuilder {
+    - int id = 1;
+    - String trackName = null;
+    - String username = null;
+    - int stars = 0;
+    - String imageURL = null;
+    - String text = null;
+    - int numLikes = 0;
+    - int numFlags = 0;
+    - boolean likedByUser = false;
+    - boolean flaggedByUser = false;
+    - boolean isHidden = false;
+    - int duration = 1;
+    - ArrayList<Sighting> tags = new ArrayList<>();
+    - int track = 1;
+    --
+    + id(id)
+    + trackName()
+    + username()
+    + stars()
+    + imageURL()
+    + text()
+    + numLikes()
+    + numFlags()
+    + likedByUser()
+    + flaggedByUser()
+    + isHidden()
+    + duration()
+    + tags()
+    + track()
+    + build()
+}
+class Client {
+}
+
+Client ..> ReviewBuilder
+ReviewBuilder --> ReviewProduct
+
+@enduml
