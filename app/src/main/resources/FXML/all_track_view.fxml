@@ -7,7 +7,7 @@
 <?import javafx.scene.control.ContextMenu?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.Pagination?>
+<?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.SplitMenuButton?>
 <?import javafx.scene.control.TextField?>
@@ -25,37 +25,48 @@
          <children>
             <VBox VBox.vgrow="ALWAYS">
                <children>
-                  <HBox minHeight="-Infinity" prefHeight="75.0" prefWidth="200.0" VBox.vgrow="NEVER">
-                     <VBox.margin>
-                        <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
-                     </VBox.margin>
+                  <VBox alignment="CENTER" maxHeight="-Infinity" prefHeight="200.0" spacing="10.0" VBox.vgrow="NEVER">
                      <children>
-                        <TextField fx:id="searchBarAllTracks" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="95.0" prefWidth="1320.0" promptText="Kimiha | Search: " HBox.hgrow="ALWAYS">
-                           <font>
-                              <Font size="24.0" />
-                           </font>
-                           <contextMenu>
-                              <ContextMenu>
+                        <HBox minHeight="-Infinity" prefHeight="75.0" prefWidth="200.0" VBox.vgrow="NEVER">
+                           <children>
+                              <TextField fx:id="searchBarAllTracks" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="95.0" prefWidth="1320.0" promptText="Kimiha | Search: " HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                                 <contextMenu>
+                                    <ContextMenu>
+                                       <items>
+                                          <MenuItem mnemonicParsing="false" text="Unspecified Action" />
+                                       </items>
+                                    </ContextMenu>
+                                 </contextMenu>
+                              </TextField>
+                              <SplitMenuButton fx:id="sortingMenu" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="500.0" prefWidth="500.0" styleClass="filter-button" text="Tātari | Filter" textAlignment="CENTER" HBox.hgrow="SOMETIMES">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
                                  <items>
-                                    <MenuItem mnemonicParsing="false" text="Unspecified Action" />
+                                    <CheckMenuItem fx:id="easyFilter" mnemonicParsing="false" text="Easy" />
+                                    <CheckMenuItem fx:id="mediumFilter" mnemonicParsing="false" text="Intermediate" />
+                                    <CheckMenuItem fx:id="hardFilter" mnemonicParsing="false" text="Advanced" />
+                                    <CheckMenuItem fx:id="expertFilter" mnemonicParsing="false" text="Expert" />
                                  </items>
-                              </ContextMenu>
-                           </contextMenu>
-                        </TextField>
-                        <SplitMenuButton fx:id="sortingMenu" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="500.0" prefWidth="500.0" styleClass="filter-button" text="Tātari | Filter" textAlignment="CENTER" HBox.hgrow="SOMETIMES">
-                           <font>
-                              <Font size="24.0" />
-                           </font>
-                           <items>
-                              <CheckMenuItem fx:id="easyFilter" mnemonicParsing="false" text="Easy" />
-                              <CheckMenuItem fx:id="mediumFilter" mnemonicParsing="false" text="Intermediate" />
-                              <CheckMenuItem fx:id="hardFilter" mnemonicParsing="false" text="Advanced" />
-                              <CheckMenuItem fx:id="expertFilter" mnemonicParsing="false" text="Expert" />
-                           </items>
-                        </SplitMenuButton>
+                              </SplitMenuButton>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" minWidth="-Infinity" prefWidth="200.0" spacing="30.0" VBox.vgrow="NEVER">
+                           <children>
+                              <Label text="Search by:" />
+                              <RadioButton fx:id="searchByKeywordRadioButton" mnemonicParsing="false" text="Keyword" />
+                              <RadioButton fx:id="searchBySpeciesRadioButton" mnemonicParsing="false" text="Species" />
+                           </children>
+                        </HBox>
                      </children>
-                  </HBox>
-                  <BorderPane prefHeight="108.0" prefWidth="1378.0" style="-fx-background-color: #14251d;">
+                     <VBox.margin>
+                        <Insets bottom="55.0" left="55.0" right="55.0" top="55.0" />
+                     </VBox.margin>
+                  </VBox>
+                  <BorderPane prefHeight="108.0" prefWidth="1378.0" style="-fx-background-color: #14251d;" VBox.vgrow="NEVER">
                      <left>
                         <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="1284.0" BorderPane.alignment="CENTER">
                            <children>

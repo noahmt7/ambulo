@@ -43,7 +43,7 @@ public class ReviewServiceTest {
 
     @Test
     public void testParseReviewsFromJson() {
-        String json = "[{\"id\":7,\"username\":\"testuser\",\"stars\":3," +
+        String json = "[{\"id\":7,\"name\":\"Archer track\",\"username\":\"testuser\",\"stars\":3," +
                 "\"image\":\"testimage.jpg\",\"text\":\"Some descriptive text\"," +
                 "\"track\":1,\"liked\":true,\"flagged\":false,\"hidden\":false}]";
 
@@ -52,6 +52,7 @@ public class ReviewServiceTest {
 
         Assertions.assertEquals(1, reviews.size());
         Assertions.assertEquals(7, review.getId());
+        Assertions.assertEquals("Archer track", review.getTrackName());
         Assertions.assertEquals("testuser", review.getUsername());
         Assertions.assertEquals(3, review.getStars());
         Assertions.assertEquals("testimage.jpg", review.getImageURL());
