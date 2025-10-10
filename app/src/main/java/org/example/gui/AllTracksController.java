@@ -219,8 +219,8 @@ public class AllTracksController extends ScreenControl {
     }
 
     /**
-     * Make the cards for each of the Tracks
-     * Alternates through the given colours for the background
+     * Method checks if there are no results and sets a message if so
+     * Calls helper function {@link #populateTracks(List)}
      */
     private void displayTracks() {
         if (sm.getTrackService().getReturnedTracks().isEmpty()) {
@@ -235,6 +235,10 @@ public class AllTracksController extends ScreenControl {
         populateTracks(trackCardColors);
     }
 
+    /**
+     * Method iterates through the necessary indexes of the returned track list displays the tracks accordingly
+     * @param trackCardColors the colours used for the tracks backgrounds
+     */
     private void populateTracks(List<String> trackCardColors) {
         int colorIndex = 0;
         currentTrackIndex = allTracksPagination.getCurrentPageIndex()*numTracksPerPage;
@@ -249,6 +253,9 @@ public class AllTracksController extends ScreenControl {
         }
     }
 
+    /**
+     * Method calls all methods when a UI refresh is needed
+     */
     private void refreshResultsUI() {
         clearTracks();
         updatePageCount();
@@ -256,16 +263,19 @@ public class AllTracksController extends ScreenControl {
         updateNumResultsLabel();
     }
 
+    /**
+     * Method sets the new resultLabel text
+     */
     private void updateNumResultsLabel() {
         int currentPageIndex = allTracksPagination.getCurrentPageIndex() + 1;
         int maxPageIndex = allTracksPagination.getPageCount();
         resultsLabel.setText("Page " + currentPageIndex + "/" + maxPageIndex + ": Showing results " + (currentTrackIndex + 1) + "-" + maxTrackIndex + "/" + numTracks);
     }
 
-//    private void addResultsInfo() {
-//        resultsHBox.getChildren().addAll(resultsLabel, horizontalResultsInfoSpace, numResultsComboBox);
-//    }
-
+    /**
+     * Method sets up the result info space
+     * Calls helper functions {@link #updateNumResultsLabel()} and {@link #setNumResultsComboBox()}
+     */
     private void setResultsInfo() {
         this.horizontalResultsInfoSpace = new Region();
         HBox.setHgrow(horizontalResultsInfoSpace, Priority.ALWAYS);
@@ -279,16 +289,17 @@ public class AllTracksController extends ScreenControl {
         this.resultsHBox.getChildren().addAll(resultsLabel, horizontalResultsInfoSpace, rowsPerPageLabel, numResultsComboBox);
     }
 
-//    private void addPagination() {
-//        trackPreviewsInnerVBox.getChildren().add(allTracksPagination);
-//    }
-
+    /**
+     * Method clears all displayed tracks
+     */
     private void clearTracks() {
         trackPreviewsInnerVBox.getChildren().clear();
     }
 
+    /**
+     * Method updates how many pages are required to display all tracks
+     */
     private void updatePageCount() {
-//        paginationUpdating = true;
         numTracks = sm.getTrackService().getReturnedTracks().size();
         int numPages = numTracks/numTracksPerPage;
         if (numTracks % numTracksPerPage != 0) {
@@ -414,6 +425,10 @@ public class AllTracksController extends ScreenControl {
         return trackCardTextpaneScrollPane;
     }
 
+    /**
+     * Method sets up sort by combo box,
+     * and sets up on action for when the combo box is changed
+     */
     private void setSortBy() {
         sortByComboBox.setItems(FXCollections.observableArrayList("Name", "Duration"));
         sortByComboBox.setValue(sortByComboBox.getItems().getFirst());
@@ -424,6 +439,10 @@ public class AllTracksController extends ScreenControl {
         });
     }
 
+    /**
+     * Method sets up Pagination and creates listener for when clicked
+     * Listener checks if settingPageCount is false to call {@link #refreshResultsUI()}
+     */
     private void setPagination() {
         this.allTracksPagination = new Pagination();
         updatePageCount();
@@ -439,6 +458,10 @@ public class AllTracksController extends ScreenControl {
         trackPreviewsVBox.getChildren().add(allTracksPagination);
     }
 
+    /**
+     * Method sets up num results combo box,
+     * and sets up on action for when the combo box is changed
+     */
     private void setNumResultsComboBox() {
         this.numResultsComboBox = new ComboBox<>();
         numResultsComboBox.setItems(FXCollections.observableArrayList(25, 50, 100));
@@ -450,6 +473,9 @@ public class AllTracksController extends ScreenControl {
         });
     }
 
+    /**
+     * Method sets up styles for all result info labels and combobox
+     */
     private void setCSSResultsInfo() {
         resultsLabel.getStyleClass().add("results-label");
         numResultsComboBox.getStyleClass().add("results-combobox");
