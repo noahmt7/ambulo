@@ -12,11 +12,17 @@ public class LoginService {
     private final SystemManager systemManager;
 
     /**
-     * Constructor for SignupService
+     * Constructor for LoginService
      */
     public LoginService() {
         this.systemManager = SystemManager.getInstance();
+    }
 
+    /**
+     * Constructor for LoginService - for testing
+     */
+    public LoginService(SystemManager systemManager) {
+        this.systemManager = systemManager;
     }
 
     /**
@@ -48,9 +54,8 @@ public class LoginService {
      * Converts result JSON into User Object and stores it in the System manager by calling
      * {@link SystemManager#setUser(User)}
      */
-    private void storeCurrentUser() {
+    protected void storeCurrentUser() {
         JSONArray result = (JSONArray) new JSONTokener(SupabaseAuthHelper.javaGetCurrentUser()).nextValue();
-        //TODO: Add error checking if this doesn't work?
         JSONObject userJson = (JSONObject) result.get(0);
         User user = new User(userJson);
         systemManager.setUser(user);

@@ -39,6 +39,13 @@ public class ReviewService {
         this.systemManager = SystemManager.getInstance();
     }
 
+    /**
+     * Constructor for ReviewService - for testing
+     */
+    public ReviewService(SystemManager systemManager) {
+        this.systemManager = systemManager;
+    }
+
 
     public void setImage(Path imagePath) {this.selectedImage = imagePath;}
     public Path getImagePath() {
@@ -62,9 +69,7 @@ public class ReviewService {
 
 
 
-    public void resetSelectedImage() {
-        this.selectedImage = null;
-    }
+    public void resetSelectedImage() {this.selectedImage = null;}
 
     public ArrayList<Review> getDisplayReviews() {return trackReviews;}
 
@@ -497,7 +502,6 @@ public class ReviewService {
             return "N/A";
         }
         int rating = averageRating.getInt("averagerating");
-
 
         int MAX_STARS = 5;
         String stars = "★".repeat(rating) + "☆".repeat(MAX_STARS - rating);
