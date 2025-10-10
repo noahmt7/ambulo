@@ -436,6 +436,7 @@ public class ReviewService {
      * of sightings were only the id is given. The result of this id only list is stored in the integerSightings ArrayList
      **/
     private void convertSightingsToInteger() {
+        integerSightings.clear();
         for (String sighting : sightings) {
             for (Sighting species : species) {
                 if (species.getVernacularName().equals(sighting)) {

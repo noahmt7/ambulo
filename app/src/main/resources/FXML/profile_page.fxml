@@ -58,7 +58,7 @@
                      <children>
                         <HBox alignment="TOP_CENTER" prefHeight="78.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;" VBox.vgrow="NEVER">
                            <children>
-                              <Label prefHeight="29.0" text="Taonga | Badges">
+                              <Label prefHeight="29.0" text="Recent Badges">
                                  <HBox.margin>
                                     <Insets top="10.0" />
                                  </HBox.margin>
@@ -127,7 +127,7 @@
                               </ScrollPane>
                            </content>
                         </Tab>
-                        <Tab fx:id="myBadgesTab" style="-fx-background-color: #009053;" text="My Badges">
+                        <Tab fx:id="myBadgesTab" style="-fx-background-color: #009053;" text="Taonga | Badges">
                            <content>
                               <ScrollPane fx:id="myBadgesScrollPane" fitToWidth="true" hbarPolicy="NEVER" pannable="true">
                                  <content>
