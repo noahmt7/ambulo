@@ -111,7 +111,10 @@ public class AllTracksController extends ScreenControl {
             }
         });
 
-        arrowButton.setOnAction((e) -> sortingTracks("Arrow"));
+        arrowButton.setOnAction(e -> {
+            sortingTracks("Arrow");
+            refreshResultsUI();
+        });
         easyFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         mediumFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         hardFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
@@ -182,18 +185,14 @@ public class AllTracksController extends ScreenControl {
      */
     private void sortingTracks(String selected) {
         if (selected != null) {
-            ArrayList<Track> currentTracks = sm.getTrackService().getReturnedTracks();
             switch (selected) {
                 case "Duration" -> {
-                    currentTracks.sort(Comparator.comparing(Track::getDuration));
-                    sm.getTrackService().setReturnedTracks(currentTracks);
+                    sm.getTrackService().getReturnedTracks().sort(Comparator.comparing(Track::getDuration));
                     if (arrowImage.getRotate() != 90) {
                         ArrayList<Track> before = sm.getTrackService().getReturnedTracks();
                         Collections.reverse(before);
                         sm.getTrackService().setReturnedTracks(before);
                     }
-//                    trackPreviewsVBox.getChildren().clear();
-//                    displayTracks();
                 }
                 case "Name" -> {
                     // sorts alphabetically by name
@@ -204,14 +203,13 @@ public class AllTracksController extends ScreenControl {
                         Collections.reverse(before);
                         sm.getTrackService().setReturnedTracks(before);
                     }
-//                    trackPreviewsVBox.getChildren().clear();
-//                    displayTracks();
+
                 }
                 case "Arrow" -> {
                     arrowImage.setRotate((arrowImage.getRotate() + 180) % 360);
-                    sm.getTrackService().setReturnedTracks(sm.getTrackService().getReturnedTracks().reversed());
-//                    trackPreviewsVBox.getChildren().clear();
-//                    displayTracks();
+                    ArrayList<Track> before = sm.getTrackService().getReturnedTracks();
+                    Collections.reverse(before);
+                    sm.getTrackService().setReturnedTracks(before);
                 }
             }
         }
@@ -222,8 +220,7 @@ public class AllTracksController extends ScreenControl {
      * Alternates through the given colours for the background
      */
     private void displayTracks() {
-//        trackPreviewsVBox.getChildren().clear();
-        if (sm.getTrackService().getReturnedTracks().size() == 0) {
+        if (sm.getTrackService().getReturnedTracks().isEmpty()) {
             Label noTracksLabel = new Label("No Tracks Found.");
             noTracksLabel.setStyle("-fx-font-size: 50");
             trackPreviewsVBox.setAlignment(Pos.CENTER);
@@ -242,6 +239,7 @@ public class AllTracksController extends ScreenControl {
 
         for (int i = currentTrackIndex; i < maxTrackIndex; i++) {
             Track track = sm.getTrackService().getReturnedTracks().get(i);
+            System.out.println(track.getName());
             VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
             trackPreviewsInnerVBox.getChildren().add(newTrack);
             colorIndex = (colorIndex + 1) % trackCardColors.size();
@@ -249,29 +247,16 @@ public class AllTracksController extends ScreenControl {
     }
 
     private void refreshResultsUI() {
-        System.out.println("REFRESHING");
-
         clearTracks();
-        System.out.println("tracks cleared");
         updatePageCount();
-        System.out.println("page count updated");
         displayTracks();
-        System.out.println("tracks displayed");
         updateNumResultsLabel();
-        System.out.println("results label updated");
-
-        System.out.println("REFRESH COMPLETE");
-
-//        setPagination();
-//        displayTracks();
-//        setResultsInfo();
-
     }
 
     private void updateNumResultsLabel() {
         int currentPageIndex = allTracksPagination.getCurrentPageIndex() + 1;
         int maxPageIndex = allTracksPagination.getPageCount();
-        resultsLabel.setText("Page " + currentPageIndex + "/" + maxPageIndex + ": Showing results " + (currentTrackIndex+1) + "-" + maxTrackIndex + "/" + numTracks);
+        resultsLabel.setText("Page " + currentPageIndex + "/" + maxPageIndex + ": Showing results " + (currentTrackIndex + 1) + "-" + maxTrackIndex + "/" + numTracks);
     }
 
 //    private void addResultsInfo() {
@@ -321,7 +306,7 @@ public class AllTracksController extends ScreenControl {
         trackCard.setOnMouseClicked(event -> onTrackPreviewClicked(track));
         HBox trackCardImage = createTrackCardImage(track);
         VBox trackCardTextpane = createTrackCardTextpane(track);
-        HBox trackCardContent = createTrackCardContent(track, color);
+        HBox trackCardContent = createTrackCardContent(color);
         trackCardContent.getChildren().addAll(trackCardImage, trackCardTextpane);
         trackCard.getChildren().add(trackCardContent);
         return trackCard;
@@ -330,11 +315,10 @@ public class AllTracksController extends ScreenControl {
     /**
      * Helper function of {@link #createTrackCard(Track, String)}
      * Creates the HBox that stores all the Content of the Review card
-     * @param track the Review the new Review card is of
      * @param color the background color of the content HBox
      * @return an HBox which will contain all the content of the Review Card
      */
-    private HBox createTrackCardContent(Track track, String color) {
+    private HBox createTrackCardContent(String color) {
         HBox trackCardContent = new HBox();
         trackCardContent.getStyleClass().add("review-card__content");
         trackCardContent.setStyle("-fx-background-color: " + color + ";");
@@ -431,6 +415,7 @@ public class AllTracksController extends ScreenControl {
         sortByComboBox.setOnAction(e -> {
             String selected = sortByComboBox.getSelectionModel().getSelectedItem();
             sortingTracks(selected);
+            refreshResultsUI();
         });
     }
 
