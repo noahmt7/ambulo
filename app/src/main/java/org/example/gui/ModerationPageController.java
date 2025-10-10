@@ -73,7 +73,7 @@ public class ModerationPageController extends ScreenControl {
      * Method that removes the extended review from the StackPane when it is exited out of
      * @param extendedReview the VBox pane of the extended review
      */
-    void reviewClosed(VBox extendedReview) {
+    public void reviewClosed(VBox extendedReview) {
         moderationStackPane.getChildren().remove(extendedReview);
         allReviewsVBox.getChildren().clear();
         displayReviews();

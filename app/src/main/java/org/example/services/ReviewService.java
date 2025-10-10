@@ -21,14 +21,16 @@ public class ReviewService {
 
     private final SystemManager systemManager;
     private Path selectedImage;
-    private final ArrayList<String> sightings = new ArrayList<>();
-    private final ArrayList<Integer> integerSightings = new ArrayList<>();
+
+    private final Set<String> sightings = new HashSet<>();
+    private final Set<Integer> integerSightings = new HashSet<>();
     private final Set<String> availableToSight = new HashSet<>();
-    private final ArrayList<Sighting> species = new ArrayList<>();
-    private final ArrayList<String> speciesNames = new ArrayList<>();
+    private final Set<Sighting> species = new HashSet<>();
+    private final Set<String> speciesNames = new HashSet<>();
+
     private ArrayList<Review> trackReviews = new ArrayList<>();
-    int newReviewHours;
-    int newReviewMinutes;
+    private int newReviewHours;
+    private int newReviewMinutes;
 
     /**
      * Constructor for ReviewService
@@ -39,38 +41,26 @@ public class ReviewService {
 
 
     public void setImage(Path imagePath) {this.selectedImage = imagePath;}
-
     public Path getImagePath() {
         return selectedImage;
     }
 
-    public ArrayList<String> getSelectedSightings() {return sightings;}
+    public Set<String> getSightings() {return sightings;}
     public void addSighting(String sighting) {sightings.add(sighting);}
     public void removeSighting(String sighting) {sightings.remove(sighting);}
     public void clearSightings() {sightings.clear();}
-
     public Set<String> getAvailableToSight() {
         return availableToSight;
     }
-
-    public void addAvailableToSight(String sighting) {
-        availableToSight.add(sighting);
-    }
-
-    public void removeAvailableToSight(String sighting) {
-        availableToSight.remove(sighting);
-    }
-
-    public void setAvailableToSight(ArrayList<String> sightings) {
+    public void addAvailableToSight(String sighting) {availableToSight.add(sighting);}
+    public void removeAvailableToSight(String sighting) {availableToSight.remove(sighting);}
+    public void setAvailableToSight(Set<String> sightings) {
         availableToSight.clear();
         availableToSight.addAll(sightings);
     }
+    public Set<String> getSpeciesNames() {return speciesNames;}
 
-    public ArrayList<String> getSpeciesNames() {return speciesNames;}
-    public void addSpeciesName(String speciesName) {speciesNames.add(speciesName);}
 
-    public ArrayList<Sighting> getSpecies() {return species;}
-    public void addSpecies(Sighting newSpecies) {species.add(newSpecies);}
 
     public void resetSelectedImage() {
         this.selectedImage = null;
@@ -231,7 +221,7 @@ public class ReviewService {
         String newReviewId = SupabaseAuthHelper.javainsertReviewDB(newReview, imageType, trackId);
         convertSightingsToInteger();
         Integer[] kotlinSightings = integerSightings.toArray(new Integer[0]);
-        SupabaseAuthHelper.javainsertSightingDB(kotlinSightings, Integer.parseInt(newReviewId));
+        SupabaseAuthHelper.javaInsertSightingDB(kotlinSightings, Integer.parseInt(newReviewId));
         return Integer.parseInt(newReviewId);
     }
 
@@ -240,10 +230,8 @@ public class ReviewService {
      * This method gets all the species in the database and uses their vernacular (common) names and unpacks a JSON Array
      * to populate a species hashMap. This hashmap is needed so that a user can select a species for a sighting on their
      * review and the id of that species is uploaded into the DB (rather than just the name).
-     * @param firstTime This boolean signifies if this is the first time the application has called this method. It is
-     *                  only during the first time that we initialise the availableToSight list
      **/
-    public void getInitialSpecies(boolean firstTime) {
+    public void getInitialSpecies() {
         var result = SupabaseAuthHelper.javaQueryDB("get_all_species");
         JSONArray allSpecies = new JSONArray(result);
 
@@ -252,9 +240,6 @@ public class ReviewService {
             int speciesId = speciesObject.getInt("species_id");
             String speciesVernacularName = speciesObject.getString("vernacular");
             speciesNames.add(speciesVernacularName);
-            if (firstTime) {
-                availableToSight.add(speciesVernacularName);
-            }
             String speciesScientificName = speciesObject.getString("scientific");
 
             species.add(new Sighting(speciesId, speciesVernacularName, speciesScientificName, null));
@@ -427,8 +412,12 @@ public class ReviewService {
     public String sightingsToString() {
         String result = "";
         if (sightings.size() > 5) {
-            for (String sighting : sightings.subList(0, 4)) {
-                result += sighting + ", ";
+            int numSightingsToShow = 0;
+            for (String sighting : sightings) {
+                if (numSightingsToShow < 5) {
+                    result += sighting + ", ";
+                }
+                numSightingsToShow++;
             }
             result = result.substring(0, result.length() - 2) + "...";
             return result;
@@ -513,6 +502,13 @@ public class ReviewService {
         String stars = "★".repeat(rating) + "☆".repeat(MAX_STARS - rating);
 
         return stars;
+    }
+
+
+    public void setAvailableToDiffOfAllAndSighted() {
+        Set<String> currSpeciesNames = speciesNames;
+        currSpeciesNames.removeAll(sightings);
+        setAvailableToSight(currSpeciesNames);
     }
 
 }
