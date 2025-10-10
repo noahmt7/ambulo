@@ -458,6 +458,7 @@ public class AllTracksController extends ScreenControl {
 
             allTracksScrollPane.setVvalue(allTracksScrollPane.getVmin());
         });
+
         trackPreviewsVBox.getChildren().add(allTracksPagination);
     }
 
@@ -483,8 +484,11 @@ public class AllTracksController extends ScreenControl {
         resultsLabel.getStyleClass().add("results-label");
         numResultsComboBox.getStyleClass().add("results-combobox");
         rowsPerPageLabel.getStyleClass().add("rows-per-page-label");
+        allTracksPagination.getStyleClass().add("all-tracks-pagination");
+
         HBox.setMargin(resultsLabel, new Insets(44, 0, 0, 62));
         HBox.setMargin(numResultsComboBox, new Insets(35, 62, 0, 0));
         HBox.setMargin(rowsPerPageLabel, new Insets(44, 15, 0, 0));
+
     }
 }

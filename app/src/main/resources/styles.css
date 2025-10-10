@@ -161,3 +161,9 @@
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-size: 22;
 }
+
+.all-tracks-pagination {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 28;
+    -fx-padding: 15;
+}
