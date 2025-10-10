@@ -1,0 +1,435 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam groupInheritance 5
+
+package database {
+    class SupabaseAuthHelper <<Kotlin>> {
+        -val SUPABASE_URL
+        -val SUPABASE_ANON_KEY
+        +void javaSignUpCall(String, String, String)
+        +void javaLoginCall(String, String)
+        +void javaLogOutCall()
+        +String javaQueryDB(String)
+        +String javaQueryDBTopSightings(String, Int)
+        +Mono<String> javaSearchTracks(String, String, List<String>)
+        +Mono<String> javaQueryDBTrackID(String, Int)
+        +JsonObject mapToJson(String, List<String>)
+        +String getJwtToken()
+        +String javaGetCurrentUser()
+        +String javaIsUsernameTaken(String)
+        +String javaGetUserReviews(String)
+        +Int javaGetReviewLikes(Int)
+        +void javaInsertSightingDB(Array<Int>, Int)
+        +String javaInsertReviewDB(Review, String, Int)
+        +String getSupabaseURL()
+        +String javaGetTrackReviews(Int, String)
+        +void javaLikeReview(Int, String)
+        +void javaUnlikeReview(Int, String)
+        +void javaFlagReview(Int, String)
+        +void javaUnflagReview(Int, String)
+        +String javaGetReviewSightings(Int)
+        +String javaGetFeaturedReviews(String)
+        +void javaDeleteAllFlagsForReview(Int)
+        +void javaDeleteReview(Int)
+        +String javaGetMostLikedReviewImage(Int)
+        +String javaGetAverageTrackDuration(Int)
+        +String javaGetAverageTrackRating(Int)
+        +void javaInsertNewSpecies(Sighting)
+        +String javaSpeciesIsNew(String)
+        +String javaGetUserBadges(String)
+    }
+
+    class SupabaseBuckets {
+        {static} -HttpClient client
+        {static} +String bucketGet(String)
+        {static} +void bucketPost(Path, String, int)
+        {static} +void correctImageRotation(String, ImageView, boolean)
+    }
+}
+
+package gui {
+
+    abstract class ScreenControl {
+        #VBox createReviewCard(Review, String, Boolean, ScreenControl)
+        -Button createReviewButton(ScreenControl, Review, String)
+        -HBox createReviewCardContent(String)
+        -HBox createReviewCardImage(Review)
+        -VBox createReviewCardTextpane(Review, Boolean, ScreenControl, String)
+        -HBox setLikes(Review)
+        -HBox createReviewEvaluation(Review, VBox)
+        -void setEvaluationButtonOnActions(Review, Button, Button, VBox)
+        -void evaluationButtonClicked(VBox)
+        -ScrollPane createReviewCardTextScrollPane()
+        -VBox addSightings(ArrayList<Sighting>, boolean)
+        -FlowPane individualSightingAdd(String, String, FlowPane)
+        -FlowPane addExtraSighting(FlowPane)
+        -HBox createReviewCardMenu(Review, ScreenControl, String, Boolean)
+        -Button createLikeButton(Review, Label)
+        -Button createFlagButton(Review)
+        -void onLikeButtonClicked(Review, Button, Label)
+        -void updateLikeButton(Review, Button)
+        -void onFlagButtonClicked(Review, Button)
+        -void updateFlagButton(Review, Button)
+        +VBox createExtendedReview(Review, String, ScreenControl)
+        -VBox extendedTextVBox(Review)
+        -ScrollPane createExtReviewScrollPane()
+        -VBox createExtReviewOverallVBox(String)
+        -VBox createExtReviewImageBox(Review)
+        -VBox createExtReviewSightings(Review)
+        -Button createExtReviewExitButton(VBox, ScreenControl)
+        -void exitReview(VBox, ScreenControl)
+    }
+
+    class AllTracksController {
+        List<String> selectedFilters
+        String currentSearch
+
+        -void updateFilters()
+        -void searchTracks(String)
+        -void onTrackPreviewClicked(Track)
+        -void sortingTracks(String)
+        -void displayTracks(VBox)
+        -VBox createTrackCard(Track, String)
+        -HBox createTrackCardContent(String)
+        -HBox createTrackCardImage(Track)
+        -VBox createTrackCardTextPane(Track)
+        -ScrollPane createTrackCardTextScrollPane()
+    }
+
+    class LandingPageController {
+        int numberOfReviews
+        int currentIndex
+
+        +void loadReview()
+        +void setReviews()
+        +void setEventHandlers()
+        +void showFirstReview()
+        +void prevReview()
+        +void nextReview()
+    }
+
+    class LoginController {
+        +void onLogInClicked()
+    }
+
+    class ProfileController {
+        -void onLogOutClicked()
+        -void displayReviews(List<Review>, Vbox)
+        -void setModerationButton()
+        -void displayBadges()
+        -void setupBadgeGrid(ArrayList<Badge>)
+        -void addBadgesToTop3(Badge, Badge, Badge)
+    }
+
+    class SignupController {
+        +void onSignUpClicked()
+    }
+
+    class SignupLoginController {
+        +void onLogInClicked()
+        +void onSignUpClicked()
+    }
+
+    class TrackPageController {
+        -WebEngine mapWebEngine
+        -JSObject javaScriptConnector
+        -JavaScriptBridge javaScriptBridge
+        -boolean isFirstTime
+
+        -void updateTrackInfo()
+        +void onPostButtonClick()
+        +void onContinueButtonClick()
+        +void onBackButtonClick()
+        +void onUploadButtonClick()
+        +void onAddSightingButtonClick()
+        +void onClearSightingButtonClick()
+        +void onSelectSightingsButtonClick()
+        +void onAddMySightingButtonClick()
+        +void onRemoveMySightingButtonClick()
+        +void onClearMySightingsButtonClick()
+        +void onNewSpeciesButtonClick()
+        +void onSearchSpeciesButtonClick()
+        -void displayCurrentSightings(String, boolean)
+        +void onRefreshButtonClick()
+        -void displayReviews(List<Review>)
+        +void reviewClicked(VBox)
+        +void reviewClosed(VBox)
+        -void initMap()
+        -void displayTopSightings()
+        -VBox creatingIndividualTopSightings()
+        -VBox createAllSightingsButton()
+        -void displayAllSightings()
+        -ScrollPane createSightingsScrollPane()
+        -VBox createSightingsVBox()
+        -VBox createOverallSightingsValues(VBox)
+        -VBox createIndividualSightings(int, VBox, Map<Sighting, String>, boolean)
+        -Button createOverallSightingsExitButton(VBox)
+    }
+
+    class ModerationPageController {
+        -void displayReviews()
+        +void reviewClicked(VBox)
+        +void reviewClosed(VBox)
+    }
+}
+
+package models {
+    class User {
+        -String id
+        -String email
+        -String username
+        -String createdAt
+        -String profileImageURL
+        -String role
+    }
+
+    class Track {
+        -int id
+        -String name
+        -String description
+        -String difficulty
+        -int duration
+        -Double longitude
+        -Double latitude
+        -String imageURL
+        -int matches
+    }
+
+    class Review {
+        -int id
+        -String trackName
+        -String username
+        -int stars
+        -String imageURL
+        -String text
+        -int track
+        -int numLikes
+        -int numFlags
+        -boolean likedByUser
+        -boolean flaggedByUser
+        -boolean isHidden
+        -int duration
+        -ArrayList<ArrayList<String>> tags
+
+'        {static} +class Builder
+    }
+
+    class Sighting {
+        -int id
+        -String vernacularName
+        -String teReoTranslation
+        -String scientificName
+
+        +String toString()
+    }
+
+    class Badge {
+        -int id
+        -String title
+        -String description
+        -String imageName
+    }
+
+}
+
+package services {
+    class JavaScriptBridge {
+        {static} -Logger log
+        -TrackLocationInterface trackLocationInterface
+    }
+
+    class LoginService {
+        +void ValidateCredentials(String, String)
+        +void attemptLogin(String, String)
+        +void storeCurrentUser()
+    }
+
+    class ProfileService {
+        -ArrayList<Review> userReviews
+        -ArrayList<Badge> userOwnedBadges
+
+        +void storeUserReviews()
+        +void getUserBadges()
+        +void logOutUser()
+    }
+
+    class ReviewService {
+        -Path selectedImage
+        -ArrayList<String> sightings
+        -ArrayList<Integer> integerSightings
+        -Set<String> availableToSight
+        -ArrayList<Sighting> species
+        -ArrayList<String> speciesName
+        -ArrayList<Review> trackReviews
+        -int newReviewHours
+        -int newReviewMinutes
+
+        +String checkDuration(String, String)
+        +String checkComment(String)
+        +void processReview(double, String, int)
+        +void uploadImage()
+        +int writeReviewtoDatabase(Review, String, int)
+        +void getInitialSpecies(boolean)
+        +ArrayList<Review> parseReviewsFromJson(String)
+        +void toggleLikeStatus(Review)
+        +void updateDatabaseLikeStatus(Review)
+        +void updateNumLikes(Review)
+        +void toggleFlagStatus(Review)
+        +boolean underUploadSize()
+        +String sightingsToString()
+        -void convertSightingsToInteger()
+        +String getAverageTrackDuration(int)
+        +String getAverageTrackRating(int)
+    }
+
+    class TrackService {
+        -ArrayList<Track> returnedTracks
+        -Track currentTrack
+        -Map<Sighting, String> currentSightings
+
+        +ArrayList<Track> getAllTracks()
+        +void getTracksWithName(String, List<String>)
+        +void getTracksWithSpecies(String, List<String>)
+        +void parseTracksFromJson(String)
+        +String getFormattedDuration(Track)
+        +Track getTrackWithID(int)
+        +Map<Sighting, String> getTopSightings()
+        +String getMostLikedReviewImage(int)
+    }
+
+    class SignupService {
+        -String alphanumeric
+        -Pattern pattern
+
+        +void validateCredentials(String, String, String)
+        +void validateUsername(String)
+        +void attemptSignup(String, String, String)
+        +void storeCurrentUser()
+    }
+
+    class LandingService {
+        -int numFeaturedReviews
+
+        +ArrayList<Review> getFeaturedReviews()
+    }
+
+    class ModerationService {
+        +ArrayList<Review> getFlaggedReviews()
+    }
+
+    class SightingService {
+        +Sighting newSpecies
+        +String suggestSpeciesEndpoint
+        +String vernacularNameEndpoint
+
+        +boolean validSpecies(String)
+        -boolean callSpeciesSuggestAPI(String)
+        -void callVernacularNamingAPI(int)
+        -String callAPI(String, String)
+        +void uploadSpeciesToDB()
+        +boolean speciesIsTaken(String)
+    }
+
+}
+
+package exceptions {
+    class InvalidInputException << (E, red) Exception >>
+}
+
+
+class ScreenNavigator {
+    {static} -Stage currentStage
+
+    -void signupProfileCheck()
+    -void allTracksCheck()
+    #void updateProfileButton()
+    +void launchLandingPage()
+    +void launchAllTracksPage()
+    +void launchSignupLoginPage()
+    +void launchProfilePage()
+    +void launchLoginPage()
+    +void launchTrackPage()
+    +void launchSignupPage()
+    +void launchModerationPage()
+    +void launchPage(ScreenControl)
+}
+
+note right of ScreenNavigator: ScreenNavigator loads all the controller classes
+
+class FXAppEntry
+
+class SystemManager {
+    {static} -Boolean signedIn
+    {static} -Track selectedTrack
+    -User user
+}
+
+class App {
+    {static} +void main(String[])
+}
+
+
+ScreenControl <|.. AllTracksController
+ScreenControl <|.. LandingPageController
+ScreenControl <|.. LoginController
+ScreenControl <|.. ProfileController
+ScreenControl <|.. SignupController
+ScreenControl <|.. SignupLoginController
+ScreenControl <|.. TrackPageController
+ScreenControl <|.. ModerationPageController
+
+AllTracksController "1" --o "1" SystemManager
+LandingPageController "1" --o "1" SystemManager
+LoginController "1" --o "1" SystemManager
+ProfileController "1" --o "1" SystemManager
+SignupController "1" --o "1" SystemManager
+SignupLoginController "1" --o "1" SystemManager
+TrackPageController "1" --o "1" SystemManager
+ModerationPageController "1" --o "1" SystemManager
+
+LoginService "1" --> "1" SupabaseAuthHelper
+ProfileService "1" --> "1" SupabaseAuthHelper
+ReviewService "1" --> "1" SupabaseAuthHelper
+TrackService "1" --> "1" SupabaseAuthHelper
+SignupService "1" --> "1" SupabaseAuthHelper
+LandingService "1" --> "1" SupabaseAuthHelper
+ModerationService "1" --> "1" SupabaseAuthHelper
+SightingService "1" --> "1" SupabaseAuthHelper
+ReviewService "1" --> "1" SupabaseBuckets
+
+AllTracksController "1" --> "1" SupabaseBuckets
+ScreenControl "1" --> "1" SupabaseBuckets
+
+
+ReviewService ..> InvalidInputException
+
+TrackPageController "1" --o "1" JavaScriptBridge
+
+SystemManager "1" -d--* "1" ReviewService
+SystemManager "1" -d--* "1" TrackService
+SystemManager "1" -d--* "1" ProfileService
+SystemManager "1" -d--* "1" LoginService
+SystemManager "1" -d--* "1" SignupService
+SystemManager "1" -d--* "1" LandingService
+SystemManager "1" -d--* "1" SightingService
+SystemManager "1" -d--* "1" ModerationService
+
+
+SystemManager "1" --* "1" Track
+SystemManager "1" --* "1" User
+ModerationService "1" --* "1" Review
+TrackService "1" --* "1" Track
+TrackService "1" --* "1" Sighting
+SightingService "1" --* "1" Sighting
+ProfileService "1" --* "1" Review
+ProfileService "1" --* "1" Badge
+ReviewService "1" --* "1" Review
+ReviewService "1" --* "1" Sighting
+
+FXAppEntry "1" *-- "1" App
+ScreenNavigator "1" *-- "1" FXAppEntry
+SystemManager "1" *-l- "1" ScreenNavigator
+
+
+@enduml
