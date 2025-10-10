@@ -15,7 +15,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.web.WebView?>
 
-<StackPane fx:id="trackStackPane" stylesheets="@../Styles/track_page.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
+<StackPane fx:id="trackStackPane" stylesheets="@../Styles/track_page.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.TrackPageController">
    <children>
       <VBox fx:id="individualTrackPageVbox" stylesheets="@../styles.css" visible="false">
          <children>

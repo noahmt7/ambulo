@@ -22,8 +22,6 @@ public class SignupLoginController extends ScreenControl {
      **/
     @Override
     public void init(Stage stage) {
-        System.out.println("Initializing SignUp/ LogIn Controller");
-
     }
 
     @Override

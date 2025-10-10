@@ -40,7 +40,6 @@ public class SightingService {
             uploadSpeciesToDB();
             sm.getReviewService().addSpecies(newSpecies);
             sm.getReviewService().addSpeciesName(newSpecies.getVernacularName());
-            System.out.println("Species successfully added: " + newSpecies.toString());
             return true;
         } else {
             return false;
@@ -66,8 +65,6 @@ public class SightingService {
                 JSONObject speciesDetails = returnedSpecies.getJSONObject(0);
                 int speciesNameKey = speciesDetails.getInt("key");
                 String returnedSpeciesName = speciesDetails.getString("species");
-                System.out.println("Extracted key: " + speciesNameKey);
-                System.out.println("Extracted species: " + returnedSpeciesName);
                 newSpecies.setScientificName(returnedSpeciesName);
                 callVernacularNamingAPI(speciesNameKey);
                 return true;
@@ -163,7 +160,6 @@ public class SightingService {
      **/
     public boolean speciesIsTaken(String enteredSpeciesName) {
         boolean queryResult = Boolean.parseBoolean(SupabaseAuthHelper.javaSpeciesIsNew(enteredSpeciesName));
-        System.out.println("Species " + enteredSpeciesName + " in DB: " + queryResult);
         return queryResult;
     }
 

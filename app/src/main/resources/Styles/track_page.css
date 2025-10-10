@@ -3,12 +3,12 @@
  ------------------------------ */
 @font-face {
     font-family: Atkinson Hyperlegible;
-    src: url("Fonts/AtkinsonHyperlegible-Regular.ttf");
+    src: url("../Fonts/AtkinsonHyperlegible-Regular.ttf");
 }
 
 @font-face {
     font-family: Atkinson Hyperlegible Bold;
-    src: url("Fonts/AtkinsonHyperlegible-Bold.ttf");
+    src: url("../Fonts/AtkinsonHyperlegible-Bold.ttf");
 }
 
 /* ------------------------------
@@ -286,7 +286,7 @@
 }
 
 .overall-sightings__main-text {
-    -fx-alignment: Pos.TOP_CENTER;
+    -fx-alignment: top-center;
     -fx-spacing: 30px;
 }
 

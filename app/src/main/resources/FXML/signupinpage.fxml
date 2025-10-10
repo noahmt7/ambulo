@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<ScrollPane stylesheets="@../Styles/signup_login.css" fitToHeight="true" fitToWidth="true" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.SignupLoginController">
+<ScrollPane stylesheets="@../Styles/signup_login.css" fitToHeight="true" fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.SignupLoginController">
    <content>
       <StackPane prefHeight="150.0" prefWidth="200.0">
          <children>
@@ -21,7 +21,7 @@
                      <children>
                         <HBox prefHeight="630.0" prefWidth="1240.0" style="-fx-background-color: #b4df71; -fx-background-radius: 120;">
                            <children>
-                              <VBox prefHeight="826.0" prefWidth="792.0" style="-fx-background-image: 2;">
+                              <VBox prefHeight="826.0" prefWidth="792.0">
                                  <children>
                                     <ImageView fitHeight="630.0" fitWidth="541.0" pickOnBounds="true" preserveRatio="true">
                                        <image>

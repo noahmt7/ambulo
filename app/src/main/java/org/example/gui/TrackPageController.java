@@ -147,13 +147,9 @@ public class TrackPageController extends ScreenControl {
      **/
     @FXML
     public void onPostButtonClick() {
-        if (SystemManager.getInstance().getUser() != null) {
-            individualTrackPageVbox.setVisible(false);
-            writeReviewVbox.setVisible(true);
-            sightingsVbox.setVisible(false);
-        } else {
-            System.out.println("You are not logged in");
-        }
+        individualTrackPageVbox.setVisible(false);
+        writeReviewVbox.setVisible(true);
+        sightingsVbox.setVisible(false);
     }
 
 
