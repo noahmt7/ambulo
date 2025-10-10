@@ -168,6 +168,9 @@ SystemManager "1" -d--* "1" TrackService
 SystemManager "1" -d--* "1" ProfileService
 SystemManager "1" -d--* "1" LoginService
 SystemManager "1" -d--* "1" SignupService
+SystemManager "1" -d--* "1" ModerationService
+SystemManager "1" -d--* "1" SightingService
+SystemManager "1" -d--* "1" LandingService
 
 SystemManager "1" --* "1" Track
 SystemManager "1" --* "1" User
