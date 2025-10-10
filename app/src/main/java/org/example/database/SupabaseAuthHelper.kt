@@ -14,6 +14,7 @@ import io.github.jan.supabase.postgrest.rpc
 import kotlinx.coroutines.reactor.mono
 import kotlinx.serialization.json.*
 import org.example.models.Review
+import org.example.models.Sighting
 import reactor.core.publisher.Mono
 import java.util.*
 
@@ -137,9 +138,9 @@ object SupabaseAuthHelper {
      */
     @JvmStatic
     fun javaLogOutCall() {
-        runBlocking {
+       runBlocking {
             logOut()
-        }
+       }
     }
 
     /**
@@ -310,7 +311,7 @@ object SupabaseAuthHelper {
             try {
                 val userId = session.user?.id
                 val result = supabase.postgrest.rpc(
-                    function = "select_user_with_id",
+                    function = "new_select_user_with_id",
                     parameters = buildJsonObject {
                         put("user_id", userId)
                     }
@@ -393,7 +394,7 @@ object SupabaseAuthHelper {
     suspend fun getUserReviews(userId: String): String {
         try {
             val result = supabase.postgrest.rpc(
-                function = "get_user_reviews",
+                function = "test_get_user_reviews",
                 parameters = buildJsonObject {
                     put("user_id", userId)
                 }
@@ -585,7 +586,7 @@ object SupabaseAuthHelper {
     suspend fun getTrackReviews(trackId: Int, userId: String): String {
         try {
             val result = supabase.postgrest.rpc(
-                function = "get_track_reviews",
+                function = "test_get_track_reviews",
                 parameters = buildJsonObject {
                     put("track_id", trackId)
                     put("user_id", userId)
@@ -820,6 +821,74 @@ object SupabaseAuthHelper {
     }
 
     /**
+     * Allows [deleteAllFlagsForReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaDeleteAllFlagsForReview(reviewId: Int) {
+        runBlocking {
+            deleteAllFlagsForReview(reviewId)
+        }
+    }
+
+    /**
+     * Calls the database function delete_all_flags_for_review to delete all flags for the relevant review
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    suspend fun deleteAllFlagsForReview(reviewId: Int) {
+        try {
+            supabase.postgrest.rpc(
+                function = "delete_all_flags_for_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [deleteAllFlagsForReview] to be called by a Java Class
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    fun javaDeleteReview(reviewId: Int) {
+        runBlocking {
+            deleteReview(reviewId)
+        }
+    }
+
+    /**
+     * Calls the database function delete_review to delete the relevant review
+     *
+     * @param reviewId the given review id
+     */
+    @JvmStatic
+    suspend fun deleteReview(reviewId: Int) {
+        try {
+            supabase.postgrest.rpc(
+                function = "delete_review",
+                parameters = buildJsonObject {
+                    put("review_id", reviewId)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
      * Calls the database function get_most_liked_review_image
      * to get the image for the most liked review for a given track
      *
@@ -926,6 +995,115 @@ object SupabaseAuthHelper {
             throw java.lang.IllegalArgumentException(e.errorDescription)
         } catch (e: PostgrestRestException) {
             throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+        }
+    }
+
+
+    /**
+     * Inserts a new species into the species table based off the users input
+     * @param newSpecies The species which is being inserted. This is of type Sighting because it includes both the
+     *                   scientific and vernacular names in a single object
+     **/
+    @JvmStatic
+    suspend fun insertNewSpecies(newSpecies: Sighting) {
+        try {
+            supabase.postgrest.rpc(
+                function = "add_new_species",
+                parameters = buildJsonObject {
+                    put("scientificname", newSpecies.scientificName)
+                    put("vernacularname", newSpecies.vernacularName)
+                }
+            )
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+    /**
+     * Allows [insertNewSpecies] to be called from Java classes
+     *
+     * @param newSpecies The species which is being inserted into the species table
+     **/
+    @JvmStatic
+    fun javaInsertNewSpecies(newSpecies: Sighting) {
+        return runBlocking {
+            insertNewSpecies(newSpecies)
+        }
+    }
+
+
+    /**
+     * Allows [SpeciesIsNew] to be called from Java classes
+     *
+     * @param newSpecies The species which is being inserted into the species table
+     **/
+    @JvmStatic
+    fun javaSpeciesIsNew(newSpecies: String): String{
+        return runBlocking {
+            SpeciesIsNew(newSpecies)
+        }
+    }
+
+
+    /**
+     * Given a species scientific name, check if it is already in the species table.
+     *
+     * @param checkingSpecies the given species which we are checking if it exists
+     */
+    private suspend fun SpeciesIsNew(checkingSpecies: String): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "species_is_new",
+                parameters = buildJsonObject {
+                    put("checkingspecies", checkingSpecies)
+                }
+            )
+            return result.data
+
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException("Something went wrong. Try again later.")
+        }
+    }
+
+
+    /**
+     * This method gets all the badges that a user owns/has unlocked.
+     *
+     * @param userId This a string containing the uuid of the current user
+     **/
+    @JvmStatic
+    suspend fun getUserBadges(userId: String): String {
+        try {
+            val result = supabase.postgrest.rpc(
+                function = "get_user_badges",
+                parameters = buildJsonObject {
+                    put("user_id", userId)
+                }
+            )
+            return result.data
+        } catch (e: AuthRestException) {
+            throw java.lang.IllegalArgumentException(e.errorDescription)
+        } catch (e: PostgrestRestException) {
+            throw java.lang.IllegalArgumentException(e.message)
+        }
+    }
+
+
+    /**
+     * Allows [getUserBadges] to be called from Java classes
+     *
+     * @param userId A string containing the current user uuid which is needed to retrieve all the badges that are owned
+     *               by that user
+     **/
+    @JvmStatic
+    fun javaGetUserBadges(userId: String): String {
+        return runBlocking {
+            getUserBadges(userId)
         }
     }
 }

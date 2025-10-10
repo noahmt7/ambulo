@@ -15,15 +15,17 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.*;
 
 public class ReviewService {
 
     private final SystemManager systemManager;
     private Path selectedImage;
-    private final ArrayList<Integer> sightings = new ArrayList<>();
-    private final HashMap<String, Integer> species = new HashMap<>();
+    private final ArrayList<String> sightings = new ArrayList<>();
+    private final ArrayList<Integer> integerSightings = new ArrayList<>();
+    private final Set<String> availableToSight = new HashSet<>();
+    private final ArrayList<Sighting> species = new ArrayList<>();
+    private final ArrayList<String> speciesNames = new ArrayList<>();
     private ArrayList<Review> trackReviews = new ArrayList<>();
     int newReviewHours;
     int newReviewMinutes;
@@ -42,11 +44,33 @@ public class ReviewService {
         return selectedImage;
     }
 
-    public void addSighting(String sighting) {sightings.add(species.get(sighting));}
-
+    public ArrayList<String> getSelectedSightings() {return sightings;}
+    public void addSighting(String sighting) {sightings.add(sighting);}
+    public void removeSighting(String sighting) {sightings.remove(sighting);}
     public void clearSightings() {sightings.clear();}
 
-    public HashMap<String, Integer> getSpecies() {return species;}
+    public Set<String> getAvailableToSight() {
+        return availableToSight;
+    }
+
+    public void addAvailableToSight(String sighting) {
+        availableToSight.add(sighting);
+    }
+
+    public void removeAvailableToSight(String sighting) {
+        availableToSight.remove(sighting);
+    }
+
+    public void setAvailableToSight(ArrayList<String> sightings) {
+        availableToSight.clear();
+        availableToSight.addAll(sightings);
+    }
+
+    public ArrayList<String> getSpeciesNames() {return speciesNames;}
+    public void addSpeciesName(String speciesName) {speciesNames.add(speciesName);}
+
+    public ArrayList<Sighting> getSpecies() {return species;}
+    public void addSpecies(Sighting newSpecies) {species.add(newSpecies);}
 
     public void resetSelectedImage() {
         this.selectedImage = null;
@@ -205,7 +229,8 @@ public class ReviewService {
      **/
     public int writeReviewtoDatabase(Review newReview, String imageType, int trackId) {
         String newReviewId = SupabaseAuthHelper.javainsertReviewDB(newReview, imageType, trackId);
-        Integer[] kotlinSightings = sightings.toArray(new Integer[0]);
+        convertSightingsToInteger();
+        Integer[] kotlinSightings = integerSightings.toArray(new Integer[0]);
         SupabaseAuthHelper.javainsertSightingDB(kotlinSightings, Integer.parseInt(newReviewId));
         return Integer.parseInt(newReviewId);
     }
@@ -215,15 +240,24 @@ public class ReviewService {
      * This method gets all the species in the database and uses their vernacular (common) names and unpacks a JSON Array
      * to populate a species hashMap. This hashmap is needed so that a user can select a species for a sighting on their
      * review and the id of that species is uploaded into the DB (rather than just the name).
+     * @param firstTime This boolean signifies if this is the first time the application has called this method. It is
+     *                  only during the first time that we initialise the availableToSight list
      **/
-    public void getInitialSpecies() {
-        var result = SupabaseAuthHelper.javaQueryDB("get_vernacular_names");
-        JSONArray speciesNames = new JSONArray(result);
+    public void getInitialSpecies(boolean firstTime) {
+        var result = SupabaseAuthHelper.javaQueryDB("get_all_species");
+        JSONArray allSpecies = new JSONArray(result);
 
-        for (int i = 0; i < speciesNames.length(); i++) {
-            JSONObject speciesName = speciesNames.getJSONObject(i);
+        for (int i = 0; i < allSpecies.length(); i++) {
+            JSONObject speciesObject = allSpecies.getJSONObject(i);
+            int speciesId = speciesObject.getInt("species_id");
+            String speciesVernacularName = speciesObject.getString("vernacular");
+            speciesNames.add(speciesVernacularName);
+            if (firstTime) {
+                availableToSight.add(speciesVernacularName);
+            }
+            String speciesScientificName = speciesObject.getString("scientific");
 
-            species.put(speciesName.getString("vernacular"), speciesName.getInt("species_id"));
+            species.add(new Sighting(speciesId, speciesVernacularName, speciesScientificName, null));
         }
     }
 
@@ -245,6 +279,7 @@ public class ReviewService {
             int reviewId = reviewRow.getInt("id");
             Review review = new Review.Builder()
                     .id(reviewId)
+                    .trackName(reviewRow.getString("name"))
                     .username(reviewRow.getString("username"))
                     .stars(reviewRow.getInt("stars"))
                     .imageURL(reviewRow.getString("image"))
@@ -352,7 +387,7 @@ public class ReviewService {
         JSONArray sightings = new JSONArray(result);
         ArrayList<Sighting> tags = new ArrayList<>();
         for (int i = 0; i < sightings.length(); i++) {
-            Sighting sighting = new Sighting(0, null, null);
+            Sighting sighting = new Sighting(0, null, null, null);
             JSONObject sightingRow = sightings.getJSONObject(i);
             sighting.setVernacularName(sightingRow.getString("vernacular"));
             if (!sightingRow.isNull("te_reo_translation")) {
@@ -385,6 +420,43 @@ public class ReviewService {
     }
 
     /**
+     * This method converts the ArrayList of sightings (using the vernacular name only list) to a comma seperated
+     * list which then can be displayed on the write a review page
+     * @return A string containing a comma seperated list of all the user's sightings
+     **/
+    public String sightingsToString() {
+        String result = "";
+        if (sightings.size() > 5) {
+            for (String sighting : sightings.subList(0, 4)) {
+                result += sighting + ", ";
+            }
+            result = result.substring(0, result.length() - 2) + "...";
+            return result;
+        } else {
+            for (String sighting : sightings) {
+                result += sighting + ", ";
+            }
+            int endIndex = result.length() > 2 ? result.length() - 2 : 0;
+            result = result.substring(0, endIndex);
+            return result;
+        }
+    }
+
+    /**
+     * This method is used to convert the ArrayList of sightings (in the simple vernacular only list) to an ArrayList
+     * of sightings were only the id is given. The result of this id only list is stored in the integerSightings ArrayList
+     **/
+    private void convertSightingsToInteger() {
+        for (String sighting : sightings) {
+            for (Sighting species : species) {
+                if (species.getVernacularName().equals(sighting)) {
+                    integerSightings.add(species.getId());
+                }
+            }
+        }
+    }
+
+    /**
      * Method to calculate the average track duration from user reviews
      * @param trackId the given track id
      * @return the average track duration from reviews
@@ -393,6 +465,9 @@ public class ReviewService {
         String supabaseResult = SupabaseAuthHelper.javaGetAverageTrackDuration(trackId);
         JSONArray result = new JSONArray(supabaseResult);
         JSONObject averageDuration = result.getJSONObject(0);
+        if (averageDuration.get("averageduration") == JSONObject.NULL) {
+            return "N/A";
+        }
         int duration = averageDuration.getInt("averageduration");
 
         int days = duration / (24 * 60);
@@ -428,6 +503,9 @@ public class ReviewService {
         String supabaseResult = SupabaseAuthHelper.javaGetAverageTrackRating(trackId);
         JSONArray result = new JSONArray(supabaseResult);
         JSONObject averageRating = result.getJSONObject(0);
+        if (averageRating.get("averagerating") == JSONObject.NULL) {
+            return "N/A";
+        }
         int rating = averageRating.getInt("averagerating");
 
 

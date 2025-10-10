@@ -23,6 +23,7 @@
     -fx-border-color: #333333;
     -fx-border-width: 3;
     -fx-font-size: 20;
+    -fx-font-family: "Atkinson Hyperlegible Bold";
 }
 
 .review-button:hover {

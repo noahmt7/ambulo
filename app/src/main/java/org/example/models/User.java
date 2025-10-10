@@ -8,6 +8,7 @@ public class User {
     private String username;
     private String createdAt;
     private String profileImageUrl;
+    private String role;
 
     /**
      * Constructor for User
@@ -23,6 +24,7 @@ public class User {
         } else {
             this.profileImageUrl = "";
         }
+        this.role = userJson.getString("role");
     }
 
     /**
@@ -63,5 +65,13 @@ public class User {
      */
     public String getProfileImageUrl() {
         return profileImageUrl;
+    }
+
+    /**
+     * Getter for users role
+     * @return String of what the users role is
+     */
+    public String getRole() {
+        return role;
     }
 }

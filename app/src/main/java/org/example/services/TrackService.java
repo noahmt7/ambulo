@@ -76,10 +76,10 @@ public class TrackService {
     }
 
     /**
-     * This method iterates through a String of Track data which has been retrieved from the database. For each track
-     * it creates a Track object and stores them in the overall 'tracksList' list.
-     *
-     * @param result a String of track data needing sorting through
+     * Method receives string of all tracks and converts it to a JSONArray then to JSONObjects,
+     * and creates a Track object for each review
+     * @param result the String of tracks
+     * @return Arraylist of Track objects
      */
     public void parseTracksFromJson(String result) {
         ArrayList<Track> tracksList = new ArrayList<>();
@@ -173,7 +173,7 @@ public class TrackService {
         JSONArray sightings = new JSONArray(result);
         currentSightings = new LinkedHashMap<>();
         for (int i = 0; i < sightings.length(); i++) {
-            Sighting sighting = new Sighting(0, null, null);
+            Sighting sighting = new Sighting(0, null, null, null);
             JSONObject currentSighting = sightings.getJSONObject(i);
             sighting.setVernacularName(currentSighting.getString("vernacular"));
             if (!(currentSighting.isNull("te_reo"))) {
