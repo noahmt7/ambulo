@@ -46,6 +46,9 @@ package gui {
     class TrackPageController {
 
     }
+
+    class ModerationPageController {
+    }
 }
 
 package models {
@@ -58,6 +61,14 @@ package models {
     }
 
     class Review {
+
+    }
+
+    class Sighting {
+
+    }
+
+    class Badge {
 
     }
 }
@@ -85,6 +96,18 @@ package services {
 
     class SignupService {
 
+    }
+
+    class LandingService {
+    }
+
+    class ModerationService {
+    }
+
+    class ProfileService {
+    }
+
+    class SightingService {
     }
 
 }
@@ -124,11 +147,16 @@ ProfileController "1" --o "1" SystemManager
 SignupController "1" --o "1" SystemManager
 SignupLoginController "1" --o "1" SystemManager
 TrackPageController "1" --o "1" SystemManager
+ModerationPageController "1" --o "1" SystemManager
 
 LoginService "1" --> "1" SupabaseAuthHelper
 ProfileService "1" --> "1" SupabaseAuthHelper
 ReviewService "1" --> "1" SupabaseAuthHelper
 TrackService "1" --> "1" SupabaseAuthHelper
+SignupService "1" --> "1" SupabaseAuthHelper
+LandingService "1" --> "1" SupabaseAuthHelper
+ModerationService "1" --> "1" SupabaseAuthHelper
+SightingService "1" --> "1" SupabaseAuthHelper
 ReviewService "1" --> "1" SupabaseBuckets
 
 ReviewService ..> InvalidInputException
@@ -143,6 +171,14 @@ SystemManager "1" -d--* "1" SignupService
 
 SystemManager "1" --* "1" Track
 SystemManager "1" --* "1" User
+ModerationService "1" --* "1" Review
+TrackService "1" --* "1" Track
+TrackService "1" --* "1" Sighting
+SightingService "1" --* "1" Sighting
+ProfileService "1" --* "1" Review
+ProfileService "1" --* "1" Badge
+ReviewService "1" --* "1" Review
+ReviewService "1" --* "1" Sighting
 
 SupabaseAuthHelper "1" --> "1" Review
 
