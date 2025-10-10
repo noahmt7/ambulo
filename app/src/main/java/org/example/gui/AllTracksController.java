@@ -56,7 +56,7 @@ public class AllTracksController extends ScreenControl {
     @FXML
     private ScrollPane allTracksScrollPane;
     @FXML
-    private Label resultsLabel;
+    private Label resultsLabel, rowsPerPageLabel;
     @FXML
     private Region horizontalResultsInfoSpace;
 
@@ -90,6 +90,9 @@ public class AllTracksController extends ScreenControl {
         setPagination();
         displayTracks();
         setResultsInfo();
+
+        setCSSResultsInfo();
+
         System.out.println("1st: " + settingPageCount);
     }
 
@@ -268,10 +271,12 @@ public class AllTracksController extends ScreenControl {
         HBox.setHgrow(horizontalResultsInfoSpace, Priority.ALWAYS);
 
         this.resultsLabel = new Label();
+        this.rowsPerPageLabel = new Label();
+        rowsPerPageLabel.setText("Results per page: ");
         updateNumResultsLabel();
         setNumResultsComboBox();
 
-        this.resultsHBox.getChildren().addAll(resultsLabel, horizontalResultsInfoSpace, numResultsComboBox);
+        this.resultsHBox.getChildren().addAll(resultsLabel, horizontalResultsInfoSpace, rowsPerPageLabel, numResultsComboBox);
     }
 
 //    private void addPagination() {
@@ -421,18 +426,14 @@ public class AllTracksController extends ScreenControl {
 
     private void setPagination() {
         this.allTracksPagination = new Pagination();
-        System.out.println(settingPageCount);
         updatePageCount();
-        System.out.println(settingPageCount);
         allTracksPagination.currentPageIndexProperty().addListener((obs, currentIndex, newIndex) -> {
-            System.out.println("PAGINATION CLICKED");
             if (!settingPageCount) {
                 refreshResultsUI();
             } else {
                 settingPageCount = false;
             }
 
-            System.out.println("PAGINATION UPDATED");
             allTracksScrollPane.setVvalue(allTracksScrollPane.getVmin());
         });
         trackPreviewsVBox.getChildren().add(allTracksPagination);
@@ -444,9 +445,17 @@ public class AllTracksController extends ScreenControl {
         numResultsComboBox.setValue(numResultsComboBox.getItems().getFirst());
         numTracksPerPage = numResultsComboBox.getValue();
         numResultsComboBox.setOnAction(e -> {
-            System.out.println("#################################");
             numTracksPerPage = numResultsComboBox.getValue();
             refreshResultsUI();
         });
+    }
+
+    private void setCSSResultsInfo() {
+        resultsLabel.getStyleClass().add("results-label");
+        numResultsComboBox.getStyleClass().add("results-combobox");
+        rowsPerPageLabel.getStyleClass().add("rows-per-page-label");
+        HBox.setMargin(resultsLabel, new Insets(44, 0, 0, 62));
+        HBox.setMargin(numResultsComboBox, new Insets(35, 62, 0, 0));
+        HBox.setMargin(rowsPerPageLabel, new Insets(44, 15, 0, 0));
     }
 }
