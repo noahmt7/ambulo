@@ -358,7 +358,7 @@ public class AllTracksController extends ScreenControl {
         Group imageGroup = new Group(trackImageView);
         trackCardImage.getChildren().add(imageGroup);
 
-        String mostLikedImage = sm.getTrackService().getMostLikedReviewImage(track.getId());
+        String mostLikedImage = track.getImageURL();
 
         SupabaseBuckets.correctImageRotation(mostLikedImage, trackImageView, false);
 
