@@ -8,6 +8,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
@@ -18,12 +19,12 @@ import org.example.models.Track;
 import javafx.scene.input.KeyCode;
 import javafx.scene.image.ImageView;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class AllTracksController extends ScreenControl {
+
+    public VBox trackPreviewsInnerVBox;
+    public HBox trackPreviewsHBox;
 
     public String getFxml() {
         return "/FXML/all_track_view.fxml";
@@ -33,6 +34,8 @@ public class AllTracksController extends ScreenControl {
     @FXML
     private VBox trackPreviewsVBox;
     @FXML
+    private HBox resultsHBox;
+    @FXML
     private TextField searchBarAllTracks;
     @FXML
     private CheckMenuItem easyFilter, mediumFilter, hardFilter, expertFilter;
@@ -41,16 +44,33 @@ public class AllTracksController extends ScreenControl {
     @FXML
     private ComboBox<String> sortByComboBox;
     @FXML
+    private ComboBox<Integer> numResultsComboBox;
+    @FXML
     private ImageView arrowImage;
     @FXML
     private Button arrowButton;
     @FXML
     private RadioButton searchByKeywordRadioButton, searchBySpeciesRadioButton;
+    @FXML
+    private Pagination allTracksPagination;
+    @FXML
+    private ScrollPane allTracksScrollPane;
+    @FXML
+    private Label resultsLabel, rowsPerPageLabel;
+    @FXML
+    private Region horizontalResultsInfoSpace;
 
     private final SystemManager sm = SystemManager.getInstance();
 
     List<String> selectedFilters = new ArrayList<>();
     String currentSearch = " ";
+
+    private int currentTrackIndex;
+    private int maxTrackIndex;
+    private int numTracks;
+    private int numTracksPerPage = 25;
+//    private boolean paginationUpdating = false;
+    private boolean settingPageCount = false;
 
     /**
      * Initialising the All Tracks page; creating a list of tracks to be displayed to the user and defining the events
@@ -65,6 +85,13 @@ public class AllTracksController extends ScreenControl {
         searchBySpeciesRadioButton.setToggleGroup(searchToggleGroup);
         // set keyword search as the default
         searchByKeywordRadioButton.setSelected(true);
+
+        setPagination();
+        displayTracks();
+        setResultsInfo();
+
+        setCSSResultsInfo();
+
     }
 
     /**
@@ -74,19 +101,20 @@ public class AllTracksController extends ScreenControl {
      */
     @Override
     public void onDisplay() {
-        sortByComboBox.setItems(FXCollections.observableArrayList("Default", "Duration"));
-        sortByComboBox.setOnAction(e -> {
-            String selected = sortByComboBox.getSelectionModel().getSelectedItem();
-            sortingTracks(selected);
-        });
-        trackPreviewsVBox.getChildren().clear();
+        setSortBy();
+
         VBox.setVgrow(trackPreviewsVBox, Priority.ALWAYS);
-        displayTracks(trackPreviewsVBox);
+
         searchBarAllTracks.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
                 currentSearch = searchBarAllTracks.getText().strip();
                 searchTracks(searchBarAllTracks.getText().strip());
             }
+        });
+
+        arrowButton.setOnAction(e -> {
+            sortingTracks("Arrow");
+            refreshResultsUI();
         });
         arrowButton.setOnAction((e) -> sortingTracks("Arrow"));
         arrowButton.getStyleClass().add("all-tracks__arrow-button");
@@ -94,6 +122,7 @@ public class AllTracksController extends ScreenControl {
         mediumFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         hardFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         expertFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
+
     }
 
     /**
@@ -134,10 +163,10 @@ public class AllTracksController extends ScreenControl {
            sm.getTrackService().getTracksWithSpecies(searchRequest, selectedFilters);
        }
 
-        trackPreviewsVBox.getChildren().clear();
-        displayTracks(trackPreviewsVBox);
+
         String selected = sortByComboBox.getSelectionModel().getSelectedItem();
         sortingTracks(selected);
+        refreshResultsUI();
     }
 
     /**
@@ -152,8 +181,8 @@ public class AllTracksController extends ScreenControl {
 
     /**
      * This method is for how the user chooses to sort the displayed tracks. If the user selects duration, the method
-     * sorts the current tracks shown by duration. If the user chooses featured, the tracks are shown in the original order
-     * that comes from the database. The user can also change between ascending and descending by clicking the arrow button
+     * sorts the current tracks shown by duration. If the user chooses name, the tracks are displayed alphabetically by name.
+     * The user can also change between ascending and descending by clicking the arrow button
      * (which reverses the tracks list).
      * @param selected the selected sorting method by the user
      */
@@ -162,53 +191,123 @@ public class AllTracksController extends ScreenControl {
             switch (selected) {
                 case "Duration" -> {
                     sm.getTrackService().getReturnedTracks().sort(Comparator.comparing(Track::getDuration));
-                    trackPreviewsVBox.getChildren().clear();
                     if (arrowImage.getRotate() != 90) {
-                        sm.getTrackService().getReturnedTracks().reversed();
-                        displayTracks(trackPreviewsVBox);
-                    } else {
-                        displayTracks(trackPreviewsVBox);
+                        ArrayList<Track> before = sm.getTrackService().getReturnedTracks();
+                        Collections.reverse(before);
+                        sm.getTrackService().setReturnedTracks(before);
                     }
                 }
-                case "Default" -> {
-                    trackPreviewsVBox.getChildren().clear();
-                    displayTracks(trackPreviewsVBox);
+                case "Name" -> {
+                    // sorts alphabetically by name
+                    sm.getTrackService().getReturnedTracks().sort(Comparator.comparing(Track::getName));
+
+                    if (arrowImage.getRotate() != 90) {
+                        ArrayList<Track> before = sm.getTrackService().getReturnedTracks();
+                        Collections.reverse(before);
+                        sm.getTrackService().setReturnedTracks(before);
+                    }
+
                 }
                 case "Arrow" -> {
-                    arrowImage.setRotate(arrowImage.getRotate() + 180);
-                    ArrayList<Track> reversedTracks = new ArrayList<>(sm.getTrackService().getReturnedTracks().reversed());
-                    sm.getTrackService().setReturnedTracks(reversedTracks);
-                    trackPreviewsVBox.getChildren().clear();
-                    displayTracks(trackPreviewsVBox);
+                    arrowImage.setRotate((arrowImage.getRotate() + 180) % 360);
+                    ArrayList<Track> before = sm.getTrackService().getReturnedTracks();
+                    Collections.reverse(before);
+                    sm.getTrackService().setReturnedTracks(before);
                 }
             }
         }
     }
 
     /**
-     * Make the cards for each of the Tracks
-     * Alternates through the given colours for the background
-     * @param tracksVBox VBox to display track information
+     * Method checks if there are no results and sets a message if so
+     * Calls helper function {@link #populateTracks(List)}
      */
-    private void displayTracks(VBox tracksVBox) {
-        tracksVBox.getChildren().clear();
-        if (sm.getTrackService().getReturnedTracks().size() == 0) {
+    private void displayTracks() {
+        trackPreviewsInnerVBox.getChildren().clear();
+        if (sm.getTrackService().getReturnedTracks().isEmpty()) {
             Label noTracksLabel = new Label("No Tracks Found.");
             noTracksLabel.setStyle("-fx-font-size: 50");
-            tracksVBox.setAlignment(Pos.CENTER);
+            trackPreviewsInnerVBox.setAlignment(Pos.CENTER);
 
-            tracksVBox.getChildren().setAll(noTracksLabel);
+            trackPreviewsInnerVBox.getChildren().setAll(noTracksLabel);
         }
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
-        int colorIndex = 0;
-        int maxResults = Math.min(sm.getTrackService().getReturnedTracks().size(), 25);
 
-        for (int i = 0; i < maxResults; i++) {
+        populateTracks(trackCardColors);
+    }
+
+    /**
+     * Method iterates through the necessary indexes of the returned track list displays the tracks accordingly
+     * @param trackCardColors the colours used for the tracks backgrounds
+     */
+    private void populateTracks(List<String> trackCardColors) {
+        int colorIndex = 0;
+        currentTrackIndex = allTracksPagination.getCurrentPageIndex()*numTracksPerPage;
+        maxTrackIndex = Math.min(currentTrackIndex+numTracksPerPage, sm.getTrackService().getReturnedTracks().size());
+
+        for (int i = currentTrackIndex; i < maxTrackIndex; i++) {
             Track track = sm.getTrackService().getReturnedTracks().get(i);
             VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
-            tracksVBox.getChildren().add(newTrack);
+            trackPreviewsInnerVBox.getChildren().add(newTrack);
             colorIndex = (colorIndex + 1) % trackCardColors.size();
         }
+    }
+
+    /**
+     * Method calls all methods when a UI refresh is needed
+     */
+    private void refreshResultsUI() {
+        clearTracks();
+        updatePageCount();
+        displayTracks();
+        updateNumResultsLabel();
+    }
+
+    /**
+     * Method sets the new resultLabel text
+     */
+    private void updateNumResultsLabel() {
+        int currentPageIndex = allTracksPagination.getCurrentPageIndex() + 1;
+        int maxPageIndex = allTracksPagination.getPageCount();
+        resultsLabel.setText("Page " + currentPageIndex + "/" + maxPageIndex + ": Showing results " + (currentTrackIndex + 1) + "-" + maxTrackIndex + "/" + numTracks);
+    }
+
+    /**
+     * Method sets up the result info space
+     * Calls helper functions {@link #updateNumResultsLabel()} and {@link #setNumResultsComboBox()}
+     */
+    private void setResultsInfo() {
+        this.horizontalResultsInfoSpace = new Region();
+        HBox.setHgrow(horizontalResultsInfoSpace, Priority.ALWAYS);
+
+        this.resultsLabel = new Label();
+        this.rowsPerPageLabel = new Label();
+        rowsPerPageLabel.setText("Results per page: ");
+        updateNumResultsLabel();
+        setNumResultsComboBox();
+
+        this.resultsHBox.getChildren().addAll(resultsLabel, horizontalResultsInfoSpace, rowsPerPageLabel, numResultsComboBox);
+    }
+
+    /**
+     * Method clears all displayed tracks
+     */
+    private void clearTracks() {
+        trackPreviewsInnerVBox.getChildren().clear();
+    }
+
+    /**
+     * Method updates how many pages are required to display all tracks
+     */
+    private void updatePageCount() {
+        numTracks = sm.getTrackService().getReturnedTracks().size();
+        int numPages = numTracks/numTracksPerPage;
+        if (numTracks % numTracksPerPage != 0) {
+            numPages += 1;
+        }
+        settingPageCount = true;
+        allTracksPagination.setPageCount(numPages);
+        settingPageCount = false;
     }
 
     /**
@@ -224,7 +323,7 @@ public class AllTracksController extends ScreenControl {
         trackCard.getStyleClass().add("all-tracks__track-card");
         HBox trackCardImage = createTrackCardImage(track);
         VBox trackCardTextpane = createTrackCardTextpane(track);
-        HBox trackCardContent = createTrackCardContent(track, color);
+        HBox trackCardContent = createTrackCardContent(color);
         trackCardContent.getChildren().addAll(trackCardImage, trackCardTextpane);
         trackCard.getChildren().add(trackCardContent);
         return trackCard;
@@ -233,11 +332,10 @@ public class AllTracksController extends ScreenControl {
     /**
      * Helper function of {@link #createTrackCard(Track, String)}
      * Creates the HBox that stores all the Content of the Review card
-     * @param track the Review the new Review card is of
      * @param color the background color of the content HBox
      * @return an HBox which will contain all the content of the Review Card
      */
-    private HBox createTrackCardContent(Track track, String color) {
+    private HBox createTrackCardContent(String color) {
         HBox trackCardContent = new HBox();
         trackCardContent.getStyleClass().add("review-card__content");
         trackCardContent.setStyle("-fx-base: " + color + ";");
@@ -261,7 +359,7 @@ public class AllTracksController extends ScreenControl {
         Group imageGroup = new Group(trackImageView);
         trackCardImage.getChildren().add(imageGroup);
 
-        String mostLikedImage = sm.getTrackService().getMostLikedReviewImage(track.getId());
+        String mostLikedImage = track.getImageURL();
 
         SupabaseBuckets.correctImageRotation(mostLikedImage, trackImageView, false);
 
@@ -283,7 +381,6 @@ public class AllTracksController extends ScreenControl {
 
         Text name = new Text(track.getName());
         name.setWrappingWidth(600);
-        name.getStyleClass().add("review-card__name");
         Text description = new Text(track.getDescription());
         description.setWrappingWidth(600);
         description.getStyleClass().add("track-description");
@@ -329,4 +426,67 @@ public class AllTracksController extends ScreenControl {
         return trackCardTextpaneScrollPane;
     }
 
+    /**
+     * Method sets up sort by combo box,
+     * and sets up on action for when the combo box is changed
+     */
+    private void setSortBy() {
+        sortByComboBox.setItems(FXCollections.observableArrayList("Name", "Duration"));
+        sortByComboBox.setValue(sortByComboBox.getItems().getFirst());
+        sortByComboBox.setOnAction(e -> {
+            String selected = sortByComboBox.getSelectionModel().getSelectedItem();
+            sortingTracks(selected);
+            refreshResultsUI();
+        });
+    }
+
+    /**
+     * Method sets up Pagination and creates listener for when clicked
+     * Listener checks if settingPageCount is false to call {@link #refreshResultsUI()}
+     */
+    private void setPagination() {
+        this.allTracksPagination = new Pagination();
+        updatePageCount();
+        allTracksPagination.currentPageIndexProperty().addListener((obs, currentIndex, newIndex) -> {
+            if (!settingPageCount) {
+                refreshResultsUI();
+            } else {
+                settingPageCount = false;
+            }
+
+            allTracksScrollPane.setVvalue(allTracksScrollPane.getVmin());
+        });
+
+        trackPreviewsVBox.getChildren().add(allTracksPagination);
+    }
+
+    /**
+     * Method sets up num results combo box,
+     * and sets up on action for when the combo box is changed
+     */
+    private void setNumResultsComboBox() {
+        this.numResultsComboBox = new ComboBox<>();
+        numResultsComboBox.setItems(FXCollections.observableArrayList(25, 50, 100));
+        numResultsComboBox.setValue(numResultsComboBox.getItems().getFirst());
+        numTracksPerPage = numResultsComboBox.getValue();
+        numResultsComboBox.setOnAction(e -> {
+            numTracksPerPage = numResultsComboBox.getValue();
+            refreshResultsUI();
+        });
+    }
+
+    /**
+     * Method sets up styles for all result info labels and combobox
+     */
+    private void setCSSResultsInfo() {
+        resultsLabel.getStyleClass().add("results-label");
+        numResultsComboBox.getStyleClass().add("results-combobox");
+        rowsPerPageLabel.getStyleClass().add("rows-per-page-label");
+        allTracksPagination.getStyleClass().add("all-tracks-pagination");
+
+        HBox.setMargin(resultsLabel, new Insets(44, 0, 0, 62));
+        HBox.setMargin(numResultsComboBox, new Insets(35, 62, 0, 0));
+        HBox.setMargin(rowsPerPageLabel, new Insets(44, 15, 0, 0));
+
+    }
 }

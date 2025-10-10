@@ -71,7 +71,6 @@ public class LoginServiceTest {
             // for methods that return void
             mock.when(() -> SupabaseAuthHelper.javaLogInCall("test@email.com", "1234"))
                     .thenAnswer(invocation -> {
-                        System.out.println("Mocked login called!");
                         return null; // javaLogInCall returns void / Kotlin Unit
                     });
 
@@ -82,8 +81,6 @@ public class LoginServiceTest {
         // for methods that return something
         MockedStatic<SupabaseAuthHelper> mock = Mockito.mockStatic(SupabaseAuthHelper.class);
         mock.when(SupabaseAuthHelper::javaGetCurrentUser).thenReturn("test user");
-
-        System.out.println(SupabaseAuthHelper.javaGetCurrentUser());
 
     }
 }

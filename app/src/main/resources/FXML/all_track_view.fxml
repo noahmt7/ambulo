@@ -19,7 +19,12 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane stylesheets="@../Styles/track_page.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
+<?import java.net.URL?>
+<AnchorPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.AllTracksController">
+   <stylesheets>
+      <URL value="@../Styles/track_page.css" />
+      <URL value="@../styles.css" />
+   </stylesheets>
    <children>
       <VBox nodeOrientation="LEFT_TO_RIGHT" stylesheets="@../styles.css" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
          <children>
@@ -100,23 +105,39 @@
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </padding>
                   </BorderPane>
-                  <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="all-tracks-scroll-pane" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
+                  <ScrollPane fx:id="allTracksScrollPane" fitToHeight="true" fitToWidth="true" styleClass="all-tracks-scroll-pane" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
                      <content>
                         <VBox fx:id="trackPreviewsVBox">
                            <children>
-                              <VBox VBox.vgrow="ALWAYS">
+                              <HBox fx:id="resultsHBox">
+
+                              </HBox>
+<!--                              <HBox prefHeight="100.0" prefWidth="525.0">-->
+<!--                                 <children>-->
+<!--                                    <VBox alignment="CENTER" prefHeight="100.0" prefWidth="742.5">-->
+<!--                                       <children>-->
+<!--                                          <Label fx:id="resultsLabel" text="Num Results">-->
+<!--                                             <VBox.margin>-->
+<!--                                                <Insets />-->
+<!--                                             </VBox.margin></Label>-->
+<!--                                       </children>-->
+<!--                                    </VBox>-->
+<!--&lt;!&ndash;                                    <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="742.5">&ndash;&gt;-->
+<!--&lt;!&ndash;                                       <children>&ndash;&gt;-->
+<!--&lt;!&ndash;                                          <ComboBox fx:id="numResultsComboBox" prefWidth="150.0">&ndash;&gt;-->
+<!--&lt;!&ndash;                                             <VBox.margin>&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <Insets />&ndash;&gt;-->
+<!--&lt;!&ndash;                                             </VBox.margin></ComboBox>&ndash;&gt;-->
+<!--&lt;!&ndash;                                       </children>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </VBox>&ndash;&gt;-->
+<!--                                 </children>-->
+<!--                                 <VBox.margin>-->
+<!--                                    <Insets />-->
+<!--                                 </VBox.margin>-->
+<!--                              </HBox>-->
+                              <VBox fx:id="trackPreviewsInnerVBox" styleClass="track-preview" VBox.vgrow="ALWAYS">
                                  <children>
-                                    <HBox prefHeight="100.0" prefWidth="200.0">
-                                       <children>
-                                          <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: grey;"/>
-                                          <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
-                                             <children>
-                                                <Label text="test bold" />
-                                                <Label text="test regular" />
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                    </HBox>
+<!--                                    <Pagination fx:id="allTracksPagination" prefHeight="200.0" prefWidth="200.0" />-->
                                  </children>
                               </VBox>
                            </children>
