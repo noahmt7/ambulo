@@ -1,5 +1,7 @@
 package org.example.gui;
 
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -53,7 +55,7 @@ public class ProfileController extends ScreenControl {
     private TabPane profileTabPane;
 
     @FXML
-    private Tab savedTracksTab;
+    private Tab myBadgesTab, postsTab;
 
     @Override
     public String getFxml() {
@@ -113,6 +115,17 @@ public class ProfileController extends ScreenControl {
 
         // creating the tab pane for badges if needed
         sm.getProfileService().getUserBadges();
+
+        profileTabPane.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Tab>() {
+            @Override
+            public void changed(ObservableValue<? extends Tab> observableValue, Tab oldTab, Tab clickedTab) {
+                if (clickedTab != null) {
+                    clickedTab.setStyle("-fx-background-color: white;");
+                    oldTab.setStyle("-fx-background-color: #b4df71;");
+                }
+            }
+        });
+
         displayBadges();
     }
 

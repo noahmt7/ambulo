@@ -118,7 +118,7 @@
                   </VBox>
                   <TabPane fx:id="profileTabPane" tabClosingPolicy="UNAVAILABLE" tabMinHeight="40.0" tabMinWidth="200.0" VBox.vgrow="ALWAYS">
                      <tabs>
-                        <Tab style="-fx-background-color: #b4df71;" text="Tukua | Posts">
+                        <Tab fx:id="postsTab" style="-fx-background-color: white;" text="Tukua | Posts">
                            <content>
                               <ScrollPane fx:id="userPostsScrollPane" fitToWidth="true" hbarPolicy="NEVER" pannable="true">
                                  <content>
