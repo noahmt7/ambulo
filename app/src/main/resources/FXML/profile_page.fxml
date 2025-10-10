@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.ProfileController">
+<VBox stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.ProfileController">
    <children>
       <HBox>
          <children>
@@ -39,7 +39,7 @@
                         <Font size="18.0" />
                      </font>
                   </Label>
-                  <Button fx:id="logOutButton" alignment="CENTER" mnemonicParsing="false" prefHeight="52.0" prefWidth="101.0" style="-fx-background-color: #b4df71; -fx-border-color: #000000;" text="Log Out" textFill="#14251d">
+                  <Button fx:id="logOutButton" alignment="CENTER" mnemonicParsing="false" prefHeight="52.0" prefWidth="101.0" text="Log Out" textFill="#14251d">
                      <VBox.margin>
                         <Insets top="20.0" />
                      </VBox.margin>
@@ -58,7 +58,7 @@
                      <children>
                         <HBox alignment="TOP_CENTER" prefHeight="78.0" prefWidth="1521.0" style="-fx-background-color: #FFFFFF;" VBox.vgrow="NEVER">
                            <children>
-                              <Label prefHeight="29.0" text="Taonga | Badges">
+                              <Label prefHeight="29.0" text="Recent Badges">
                                  <HBox.margin>
                                     <Insets top="10.0" />
                                  </HBox.margin>
@@ -118,7 +118,7 @@
                   </VBox>
                   <TabPane fx:id="profileTabPane" tabClosingPolicy="UNAVAILABLE" tabMinHeight="40.0" tabMinWidth="200.0" VBox.vgrow="ALWAYS">
                      <tabs>
-                        <Tab style="-fx-background-color: #b4df71;" text="Tukua | Posts">
+                        <Tab fx:id="postsTab" style="-fx-background-color: white;" text="Tukua | Posts">
                            <content>
                               <ScrollPane fx:id="userPostsScrollPane" fitToWidth="true" hbarPolicy="NEVER" pannable="true">
                                  <content>
@@ -127,7 +127,7 @@
                               </ScrollPane>
                            </content>
                         </Tab>
-                        <Tab fx:id="myBadgesTab" style="-fx-background-color: #009053;" text="My Badges">
+                        <Tab fx:id="myBadgesTab" style="-fx-background-color: #009053;" text="Taonga | Badges">
                            <content>
                               <ScrollPane fx:id="myBadgesScrollPane" fitToWidth="true" hbarPolicy="NEVER" pannable="true">
                                  <content>

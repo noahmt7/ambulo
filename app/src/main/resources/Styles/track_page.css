@@ -1,7 +1,6 @@
 /* ------------------------------
               FONTS
  ------------------------------ */
-
 @font-face {
     font-family: Atkinson Hyperlegible;
     src: url("../Fonts/AtkinsonHyperlegible-Regular.ttf");
@@ -33,6 +32,7 @@
     -fx-border-color: #333333;
     -fx-border-width: 3;
     -fx-font-size: 20;
+    -fx-cursor: hand;
 }
 
 .review-card {
@@ -46,8 +46,13 @@
     -fx-min-height: 400;
     -fx-pref-height: 400;
     -fx-pref-width: 400;
-    -fx-background-color: red;
+    -fx-background-color: -fx-base;
     -fx-background-radius:  0 100 100 0;
+}
+
+.review-card__content:hover {
+    -fx-background-color: derive(-fx-base, 30%);
+    -fx-cursor: hand;
 }
 
 .review-card__content__image {
@@ -111,7 +116,7 @@
     -fx-spacing: 20px;
 }
 
-.review-card__menu > .label {
+.review-card__menu > .label, .profile__likes-button {
     -fx-alignment: CENTER_RIGHT;
     -fx-font-family: "Atkinson Hyperlegible";
     -fx-font-weight: bold;
@@ -218,6 +223,7 @@
 .extended-review-card__content__exit-button:hover {
     -fx-background-color: white;
     -fx-text-fill: #333333;
+    -fx-cursor: hand;
 }
 
 
@@ -236,12 +242,12 @@
 }
 
 .top-sightings__container {
-    -fx-spacing: 25px;
+    -fx-spacing: 10px;
 }
 
 .top-sightings__overall-VBox {
     -fx-alignment: center;
-    -fx-spacing: 25px;
+    -fx-spacing: 10px;
 }
 
 /* ------------------------------
@@ -280,7 +286,7 @@
 }
 
 .overall-sightings__main-text {
-    -fx-alignment: Pos.TOP_CENTER;
+    -fx-alignment: top-center;
     -fx-spacing: 30px;
 }
 
@@ -305,4 +311,42 @@
     -fx-border-color: #333333;
     -fx-border-width: 3;
     -fx-font-size: 20;
+    -fx-cursor: hand;
+}
+
+
+.track-page-scroll-pane .scroll-bar {
+    -fx-pref-width: 30;
+}
+
+/* ------------------------------
+           TRACK PAGE
+ ------------------------------ */
+.header {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+}
+
+
+#difficultyLabel, #lengthLabel, #averageDurationLabel, #averageRatingLabel, #descriptionLabel {
+    -fx-font-size: 24;
+}
+
+#postButton {
+    -fx-font-size: 30;
+    -fx-padding: 15;
+}
+
+/* ------------------------------
+          ALL TRACKS
+ ------------------------------ */
+
+.all-tracks__arrow-button {
+    -fx-background-color: white;
+}
+
+.all-tracks__arrow-button:hover {
+    -fx-background-color: #B5DE70;
+    -fx-cursor: hand;
 }

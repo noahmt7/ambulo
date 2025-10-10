@@ -89,6 +89,7 @@ public class AllTracksController extends ScreenControl {
             }
         });
         arrowButton.setOnAction((e) -> sortingTracks("Arrow"));
+        arrowButton.getStyleClass().add("all-tracks__arrow-button");
         easyFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         mediumFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
         hardFilter.selectedProperty().addListener((obs, wasSelected, isNowSelected) -> updateFilters());
@@ -220,6 +221,7 @@ public class AllTracksController extends ScreenControl {
         VBox trackCard = new VBox();
         trackCard.getStyleClass().add("review-card");
         trackCard.setOnMouseClicked(event -> onTrackPreviewClicked(track));
+        trackCard.getStyleClass().add("all-tracks__track-card");
         HBox trackCardImage = createTrackCardImage(track);
         VBox trackCardTextpane = createTrackCardTextpane(track);
         HBox trackCardContent = createTrackCardContent(track, color);
@@ -238,7 +240,7 @@ public class AllTracksController extends ScreenControl {
     private HBox createTrackCardContent(Track track, String color) {
         HBox trackCardContent = new HBox();
         trackCardContent.getStyleClass().add("review-card__content");
-        trackCardContent.setStyle("-fx-background-color: " + color + ";");
+        trackCardContent.setStyle("-fx-base: " + color + ";");
         HBox.setHgrow(trackCardContent, Priority.ALWAYS);
         return trackCardContent;
     }
@@ -281,6 +283,7 @@ public class AllTracksController extends ScreenControl {
 
         Text name = new Text(track.getName());
         name.setWrappingWidth(600);
+        name.getStyleClass().add("review-card__name");
         Text description = new Text(track.getDescription());
         description.setWrappingWidth(600);
         description.getStyleClass().add("track-description");

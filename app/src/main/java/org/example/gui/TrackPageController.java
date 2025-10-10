@@ -2,12 +2,14 @@ package org.example.gui;
 
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.scene.text.Text;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import javafx.stage.Stage;
@@ -16,14 +18,17 @@ import org.example.SystemManager;
 import org.example.models.Review;
 import org.example.models.Sighting;
 import org.example.services.JavaScriptBridge;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.net.URL;
 import java.util.*;
 
 public class TrackPageController extends ScreenControl {
 
+    private static final Logger log = LoggerFactory.getLogger(TrackPageController.class);
     @FXML
-    private Label trackNameLabel, inputErrorsLabel, currentSightingsLabel, taggedStatusLabel, descriptionLabel,
+    private Label trackNameLabel, inputErrorsLabel, currentSightingsLabel, taggedStatusLabel,
             difficultyLabel, lengthLabel, imageNameLabel, sightingInputErrorsLabel, averageDurationLabel, averageRatingLabel;;
 
     @FXML
@@ -54,6 +59,12 @@ public class TrackPageController extends ScreenControl {
     @FXML
     private VBox trackInformationVBox;
 
+    @FXML
+    private ScrollPane overallScrollPane;
+
+    @FXML
+    private Text descriptionLabel;
+
     private WebEngine mapWebEngine;
 
     private JSObject javaScriptConnector;
@@ -61,7 +72,6 @@ public class TrackPageController extends ScreenControl {
     private JavaScriptBridge javaScriptBridge;
 
     private final SystemManager sm = SystemManager.getInstance();
-    private boolean isFirstTime = true;
 
     @Override
     public String getFxml() {
@@ -125,8 +135,13 @@ public class TrackPageController extends ScreenControl {
         initMap();
         inputErrorsLabel.setText("");
         displayCurrentSightings("", true);
+        trackStackPane.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
+        overallScrollPane.getStyleClass().add("track-page-scroll-pane");
         displayTopSightings();
-        trackStackPane.getStylesheets().add("track_page.css");
+
+        sm.getReviewService().getInitialSpecies();
+        sm.getReviewService().clearSightings();
+        sm.getReviewService().setAvailableToSight(sm.getReviewService().getSpeciesNames());
     }
 
     /**
@@ -136,13 +151,10 @@ public class TrackPageController extends ScreenControl {
      **/
     @FXML
     public void onPostButtonClick() {
-        if (SystemManager.getInstance().getUser() != null) {
-            individualTrackPageVbox.setVisible(false);
-            writeReviewVbox.setVisible(true);
-            sightingsVbox.setVisible(false);
-        } else {
-            System.out.println("You are not logged in");
-        }
+        individualTrackPageVbox.setVisible(false);
+        writeReviewVbox.setVisible(true);
+        sightingsVbox.setVisible(false);
+        currentSightingsLabel.setText(sm.getReviewService().sightingsToString());
     }
 
 
@@ -173,6 +185,9 @@ public class TrackPageController extends ScreenControl {
             }
             sm.getReviewService().setImage(null);
         }
+        sm.getReviewService().getInitialSpecies();
+        sm.getReviewService().setAvailableToSight(sm.getReviewService().getSpeciesNames());
+        sm.getReviewService().clearSightings();
     }
 
     /**
@@ -212,11 +227,10 @@ public class TrackPageController extends ScreenControl {
         writeReviewVbox.setVisible(false);
         individualTrackPageVbox.setVisible(false);
         sightingsVbox.setVisible(true);
+        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getAvailableToSight()));
+        mySightingsListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getSightings()));
         sightingInputErrorsLabel.setText("");
         displayCurrentSightings("", true);
-        sm.getReviewService().getInitialSpecies(isFirstTime);
-        isFirstTime = false;
-        allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getAvailableToSight()));
     }
 
     /**
@@ -226,7 +240,6 @@ public class TrackPageController extends ScreenControl {
     @FXML
     public void onClearSightingButtonClick() {
         sm.getReviewService().clearSightings();
-        mySightingsListView.getItems().clear();
         sm.getReviewService().setAvailableToSight(sm.getReviewService().getSpeciesNames());
         displayCurrentSightings("", true);
     }
@@ -253,7 +266,9 @@ public class TrackPageController extends ScreenControl {
         if (currSelected != null && !currSelected.isEmpty()) {
             sm.getReviewService().addSighting(currSelected);
             sm.getReviewService().removeAvailableToSight(currSelected);
+
             allSpeciesListView.getSelectionModel().clearSelection();
+
             allSpeciesListView.getItems().remove(currSelected);
             mySightingsListView.getItems().add(currSelected);
         } else {
@@ -272,6 +287,7 @@ public class TrackPageController extends ScreenControl {
         if (currSelected != null && !currSelected.isEmpty()) {
             sm.getReviewService().removeSighting(currSelected);
             sm.getReviewService().addAvailableToSight(currSelected);
+
             mySightingsListView.getSelectionModel().clearSelection();
             mySightingsListView.getItems().remove(currSelected);
             allSpeciesListView.getItems().add(currSelected);
@@ -308,9 +324,11 @@ public class TrackPageController extends ScreenControl {
                 sightingInputErrorsLabel.setText("Species not found. Please enter a full scientific species name to add.");
             } else {
                 sightingInputErrorsLabel.setText("");
-                String newSpeciesVernName = sm.getSightingService().getNewSpecies().getVernacularName();
-                sm.getReviewService().addAvailableToSight(newSpeciesVernName);
-                allSpeciesListView.getItems().add(newSpeciesVernName);
+
+                sm.getReviewService().getInitialSpecies();
+                sm.getReviewService().setAvailableToDiffOfAllAndSighted();
+
+                allSpeciesListView.setItems(FXCollections.observableArrayList(sm.getReviewService().getAvailableToSight()));
             }
         } else {
             sightingInputErrorsLabel.setText("Species already exists. Please refresh if not in all species list.");
@@ -436,20 +454,23 @@ public class TrackPageController extends ScreenControl {
      * Method that displays the top three sightings for a track on the track page.
      */
     private void displayTopSightings() {
-        VBox topSightings = new VBox();
-        topSightings.getStyleClass().add("top-sightings__container");
-        Label topThreeSightings = new Label("Top Three Tagged Species");
-        topThreeSightings.getStyleClass().add("top-sightings__label");
-        topSightings.getChildren().add(topThreeSightings);
-        VBox topThreeSightingsContainer = creatingIndividualTopSightings();
-        topSightings.getChildren().add(topThreeSightingsContainer);
-
-        VBox allSightingsButton = createAllSightingsButton();
-        VBox topSightingsContainer = new VBox();
-        topSightingsContainer.getChildren().addAll(topSightings, allSightingsButton);
-        topSightingsContainer.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
-        topSightingsContainer.getStyleClass().add("top-sightings__overall-VBox");
-        trackInformationVBox.getChildren().add(topSightingsContainer);
+        Map<Sighting, String> allSightings = sm.getTrackService().getTopSightings();
+        if (!allSightings.isEmpty()) {
+            VBox topSightings = new VBox();
+            topSightings.getStyleClass().add("top-sightings__container");
+            Label topThreeSightings = new Label("Top Three Tagged Species");
+            topThreeSightings.getStyleClass().add("top-sightings__label");
+            topSightings.getChildren().add(topThreeSightings);
+            VBox topThreeSightingsContainer = creatingIndividualTopSightings(allSightings);
+            topSightings.getChildren().add(topThreeSightingsContainer);
+            VBox allSightingsButton = createAllSightingsButton();
+            VBox topSightingsContainer = new VBox();
+            topSightingsContainer.getChildren().addAll(topSightings, allSightingsButton);
+            topSightingsContainer.getStylesheets().add(getClass().getResource("/Styles/track_page.css").toExternalForm());
+            topSightingsContainer.getStyleClass().add("top-sightings__overall-VBox");
+            topSightingsContainer.setAlignment(Pos.TOP_LEFT);
+            trackInformationVBox.getChildren().add(topSightingsContainer);
+        }
     }
 
     /**
@@ -459,9 +480,8 @@ public class TrackPageController extends ScreenControl {
      *
      * @return A VBox populated with the 3 top sightings
      */
-    private VBox creatingIndividualTopSightings() {
+    private VBox creatingIndividualTopSightings(Map<Sighting, String> allSightings) {
         VBox topSightings = new VBox();
-        Map<Sighting, String> allSightings = sm.getTrackService().getTopSightings();
         topSightings.getStyleClass().add("overall-sightings__main-text");
         int max = 3;
         topSightings.getStyleClass().add("top-sightings__overall-VBox");

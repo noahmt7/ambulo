@@ -14,15 +14,15 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-
 <?import javafx.scene.text.Text?>
-<ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="1171.0" prefWidth="1920.0" stylesheets="@../styles.css" vbarPolicy="ALWAYS" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="1171.0" prefWidth="1920.0" stylesheets="@../styles.css" vbarPolicy="ALWAYS" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gui.LandingPageController">
    <content>
-      <VBox prefHeight="2048.0" prefWidth="1905.0">
+      <VBox prefHeight="2048.0" prefWidth="1905.0" stylesheets="@../Styles/landing_page.css">
          <children>
             <VBox prefHeight="512.0" prefWidth="1905.0">
                <children>
-                  <Label fx:id="main_heading" alignment="CENTER" prefHeight="523.0" prefWidth="1901.0" style="-fx-border-color: black; -fx-background-color: #009053;" text="Ambulō" textFill="#15251C">
+                  <Label fx:id="main_heading" alignment="CENTER" prefHeight="523.0" prefWidth="1901.0" text="Ambulō">
                      <font>
                         <Font size="160.0" />
                      </font>
@@ -54,9 +54,9 @@
                <children>
                   <BorderPane prefHeight="200.0" prefWidth="200.0">
                      <center>
-                        <StackPane fx:id="carouselStackPane" stylesheets="@../Styles/track_page.css" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                        <StackPane fx:id="carouselStackPane" prefHeight="150.0" prefWidth="200.0" stylesheets="@../Styles/track_page.css" BorderPane.alignment="CENTER">
                            <children>
-                              <VBox fx:id="review1Hbox" prefHeight="512.0" prefWidth="1898.0" visible="false" styleClass="review-card">
+                              <VBox fx:id="review1Hbox" prefHeight="512.0" prefWidth="1898.0" styleClass="review-card" visible="false">
                                  <children>
                                     <HBox style="-fx-background-color: #B5DE70;" styleClass="review-card__content">
                                        <children>
@@ -78,7 +78,7 @@
                                     </HBox>
                                  </children>
                               </VBox>
-                              <VBox fx:id="review2Hbox" prefHeight="512.0" prefWidth="1898.0" visible="false" styleClass="review-card">
+                              <VBox fx:id="review2Hbox" prefHeight="512.0" prefWidth="1898.0" styleClass="review-card" visible="false">
                                  <children>
                                     <HBox style="-fx-background-color: #B5DE70;" styleClass="review-card__content">
                                        <children>
@@ -100,7 +100,7 @@
                                     </HBox>
                                  </children>
                               </VBox>
-                              <VBox fx:id="review3Hbox" prefHeight="512.0" prefWidth="1898.0" visible="false" styleClass="review-card">
+                              <VBox fx:id="review3Hbox" prefHeight="512.0" prefWidth="1898.0" styleClass="review-card" visible="false">
                                  <children>
                                     <HBox style="-fx-background-color: #B5DE70;" styleClass="review-card__content">
                                        <children>
@@ -122,7 +122,7 @@
                                     </HBox>
                                  </children>
                               </VBox>
-                              <VBox fx:id="review4Hbox" prefHeight="512.0" prefWidth="1898.0" visible="false" styleClass="review-card">
+                              <VBox fx:id="review4Hbox" prefHeight="512.0" prefWidth="1898.0" styleClass="review-card" visible="false">
                                  <children>
                                     <HBox style="-fx-background-color: #B5DE70;" styleClass="review-card__content">
                                        <children>
@@ -144,7 +144,7 @@
                                     </HBox>
                                  </children>
                               </VBox>
-                              <VBox fx:id="review5Hbox" prefHeight="512.0" prefWidth="1898.0" visible="false" styleClass="review-card">
+                              <VBox fx:id="review5Hbox" prefHeight="512.0" prefWidth="1898.0" styleClass="review-card" visible="false">
                                  <children>
                                     <HBox style="-fx-background-color: #B5DE70;" styleClass="review-card__content">
                                        <children>
@@ -172,12 +172,12 @@
                      <left>
                         <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
                            <children>
-                              <Button fx:id="prevReviewButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="512.0" prefWidth="124.0" style="-fx-background-color: #009053;">
+                              <Button fx:id="prevReviewButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="512.0" prefWidth="124.0">
                                  <font>
                                     <Font size="24.0" />
                                  </font>
                                  <graphic>
-                                    <ImageView fitHeight="130.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true" style="-fx-rotate: 180;">
+                                    <ImageView fitHeight="82.0" fitWidth="87.0" pickOnBounds="true" preserveRatio="true" style="-fx-rotate: 180;">
                                        <image>
                                           <Image url="@../Images/arrow_icon.png" />
                                        </image>
@@ -190,12 +190,12 @@
                      <right>
                         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
                            <children>
-                              <Button fx:id="nextReviewButton" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="527.0" prefWidth="112.0" style="-fx-background-color: #009053;">
+                              <Button fx:id="nextReviewButton" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="527.0" prefWidth="100.0">
                                  <font>
                                     <Font size="24.0" />
                                  </font>
                                  <graphic>
-                                    <ImageView fitHeight="130.0" fitWidth="107.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="82.0" fitWidth="87.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@../Images/arrow_icon.png" />
                                        </image>
@@ -210,7 +210,7 @@
             </VBox>
             <VBox nodeOrientation="LEFT_TO_RIGHT" prefHeight="512.0" prefWidth="1905.0">
                <children>
-                  <TabPane prefHeight="512.0" prefWidth="1905.0" tabClosingPolicy="UNAVAILABLE" tabMinHeight="60.0" tabMinWidth="120.0">
+                  <TabPane fx:id="landingTabPane" prefHeight="512.0" prefWidth="1905.0" tabClosingPolicy="UNAVAILABLE" tabMinHeight="60.0" tabMinWidth="120.0">
                      <tabs>
                         <Tab fx:id="safetyTab" closable="false" style="-fx-background-color: #ffbf32;" text="Safety">
                            <content>
@@ -236,7 +236,7 @@
                               </VBox>
                            </content>
                         </Tab>
-                        <Tab fx:id="aboutUsTab" style="-fx-background-color: #fa8148;" text="About Us">
+                        <Tab fx:id="aboutUsTab" style="-fx-background-color: #B5DE70;" text="About Us">
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
@@ -268,7 +268,7 @@
                               </VBox>
                            </content>
                         </Tab>
-                        <Tab fx:id="gearListTab" style="-fx-background-color: #b4df71;" text="Gear List Ideas">
+                        <Tab fx:id="gearListTab" style="-fx-background-color: #B5DE70;" text="Gear List Ideas">
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
@@ -292,7 +292,7 @@
                               </VBox>
                            </content>
                         </Tab>
-                        <Tab fx:id="gearListTab1" style="-fx-background-color: #009053;" text="Community">
+                        <Tab fx:id="communityTab" style="-fx-background-color: #B5DE70;" text="Community">
                            <content>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>

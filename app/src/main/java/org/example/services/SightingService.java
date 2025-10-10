@@ -16,16 +16,14 @@ import java.util.Objects;
 
 public class SightingService {
 
-    SystemManager sm;
-    Sighting newSpecies;
+    private SystemManager sm;
+    private Sighting newSpecies;
 
-    final String suggestSpeciesEndpoint = "https://api.gbif.org/v1/species/suggest?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&rank=SPECIES&isExtinct=false&q=";
-    final String vernacularNameEndpoint = "https://api.gbif.org/v1/species/";
+    private final String suggestSpeciesEndpoint = "https://api.gbif.org/v1/species/suggest?datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&rank=SPECIES&isExtinct=false&q=";
+    private final String vernacularNameEndpoint = "https://api.gbif.org/v1/species/";
 
 
     public SightingService() {this.sm = SystemManager.getInstance();}
-
-    public Sighting getNewSpecies() {return newSpecies;}
 
     /**
      * This is the master method for checking if a newSpecies entered by the user is valid or not. It calls the API
@@ -38,8 +36,6 @@ public class SightingService {
         newSpecies = new Sighting(0, null, null, null);
         if (callSpeciesSuggestAPI(speciesName)) {
             uploadSpeciesToDB();
-            sm.getReviewService().addSpecies(newSpecies);
-            sm.getReviewService().addSpeciesName(newSpecies.getVernacularName());
             System.out.println("Species successfully added: " + newSpecies.toString());
             return true;
         } else {
@@ -66,8 +62,6 @@ public class SightingService {
                 JSONObject speciesDetails = returnedSpecies.getJSONObject(0);
                 int speciesNameKey = speciesDetails.getInt("key");
                 String returnedSpeciesName = speciesDetails.getString("species");
-                System.out.println("Extracted key: " + speciesNameKey);
-                System.out.println("Extracted species: " + returnedSpeciesName);
                 newSpecies.setScientificName(returnedSpeciesName);
                 callVernacularNamingAPI(speciesNameKey);
                 return true;
@@ -163,7 +157,6 @@ public class SightingService {
      **/
     public boolean speciesIsTaken(String enteredSpeciesName) {
         boolean queryResult = Boolean.parseBoolean(SupabaseAuthHelper.javaSpeciesIsNew(enteredSpeciesName));
-        System.out.println("Species " + enteredSpeciesName + " in DB: " + queryResult);
         return queryResult;
     }
 
