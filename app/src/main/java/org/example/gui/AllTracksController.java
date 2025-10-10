@@ -77,7 +77,6 @@ public class AllTracksController extends ScreenControl {
      * for the buttons on this page.
      **/
     public void init(Stage stage) {
-        System.out.println("Initializing AllTracksController");
         sm.getTrackService().getAllTracks();
 
         // create a toggle group and add search radio buttons
@@ -93,7 +92,6 @@ public class AllTracksController extends ScreenControl {
 
         setCSSResultsInfo();
 
-        System.out.println("1st: " + settingPageCount);
     }
 
     /**
@@ -249,7 +247,6 @@ public class AllTracksController extends ScreenControl {
 
         for (int i = currentTrackIndex; i < maxTrackIndex; i++) {
             Track track = sm.getTrackService().getReturnedTracks().get(i);
-            System.out.println(track.getName());
             VBox newTrack = createTrackCard(track, trackCardColors.get(colorIndex));
             trackPreviewsInnerVBox.getChildren().add(newTrack);
             colorIndex = (colorIndex + 1) % trackCardColors.size();

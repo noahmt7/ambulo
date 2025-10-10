@@ -36,7 +36,6 @@ public class SightingService {
         newSpecies = new Sighting(0, null, null, null);
         if (callSpeciesSuggestAPI(speciesName)) {
             uploadSpeciesToDB();
-            System.out.println("Species successfully added: " + newSpecies.toString());
             return true;
         } else {
             return false;
@@ -56,7 +55,6 @@ public class SightingService {
         if (apiResponse != null && !apiResponse.equals("[]")) {
             JSONArray returnedSpecies = new JSONArray(apiResponse);
             if (returnedSpecies.length() > 1) {
-                System.out.println("Too many species returned");
                 return false;
             } else {
                 JSONObject speciesDetails = returnedSpecies.getJSONObject(0);
@@ -67,7 +65,6 @@ public class SightingService {
                 return true;
             }
         } else {
-            System.out.println("No species returned");
             return false;
         }
     }
@@ -89,13 +86,10 @@ public class SightingService {
                 JSONObject returnedName = returnedNames.getJSONObject(i);
                 if (Objects.equals(returnedName.getString("language"), "eng")) {
                     String englishVernacularName = returnedName.getString("vernacularName");
-                    System.out.println("Found english vernacular name: " + englishVernacularName);
                     newSpecies.setVernacularName(englishVernacularName);
                     return;
                 }
             }
-        } else {
-            System.out.println("No vernacular names returned");
         }
     }
 
