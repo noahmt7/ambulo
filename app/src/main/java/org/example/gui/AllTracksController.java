@@ -225,12 +225,13 @@ public class AllTracksController extends ScreenControl {
      * Calls helper function {@link #populateTracks(List)}
      */
     private void displayTracks() {
+        trackPreviewsInnerVBox.getChildren().clear();
         if (sm.getTrackService().getReturnedTracks().isEmpty()) {
             Label noTracksLabel = new Label("No Tracks Found.");
             noTracksLabel.setStyle("-fx-font-size: 50");
-            trackPreviewsVBox.setAlignment(Pos.CENTER);
+            trackPreviewsInnerVBox.setAlignment(Pos.CENTER);
 
-            trackPreviewsVBox.getChildren().setAll(noTracksLabel);
+            trackPreviewsInnerVBox.getChildren().setAll(noTracksLabel);
         }
         List<String> trackCardColors = new ArrayList<>(List.of("#FEC133", "#FA8148", "#B5DE70"));
 
