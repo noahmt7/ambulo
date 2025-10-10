@@ -140,8 +140,6 @@ public class TrackPageController extends ScreenControl {
             individualTrackPageVbox.setVisible(false);
             writeReviewVbox.setVisible(true);
             sightingsVbox.setVisible(false);
-        } else {
-            System.out.println("You are not logged in");
         }
     }
 

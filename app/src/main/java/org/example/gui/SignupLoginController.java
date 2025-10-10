@@ -21,10 +21,7 @@ public class SignupLoginController extends ScreenControl {
      * This init method is just defining all the button click events for this page
      **/
     @Override
-    public void init(Stage stage) {
-        System.out.println("Initializing SignUp/ LogIn Controller");
-
-    }
+    public void init(Stage stage) {}
 
     @Override
     public void onDisplay() {

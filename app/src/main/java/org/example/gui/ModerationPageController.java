@@ -33,7 +33,6 @@ public class ModerationPageController extends ScreenControl {
      */
     @Override
     public void init(Stage stage) {
-        System.out.println("ModerationPageController init");
         displayReviews();
     }
 

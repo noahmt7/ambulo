@@ -40,7 +40,6 @@ public class SightingService {
             uploadSpeciesToDB();
             sm.getReviewService().addSpecies(newSpecies);
             sm.getReviewService().addSpeciesName(newSpecies.getVernacularName());
-            System.out.println("Species successfully added: " + newSpecies.toString());
             return true;
         } else {
             return false;
@@ -60,20 +59,16 @@ public class SightingService {
         if (apiResponse != null && !apiResponse.equals("[]")) {
             JSONArray returnedSpecies = new JSONArray(apiResponse);
             if (returnedSpecies.length() > 1) {
-                System.out.println("Too many species returned");
                 return false;
             } else {
                 JSONObject speciesDetails = returnedSpecies.getJSONObject(0);
                 int speciesNameKey = speciesDetails.getInt("key");
                 String returnedSpeciesName = speciesDetails.getString("species");
-                System.out.println("Extracted key: " + speciesNameKey);
-                System.out.println("Extracted species: " + returnedSpeciesName);
                 newSpecies.setScientificName(returnedSpeciesName);
                 callVernacularNamingAPI(speciesNameKey);
                 return true;
             }
         } else {
-            System.out.println("No species returned");
             return false;
         }
     }
@@ -95,13 +90,10 @@ public class SightingService {
                 JSONObject returnedName = returnedNames.getJSONObject(i);
                 if (Objects.equals(returnedName.getString("language"), "eng")) {
                     String englishVernacularName = returnedName.getString("vernacularName");
-                    System.out.println("Found english vernacular name: " + englishVernacularName);
                     newSpecies.setVernacularName(englishVernacularName);
                     return;
                 }
             }
-        } else {
-            System.out.println("No vernacular names returned");
         }
     }
 
@@ -130,12 +122,10 @@ public class SightingService {
         try {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-            // 4. Print response status and body
-            System.out.println("\nStatus code: " + response.statusCode());
-            System.out.println("Response body: " + response.body());
             if (response.statusCode() == 200) {
                 return response.body();
             } else {
+                System.out.println("\nStatus code: " + response.statusCode());
                 return null;
             }
 
@@ -162,9 +152,7 @@ public class SightingService {
      *         added more than once
      **/
     public boolean speciesIsTaken(String enteredSpeciesName) {
-        boolean queryResult = Boolean.parseBoolean(SupabaseAuthHelper.javaSpeciesIsNew(enteredSpeciesName));
-        System.out.println("Species " + enteredSpeciesName + " in DB: " + queryResult);
-        return queryResult;
+        return Boolean.parseBoolean(SupabaseAuthHelper.javaSpeciesIsNew(enteredSpeciesName));
     }
 
 }
