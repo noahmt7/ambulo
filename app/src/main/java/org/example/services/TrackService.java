@@ -14,6 +14,8 @@ public class TrackService {
 
     private ArrayList<Track> returnedTracks;
 
+    private Track currentTrack;
+
     /**
      * Constructor for TrackService
      */
@@ -27,6 +29,13 @@ public class TrackService {
 
     public void setReturnedTracks(ArrayList<Track> newTracks) {this.returnedTracks = newTracks;}
 
+    public void setCurrentTrack(Track currentTrack) {
+        this.currentTrack = currentTrack;
+    }
+
+    public Track getCurrentTrack() {
+        return currentTrack;
+    }
 
     /**
      * This method uses the SupabaseAuthHelper class to query the "get_tracks" function in the database. Then the
@@ -98,5 +107,15 @@ public class TrackService {
         }
 
         return results;
+    }
+
+    public void setCurrentTrack(int trackId) {
+        this.currentTrack = getTrackWithID(trackId);
+    }
+
+    public Track getTrackWithID(int trackId) {
+        String result = SupabaseAuthHelper.javaQueryDBTrackID("get_tracks_with_id", trackId).block();
+        parseTracksFromJson(result);
+        return returnedTracks.get(0);
     }
 }

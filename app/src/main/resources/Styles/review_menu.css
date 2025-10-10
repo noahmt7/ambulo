@@ -1,0 +1,150 @@
+/* ------------------------------
+              FONTS
+ ------------------------------ */
+
+@font-face {
+    font-family: Atkinson Hyperlegible;
+    src: url("../Fonts/AtkinsonHyperlegible-Regular.ttf");
+}
+
+@font-face {
+    font-family: Atkinson Hyperlegible Bold;
+    src: url("../Fonts/AtkinsonHyperlegible-Bold.ttf");
+}
+
+/* ------------------------------
+      JAVAFX BUILT IN CLASSES
+ ------------------------------ */
+
+.label {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 24px;
+    -fx-padding:  0px 30px;
+    -fx-text-fill: black;
+}
+
+.button {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 24px;
+    -fx-text-fill: black;
+    -fx-background-radius: 50px;
+    -fx-pref-width: 130px;
+    -fx-background-color: #B5DE70;
+}
+
+.button:hover {
+    -fx-background-color: #15251C;
+    -fx-text-fill: white;
+}
+
+.combo-box {
+    -fx-pref-height: 25px;
+    -fx-pref-width: 300px;
+}
+
+.combo-box > .text-field {
+    -fx-font-family: 'Atkinson Hyperlegible';
+    -fx-font-size: 24px;
+}
+
+.combo-box > .arrow-button {
+    -fx-background-color: #B5DE70;
+}
+
+.combo-box > .arrow-button > .arrow {
+    -fx-background-color: black;
+}
+
+
+.slider {
+    -fx-pref-width: 300px;
+}
+
+.slider > .axis:bottom {
+    -fx-tick-label-font-family: "Atkinson Hyperlegible";
+    -fx-tick-label-font-size: 24px;
+    -fx-tick-label-fill: black;
+}
+
+.text-area {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 20px;
+    -fx-pref-height: 200px;
+}
+
+.text-field {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 20px;
+}
+
+/* ------------------------------
+          REVIEW MENU
+ ------------------------------ */
+.review-menu {
+    /*-fx-border-radius: 100px;*/
+    /*-fx-border-color: black;*/
+    /*-fx-border-width: 10px;*/
+    -fx-pref-width: 1500px;
+    -fx-pref-height: 750px;
+}
+
+.review-menu__top {
+    -fx-background-radius: 100px 100px 0px 0px;
+    -fx-background-color: #B5DE70;
+
+    -fx-border-radius: 100px 100px 0px 0px;
+    -fx-border-color: #15251C;
+    -fx-border-width: 7px;
+
+    -fx-pref-width: 1500px;
+    -fx-pref-height: 100px;
+    -fx-padding: 20px;
+
+}
+
+.review-menu__body {
+    -fx-border-color: #15251C;
+    -fx-border-width: 0px 7px 7px;
+    -fx-border-radius: 0px 0px 100px 100px;
+    -fx-padding: 20px;
+}
+
+.review-menu__title {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 50;
+    -fx-font-weight: bold;
+    -fx-text-fill: black;
+}
+
+.review-menu__title {
+    -fx-font-family: "Atkinson Hyperlegible";
+    -fx-font-size: 50;
+    -fx-font-weight: bold;
+}
+
+.duration-text-field {
+    -fx-pref-height: 50px;
+    -fx-pref-width: 100px;
+}
+
+.comment-area {
+    -fx-pref-width: 1200px;
+}
+
+
+.button--back_and_continue {
+    -fx-background-color: #15251C;
+    -fx-text-fill: white;
+    -fx-pref-width: 150px;
+    -fx-pref-height: 60px;
+}
+
+.button--back_and_continue:hover {
+    -fx-background-color: #2A4335;
+}
+
+.label--error {
+    -fx-text-fill: red;
+}
+
+
